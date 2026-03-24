@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 223 42% 96%;
+  --foreground: 224 27% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 27% 14%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 27% 14%;
+  --primary: 198 96% 58%;
+  --primary-foreground: 223 45% 8%;
+  --accent: 199 89% 92%;
+  --accent-foreground: 224 27% 14%;
+  --muted: 219 22% 90%;
+  --muted-foreground: 220 15% 39%;
+  --border: 220 18% 84%;
+  --input: 220 18% 84%;
+  --ring: 198 96% 58%;
+  --success: 158 64% 43%;
+  --success-foreground: 155 100% 96%;
+  --warning: 37 92% 56%;
+  --warning-foreground: 22 92% 15%;
+}
+
+.dark {
+  --background: 221 39% 8%;
+  --foreground: 211 100% 97%;
+  --card: 223 36% 12%;
+  --card-foreground: 211 100% 97%;
+  --popover: 223 36% 12%;
+  --popover-foreground: 211 100% 97%;
+  --primary: 194 100% 67%;
+  --primary-foreground: 221 39% 8%;
+  --accent: 218 27% 18%;
+  --accent-foreground: 212 100% 96%;
+  --muted: 223 25% 16%;
+  --muted-foreground: 218 17% 68%;
+  --border: 220 21% 23%;
+  --input: 220 21% 23%;
+  --ring: 194 100% 67%;
+  --success: 158 64% 43%;
+  --success-foreground: 155 100% 96%;
+  --warning: 37 92% 56%;
+  --warning-foreground: 22 92% 15%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at top, rgba(86, 168, 255, 0.18), transparent 42%),
+      linear-gradient(180deg, rgba(7, 11, 18, 0.98), rgba(7, 11, 18, 1));
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at center, black, transparent 90%);
+    opacity: 0.35;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-white/10 bg-white/5 shadow-panel backdrop-blur-xl;
+  }
+
+  .panel-muted {
+    @apply rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-md;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.24em] text-cyan-200/70;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight text-white;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}

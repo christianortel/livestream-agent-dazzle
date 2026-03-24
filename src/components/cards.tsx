@@ -1,0 +1,394 @@
+import { ArrowUpRight, Database, FileText, FlaskConical, Layers3, PackageCheck, PlayCircle, Radar, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import type { PeptidePresentation, VendorCoverageSummary } from "@/lib/catalog";
+import { cleanDisplayText, cn, formatDate, getVendorProductSourceTier, truncate } from "@/lib/utils";
+import type {
+  Article,
+  Category,
+  Document,
+  PeptideCompound,
+  Source,
+  Topic,
+  Transcript,
+  Vendor,
+} from "@/types/models";
+
+function CardLink({
+  to,
+  title,
+  subtitle,
+  description,
+  chips,
+  footer,
+  icon,
+  className,
+}: {
+  to: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  chips?: string[];
+  footer?: string;
+  icon?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link to={to}>
+      <Card
+        className={cn(
+          "group h-full space-y-4 p-5 transition hover:-translate-y-1 hover:bg-white/[0.07]",
+          className,
+        )}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-2">
+            <div className="eyebrow">{subtitle ?? "Record"}</div>
+            <h3 className="text-lg font-semibold text-white">{title}</h3>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200 transition group-hover:bg-cyan-400/10">
+            {icon ?? <ArrowUpRight className="h-4 w-4" />}
+          </div>
+        </div>
+        <p className="text-sm leading-6 text-slate-300">{truncate(description, 170)}</p>
+        {chips?.length ? (
+          <div className="flex flex-wrap gap-2">
+            {chips.slice(0, 4).map((chip) => (
+              <Badge key={chip} variant="muted">
+                {chip}
+              </Badge>
+            ))}
+          </div>
+        ) : null}
+        {footer ? (
+          <div className="border-t border-white/10 pt-4 text-xs uppercase tracking-[0.18em] text-slate-500">
+            {footer}
+          </div>
+        ) : null}
+      </Card>
+    </Link>
+  );
+}
+
+export function PeptideCard({
+  peptide,
+  preview,
+}: {
+  peptide: PeptideCompound;
+  preview?: PeptidePresentation;
+}) {
+  const category =
+    preview?.categoryName ?? peptide.quickFacts.find((fact) => fact.label === "Category")?.value;
+  const administration =
+    preview?.administrationLabel ??
+    peptide.quickFacts.find((fact) => fact.label === "Administration")?.value ??
+    peptide.doseGuides?.[0]?.administrationMethod.name;
+  const molecularMass = peptide.chemicalProfile?.molecularMass;
+  const chemicalFormula = peptide.chemicalProfile?.chemicalFormula;
+  const footer =
+    preview?.primaryVendor || molecularMass || chemicalFormula
+      ? [
+          preview?.primaryVendor?.name,
+          cleanDisplayText(preview?.primaryProduct?.weight),
+          molecularMass || chemicalFormula,
+        ]
+          .filter(Boolean)
+          .join(" / ")
+      : `${peptide.sourceIds.length} linked sources`;
+  const imageUrl = preview?.displayImageUrl;
+  const coverage = preview?.coverage;
+  const sourceTier = preview?.primaryProduct
+    ? getVendorProductSourceTier(
+        preview.primaryProduct.importMeta?.sourceSite,
+        preview.primaryProduct.productUrl,
+      )
+    : "fallback";
+  const chips = [
+    ...(category ? [category] : []),
+    ...(administration ? [administration] : []),
+    ...(preview?.primaryVendor ? [preview.primaryVendor.name] : []),
+  ].slice(0, 3);
+
+  return (
+    <Link to={`/peptides/${peptide.slug}`}>
+      <Card className="group h-full overflow-hidden p-0 transition hover:-translate-y-1 hover:bg-white/[0.07]">
+        <div className="relative h-44 overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.18),transparent_50%),linear-gradient(180deg,rgba(5,10,20,0.3),rgba(5,10,20,0.92))]">
+          {imageUrl ? (
+            <img
+              alt={`${peptide.name} visual`}
+              className={cn(
+                "h-full w-full transition duration-300 group-hover:scale-[1.03]",
+                preview?.displayImageKind === "product" ? "object-contain p-4" : "object-contain p-6 opacity-90",
+              )}
+              src={imageUrl}
+            />
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center gap-3 text-slate-400">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <div className="text-xs uppercase tracking-[0.22em] text-slate-500">
+                No public image
+              </div>
+            </div>
+          )}
+          <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+            {chips.map((chip, index) => (
+              <Badge key={`${chip}-${index}`} variant={index === 0 ? "default" : "muted"}>
+                {chip}
+              </Badge>
+            ))}
+          </div>
+          {preview?.displayImageKind === "product" ? (
+            <div
+              className={cn(
+                "absolute bottom-4 right-4 rounded-2xl px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em]",
+                sourceTier === "legacy-exact"
+                  ? "border border-amber-400/20 bg-amber-400/10 text-amber-100"
+                  : sourceTier === "fallback"
+                    ? "border border-rose-400/20 bg-rose-400/10 text-rose-100"
+                  : "border border-emerald-400/20 bg-emerald-400/10 text-emerald-100",
+              )}
+            >
+              {sourceTier === "legacy-exact"
+                ? "Legacy vendor image"
+                : sourceTier === "fallback"
+                  ? "Fallback vendor image"
+                  : "Vendor image"}
+            </div>
+          ) : null}
+        </div>
+        <div className="space-y-4 p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-2">
+              <div className="eyebrow">{peptide.aliases[0] || "Compound"}</div>
+              <h3 className="text-xl font-semibold text-white">{peptide.name}</h3>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200 transition group-hover:bg-cyan-400/10">
+              <Sparkles className="h-4 w-4" />
+            </div>
+          </div>
+          <p className="text-sm leading-6 text-slate-300">{truncate(peptide.summary, 150)}</p>
+          {coverage ? (
+            <div className="grid grid-cols-2 gap-2 text-xs uppercase tracking-[0.14em]">
+              <div
+                className={cn(
+                  "rounded-2xl border px-3 py-2",
+                  coverage.hasDirectExactVendorCoverage
+                    ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
+                    : coverage.hasLegacyVendorCoverage
+                      ? "border-amber-400/20 bg-amber-400/10 text-amber-100"
+                    : coverage.hasFallbackOnlyVendorCoverage
+                      ? "border-rose-400/20 bg-rose-400/10 text-rose-100"
+                    : "border-white/10 bg-white/[0.03] text-slate-400",
+                )}
+              >
+                <PackageCheck className="mb-1 h-3.5 w-3.5" />
+                {coverage.hasDirectExactVendorCoverage
+                  ? "Exact vendor"
+                  : coverage.hasLegacyVendorCoverage
+                    ? "Legacy vendor"
+                    : coverage.hasFallbackOnlyVendorCoverage
+                      ? "Fallback vendor"
+                    : "No vendor"}
+              </div>
+              <div
+                className={cn(
+                  "rounded-2xl border px-3 py-2",
+                  coverage.hasDoseGuides
+                    ? "border-cyan-400/20 bg-cyan-400/10 text-cyan-100"
+                    : "border-white/10 bg-white/[0.03] text-slate-400",
+                )}
+              >
+                <FlaskConical className="mb-1 h-3.5 w-3.5" />
+                {coverage.hasDoseGuides ? "Dose guide" : "No guide"}
+              </div>
+            </div>
+          ) : null}
+          <div className="border-t border-white/10 pt-4 text-xs uppercase tracking-[0.18em] text-slate-500">
+            {footer}
+          </div>
+        </div>
+      </Card>
+    </Link>
+  );
+}
+
+export function VendorCard({
+  vendor,
+  summary,
+}: {
+  vendor: Vendor;
+  summary?: VendorCoverageSummary;
+}) {
+  const values = Object.values(vendor.ratings).filter(
+    (value): value is number => typeof value === "number",
+  );
+  const average = values.length
+    ? (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1)
+    : "N/A";
+  const footer = summary
+    ? `${summary.exactProducts} exact / ${summary.legacyProducts} legacy / ${summary.fallbackProducts} fallback / ${average}/5 avg`
+    : `${vendor.peptideCount} peptides / ${average}/5 avg`;
+  const chips = [
+    ...vendor.categories.slice(0, 2),
+    ...(summary?.legacyProducts ? [`${summary.legacyProducts} legacy`] : []),
+    ...(summary?.fallbackProducts ? [`${summary.fallbackProducts} fallback`] : []),
+    ...vendor.couponCodes.slice(0, 1),
+  ];
+
+  return (
+    <CardLink
+      to={`/vendors/${vendor.slug}`}
+      title={vendor.name}
+      subtitle="Vendor"
+      description={vendor.shortDescription}
+      chips={chips}
+      footer={footer}
+      icon={<Database className="h-4 w-4" />}
+    />
+  );
+}
+
+export function TopicCard({ topic }: { topic: Topic }) {
+  return (
+    <CardLink
+      to={`/topics/${topic.slug}`}
+      title={topic.name}
+      subtitle="Topic"
+      description={topic.description}
+      chips={topic.tags}
+      footer={`${topic.relatedPeptideIds.length} linked compounds`}
+      icon={<Radar className="h-4 w-4" />}
+    />
+  );
+}
+
+export function CategoryCard({ category, count }: { category: Category; count: number }) {
+  return (
+    <CardLink
+      to={`/categories/${category.slug}`}
+      title={category.name}
+      subtitle="Category"
+      description={category.description}
+      chips={[`${count} entities`]}
+      footer={category.featured ? "Featured cluster" : "Category"}
+      icon={<Layers3 className="h-4 w-4" />}
+      className={cn("bg-gradient-to-br", category.color)}
+    />
+  );
+}
+
+export function SourceCard({
+  source,
+  counts,
+}: {
+  source: Source;
+  counts: {
+    articles: number;
+    documents: number;
+    transcripts: number;
+    compounds: number;
+    importedRecords?: number;
+    citationChunks?: number;
+    importedPacks?: number;
+    packThemes?: number;
+  };
+}) {
+  const linkedRecords = counts.articles + counts.documents + counts.transcripts;
+  const chips = [
+    ...source.contentModes.slice(0, 2),
+    source.evidenceStyle,
+    ...(counts.importedRecords ? [`${counts.importedRecords} imported`] : []),
+    ...(counts.importedPacks ? [`${counts.importedPacks} packs`] : []),
+    ...(counts.citationChunks ? [`${counts.citationChunks} citations`] : []),
+  ].slice(0, 5);
+
+  return (
+    <CardLink
+      to={`/sources/${source.slug}`}
+      title={source.name}
+      subtitle={source.type}
+      description={source.shortDescription}
+      chips={chips}
+      footer={
+        counts.packThemes
+          ? `${linkedRecords} linked records / ${counts.compounds} compounds / ${counts.packThemes} pack themes`
+          : `${linkedRecords} linked records / ${counts.compounds} compounds`
+      }
+      icon={<Database className="h-4 w-4" />}
+    />
+  );
+}
+
+export function ArticleCard({ article }: { article: Article }) {
+  const importAttributes = article.importMeta?.attributes ?? {};
+  const packLabel = article.importMeta?.packLabel;
+  const chips = [
+    ...(article.importMeta ? ["Imported"] : []),
+    ...(packLabel ? [packLabel] : []),
+    ...(importAttributes.PMID ? ["PMID"] : []),
+    ...(importAttributes.DOI ? ["DOI"] : []),
+    ...article.tags.slice(0, 3),
+    ...(article.relatedPeptideIds.length ? [`${article.relatedPeptideIds.length} linked compounds`] : []),
+  ].slice(0, 5);
+
+  return (
+    <CardLink
+      to={`/articles/${article.slug}`}
+      title={article.title}
+      subtitle={`${article.sourceSite} / ${formatDate(article.publishedAt)}`}
+      description={article.summary}
+      chips={chips}
+      footer={article.importMeta?.notes || packLabel || article.author}
+      icon={<FileText className="h-4 w-4" />}
+    />
+  );
+}
+
+export function DocumentCard({ document }: { document: Document }) {
+  const packLabel = document.importMeta?.packLabel;
+  const chips = [
+    ...(document.importMeta ? ["Imported"] : []),
+    ...(packLabel ? [packLabel] : []),
+    ...document.tags.slice(0, 3),
+  ].slice(0, 5);
+
+  return (
+    <CardLink
+      to={`/documents/${document.slug}`}
+      title={document.title}
+      subtitle={document.fileName}
+      description={document.summary}
+      chips={chips}
+      footer={
+        document.importMeta?.notes ||
+        packLabel ||
+        (document.pageCount ? `${document.pageCount} pages` : document.mimeType)
+      }
+      icon={<FileText className="h-4 w-4" />}
+    />
+  );
+}
+
+export function TranscriptCard({ transcript }: { transcript: Transcript }) {
+  const packLabel = transcript.importMeta?.packLabel;
+  const chips = [
+    ...(packLabel ? [packLabel] : []),
+    ...transcript.tags.slice(0, 3),
+    ...(transcript.relatedPeptideIds.length ? [`${transcript.relatedPeptideIds.length} linked compounds`] : []),
+  ].slice(0, 5);
+
+  return (
+    <CardLink
+      to={`/transcripts/${transcript.slug}`}
+      title={transcript.title}
+      subtitle={`${transcript.channelName} / ${formatDate(transcript.publishedAt)}`}
+      description={transcript.summary}
+      chips={chips}
+      footer={transcript.importMeta?.notes || packLabel || transcript.platform}
+      icon={<PlayCircle className="h-4 w-4" />}
+    />
+  );
+}

@@ -1,0 +1,459 @@
+import Fuse, { type FuseResult } from "fuse.js";
+import type {
+  AnswerStyle,
+  Article,
+  ChatCitation,
+  ChatScope,
+  Document,
+  PeptideCompound,
+  RetrievalChunk,
+  RetrievalResult,
+  Source,
+  Transcript,
+  UserNote,
+  SourceCitation,
+} from "@/types/models";
+
+interface RetrievalInput {
+  peptides: PeptideCompound[];
+  articles: Article[];
+  documents: Document[];
+  transcripts: Transcript[];
+  notes: UserNote[];
+  sources: Source[];
+  sourceCitations: SourceCitation[];
+}
+
+interface RetrievalOptions {
+  query: string;
+  scope: ChatScope;
+  answerStyle: AnswerStyle;
+  selectedSourceIds: string[];
+  selectedPackId?: string;
+}
+
+interface RankedRetrieval {
+  chunks: RetrievalChunk[];
+  scopeLabel: string;
+  searchedCorpora: string[];
+}
+
+const MAX_SEARCH_HITS = 16;
+const MAX_FINAL_HITS = 5;
+const MAX_HITS_PER_ENTITY = 2;
+const WEAK_CONFIDENCE_THRESHOLD = 0.36;
+
+export function buildRetrievalChunks(input: RetrievalInput): RetrievalChunk[] {
+  const citationByEntity = new Map<string, SourceCitation[]>();
+  for (const citation of input.sourceCitations) {
+    const key = `${citation.entityType}:${citation.entityId}`;
+    const current = citationByEntity.get(key) ?? [];
+    current.push(citation);
+    citationByEntity.set(key, current);
+  }
+
+  const peptideChunks: RetrievalChunk[] = input.peptides.map((item) => ({
+      id: `${item.id}-overview`,
+      entityType: "peptide" as const,
+      entityId: item.id,
+      sourceId: item.sourceIds[0],
+      title: item.name,
+      content: `${item.summary} ${item.overview} ${item.mechanism} ${item.researchApplications.join(". ")}`,
+      tags: item.tagIds,
+      chunkKind: "fallback-chunk",
+    }));
+
+  const articleChunks: RetrievalChunk[] = input.articles.flatMap((item): RetrievalChunk[] => {
+      const citations = citationByEntity.get(`article:${item.id}`) ?? [];
+      if (citations.length) {
+        return citations.map((citation, index) => ({
+          id: `${item.id}-citation-${index + 1}`,
+          entityType: "article" as const,
+          entityId: item.id,
+          sourceId: item.sourceId,
+          packId: item.importMeta?.packId,
+          packLabel: item.importMeta?.packLabel,
+          title: citation.label,
+          content: `${item.title} ${citation.section ?? ""} ${citation.excerpt}`,
+          tags: item.tags,
+          chunkKind: "citation",
+          citation: {
+            entityType: "article" as const,
+            entityId: item.id,
+            sourceId: item.sourceId,
+            label: citation.label,
+            excerpt: citation.excerpt,
+            url: citation.url,
+            section: citation.section,
+            page: citation.page,
+            pageEnd: citation.pageEnd,
+            timestamp: citation.timestamp,
+            provenance: "citation",
+          },
+        }));
+      }
+      return [{
+        id: `${item.id}-body`,
+        entityType: "article" as const,
+        entityId: item.id,
+        sourceId: item.sourceId,
+        packId: item.importMeta?.packId,
+        packLabel: item.importMeta?.packLabel,
+        title: item.title,
+        content: `${item.summary} ${item.excerpt} ${item.bodyText}`,
+        tags: item.tags,
+        chunkKind: "fallback-chunk",
+      }];
+    });
+
+  const documentChunks: RetrievalChunk[] = input.documents.flatMap((item): RetrievalChunk[] => {
+      const citations = citationByEntity.get(`document:${item.id}`) ?? [];
+      if (citations.length) {
+        return citations.map((citation, index) => ({
+          id: `${item.id}-citation-${index + 1}`,
+          entityType: "document" as const,
+          entityId: item.id,
+          sourceId: item.sourceId,
+          packId: item.importMeta?.packId,
+          packLabel: item.importMeta?.packLabel,
+          title: citation.label,
+          content: `${item.title} ${citation.section ?? ""} ${citation.excerpt}`,
+          tags: item.tags,
+          chunkKind: "citation",
+          citation: {
+            entityType: "document" as const,
+            entityId: item.id,
+            sourceId: item.sourceId,
+            label: citation.label,
+            excerpt: citation.excerpt,
+            url: citation.url,
+            section: citation.section,
+            page: citation.page,
+            pageEnd: citation.pageEnd,
+            timestamp: citation.timestamp,
+            provenance: "citation",
+          },
+        }));
+      }
+      return chunkLongText({
+        id: item.id,
+        entityType: "document",
+        entityId: item.id,
+        sourceId: item.sourceId,
+        packId: item.importMeta?.packId,
+        packLabel: item.importMeta?.packLabel,
+        title: item.title,
+        content: `${item.summary} ${item.extractedText}`,
+        tags: item.tags,
+      });
+    });
+
+  const transcriptChunks: RetrievalChunk[] = input.transcripts.flatMap((item): RetrievalChunk[] => {
+      const citations = citationByEntity.get(`transcript:${item.id}`) ?? [];
+      if (citations.length) {
+        return citations.map((citation, index) => ({
+          id: `${item.id}-citation-${index + 1}`,
+          entityType: "transcript" as const,
+          entityId: item.id,
+          sourceId: item.sourceId,
+          packId: item.importMeta?.packId,
+          packLabel: item.importMeta?.packLabel,
+          title: citation.label,
+          content: `${item.title} ${citation.timestamp ?? ""} ${citation.excerpt}`,
+          tags: item.tags,
+          chunkKind: "citation",
+          citation: {
+            entityType: "transcript" as const,
+            entityId: item.id,
+            sourceId: item.sourceId,
+            label: citation.label,
+            excerpt: citation.excerpt,
+            url: citation.url,
+            section: citation.section,
+            page: citation.page,
+            pageEnd: citation.pageEnd,
+            timestamp: citation.timestamp,
+            provenance: "citation",
+          },
+        }));
+      }
+
+      return chunkLongText({
+        id: `${item.id}-transcript`,
+        entityType: "transcript" as const,
+        entityId: item.id,
+        sourceId: item.sourceId,
+        packId: item.importMeta?.packId,
+        packLabel: item.importMeta?.packLabel,
+        title: item.title,
+        content: `${item.summary} ${item.transcriptText}`,
+        tags: item.tags,
+      });
+    });
+
+  const noteChunks: RetrievalChunk[] = input.notes.map((item) => ({
+      id: `${item.id}-note`,
+      entityType: "note" as const,
+      entityId: item.id,
+      title: item.title,
+      content: item.body,
+      tags: item.tags,
+      chunkKind: "fallback-chunk",
+    }));
+
+  return [
+    ...peptideChunks,
+    ...articleChunks,
+    ...documentChunks,
+    ...transcriptChunks,
+    ...noteChunks,
+  ];
+}
+
+export function retrieveGroundedAnswer(
+  input: RetrievalInput,
+  options: RetrievalOptions,
+): RetrievalResult {
+  const ranked = rankRetrievalChunks(input, options);
+  const chunks = ranked.chunks;
+  const scopeLabel = ranked.scopeLabel;
+  const searchedCorpora = ranked.searchedCorpora;
+  const hits = searchChunks(chunks, options.query);
+
+  if (!hits.length) {
+    return {
+      answer:
+        "Insufficient evidence in the current scope. Try widening the scope, switching packs or sources, or importing more material before relying on an answer.",
+      citations: [],
+      confidence: 0.1,
+      evidenceStatus: "insufficient",
+      hitCount: 0,
+      scopeLabel,
+      searchedCorpora,
+      passages: [],
+      selectedPackId: options.selectedPackId,
+      selectedSourceIds: options.scope === "selected-sources" ? options.selectedSourceIds : [],
+      usedCompanionSynthesis: false,
+      retrievalWarnings: ["No evidence matched the current query inside this scope."],
+      provider: "local-fallback",
+    };
+  }
+
+  const topHit = hits[0];
+  const citationBackedHits = hits.filter((hit) => hit.item.chunkKind === "citation");
+  const confidence = Math.max(0.18, Number((1 - (topHit?.score ?? 0.85)).toFixed(2)));
+  const evidenceStatus =
+    confidence < WEAK_CONFIDENCE_THRESHOLD || citationBackedHits.length === 0
+      ? "weak"
+      : "grounded";
+  const retrievalWarnings: string[] = [];
+  if (citationBackedHits.length === 0) {
+    retrievalWarnings.push("Using broader fallback passages because no citation-backed excerpt matched.");
+  }
+  if (confidence < WEAK_CONFIDENCE_THRESHOLD) {
+    retrievalWarnings.push("The retrieved evidence is only a weak match for this query.");
+  }
+
+  const citations: ChatCitation[] = hits.map((hit) => ({
+    entityType: hit.item.citation?.entityType ?? hit.item.entityType,
+    entityId: hit.item.citation?.entityId ?? hit.item.entityId,
+    sourceId: hit.item.citation?.sourceId ?? hit.item.sourceId,
+    label: hit.item.citation?.label ?? hit.item.title,
+    excerpt: hit.item.citation?.excerpt ?? hit.item.content.slice(0, 180),
+    url: hit.item.citation?.url,
+    section: hit.item.citation?.section,
+    page: hit.item.citation?.page,
+    pageEnd: hit.item.citation?.pageEnd,
+    timestamp: hit.item.citation?.timestamp,
+    provenance: hit.item.citation?.provenance ?? hit.item.chunkKind ?? "fallback-chunk",
+  }));
+
+  const prefix =
+    evidenceStatus === "weak"
+      ? "Weak-evidence summary:"
+      : options.answerStyle === "strict-source"
+      ? "Grounded summary:"
+      : options.answerStyle === "my-notes-only"
+      ? "Notes-backed synthesis:"
+      : "Cross-source synthesis:";
+
+  const passages = hits.map((hit) => hit.item.content.split(". ").slice(0, 2).join(". "));
+
+  const answer = `${prefix} ${passages.join(" ")} ${
+    evidenceStatus === "weak"
+      ? "Treat this as a tentative summary of limited or weakly matched evidence."
+      : options.answerStyle === "strict-source"
+        ? "Treat this as a scoped summary of retrieved passages rather than a definitive conclusion."
+        : "This summary blends the highest-similarity passages in the active scope."
+  }`;
+
+  return {
+    answer,
+    citations,
+    confidence,
+    evidenceStatus,
+    hitCount: hits.length,
+    scopeLabel,
+    searchedCorpora,
+    passages,
+    selectedPackId: options.selectedPackId,
+    selectedSourceIds: options.scope === "selected-sources" ? options.selectedSourceIds : [],
+    usedCompanionSynthesis: false,
+    retrievalWarnings,
+    provider: "local-fallback",
+  };
+}
+
+export function rankRetrievalChunks(
+  input: RetrievalInput,
+  options: RetrievalOptions,
+): RankedRetrieval {
+  let chunks = buildRetrievalChunks(input);
+  let scopeLabel = "All knowledge";
+  let searchedCorpora = ["compounds", "articles", "documents", "transcripts", "notes"];
+
+  if (options.scope === "peptides") {
+    chunks = chunks.filter((chunk) => chunk.entityType === "peptide");
+    scopeLabel = "Peptides only";
+    searchedCorpora = ["compounds"];
+  } else if (options.scope === "articles") {
+    chunks = chunks.filter((chunk) => chunk.entityType === "article");
+    scopeLabel = "Articles only";
+    searchedCorpora = ["articles"];
+  } else if (options.scope === "documents") {
+    chunks = chunks.filter((chunk) => chunk.entityType === "document");
+    scopeLabel = "Documents only";
+    searchedCorpora = ["documents"];
+  } else if (options.scope === "transcripts") {
+    chunks = chunks.filter((chunk) => chunk.entityType === "transcript");
+    scopeLabel = "Transcripts only";
+    searchedCorpora = ["transcripts"];
+  } else if (options.scope === "notes") {
+    chunks = chunks.filter((chunk) => chunk.entityType === "note");
+    scopeLabel = "Notes only";
+    searchedCorpora = ["notes"];
+  } else if (options.scope === "selected-sources") {
+    chunks = chunks.filter((chunk) => chunk.sourceId && options.selectedSourceIds.includes(chunk.sourceId));
+    const selectedNames = input.sources
+      .filter((source) => options.selectedSourceIds.includes(source.id))
+      .map((source) => source.name);
+    scopeLabel = selectedNames.length ? selectedNames.join(", ") : "Selected sources";
+    searchedCorpora = ["filtered sources"];
+  }
+
+  if (options.answerStyle === "my-notes-only") {
+    chunks = chunks.filter((chunk) => chunk.entityType === "note");
+    scopeLabel = "My notes only";
+    searchedCorpora = ["notes"];
+    return {
+      chunks,
+      scopeLabel,
+      searchedCorpora,
+    };
+  }
+
+  if (options.selectedPackId) {
+    const packLabel =
+      input.articles.find((item) => item.importMeta?.packId === options.selectedPackId)?.importMeta?.packLabel ||
+      input.documents.find((item) => item.importMeta?.packId === options.selectedPackId)?.importMeta?.packLabel ||
+      input.transcripts.find((item) => item.importMeta?.packId === options.selectedPackId)?.importMeta?.packLabel;
+
+    chunks = chunks.filter((chunk) => chunk.packId === options.selectedPackId);
+    scopeLabel = packLabel ? `${scopeLabel} / ${packLabel}` : `${scopeLabel} / selected pack`;
+    searchedCorpora = [...searchedCorpora, "pack-filtered"];
+  }
+
+  return {
+    chunks,
+    scopeLabel,
+    searchedCorpora,
+  };
+}
+
+function searchChunks(chunks: RetrievalChunk[], query: string) {
+  const fuse = new Fuse(chunks, {
+    threshold: 0.38,
+    includeScore: true,
+    keys: [
+      { name: "title", weight: 0.3 },
+      { name: "content", weight: 0.5 },
+      { name: "tags", weight: 0.2 },
+    ],
+  });
+
+  return normalizeHits(fuse.search(query).slice(0, MAX_SEARCH_HITS));
+}
+
+function chunkLongText(base: Omit<RetrievalChunk, "id"> & { id: string }) {
+  const normalized = base.content.replace(/\r/g, "").split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
+  if (normalized.length <= 1) {
+    return [base];
+  }
+
+  const chunks: RetrievalChunk[] = [];
+  let buffer = "";
+  let index = 0;
+
+  normalized.forEach((part) => {
+    const candidate = buffer ? `${buffer}\n\n${part}` : part;
+    if (candidate.length > 900 && buffer) {
+      index += 1;
+      chunks.push({
+        ...base,
+        id: `${base.id}-chunk-${index}`,
+        content: buffer,
+        chunkKind: base.chunkKind ?? "fallback-chunk",
+      });
+      buffer = part;
+    } else {
+      buffer = candidate;
+    }
+  });
+
+  if (buffer) {
+    index += 1;
+    chunks.push({
+      ...base,
+      id: `${base.id}-chunk-${index}`,
+      content: buffer,
+      chunkKind: base.chunkKind ?? "fallback-chunk",
+    });
+  }
+
+  return chunks;
+}
+
+function normalizeHits(
+  hits: FuseResult<RetrievalChunk>[],
+): FuseResult<RetrievalChunk>[] {
+  const entityCounts = new Map<string, number>();
+  const deduped = new Map<string, FuseResult<RetrievalChunk>>();
+
+  for (const hit of hits.sort((left, right) => {
+    const citationDelta =
+      Number(right.item.chunkKind === "citation") - Number(left.item.chunkKind === "citation");
+    if (citationDelta !== 0) return citationDelta;
+    return (left.score ?? 1) - (right.score ?? 1);
+  })) {
+    const entityKey = `${hit.item.entityType}:${hit.item.entityId}`;
+    const entityCount = entityCounts.get(entityKey) ?? 0;
+    if (entityCount >= MAX_HITS_PER_ENTITY) continue;
+
+    const citation = hit.item.citation;
+    const dedupeKey = [
+      entityKey,
+      citation?.section ?? "",
+      citation?.page ?? "",
+      citation?.pageEnd ?? "",
+      citation?.timestamp ?? "",
+      hit.item.content.slice(0, 140),
+    ].join("|");
+    if (deduped.has(dedupeKey)) continue;
+
+    deduped.set(dedupeKey, hit);
+    entityCounts.set(entityKey, entityCount + 1);
+    if (deduped.size >= MAX_FINAL_HITS) break;
+  }
+
+  return [...deduped.values()];
+}

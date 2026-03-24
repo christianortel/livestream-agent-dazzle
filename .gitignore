@@ -1,0 +1,22 @@
+node_modules
+dist
+.env
+.env.*
+
+# Large reference documents / raw source files
+data_source_files/
+
+# Generated data (large files, not for version control)
+public/import-presets/generated/
+src/data/generated/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# TypeScript build info
+*.tsbuildinfo
