@@ -11,6 +11,7 @@ public/import-presets/generated/
 src/data/generated/*
 !src/data/generated/vendor-imports.json
 !src/data/generated/peptipedia-enrichment.json
+!src/data/generated/pepti-catalog.json
 
 # Vendor ingestion working state
 data/vendor-ingestion/
