@@ -2,6 +2,7 @@ import type {
   Article,
   Category,
   Document,
+  PeptipediaEnrichmentRecord,
   PeptideCompound,
   PeptideSideEffect,
   Reference,
@@ -10,9 +11,12 @@ import type {
   Topic,
   Transcript,
   Vendor,
+  VendorImportBundle,
   VendorProduct,
 } from "@/types/models";
 import peptiCatalogUrl from "@/data/generated/pepti-catalog.json?url";
+import peptipediaEnrichmentUrl from "@/data/generated/peptipedia-enrichment.json?url";
+import vendorImportsUrl from "@/data/generated/vendor-imports.json?url";
 
 const iso = (value: string) => new Date(value).toISOString();
 const ref = (label: string, url: string, type = "study"): Reference => ({
@@ -29,6 +33,21 @@ type ImportedPeptiCatalog = {
   sources: Source[];
 };
 
+type GeneratedVendorImports = {
+  generatedAt: string;
+  bundles: VendorImportBundle[];
+};
+
+type GeneratedPeptipediaEnrichment = {
+  generatedAt: string;
+  sourceFiles: {
+    baseline?: string | null;
+    metadata?: string | null;
+    fasta?: string | null;
+  };
+  records: PeptipediaEnrichmentRecord[];
+};
+
 export interface SeedData {
   categories: Category[];
   topics: Topic[];
@@ -43,15 +62,62 @@ export interface SeedData {
 }
 
 const uniqueStrings = (values: string[]) => [...new Set(values.filter(Boolean))];
+const normalizeProductUrl = (value?: string) => {
+  if (!value) return "";
+  try {
+    const url = new URL(value);
+    return `${url.origin}${url.pathname}`.replace(/\/+$/, "").toLowerCase();
+  } catch {
+    return value.trim().replace(/\/+$/, "").toLowerCase();
+  }
+};
+const isOperatorScreenshotSeed = (product: VendorProduct) =>
+  product.importMeta?.fieldOrigins?.productUrl === "operator screenshot seed" ||
+  product.importMeta?.notes?.toLowerCase().includes("screenshot") === true;
+const isVendorIngestionProduct = (product: VendorProduct) =>
+  Object.values(product.importMeta?.fieldOrigins ?? {}).some((value) => value === "vendor-ingestion");
 const mergeVendorProducts = (base: VendorProduct[], incoming: VendorProduct[]) => {
-  const merged = new Map<string, VendorProduct>();
-  for (const product of [...base, ...incoming]) merged.set(product.slug, product);
-  return [...merged.values()];
+  let merged = [...base];
+
+  for (const product of incoming) {
+    const incomingUrl = normalizeProductUrl(product.productUrl);
+    merged = merged.filter((existing) => {
+      if (existing.vendorId !== product.vendorId) return true;
+
+      const sameSlug = existing.slug === product.slug;
+      const sameUrl = incomingUrl && normalizeProductUrl(existing.productUrl) === incomingUrl;
+      const shouldReplaceManualSeed =
+        isVendorIngestionProduct(product) &&
+        isOperatorScreenshotSeed(existing) &&
+        existing.peptideId === product.peptideId;
+
+      return !(sameSlug || sameUrl || shouldReplaceManualSeed);
+    });
+    merged.push(product);
+  }
+
+  const deduped = new Map<string, VendorProduct>();
+  for (const product of merged) {
+    deduped.set(`${product.vendorId}::${product.slug}`, product);
+  }
+  return [...deduped.values()];
 };
 const mergeVendors = (base: Vendor[], incoming: Vendor[]) => {
   const merged = new Map<string, Vendor>();
   for (const vendor of [...base, ...incoming]) merged.set(vendor.slug, vendor);
   return [...merged.values()];
+};
+
+const vendorLogoOverrides: Record<string, string> = {
+  moglabs: "https://moglabs.bio/wp-content/uploads/2026/02/cropped-mog-1-192x192.png",
+  "strate-labs": "https://stratelabs.is/wp-content/uploads/2024/11/Capture-removebg-preview.png",
+  arcane: "https://arcanepeptides.com/wp-content/uploads/2026/02/cropped-ARCANE_Logo-Symbol_Dark-scaled-1-192x192.png",
+  throne: "https://www.madebythrone.com/cdn/shop/files/Asset_11.png?v=1772492626",
+  omegamino: "https://omegamino.net/wp-content/uploads/2025/04/cropped-Untitled-design-22-1-scaled-1-192x192.png",
+  bulkpeptides: "https://bulkpeptides.com/wp-content/uploads/2025/10/Frame-13-250x250.png",
+  "ruo-bio": "https://ruo.bio/wp-content/uploads/2025/08/logo-dark.svg",
+  kits4less: "https://kits4less.com/wp-content/uploads/2023/10/Kits4Less-logo.svg",
+  algorx: "https://algorx.ai/_next/static/media/logo.300d50c9.svg",
 };
 
 const mergeReferences = (base: Reference[], incoming: Reference[]) => {
@@ -1278,6 +1344,380 @@ export const sources: Source[] = [
     featured: true,
     createdAt: iso("2025-01-07"),
     updatedAt: iso("2026-03-22"),
+  },
+  {
+    id: "src-chase-irons",
+    slug: "chase-irons",
+    name: "Chase Irons",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Chase+Irons",
+    description: "Bodybuilding and PED-focused creator ecosystem with cycle discussion, bloodwork interpretation, and practical performance commentary.",
+    shortDescription: "Bodybuilding and PED video commentary.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["bodybuilding", "ped", "bloodwork", "training"],
+    trustLevel: "Experienced creator commentary",
+    evidenceStyle: "mixed",
+    notes: "A strong lane for applied bodybuilding discussion when paired with literature and bloodwork-focused sources.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-tanner-tattered",
+    slug: "tanner-tattered",
+    name: "Tanner Tattered",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Tanner+Tattered",
+    description: "Public-facing Tanner/Tattered creator coverage through interviews, podcasts, and peptide/PED-adjacent discussion.",
+    shortDescription: "Public Tanner/Tattered interviews and creator coverage.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["peptides", "ped", "interviews", "creator"],
+    trustLevel: "Creator ecosystem source",
+    evidenceStyle: "mixed",
+    notes: "Use this for public Tanner/Tattered interview coverage rather than the private FAQ material.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-leo-longevity",
+    slug: "leo-longevity",
+    name: "Leo Longevity",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Leo+Longevity",
+    description: "Long-form health, PED, cognition, and longevity discussion with a broad exploratory angle across mechanisms and practical use cases.",
+    shortDescription: "Long-form health and longevity discussion.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["longevity", "ped", "cognition", "health"],
+    trustLevel: "Broad creator commentary",
+    evidenceStyle: "mixed",
+    notes: "Useful for exploratory synthesis across performance, health, and longevity topics, but should be cross-checked carefully.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-peptide-buddy",
+    slug: "peptide-buddy",
+    name: "Peptide Buddy",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Peptide+Buddy",
+    description: "Peptide-focused creator source that reviews study material, peptide use cases, and practical comparisons in a public-facing format.",
+    shortDescription: "Peptide study review and explainer channel.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["peptides", "studies", "explainers", "youtube"],
+    trustLevel: "Study-summary creator source",
+    evidenceStyle: "educational",
+    notes: "A strong public-facing bridge between literature and everyday peptide curiosity.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-jacob-nach",
+    slug: "jacob-nachinson",
+    name: "Jacob Nachinson",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/@jacobnach",
+    description: "Peptide, metabolic-health, and practical optimization content oriented around public education and compound explainers.",
+    shortDescription: "Peptide and health optimization video explainers.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["peptides", "metabolic", "education", "youtube"],
+    trustLevel: "Creator explainer source",
+    evidenceStyle: "educational",
+    notes: "Best used for digestible public-facing explanations before drilling deeper into studies and longer-form reading.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-nyle-nayga",
+    slug: "nyle-nayga",
+    name: "Nyle Nayga",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Nyle+Nayga",
+    description: "Podcast and long-form creator conversations around hormones, peptides, performance, and broader optimization themes.",
+    shortDescription: "Podcast-style performance and optimization channel.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["podcast", "peptides", "performance", "health"],
+    trustLevel: "Long-form creator discussion",
+    evidenceStyle: "mixed",
+    notes: "Useful for interview-driven context and broad topic discovery across performance and health.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-first-detachment",
+    slug: "1st-detachment",
+    name: "1st Detachment",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=1st+Detachment+podcast",
+    description: "Podcast-style long-form conversations across performance, PEDs, training, and applied health topics.",
+    shortDescription: "Long-form performance podcast source.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["podcast", "bodybuilding", "ped", "interviews"],
+    trustLevel: "Interview-heavy creator source",
+    evidenceStyle: "mixed",
+    notes: "Adds long-form discussion and guest-driven context to the public research layer.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-tclinic-usa",
+    slug: "tclinic-usa",
+    name: "Tclinic USA",
+    type: "clinic",
+    baseUrl: "https://www.youtube.com/results?search_query=Tclinic+USA",
+    description: "Clinic-adjacent hormone and TRT education source with podcast-style material and public-facing health explanations.",
+    shortDescription: "Clinic-style TRT and hormone education.",
+    contentModes: ["transcripts", "articles", "treatments"],
+    tags: ["clinic", "trt", "hormones", "podcast"],
+    trustLevel: "Clinic education source",
+    evidenceStyle: "mixed",
+    notes: "Useful for TRT, hormone, and endocrine-education context with a more patient-facing tone.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-the-man-lab",
+    slug: "the-man-lab",
+    name: "The Man Lab",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/@the_manlab",
+    description: "Public-facing men's-health and hormone content orbiting TRT, fertility, and performance optimization.",
+    shortDescription: "Hormone and performance optimization video channel.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["trt", "fertility", "hormones", "youtube"],
+    trustLevel: "Clinic-adjacent creator source",
+    evidenceStyle: "mixed",
+    notes: "Best used as a practical hormone-health explainer lane tied to clinic and podcast ecosystems.",
+    featured: false,
+    createdAt: iso("2025-01-08"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-huberman",
+    slug: "andrew-huberman",
+    name: "Andrew Huberman",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Andrew+Huberman",
+    description: "Health, sleep, training, and longevity content with a strong public-education slant and broad topic range.",
+    shortDescription: "Health, sleep, and performance education channel.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["sleep", "longevity", "training", "health"],
+    trustLevel: "Public science-communication source",
+    evidenceStyle: "educational",
+    notes: "Helpful for broad public-health framing, especially when pairing peptide topics with sleep, recovery, and behavior change.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-peter-attia",
+    slug: "peter-attia",
+    name: "Peter Attia",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Peter+Attia",
+    description: "Long-form longevity, exercise, bloodwork, and preventive-health discussion built around deep interviews and structured explanations.",
+    shortDescription: "Longevity and preventive-health interview source.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["longevity", "bloodwork", "exercise", "podcast"],
+    trustLevel: "Long-form educational source",
+    evidenceStyle: "educational",
+    notes: "A strong fit for longer-horizon health, exercise, and lab-marker education inside the research layer.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-bryan-johnson",
+    slug: "bryan-johnson",
+    name: "Bryan Johnson",
+    type: "website",
+    baseUrl: "https://www.youtube.com/results?search_query=Bryan+Johnson+longevity",
+    description: "Longevity and biomarker-focused public content with heavy emphasis on measurement, protocol logging, and optimization systems.",
+    shortDescription: "Longevity and biomarker-focused public source.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["longevity", "biomarkers", "protocols", "optimization"],
+    trustLevel: "Protocol-heavy public source",
+    evidenceStyle: "mixed",
+    notes: "Best used for measurement-heavy longevity context rather than as a standalone authority.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-david-sinclair",
+    slug: "david-sinclair",
+    name: "David Sinclair",
+    type: "website",
+    baseUrl: "https://www.youtube.com/results?search_query=David+Sinclair+longevity",
+    description: "Longevity and aging-science public content with a strong research narrative around lifespan and healthspan mechanisms.",
+    shortDescription: "Aging-science and longevity source.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["longevity", "aging", "science", "healthspan"],
+    trustLevel: "Research narrative source",
+    evidenceStyle: "educational",
+    notes: "Useful for aging-science framing when building out the site's secondary longevity lane.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-valter-longo",
+    slug: "valter-longo",
+    name: "Valter Longo",
+    type: "website",
+    baseUrl: "https://www.youtube.com/results?search_query=Valter+Longo",
+    description: "Longevity and fasting-focused public content anchored around lifespan, diet strategy, and metabolic resilience.",
+    shortDescription: "Fasting and longevity education source.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["fasting", "longevity", "diet", "metabolic"],
+    trustLevel: "Academic longevity source",
+    evidenceStyle: "educational",
+    notes: "A useful lane for fasting, diet, and longevity content when the public product expands beyond peptides and PEDs.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-gary-brecka",
+    slug: "gary-brecka",
+    name: "Gary Brecka",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Gary+Brecka",
+    description: "Public biohacking and health-optimization content with strong emphasis on labs, lifestyle intervention, and accessible explanation.",
+    shortDescription: "Biohacking and lab-driven public education.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["biohacking", "bloodwork", "health", "optimization"],
+    trustLevel: "Popular health-optimization source",
+    evidenceStyle: "mixed",
+    notes: "Useful for public-facing bloodwork and optimization framing when paired with deeper reading.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-ultimate-human",
+    slug: "ultimate-human",
+    name: "Ultimate Human Podcast",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Ultimate+Human+Podcast",
+    description: "Podcast lane for health optimization, biomarkers, recovery, and interview-driven performance education.",
+    shortDescription: "Health-optimization podcast source.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["podcast", "biohacking", "recovery", "health"],
+    trustLevel: "Interview-based public source",
+    evidenceStyle: "mixed",
+    notes: "Adds longer-form discussion and guest-driven angles to the health-optimization side of the corpus.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-paul-saladino",
+    slug: "paul-saladino",
+    name: "Paul Saladino",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Paul+Saladino",
+    description: "Diet, lifestyle, and longevity-adjacent public content with a strong nutrition-forward perspective.",
+    shortDescription: "Diet and health optimization channel.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["diet", "longevity", "nutrition", "health"],
+    trustLevel: "Opinionated public-health source",
+    evidenceStyle: "mixed",
+    notes: "Useful for nutrition-heavy counterpoints and lifestyle framing, but should be cross-checked against stronger evidence sources.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-santa-cruz-paleo",
+    slug: "santa-cruz-paleo",
+    name: "Santa Cruz Paleo",
+    type: "website",
+    baseUrl: "https://www.youtube.com/results?search_query=Santa+Cruz+Paleo",
+    description: "Health, lifestyle, and nutrition content that broadens the performance site into adjacent public wellness themes.",
+    shortDescription: "Health and lifestyle content source.",
+    contentModes: ["transcripts", "articles", "notes"],
+    tags: ["nutrition", "health", "lifestyle", "wellness"],
+    trustLevel: "Lifestyle and health commentary source",
+    evidenceStyle: "mixed",
+    notes: "A secondary source lane for broader health and wellness expansion beyond the peptide/PED core.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-greg-doucette",
+    slug: "greg-doucette",
+    name: "Greg Doucette",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Greg+Doucette",
+    description: "Bodybuilding and diet commentary source with broad coverage of PEDs, training, dieting, and public performance topics.",
+    shortDescription: "Bodybuilding, diet, and PED commentary channel.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["bodybuilding", "diet", "ped", "training"],
+    trustLevel: "High-volume creator commentary",
+    evidenceStyle: "mixed",
+    notes: "Useful for public bodybuilding discourse and broad topic discovery, especially around dieting and PED-adjacent conversation.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-squat-university",
+    slug: "squat-university",
+    name: "Squat University",
+    type: "youtube-channel",
+    baseUrl: "https://www.youtube.com/results?search_query=Squat+University",
+    description: "Training, rehab, and movement-education source that supports the site's recovery and injury-repair research lanes.",
+    shortDescription: "Training and rehab education channel.",
+    contentModes: ["transcripts", "notes"],
+    tags: ["training", "rehab", "movement", "recovery"],
+    trustLevel: "Exercise and rehab education source",
+    evidenceStyle: "educational",
+    notes: "A strong fit for tendon, rehab, mobility, and injury-recovery content around compounds like BPC-157 and TB-500.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-alpha-biomed-labs",
+    slug: "alpha-biomed-labs",
+    name: "Alpha Bio Med Labs",
+    type: "research-material-site",
+    baseUrl: "https://alphabiomedlabs.com",
+    description: "Public product-catalog source that can broaden vendor and compound coverage with more peptide listings and related supplies.",
+    shortDescription: "Public peptide product-catalog expansion target.",
+    contentModes: ["product-catalog"],
+    tags: ["catalog", "peptides", "products", "vendor"],
+    trustLevel: "Commercial catalog context",
+    evidenceStyle: "commercial",
+    notes: "A clear public-product ingestion target for expanding vendor coverage and product differentiation.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "src-activepharm",
+    slug: "activepharm",
+    name: "ActivePharm",
+    type: "research-material-site",
+    baseUrl: "https://theactivepharm.com",
+    description: "Public peptide product-catalog source for expanding vendor coverage, compound breadth, and related support-product visibility.",
+    shortDescription: "Public peptide product-catalog expansion target.",
+    contentModes: ["product-catalog"],
+    tags: ["catalog", "peptides", "products", "vendor"],
+    trustLevel: "Commercial catalog context",
+    evidenceStyle: "commercial",
+    notes: "Track as a reputable peptide vendor/catalog target for future product and vendor ingestion work.",
+    featured: false,
+    createdAt: iso("2025-01-09"),
+    updatedAt: iso("2026-03-24"),
   },
 ];
 
@@ -3807,9 +4247,315 @@ const localVendorProducts: VendorProduct[] = [
     createdAt: iso("2026-03-23"),
     updatedAt: iso("2026-03-23"),
   },
+  {
+    id: "product-omegamino-melanotan-ii",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-melanotan2",
+    slug: "omegamino-melanotan-ii",
+    name: "OmA - Melanotan II (MT2)",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-aod9604",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-aod9604",
+    slug: "omegamino-aod-9604",
+    name: "OmA - AOD-9604",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-mots-c",
+    vendorId: "vendor-omegamino",
+    peptideId: "pepti-mots-c",
+    slug: "omegamino-mots-c",
+    name: "OmA - MOTS-C",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-cardarine",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-cardarine",
+    slug: "omegamino-cardarine-tablets",
+    name: "OmA - Cardarine Tablets",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-bacteriostatic-water",
+    vendorId: "vendor-omegamino",
+    peptideId: "pepti-bacteriostatic-water",
+    slug: "omegamino-bacteriostatic-water",
+    name: "OmA - Bacteriostatic Water",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-l-carnitine",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-l-carnitine",
+    slug: "omegamino-l-carnitine",
+    name: "OmA - L-Carnitine",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-5-amino-1mq",
+    vendorId: "vendor-omegamino",
+    peptideId: "pepti-5-amino-1mq",
+    slug: "omegamino-5-amino-1mq",
+    name: "OmA - 5-Amino-1MQ",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-bpc157",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-bpc157",
+    slug: "omegamino-bpc-157",
+    name: "OmA - BPC-157",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-tb500",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-tb500",
+    slug: "omegamino-tb-500",
+    name: "OmA - TB-500",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-tesamorelin",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-tesamorelin",
+    slug: "omegamino-tesamorelin",
+    name: "OmA - Tesamorelin",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-ipamorelin",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-ipamorelin",
+    slug: "omegamino-ipamorelin",
+    name: "OmA - Ipamorelin",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "product-omegamino-cjc1295-no-dac",
+    vendorId: "vendor-omegamino",
+    peptideId: "pep-cjc1295",
+    slug: "omegamino-cjc-1295-no-dac",
+    name: "OmA - CJC-1295 No DAC",
+    productUrl: "https://omegamino.net/shop/",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      notes:
+        "Manually seeded from operator screenshot review while authenticated OmegAmino catalog import is pending.",
+      fieldOrigins: {
+        productUrl: "operator screenshot seed",
+      },
+    },
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
 ];
 
 const localVendors: Vendor[] = [
+  {
+    id: "vendor-omegamino",
+    slug: "omegamino",
+    name: "OmegAmino",
+    description:
+      "Peptide-focused catalog vendor with a broad public product shelf spanning research compounds, metabolic products, and supporting supplies.",
+    shortDescription: "Peptide catalog vendor with public products and support supplies.",
+    websiteUrl: "https://omegamino.net/",
+    peptideCount: 12,
+    categories: ["Peptides", "Metabolic", "Supplies"],
+    ratings: {},
+    contact: [
+      {
+        label: "Website",
+        value: "https://omegamino.net/",
+        url: "https://omegamino.net/",
+      },
+    ],
+    sourceId: "src-omegamino",
+    importMeta: {
+      sourceSite: "omegamino.net",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://omegamino.net/shop/",
+      fieldOrigins: {
+        description: "local-source-to-vendor-promotion",
+        contact: "vendor-site",
+      },
+    },
+    couponCodes: [],
+    featured: false,
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
+  {
+    id: "vendor-algorx",
+    slug: "algorx",
+    name: "AlgoRX",
+    description:
+      "Clinic-style metabolic and treatment education source that is being tracked as a vendor profile because it anchors public peptide and GLP-1 guidance across the site.",
+    shortDescription: "Clinic-style metabolic guidance and treatment context.",
+    websiteUrl: "https://algorx.com/",
+    peptideCount: 4,
+    categories: ["Metabolic", "GLP-1", "Clinic"],
+    ratings: {},
+    contact: [
+      {
+        label: "Website",
+        value: "https://algorx.com/",
+        url: "https://algorx.com/",
+      },
+    ],
+    sourceId: "src-algorx",
+    importMeta: {
+      sourceSite: "algorx.com",
+      fetchedAt: iso("2026-03-24"),
+      detailUrl: "https://algorx.com/",
+      fieldOrigins: {
+        description: "local-source-to-vendor-promotion",
+        contact: "vendor-site",
+      },
+    },
+    couponCodes: [],
+    featured: false,
+    createdAt: iso("2026-03-24"),
+    updatedAt: iso("2026-03-24"),
+  },
   {
     id: "vendor-kits4less",
     slug: "kits4less",
@@ -3849,7 +4595,11 @@ const localVendors: Vendor[] = [
   },
 ];
 
-function buildSeedData(importedPeptiCatalog: ImportedPeptiCatalog): SeedData {
+function buildSeedData(
+  importedPeptiCatalog: ImportedPeptiCatalog,
+  generatedVendorImports: GeneratedVendorImports,
+  generatedPeptipediaEnrichment: GeneratedPeptipediaEnrichment,
+): SeedData {
   const mergedCategories = [
     ...categories,
     ...importedPeptiCatalog.categories.filter(
@@ -3877,25 +4627,47 @@ function buildSeedData(importedPeptiCatalog: ImportedPeptiCatalog): SeedData {
   const mergedPeptideIdBySlug = new Map(
     mergedPeptidesBase.map((peptide) => [peptide.slug, peptide.id]),
   );
-  const normalizedImportedVendorProducts = importedPeptiCatalog.vendorProducts.map((product) => {
-    const peptideSlug = importedPeptideSlugById.get(product.peptideId);
-    const mergedPeptideId = peptideSlug ? mergedPeptideIdBySlug.get(peptideSlug) : undefined;
+  const peptideSlugById = new Map<string, string>();
+  for (const peptide of mergedPeptidesBase) peptideSlugById.set(peptide.id, peptide.slug);
+  for (const peptide of importedPeptiCatalog.peptides) peptideSlugById.set(peptide.id, peptide.slug);
 
-    if (!mergedPeptideId || mergedPeptideId === product.peptideId) {
-      return product;
-    }
+  const normalizeProductPeptideIds = (products: VendorProduct[]) =>
+    products.map((product) => {
+      const peptideSlug = peptideSlugById.get(product.peptideId);
+      const mergedPeptideId = peptideSlug ? mergedPeptideIdBySlug.get(peptideSlug) : undefined;
 
-    return {
-      ...product,
-      peptideId: mergedPeptideId,
-    };
-  });
+      if (!mergedPeptideId || mergedPeptideId === product.peptideId) {
+        return product;
+      }
+
+      return {
+        ...product,
+        peptideId: mergedPeptideId,
+      };
+    });
+
+  const normalizedImportedVendorProducts = normalizeProductPeptideIds(importedPeptiCatalog.vendorProducts);
+  const generatedVendorProducts = normalizeProductPeptideIds(
+    generatedVendorImports.bundles.flatMap((bundle) => bundle.vendorProducts),
+  );
   const mergedVendorProducts = mergeVendorProducts(
-    normalizedImportedVendorProducts,
-    localVendorProducts,
+    mergeVendorProducts(normalizedImportedVendorProducts, localVendorProducts),
+    generatedVendorProducts,
+  );
+  const generatedVendors = generatedVendorImports.bundles.flatMap((bundle) => bundle.vendors);
+  const normalizedPeptipediaEnrichment = generatedPeptipediaEnrichment.records
+    .map((record) => {
+      const peptideSlug = peptideSlugById.get(record.peptideId);
+      const mergedPeptideId = peptideSlug ? mergedPeptideIdBySlug.get(peptideSlug) : undefined;
+      return mergedPeptideId ? { ...record, peptideId: mergedPeptideId } : null;
+    })
+    .filter(Boolean) as PeptipediaEnrichmentRecord[];
+  const enrichmentByPeptideId = new Map(
+    normalizedPeptipediaEnrichment.map((record) => [record.peptideId, record]),
   );
   const mergedPeptides = mergedPeptidesBase.map((peptide) => ({
     ...peptide,
+    peptipediaEnrichment: enrichmentByPeptideId.get(peptide.id) ?? peptide.peptipediaEnrichment,
     vendorIds: uniqueStrings([
       ...(peptide.vendorIds ?? []),
       ...mergedVendorProducts
@@ -3903,7 +4675,10 @@ function buildSeedData(importedPeptiCatalog: ImportedPeptiCatalog): SeedData {
         .map((product) => product.vendorId),
     ]),
   }));
-  const mergedVendors = mergeVendors(importedPeptiCatalog.vendors, localVendors).map((vendor) => {
+  const mergedVendors = mergeVendors(
+    importedPeptiCatalog.vendors,
+    mergeVendors(localVendors, generatedVendors),
+  ).map((vendor) => {
     const vendorPeptideIds = uniqueStrings(
       mergedVendorProducts
         .filter((product) => product.vendorId === vendor.id)
@@ -3924,6 +4699,7 @@ function buildSeedData(importedPeptiCatalog: ImportedPeptiCatalog): SeedData {
 
     return {
       ...vendor,
+      logoUrl: vendorLogoOverrides[vendor.slug] ?? vendor.logoUrl,
       peptideCount: Math.max(vendor.peptideCount, vendorPeptideIds.length),
       categories: uniqueStrings([...vendor.categories, ...derivedCategories]),
     };
@@ -3960,11 +4736,40 @@ async function loadImportedPeptiCatalog() {
   return (await response.json()) as ImportedPeptiCatalog;
 }
 
+async function loadGeneratedVendorImports() {
+  const response = await fetch(vendorImportsUrl);
+  if (!response.ok) {
+    return {
+      generatedAt: "",
+      bundles: [],
+    } satisfies GeneratedVendorImports;
+  }
+
+  return (await response.json()) as GeneratedVendorImports;
+}
+
+async function loadPeptipediaEnrichment() {
+  const response = await fetch(peptipediaEnrichmentUrl);
+  if (!response.ok) {
+    return {
+      generatedAt: "",
+      sourceFiles: {},
+      records: [],
+    } satisfies GeneratedPeptipediaEnrichment;
+  }
+
+  return (await response.json()) as GeneratedPeptipediaEnrichment;
+}
+
 export async function loadSeedData(): Promise<SeedData> {
   if (seedDataCache) return seedDataCache;
   if (!seedDataPromise) {
-    seedDataPromise = loadImportedPeptiCatalog().then((catalog) => {
-      seedDataCache = buildSeedData(catalog);
+    seedDataPromise = Promise.all([
+      loadImportedPeptiCatalog(),
+      loadGeneratedVendorImports(),
+      loadPeptipediaEnrichment(),
+    ]).then(([catalog, vendorImports, enrichment]) => {
+      seedDataCache = buildSeedData(catalog, vendorImports, enrichment);
       return seedDataCache;
     });
   }

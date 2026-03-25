@@ -79,7 +79,7 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg"],
       devOptions: {
-        enabled: true,
+        enabled: false,
       },
       manifest: {
         name: "Research Vault",

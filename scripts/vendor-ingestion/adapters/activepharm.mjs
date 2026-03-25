@@ -1,0 +1,204 @@
+import path from "node:path";
+import { VENDOR_ALIAS_MAP } from "../manual-aliases.mjs";
+import {
+  RAW_BASE_DIR,
+  NORMALIZED_BASE_DIR,
+  aliasHintsFromTitle,
+  buildVendorProduct,
+  certificateUrlFromHtml,
+  ensureDir,
+  extractLinks,
+  fetchPage,
+  firstImageFromHtml,
+  getRunDir,
+  priceFromHtml,
+  readJson,
+  readText,
+  resolvePeptideId,
+  slugify,
+  stockFromHtml,
+  stripHtml,
+  timestampStamp,
+  titleFromHtml,
+  weightFromText,
+  writeJson,
+  writeText,
+  purityFromText,
+} from "../shared.mjs";
+
+const VENDOR = "activepharm";
+const SOURCE_SITE = "theactivepharm.com";
+const VENDOR_ID = "vendor-activepharm";
+const START_URLS = ["https://theactivepharm.com/"];
+
+function productSlugFromUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.pathname.split("/").filter(Boolean).at(-1) ?? slugify(url);
+  } catch {
+    return slugify(url);
+  }
+}
+
+function vendorRecord() {
+  const now = new Date().toISOString();
+  return {
+    id: VENDOR_ID,
+    slug: VENDOR,
+    name: "ActivePharm",
+    description: "Public peptide catalog vendor imported through the vendor-ingestion pipeline.",
+    shortDescription: "Public peptide catalog vendor.",
+    websiteUrl: "https://theactivepharm.com/",
+    peptideCount: 0,
+    categories: ["Peptides"],
+    ratings: {},
+    contact: [
+      {
+        label: "Website",
+        value: "https://theactivepharm.com/",
+        url: "https://theactivepharm.com/",
+      },
+    ],
+    couponCodes: [],
+    featured: false,
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+export async function capture(args) {
+  const rawVendorDir = path.join(RAW_BASE_DIR, VENDOR);
+  const runStamp = args.run ?? timestampStamp();
+  const runDir = path.join(rawVendorDir, runStamp);
+  await ensureDir(runDir);
+
+  const queue = [...START_URLS];
+  const seenListings = new Set();
+  const seenProducts = new Set();
+  const listingPages = [];
+  const productPages = [];
+
+  while (queue.length) {
+    const url = queue.shift();
+    if (!url || seenListings.has(url)) continue;
+    seenListings.add(url);
+    const response = await fetchPage(url);
+    if (!response.ok) {
+      throw new Error(`ActivePharm listing fetch failed (${response.status}) for ${url}`);
+    }
+
+    const fileName = `listing-${String(listingPages.length + 1).padStart(2, "0")}.html`;
+    await writeText(path.join(runDir, fileName), response.text);
+    listingPages.push({ url: response.url, fileName });
+
+    for (const nextUrl of extractLinks(response.text, response.url, /\/(?:collections|shop|category)\//i)) {
+      if (!seenListings.has(nextUrl)) queue.push(nextUrl);
+    }
+    for (const productUrl of extractLinks(response.text, response.url, /\/(?:products|product)\//i)) {
+      if (seenProducts.has(productUrl)) continue;
+      seenProducts.add(productUrl);
+
+      const productResponse = await fetchPage(productUrl);
+      if (!productResponse.ok) continue;
+
+      const productSlug = productSlugFromUrl(productResponse.url);
+      const productFileName = `product-${productSlug}.html`;
+      await writeText(path.join(runDir, productFileName), productResponse.text);
+      productPages.push({ url: productResponse.url, slug: productSlug, fileName: productFileName });
+    }
+  }
+
+  const manifest = {
+    vendor: VENDOR,
+    sourceSite: SOURCE_SITE,
+    fetchedAt: new Date().toISOString(),
+    listingPages,
+    productPages,
+  };
+  await writeJson(path.join(runDir, "manifest.json"), manifest);
+  return manifest;
+}
+
+export async function normalize(args) {
+  const rawRunDir = await getRunDir(path.join(RAW_BASE_DIR, VENDOR), args.run);
+  if (!rawRunDir) {
+    throw new Error("No ActivePharm raw capture run found.");
+  }
+
+  const manifest = await readJson(path.join(rawRunDir, "manifest.json"));
+  const normalizedRunDir = path.join(NORMALIZED_BASE_DIR, VENDOR, path.basename(rawRunDir));
+  await ensureDir(normalizedRunDir);
+
+  const aliasMap = VENDOR_ALIAS_MAP[VENDOR];
+  const vendorProducts = [];
+  const unresolvedProducts = [];
+
+  for (const page of manifest.productPages ?? []) {
+    const rawHtml = await readText(path.join(rawRunDir, page.fileName));
+    const title = titleFromHtml(rawHtml);
+    if (!title) continue;
+
+    const pageText = stripHtml(rawHtml);
+    const slug = productSlugFromUrl(page.url);
+    const imageUrl = firstImageFromHtml(rawHtml, page.url);
+    const price = priceFromHtml(rawHtml);
+    const purity = purityFromText(pageText);
+    const weight = weightFromText(`${title} ${pageText}`);
+    const stockStatus = stockFromHtml(rawHtml);
+    const certificateUrl = certificateUrlFromHtml(rawHtml, page.url);
+    const aliasHints = aliasHintsFromTitle(title);
+    const peptideId = resolvePeptideId(title, aliasMap);
+
+    if (!peptideId) {
+      unresolvedProducts.push({
+        vendorId: VENDOR_ID,
+        slug,
+        name: title,
+        productUrl: page.url,
+        imageUrl,
+        price,
+        purity,
+        weight,
+        stockStatus,
+        aliasHints,
+        notes: "No safe peptide mapping found in the manual alias table.",
+        capturedAt: new Date().toISOString(),
+      });
+      continue;
+    }
+
+    vendorProducts.push(
+      buildVendorProduct({
+        id: `product-${VENDOR}-${slug}`,
+        vendorId: VENDOR_ID,
+        peptideId,
+        slug: `${VENDOR}-${slug}`,
+        name: title,
+        productUrl: page.url,
+        imageUrl,
+        price,
+        purity,
+        weight,
+        stockStatus,
+        aliasHints,
+        certificateUrl,
+        sourceSite: SOURCE_SITE,
+        detailUrl: page.url,
+        notes: "Imported from public ActivePharm catalog capture.",
+      }),
+    );
+  }
+
+  const bundle = {
+    vendor: VENDOR,
+    sourceSite: SOURCE_SITE,
+    fetchedAt: new Date().toISOString(),
+    runNotes: ["Imported from public catalog pages."],
+    vendors: [vendorRecord()],
+    vendorProducts,
+    unresolvedProducts,
+  };
+
+  await writeJson(path.join(normalizedRunDir, "bundle.json"), bundle);
+  return bundle;
+}

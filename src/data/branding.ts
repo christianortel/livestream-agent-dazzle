@@ -1,13 +1,13 @@
 export const branding = {
-  name: "Research Vault",
-  shortName: "Vault",
+  name: "Peptipedia",
+  shortName: "Peptipedia",
   tagline:
-    "Offline-first research OS for compounds, sources, documents, and grounded AI workflows.",
+    "Peptide, PED, and performance knowledge built for practical research, comparison, and education.",
   heroTitle:
-    "Local knowledge, source-aware search, and AI research workflows in one vault.",
+    "Peptides, PEDs, bloodwork, and bodybuilding research in one practical knowledge site.",
   heroDescription:
-    "Build your private archive across peptides, PED education, bloodwork notes, article imports, PDFs, transcripts, and layered personal annotations without depending on a hosted backend.",
-  accentSource: "Atlas Lab",
+    "Explore compounds, vendors, studies, creator insights, bloodwork education, and AI-assisted research in a cleaner public peptide wiki.",
+  accentSource: "Peptide Performance Wiki",
   disclaimer:
-    "Educational research workspace only. This vault does not provide medical advice, treatment recommendations, procurement guidance, or supplier rankings.",
+    "Educational use only. This site does not provide medical advice, treatment recommendations, procurement guidance, or supplier rankings.",
 };

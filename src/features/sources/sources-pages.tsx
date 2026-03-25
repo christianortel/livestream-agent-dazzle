@@ -122,8 +122,8 @@ export function SourcesPage() {
   return (
     <div className="space-y-6">
       <ResearchWorkbenchHeader
-        description="Advanced provenance workbench for origin inspection, linked coverage, import activity, and pack exposure. This is where you verify where imported research came from, not a beginner front door."
-        eyebrow="Provenance workbench"
+        description="Deep provenance view for checking where research came from, how much content is linked to each source, and which collections pull from it. Most users can stay in Research unless they need origin-level inspection."
+        eyebrow="Source provenance"
         title="Sources"
       />
       <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">

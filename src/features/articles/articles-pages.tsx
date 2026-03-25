@@ -175,8 +175,8 @@ export function ArticlesPage() {
   return (
     <div className="space-y-6">
       <ResearchWorkbenchHeader
-        description="Advanced article workbench for imported literature, archive posts, and linked compound research. Use the Research hub for the broad switchboard, then stay here when you want the full article filter stack."
-        eyebrow="Advanced research workbench"
+        description="Deep article library for study-backed reading, creator explainers, and compound-linked research. Start in Research for the guided path, then use this page when you want the full article filters."
+        eyebrow="Deep article library"
         title="Articles"
       />
       <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">

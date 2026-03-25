@@ -16,16 +16,12 @@ export function CommandPalette() {
   const hasQuery = deferredQuery.trim().length > 0;
 
   const quickLinks = [
+    { label: "Open Home", href: "/" },
+    { label: "Open Compounds", href: "/peptides" },
     { label: "Open Research", href: "/research" },
-    { label: "Open Assistant", href: "/assistant" },
-    { label: "Open Articles", href: "/articles" },
-    { label: "Open Documents", href: "/documents" },
-    { label: "Open Transcripts", href: "/transcripts" },
-    { label: "Open Sources", href: "/sources" },
-    { label: "Open Packs", href: "/packs" },
-    { label: "Open Calculator", href: "/calculator" },
-    { label: "Open Notes", href: "/notes" },
     { label: "Open Vendors", href: "/vendors" },
+    { label: "Open Calculator", href: "/calculator" },
+    { label: "Open Assistant", href: "/assistant" },
   ];
 
   const routeShortcuts = useMemo(() => {
@@ -37,7 +33,7 @@ export function CommandPalette() {
         id: `route-${item.href}`,
         entityType: "workspace",
         title: item.label.replace("Open ", ""),
-        subtitle: "workspace shortcut",
+        subtitle: "site shortcut",
         href: item.href,
         matchText: item.label,
         tags: ["workspace"],
@@ -65,7 +61,7 @@ export function CommandPalette() {
             autoFocus
             className="h-12 flex-1 bg-transparent text-base text-white outline-none placeholder:text-slate-500"
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search the vault or jump to a workflow"
+            placeholder="Search compounds, vendors, research, or jump to a public page"
             value={query}
           />
           <button
@@ -111,7 +107,7 @@ export function CommandPalette() {
               >
                 <div className="text-sm font-semibold text-white">{result.title}</div>
                 <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                  {result.entityType} / {result.subtitle}
+                  {(result.entityType === "workspace" ? "page" : result.entityType)} / {result.subtitle}
                 </div>
                 {result.packLabel ? (
                   <div className="mt-1 text-[10px] uppercase tracking-[0.18em] text-cyan-300">

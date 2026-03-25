@@ -2,6 +2,9 @@ import { Suspense, lazy, type ReactElement } from "react";
 import { useRoutes } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
 
+const LandingPage = lazy(() =>
+  import("@/features/landing/landing-page").then((module) => ({ default: module.LandingPage })),
+);
 const HomePage = lazy(() =>
   import("@/features/home/home-page").then((module) => ({ default: module.HomePage })),
 );
@@ -68,6 +71,14 @@ const CalculatorPage = lazy(() =>
 const AssistantPage = lazy(() =>
   import("@/features/assistant/assistant-page").then((module) => ({ default: module.AssistantPage })),
 );
+const InternalPage = lazy(() =>
+  import("@/features/internal/internal-page").then((module) => ({ default: module.InternalPage })),
+);
+const InternalIngestionPage = lazy(() =>
+  import("@/features/internal/internal-ingestion-page").then((module) => ({
+    default: module.InternalIngestionPage,
+  })),
+);
 const FavoritesPage = lazy(() =>
   import("@/features/favorites/favorites-page").then((module) => ({ default: module.FavoritesPage })),
 );
@@ -105,7 +116,8 @@ export function RouterProvider() {
       path: "/",
       element: <AppShell />,
       children: [
-        { index: true, element: withSuspense(<HomePage />) },
+        { index: true, element: withSuspense(<LandingPage />) },
+        { path: "home", element: withSuspense(<HomePage />) },
         { path: "research", element: withSuspense(<ResearchPage />) },
         { path: "peptides", element: withSuspense(<PeptidesPage />) },
         { path: "peptides/:slug", element: withSuspense(<PeptideDetailPage />) },
@@ -127,6 +139,8 @@ export function RouterProvider() {
         { path: "transcripts/:slug", element: withSuspense(<TranscriptDetailPage />) },
         { path: "calculator", element: withSuspense(<CalculatorPage />) },
         { path: "assistant", element: withSuspense(<AssistantPage />) },
+        { path: "internal", element: withSuspense(<InternalPage />) },
+        { path: "internal/ingestion", element: withSuspense(<InternalIngestionPage />) },
         { path: "saved", element: withSuspense(<SavedPage />) },
         { path: "favorites", element: withSuspense(<FavoritesPage />) },
         { path: "notes", element: withSuspense(<NotesPage />) },

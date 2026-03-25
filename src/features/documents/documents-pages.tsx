@@ -83,19 +83,19 @@ export function DocumentsPage() {
   return (
     <div className="space-y-8">
       <ResearchWorkbenchHeader
-        description="Advanced document workbench for PDFs, extracted files, and import operations. Use Research for the front door, then drop here when you need deep document filtering or ingestion controls."
-        eyebrow="Advanced research workbench"
+        description="Deep document library for PDFs, guides, protocols, and structured long-form references. Start in Research for the public overview, then use this page when you want the full document filters."
+        eyebrow="Deep document library"
         title="Documents"
       >
         <Link className="text-sm text-cyan-300" to="/packs">
-          Open curated pack explorer
+          Open curated collections
         </Link>
         <button
           className="text-sm text-slate-300 transition hover:text-white"
           onClick={() => setShowIntakeWorkspace((current) => !current)}
           type="button"
         >
-          {showIntakeWorkspace ? "Hide ingestion workspace" : "Open ingestion workspace"}
+          {showIntakeWorkspace ? "Hide import tools" : "Open import tools"}
         </button>
       </ResearchWorkbenchHeader>
       {showIntakeWorkspace ? (
@@ -112,10 +112,10 @@ export function DocumentsPage() {
       ) : (
         <div className="panel flex flex-wrap items-center justify-between gap-4 p-5">
           <div>
-            <div className="eyebrow">Ingestion workspace</div>
+            <div className="eyebrow">Import tools</div>
             <div className="mt-2 text-sm text-slate-300">
-              Pipeline execution, curated-pack intake, uploads, and bulk import stay deferred until
-              you open them.
+              File intake, curated collection loading, and bulk import tools stay tucked away until
+              you need them.
             </div>
           </div>
           <button
@@ -123,7 +123,7 @@ export function DocumentsPage() {
             onClick={() => setShowIntakeWorkspace(true)}
             type="button"
           >
-            Load import tools
+            Open import tools
           </button>
         </div>
       )}
@@ -204,7 +204,7 @@ export function DocumentsPage() {
               ) : null}
             </>
           ) : (
-            <EmptyState description="Import documents or broaden the filters." title="No documents matched" />
+            <EmptyState description="Try broader filters or open import tools when you want to add more files." title="No documents matched" />
           )}
         </div>
       </div>

@@ -1,0 +1,819 @@
+{
+  "generatedAt": "2026-03-24T22:02:23.661Z",
+  "bundles": [
+    {
+      "vendor": "omegamino",
+      "sourceSite": "omegamino.net",
+      "fetchedAt": "2026-03-24T22:02:13.535Z",
+      "runNotes": [
+        "Authenticated using a local cookie export file.",
+        "Products without safe alias resolution were kept in unresolvedProducts."
+      ],
+      "vendors": [
+        {
+          "id": "vendor-omegamino",
+          "slug": "omegamino",
+          "name": "OmegAmino",
+          "description": "Authenticated peptide catalog vendor imported through the vendor-ingestion pipeline.",
+          "shortDescription": "Authenticated peptide catalog vendor.",
+          "websiteUrl": "https://omegamino.net/",
+          "peptideCount": 0,
+          "categories": [
+            "Peptides",
+            "Metabolic",
+            "Supplies"
+          ],
+          "ratings": {},
+          "contact": [
+            {
+              "label": "Website",
+              "value": "https://omegamino.net/",
+              "url": "https://omegamino.net/"
+            }
+          ],
+          "sourceId": "src-omegamino",
+          "couponCodes": [],
+          "featured": false,
+          "createdAt": "2026-03-24T22:02:13.535Z",
+          "updatedAt": "2026-03-24T22:02:13.535Z"
+        }
+      ],
+      "vendorProducts": [
+        {
+          "id": "product-omegamino-l-carnitine",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-l-carnitine",
+          "slug": "omegamino-l-carnitine",
+          "name": "OmA – Carnitine – OmegAmino",
+          "productUrl": "https://omegamino.net/product/l-carnitine/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/04/l-carnitine_product.png",
+          "price": "$54.99",
+          "weight": "30mL",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma carnitine omegamino",
+            "oma",
+            "carnitine",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.385Z",
+            "detailUrl": "https://omegamino.net/product/l-carnitine/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.385Z",
+          "updatedAt": "2026-03-24T22:02:13.385Z"
+        },
+        {
+          "id": "product-omegamino-5amino-1mq-10mg",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pepti-5-amino-1mq",
+          "slug": "omegamino-5amino-1mq-10mg",
+          "name": "OmA – 5Amino-1MQ – OmegAmino",
+          "productUrl": "https://omegamino.net/product/5amino-1mq-10mg/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/09/5amino-1mq-product.png",
+          "price": "$64.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 5amino 1mq omegamino",
+            "oma",
+            "5amino",
+            "1mq",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.434Z",
+            "detailUrl": "https://omegamino.net/product/5amino-1mq-10mg/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.434Z",
+          "updatedAt": "2026-03-24T22:02:13.434Z"
+        },
+        {
+          "id": "product-omegamino-nad",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pepti-nad-plus",
+          "slug": "omegamino-nad",
+          "name": "OmA – NAD+ – OmegAmino",
+          "productUrl": "https://omegamino.net/product/nad/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/09/Nad-product.png",
+          "price": "$64.99",
+          "weight": "500mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma nad omegamino",
+            "oma",
+            "nad",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.439Z",
+            "detailUrl": "https://omegamino.net/product/nad/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.439Z",
+          "updatedAt": "2026-03-24T22:02:13.439Z"
+        },
+        {
+          "id": "product-omegamino-tesofensine",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pepti-tesofensine",
+          "slug": "omegamino-tesofensine",
+          "name": "OmA – Tesofensine – OmegAmino",
+          "productUrl": "https://omegamino.net/product/tesofensine/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/12/tesofensive-product.png",
+          "price": "$391.99",
+          "weight": "500 mcg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma tesofensine omegamino",
+            "oma",
+            "tesofensine",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.449Z",
+            "detailUrl": "https://omegamino.net/product/tesofensine/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.449Z",
+          "updatedAt": "2026-03-24T22:02:13.449Z"
+        },
+        {
+          "id": "product-omegamino-bpc-157",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-bpc157",
+          "slug": "omegamino-bpc-157",
+          "name": "OmA – BPC-157 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/bpc-157/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/04/bpc-157_product.png",
+          "price": "$50.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma bpc 157 omegamino",
+            "oma",
+            "bpc",
+            "157",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.454Z",
+            "detailUrl": "https://omegamino.net/product/bpc-157/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.454Z",
+          "updatedAt": "2026-03-24T22:02:13.454Z"
+        },
+        {
+          "id": "product-omegamino-tb-500",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-tb500",
+          "slug": "omegamino-tb-500",
+          "name": "OmA – TB-500 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/tb-500/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/04/tb-500_product.png",
+          "price": "$50.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma tb 500 omegamino",
+            "oma",
+            "500",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.459Z",
+            "detailUrl": "https://omegamino.net/product/tb-500/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.459Z",
+          "updatedAt": "2026-03-24T22:02:13.459Z"
+        },
+        {
+          "id": "product-omegamino-kpv",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pepti-kpv",
+          "slug": "omegamino-kpv",
+          "name": "OmA – KPV – OmegAmino",
+          "productUrl": "https://omegamino.net/product/kpv/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/05/kpv_product.png",
+          "price": "$50.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma kpv omegamino",
+            "oma",
+            "kpv",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.472Z",
+            "detailUrl": "https://omegamino.net/product/kpv/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.472Z",
+          "updatedAt": "2026-03-24T22:02:13.472Z"
+        },
+        {
+          "id": "product-omegamino-tesamorelin",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-tesamorelin",
+          "slug": "omegamino-tesamorelin",
+          "name": "OmA – Tesamorelin – OmegAmino",
+          "productUrl": "https://omegamino.net/product/tesamorelin/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/06/tesamorelin_product-1.png",
+          "price": "$80.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma tesamorelin omegamino",
+            "oma",
+            "tesamorelin",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.477Z",
+            "detailUrl": "https://omegamino.net/product/tesamorelin/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.477Z",
+          "updatedAt": "2026-03-24T22:02:13.477Z"
+        },
+        {
+          "id": "product-omegamino-ipamorelin",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-ipamorelin",
+          "slug": "omegamino-ipamorelin",
+          "name": "OmA – Ipamorelin – OmegAmino",
+          "productUrl": "https://omegamino.net/product/ipamorelin/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/05/ipamorelin_product.png",
+          "price": "$70.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma ipamorelin omegamino",
+            "oma",
+            "ipamorelin",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.483Z",
+            "detailUrl": "https://omegamino.net/product/ipamorelin/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.483Z",
+          "updatedAt": "2026-03-24T22:02:13.483Z"
+        },
+        {
+          "id": "product-omegamino-cjc-1295-no-dac",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-cjc1295",
+          "slug": "omegamino-cjc-1295-no-dac",
+          "name": "OmA – CJC NO DAC – OmegAmino",
+          "productUrl": "https://omegamino.net/product/cjc-1295-no-dac/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/05/cjc1295-product.png",
+          "price": "$60.99",
+          "weight": "5mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma cjc no dac omegamino",
+            "oma",
+            "cjc",
+            "dac",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.487Z",
+            "detailUrl": "https://omegamino.net/product/cjc-1295-no-dac/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.487Z",
+          "updatedAt": "2026-03-24T22:02:13.487Z"
+        },
+        {
+          "id": "product-omegamino-mt2",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-melanotan2",
+          "slug": "omegamino-mt2",
+          "name": "OmA – MT2 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/mt2/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/06/mt2_product-1.png",
+          "price": "$44.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma mt2 omegamino",
+            "oma",
+            "mt2",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.493Z",
+            "detailUrl": "https://omegamino.net/product/mt2/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.493Z",
+          "updatedAt": "2026-03-24T22:02:13.493Z"
+        },
+        {
+          "id": "product-omegamino-aod-9604",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-aod9604",
+          "slug": "omegamino-aod-9604",
+          "name": "OmA – AOD – OmegAmino",
+          "productUrl": "https://omegamino.net/product/aod-9604/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/06/aod-9604_product.png",
+          "price": "$50.99",
+          "weight": "5mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma aod omegamino",
+            "oma",
+            "aod",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.498Z",
+            "detailUrl": "https://omegamino.net/product/aod-9604/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.498Z",
+          "updatedAt": "2026-03-24T22:02:13.498Z"
+        },
+        {
+          "id": "product-omegamino-mots-c",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pepti-mots-c",
+          "slug": "omegamino-mots-c",
+          "name": "OmA – Mots-C – OmegAmino",
+          "productUrl": "https://omegamino.net/product/mots-c/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/05/mots-c_product.png",
+          "price": "$60.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma mots c omegamino",
+            "oma",
+            "mots",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.503Z",
+            "detailUrl": "https://omegamino.net/product/mots-c/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.503Z",
+          "updatedAt": "2026-03-24T22:02:13.503Z"
+        },
+        {
+          "id": "product-omegamino-cardarine",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pep-cardarine",
+          "slug": "omegamino-cardarine",
+          "name": "OmA – Cardarine Tablets – OmegAmino",
+          "productUrl": "https://omegamino.net/product/cardarine/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/06/cardarine_product-1.png",
+          "price": "$99.99",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma cardarine tablets omegamino",
+            "oma",
+            "cardarine",
+            "tablets",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.513Z",
+            "detailUrl": "https://omegamino.net/product/cardarine/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.513Z",
+          "updatedAt": "2026-03-24T22:02:13.513Z"
+        },
+        {
+          "id": "product-omegamino-bacteriostatic-water",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pepti-bacteriostatic-water",
+          "slug": "omegamino-bacteriostatic-water",
+          "name": "OmA – Bacteriostatic Water – OmegAmino",
+          "productUrl": "https://omegamino.net/product/bacteriostatic-water/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/04/bac_water_product.png",
+          "price": "$10.99",
+          "weight": "3mL",
+          "aliasHints": [
+            "oma bacteriostatic water omegamino",
+            "oma",
+            "bacteriostatic",
+            "water",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-03-24T22:02:13.520Z",
+            "detailUrl": "https://omegamino.net/product/bacteriostatic-water/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-24T22:02:13.520Z",
+          "updatedAt": "2026-03-24T22:02:13.520Z"
+        }
+      ],
+      "unresolvedProducts": [
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-1c-5",
+          "name": "OmA – 1c 5 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-1c-5/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2026/01/88.png",
+          "price": "$75.99",
+          "weight": "5mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 1c 5 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.391Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-1p-10",
+          "name": "OmA – 1p 10 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-1p-10/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/12/1-1.png",
+          "price": "$90.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 1p 10 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.397Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-2p-10",
+          "name": "OmA – 2p 10 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-2p-10/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2026/01/2-1.png",
+          "price": "$90.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 2p 10 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.402Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-2p-15",
+          "name": "OmA – 2p 15 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-2p-15/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2026/01/33.png",
+          "price": "$130.99",
+          "weight": "15mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 2p 15 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.408Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-3p-10",
+          "name": "OmA – 3p 10 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-3p-10/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2026/01/4-1.png",
+          "price": "$95.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 3p 10 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.413Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-3p-20",
+          "name": "OmA – 3p 20 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-3p-20/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2026/01/5-1.png",
+          "price": "$180.99",
+          "weight": "20mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 3p 20 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.418Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-3p-30",
+          "name": "OmA – 3p 30 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-3p-30/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2026/01/66.png",
+          "price": "$260.00",
+          "weight": "30mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 3p 30 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.423Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-4p-15",
+          "name": "OmA – 4p 15 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-4p-15/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2026/01/77.png",
+          "price": "$140.99",
+          "weight": "12.5mg/2.5mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma 4p 15 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.429Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "oma-ss-10",
+          "name": "OmA – SS 10 – OmegAmino",
+          "productUrl": "https://omegamino.net/product/oma-ss-10/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2026/01/99.png",
+          "price": "$61.99",
+          "weight": "10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma ss 10 omegamino",
+            "oma",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.444Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "glow",
+          "name": "OmA – Glow – OmegAmino",
+          "productUrl": "https://omegamino.net/product/glow/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/05/glow_product.png",
+          "price": "$120.99",
+          "weight": "50mg/10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma glow omegamino",
+            "oma",
+            "glow",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.465Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "slu-pp-322-tabs",
+          "name": "OmA – SLU-PP-332 Tablets – OmegAmino",
+          "productUrl": "https://omegamino.net/product/slu-pp-322-tabs/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/06/slu-pp-332_product.png",
+          "price": "$124.99",
+          "weight": "332 Tablets",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma slu pp 332 tablets omegamino",
+            "oma",
+            "slu",
+            "332",
+            "tablets",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.508Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "empty-disposable-pen",
+          "name": "Empty Disposable Pen – OmegAmino",
+          "productUrl": "https://omegamino.net/product/empty-disposable-pen/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/04/3b6c3d_2031d8474e6348f0b3e6ab6aebd91892mv2r-1.jpg",
+          "price": "$50.99",
+          "weight": "1iu",
+          "stockStatus": "Out of stock",
+          "aliasHints": [
+            "empty disposable pen omegamino",
+            "empty",
+            "disposable",
+            "pen",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.524Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "1ml-insulin-needle",
+          "name": "1ml Insulin Needle – OmegAmino",
+          "productUrl": "https://omegamino.net/product/1ml-insulin-needle/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/05/insulin-syringe-with-needle_upscayl_4x_realesrgan-x4plus-1-2-1.jpg",
+          "price": "$0.99",
+          "weight": "1ml",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "1ml insulin needle omegamino",
+            "1ml",
+            "insulin",
+            "needle",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.529Z"
+        },
+        {
+          "vendorId": "vendor-omegamino",
+          "slug": "10-pen-needles",
+          "name": "10 pen needles – OmegAmino",
+          "productUrl": "https://omegamino.net/product/10-pen-needles/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/06/pen-needle-1-1.png",
+          "price": "$3.99",
+          "weight": "30 g",
+          "aliasHints": [
+            "10 pen needles omegamino",
+            "pen",
+            "needles",
+            "omegamino"
+          ],
+          "notes": "No safe peptide mapping found in the manual alias table.",
+          "capturedAt": "2026-03-24T22:02:13.535Z"
+        }
+      ]
+    }
+  ]
+}

@@ -52,16 +52,32 @@ export function buildRetrievalChunks(input: RetrievalInput): RetrievalChunk[] {
     citationByEntity.set(key, current);
   }
 
-  const peptideChunks: RetrievalChunk[] = input.peptides.map((item) => ({
-      id: `${item.id}-overview`,
-      entityType: "peptide" as const,
-      entityId: item.id,
-      sourceId: item.sourceIds[0],
-      title: item.name,
-      content: `${item.summary} ${item.overview} ${item.mechanism} ${item.researchApplications.join(". ")}`,
-      tags: item.tagIds,
-      chunkKind: "fallback-chunk",
-    }));
+  const peptideChunks: RetrievalChunk[] = input.peptides.map((item) => {
+      const enrichment = item.peptipediaEnrichment;
+      const enrichmentDescriptors = enrichment
+        ? Object.entries(enrichment.descriptors)
+            .map(([label, value]) => `${label}: ${value}`)
+            .join(". ")
+        : "";
+      const enrichmentActivities = enrichment?.activities.length
+        ? `Activities: ${enrichment.activities.join(", ")}.`
+        : "";
+      const enrichmentSequence = enrichment?.sequence ? `Sequence: ${enrichment.sequence}.` : "";
+      const enrichmentAliases = enrichment?.matchedAliases.length
+        ? `Matched aliases: ${enrichment.matchedAliases.join(", ")}.`
+        : "";
+
+      return {
+        id: `${item.id}-overview`,
+        entityType: "peptide" as const,
+        entityId: item.id,
+        sourceId: item.sourceIds[0],
+        title: item.name,
+        content: `${item.summary} ${item.overview} ${item.mechanism} ${item.researchApplications.join(". ")} ${enrichmentSequence} ${enrichmentActivities} ${enrichmentDescriptors} ${enrichmentAliases}`.trim(),
+        tags: uniqueTags(item.tagIds, enrichment?.activities ?? [], enrichment?.matchedAliases ?? []),
+        chunkKind: "fallback-chunk",
+      };
+    });
 
   const articleChunks: RetrievalChunk[] = input.articles.flatMap((item): RetrievalChunk[] => {
       const citations = citationByEntity.get(`article:${item.id}`) ?? [];
@@ -208,6 +224,10 @@ export function buildRetrievalChunks(input: RetrievalInput): RetrievalChunk[] {
     ...transcriptChunks,
     ...noteChunks,
   ];
+}
+
+function uniqueTags(...groups: string[][]) {
+  return [...new Set(groups.flat().filter(Boolean))];
 }
 
 export function retrieveGroundedAnswer(

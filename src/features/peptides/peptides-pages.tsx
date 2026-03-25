@@ -8,7 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArticleCard, DocumentCard, PeptideCard, TranscriptCard } from "@/components/cards";
+import { ArticleCard, DocumentCard, PeptideCard, TranscriptCard, VendorLogoTile } from "@/components/cards";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DetailSection } from "@/components/detail-section";
 import { EmptyState } from "@/components/empty-state";
@@ -76,48 +76,6 @@ export function PeptidesPage() {
   const favoritesOnly = params.get("favorites") === "true";
   const sort = params.get("sort") ?? "featured";
   const audit = params.get("audit") ?? "";
-  const auditCounts = useMemo(() => {
-    const counts = {
-      missingImage: 0,
-      missingChemistry: 0,
-      missingProtocol: 0,
-      missingStructureImage: 0,
-      missingIupac: 0,
-      missingMolecularMass: 0,
-      missingFormula: 0,
-      missingDoseGuide: 0,
-      missingVendorCoverage: 0,
-      missingDirectExactVendor: 0,
-      missingDisclaimer: 0,
-      legacyVendorCoverage: 0,
-      fallbackVendorCoverage: 0,
-      missingSideEffects: 0,
-      fullyPopulated: 0,
-      baselineComplete: 0,
-    };
-
-    for (const peptide of data.peptides) {
-      const coverage = getPeptideCoverageSnapshot(data, peptide);
-      if (!coverage.hasProductImage && !coverage.hasStructureImage) counts.missingImage += 1;
-      if (!isChemistryReady(peptide)) counts.missingChemistry += 1;
-      if (!isProtocolReady(peptide, coverage)) counts.missingProtocol += 1;
-      if (!peptide.chemicalProfile?.structureImageUrl) counts.missingStructureImage += 1;
-      if (!peptide.chemicalProfile?.iupacName && !peptide.chemicalProfile?.notes) counts.missingIupac += 1;
-      if (!peptide.chemicalProfile?.molecularMass && !peptide.chemicalProfile?.notes) counts.missingMolecularMass += 1;
-      if (!peptide.chemicalProfile?.chemicalFormula && !peptide.chemicalProfile?.notes) counts.missingFormula += 1;
-      if (!coverage.hasDoseGuides) counts.missingDoseGuide += 1;
-      if (!coverage.hasVendorCoverage) counts.missingVendorCoverage += 1;
-      if (!coverage.hasDirectExactVendorCoverage) counts.missingDirectExactVendor += 1;
-      if (!peptide.medicalDisclaimer) counts.missingDisclaimer += 1;
-      if (coverage.hasLegacyOnlyVendorCoverage) counts.legacyVendorCoverage += 1;
-      if (coverage.hasFallbackOnlyVendorCoverage) counts.fallbackVendorCoverage += 1;
-      if (!coverage.hasSideEffects) counts.missingSideEffects += 1;
-      if (coverage.completenessScore === 4) counts.fullyPopulated += 1;
-      if (isPeptideFullyReady(peptide, coverage)) counts.baselineComplete += 1;
-    }
-
-    return counts;
-  }, [data]);
 
   const items = useMemo(() => {
     const filtered = data.peptides.filter((item) => {
@@ -201,34 +159,134 @@ export function PeptidesPage() {
 
   const visibleItems = useMemo(() => items.slice(0, visibleCount), [items, visibleCount]);
   const hasMoreItems = visibleItems.length < items.length;
+  const featuredCategories = useMemo(
+    () =>
+      data.categories
+        .filter((item) => item.featured)
+        .slice(0, 6),
+    [data.categories],
+  );
+  const publicCounts = useMemo(() => {
+    const compoundsWithVendorContext = data.peptides.filter((item) =>
+      getPeptideCoverageSnapshot(data, item).hasVendorCoverage,
+    ).length;
+    const compoundsWithDoseGuides = data.peptides.filter((item) =>
+      getPeptideCoverageSnapshot(data, item).hasDoseGuides,
+    ).length;
+    const compoundsWithStudyLinks = data.peptides.filter((item) =>
+      data.articles.some((article) => article.relatedPeptideIds.includes(item.id)) ||
+      data.documents.some((document) => document.relatedEntityIds.includes(item.id)) ||
+      data.transcripts.some((transcript) => transcript.relatedPeptideIds.includes(item.id)),
+    ).length;
+
+    return {
+      compoundsWithVendorContext,
+      compoundsWithDoseGuides,
+      compoundsWithStudyLinks,
+    };
+  }, [data]);
+  const activeFilterBadges = [
+    category ? data.categories.find((item) => item.id === category)?.name : null,
+    vendor ? data.vendors.find((item) => item.id === vendor)?.name : null,
+    favoritesOnly ? "Favorites only" : null,
+    sort !== "featured" ? sort.replace(/-/g, " ") : null,
+  ].filter(Boolean) as string[];
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <div className="eyebrow">Compound directory</div>
-          <h1 className="text-4xl font-semibold text-white">Peptides & compounds</h1>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
-            Search the imported public Pepti baseline by compound, aliases, mechanism, research
-            fields, and mapped vendor coverage.
-          </p>
+    <div className="space-y-8">
+      <section className="panel space-y-5 p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-4xl space-y-3">
+            <div className="eyebrow">Compound explorer</div>
+            <h1 className="text-4xl font-semibold text-white">Peptides & compounds</h1>
+            <p className="text-sm leading-7 text-slate-300">
+              Browse compounds by category, mechanism, vendor context, dose guidance, and related
+              research. This page is built for public exploration first, so you can move from a
+              compound name to the right profile, reading, and vendor context quickly.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/compare">
+              <Button variant="secondary">Compare compounds</Button>
+            </Link>
+            <Link to="/categories">
+              <Button variant="ghost">Explore categories</Button>
+            </Link>
+          </div>
         </div>
-        <Link to="/compare">
-          <Button variant="secondary">Open compare</Button>
-        </Link>
-      </div>
 
-      <div className="grid gap-6 xl:grid-cols-[0.82fr_2fr]">
+        <div className="flex flex-wrap gap-2">
+          {featuredCategories.map((item) => (
+            <button
+              className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.18em] transition ${
+                category === item.id
+                  ? "border-cyan-300/40 bg-cyan-400/10 text-cyan-100"
+                  : "border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.06]"
+              }`}
+              key={item.id}
+              onClick={() =>
+                setParams((current) => {
+                  if (category === item.id) current.delete("category");
+                  else current.set("category", item.id);
+                  return current;
+                })
+              }
+              type="button"
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Compounds</div>
+          <div className="mt-3 text-2xl font-semibold text-white">{data.peptides.length}</div>
+          <div className="mt-1 text-sm text-slate-400">Profiles in the current knowledge base</div>
+        </div>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Vendor context</div>
+          <div className="mt-3 text-2xl font-semibold text-white">
+            {publicCounts.compoundsWithVendorContext}/{data.peptides.length}
+          </div>
+          <div className="mt-1 text-sm text-slate-400">Compounds with mapped vendor coverage</div>
+        </div>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Dose guidance</div>
+          <div className="mt-3 text-2xl font-semibold text-white">
+            {publicCounts.compoundsWithDoseGuides}/{data.peptides.length}
+          </div>
+          <div className="mt-1 text-sm text-slate-400">Compounds with practical dose guides</div>
+        </div>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Related reading</div>
+          <div className="mt-3 text-2xl font-semibold text-white">
+            {publicCounts.compoundsWithStudyLinks}/{data.peptides.length}
+          </div>
+          <div className="mt-1 text-sm text-slate-400">Compounds already tied to research records</div>
+        </div>
+      </section>
+
+      <div className="grid gap-6 xl:grid-cols-[0.84fr_2fr]">
         <div className="panel sticky top-24 h-fit space-y-4 p-5">
+          <div>
+            <div className="eyebrow">Filter compounds</div>
+            <div className="mt-2 text-sm leading-7 text-slate-300">
+              Narrow by compound name, category, vendor, or favorites. The deeper maintenance and
+              audit filters stay out of the public flow now.
+            </div>
+          </div>
           <input
             className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
             onChange={(event) =>
               setParams((current) => {
-                current.set("q", event.target.value);
+                if (event.target.value) current.set("q", event.target.value);
+                else current.delete("q");
                 return current;
               })
             }
-            placeholder="Search compounds"
+            placeholder="Search compounds, aliases, mechanisms, or use cases"
             value={query}
           />
           <select
@@ -296,175 +354,17 @@ export function PeptidesPage() {
             />
             Favorites only
           </label>
-
-          <div className="space-y-3 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-            <div className="eyebrow">Parity audit</div>
-            <div className="space-y-2">
-              {[
-                ["missing-image", `Missing image (${auditCounts.missingImage})`],
-                ["missing-chemistry", `Missing chemistry (${auditCounts.missingChemistry})`],
-                ["missing-protocol", `Missing protocol (${auditCounts.missingProtocol})`],
-                [
-                  "missing-structure-image",
-                  `Missing structure image (${auditCounts.missingStructureImage})`,
-                ],
-                ["missing-iupac", `Missing IUPAC (${auditCounts.missingIupac})`],
-                [
-                  "missing-molecular-mass",
-                  `Missing molecular mass (${auditCounts.missingMolecularMass})`,
-                ],
-                ["missing-formula", `Missing formula (${auditCounts.missingFormula})`],
-                ["missing-dose-guide", `Missing dose guide (${auditCounts.missingDoseGuide})`],
-                [
-                  "missing-vendor-coverage",
-                  `Missing vendor coverage (${auditCounts.missingVendorCoverage})`,
-                ],
-                [
-                  "missing-direct-exact-vendor",
-                  `Missing direct exact vendor (${auditCounts.missingDirectExactVendor})`,
-                ],
-                ["missing-disclaimer", `Missing disclaimer (${auditCounts.missingDisclaimer})`],
-                [
-                  "legacy-vendor-coverage",
-                  `Legacy vendor coverage (${auditCounts.legacyVendorCoverage})`,
-                ],
-                [
-                  "fallback-vendor-coverage",
-                  `Fallback vendor coverage (${auditCounts.fallbackVendorCoverage})`,
-                ],
-                ["missing-side-effects", `Missing side effects (${auditCounts.missingSideEffects})`],
-                ["baseline-complete", `Baseline complete (${auditCounts.baselineComplete})`],
-                ["fully-populated", `Fully populated (${auditCounts.fullyPopulated})`],
-              ].map(([value, label]) => (
-                <button
-                  className={`w-full rounded-2xl border px-3 py-3 text-left text-sm transition ${
-                    audit === value
-                      ? "border-cyan-300/40 bg-cyan-400/10 text-white"
-                      : "border-white/10 bg-slate-950/40 text-slate-300 hover:bg-white/[0.06]"
-                  }`}
-                  key={value}
-                  onClick={() =>
-                    setParams((current) => {
-                      if (audit === value) current.delete("audit");
-                      else current.set("audit", value);
-                      return current;
-                    })
-                  }
-                  type="button"
-                >
-                  {label}
-                </button>
-              ))}
+          <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300">
+            <div className="mb-2 flex items-center gap-2 text-white">
+              <ShieldCheck className="h-4 w-4 text-cyan-300" />
+              Research-first browsing
             </div>
-            {audit ? (
-              <div className="grid gap-2 sm:grid-cols-2">
-                <Button
-                  className="w-full"
-                  onClick={() =>
-                    setParams((current) => {
-                      current.delete("audit");
-                      return current;
-                    })
-                  }
-                  size="sm"
-                  variant="ghost"
-                >
-                  Clear audit filter
-                </Button>
-                <Link to="/quality?scope=peptides">
-                  <Button className="w-full" size="sm" variant="secondary">
-                    Open quality
-                  </Button>
-                </Link>
-              </div>
-            ) : null}
+            Use categories and compare mode when you want a faster public browsing path. Internal
+            maintenance filters still work by URL, but they are no longer the default experience.
           </div>
         </div>
 
         <div>
-          <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Chemistry ready</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {data.peptides.length - auditCounts.missingChemistry}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">records with complete chemistry coverage</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Protocol ready</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {data.peptides.length - auditCounts.missingProtocol}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">records with dose guides and side effects</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Chemistry</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {data.peptides.length - auditCounts.missingIupac}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">records with IUPAC coverage</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Structure art</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {data.peptides.length - auditCounts.missingStructureImage}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">records with structure images</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Vendor coverage</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {data.peptides.length - auditCounts.missingVendorCoverage}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">records mapped to vendors</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Direct exact vendor</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {data.peptides.length - auditCounts.missingDirectExactVendor}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">records with direct exact vendor coverage</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Legacy vendors</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {auditCounts.legacyVendorCoverage}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">
-                records relying on verified legacy-domain vendor pages
-              </div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Fallback vendors</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {auditCounts.fallbackVendorCoverage}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">
-                records using only legacy product links
-              </div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Disclaimer ready</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {data.peptides.length - auditCounts.missingDisclaimer}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">records with medical disclaimers</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Protocols</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {auditCounts.fullyPopulated}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">fully populated records</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-emerald-400/20 bg-emerald-400/10 p-4">
-              <div className="eyebrow">Baseline complete</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {auditCounts.baselineComplete}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-emerald-100">records ready across the full baseline checklist</div>
-            </div>
-          </div>
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <Badge variant="muted">{items.length} results</Badge>
             {items.length ? (
@@ -472,7 +372,16 @@ export function PeptidesPage() {
                 Showing {visibleItems.length} of {items.length}
               </Badge>
             ) : null}
-            {audit ? <Badge variant="default">{audit.replace(/-/g, " ")}</Badge> : null}
+            {activeFilterBadges.map((item) => (
+              <Badge key={item} variant="muted">
+                {item}
+              </Badge>
+            ))}
+            {audit ? (
+              <Badge variant="default">
+                special filtered view active
+              </Badge>
+            ) : null}
           </div>
           {items.length ? (
             <>
@@ -522,7 +431,7 @@ export function PeptideDetailPage() {
   if (!item) {
     return (
       <EmptyState
-        description="The requested compound was not found in the current vault."
+        description="The requested compound was not found in the current knowledge base."
         title="Compound not found"
       />
     );
@@ -634,6 +543,12 @@ export function PeptideDetailPage() {
     selectedGuide?.dosageOptions.find((option) => option.isDefault) ?? selectedGuide?.dosageOptions[0];
   const guideMethods = uniqueGuideMethods(item.doseGuides ?? []);
   const fieldOrigins = item.importMeta?.fieldOrigins ?? {};
+  const peptipediaEnrichment = item.peptipediaEnrichment;
+  const enrichmentDescriptors = Object.entries(peptipediaEnrichment?.descriptors ?? {});
+  const enrichmentSequence =
+    peptipediaEnrichment?.sequence && peptipediaEnrichment.sequence !== item.sequence
+      ? peptipediaEnrichment.sequence
+      : peptipediaEnrichment?.sequence;
 
   return (
     <div className="space-y-6">
@@ -759,6 +674,115 @@ export function PeptideDetailPage() {
             </div>
           </section>
 
+          {peptipediaEnrichment ? (
+            <DetailSection eyebrow="Secondary enrichment" title="Sequence metadata">
+              <div className="space-y-5" id="sequence-metadata">
+                <div className="rounded-[1.5rem] border border-cyan-400/15 bg-cyan-400/5 p-4 text-sm leading-7 text-slate-300">
+                  This section is secondary research enrichment. It adds sequence and descriptor data
+                  for context, but it does not replace the main compound profile or drive dosing or
+                  vendor claims.
+                </div>
+
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                      Matched record
+                    </div>
+                    <div className="mt-2 text-lg font-semibold text-white">
+                      {peptipediaEnrichment.matchedName}
+                    </div>
+                    <div className="mt-2 text-sm text-slate-300">
+                      Confidence {(peptipediaEnrichment.confidence * 100).toFixed(0)}%
+                    </div>
+                    {peptipediaEnrichment.matchedAliases.length ? (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {peptipediaEnrichment.matchedAliases.map((alias) => (
+                          <Badge key={alias} variant="muted">
+                            {alias}
+                          </Badge>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+
+                  <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                      Sequence
+                    </div>
+                    <div className="mt-2 break-all font-mono text-sm text-white">
+                      {enrichmentSequence ?? "No matched sequence exposed in the current enrichment payload."}
+                    </div>
+                  </div>
+                </div>
+
+                {peptipediaEnrichment.activities.length ? (
+                  <div className="space-y-3">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                      Biological activity labels
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {peptipediaEnrichment.activities.map((activity) => (
+                        <Badge key={activity} variant="muted">
+                          {activity}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                {enrichmentDescriptors.length ? (
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {enrichmentDescriptors.map(([label, value]) => (
+                      <div
+                        className="rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-4"
+                        key={label}
+                      >
+                        <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                          {cleanDisplayText(label)}
+                        </div>
+                        <div className="mt-2 text-sm text-white">{value}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+
+                {(peptipediaEnrichment.externalLinks.length || peptipediaEnrichment.sourceAttribution.source) ? (
+                  <div className="space-y-3">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                      Attribution
+                    </div>
+                    <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
+                      <div>
+                        Source:{" "}
+                        <span className="font-medium text-white">
+                          {peptipediaEnrichment.sourceAttribution.source}
+                        </span>
+                      </div>
+                      {peptipediaEnrichment.sourceAttribution.license ? (
+                        <div>License note: {peptipediaEnrichment.sourceAttribution.license}</div>
+                      ) : null}
+                      {peptipediaEnrichment.sourceAttribution.note ? (
+                        <div>{peptipediaEnrichment.sourceAttribution.note}</div>
+                      ) : null}
+                      {peptipediaEnrichment.externalLinks.length ? (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {peptipediaEnrichment.externalLinks.map((link) => (
+                            <a href={link.url} key={link.url} rel="noreferrer" target="_blank">
+                              <Button size="sm" variant="ghost">
+                                {link.label}
+                                <ExternalLink className="ml-2 h-4 w-4" />
+                              </Button>
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </DetailSection>
+          ) : null}
+
           <DetailSection eyebrow="Mechanism" title="Mechanism of action">
             <div className="space-y-4" id="mechanism">
               <p>{item.mechanism}</p>
@@ -823,14 +847,12 @@ export function PeptideDetailPage() {
                     <div className="space-y-3">
                       <div>
                         {fallbackVendorProducts.length
-                          ? "Some vendor products for this compound are still fallback-linked and need stronger source verification."
-                          : "Some vendor products for this compound are confirmed on the legacy Kits4Less domain, but exact staging replacement pages are still not fully verified."}
+                          ? "Some vendor products for this compound still rely on fallback source links and may need stronger public verification."
+                          : "Some vendor products for this compound are still mapped through legacy source links rather than the strongest current public product pages."}
                       </div>
-                      <Link to={`/quality?scope=peptides&q=${encodeURIComponent(item.name)}`}>
-                        <Button size="sm" variant="secondary">
-                          Open quality queue
-                        </Button>
-                      </Link>
+                      <div className="text-xs uppercase tracking-[0.18em] text-amber-200">
+                        Verification notes stay internal while public pages focus on the compound and vendor context.
+                      </div>
                     </div>
                   </div>
                 ) : null}
@@ -854,7 +876,7 @@ export function PeptideDetailPage() {
 
                     return (
                       <button
-                        className={`rounded-2xl border px-4 py-3 text-left text-sm transition ${
+                        className={`rounded-[1.4rem] border px-4 py-3 text-left text-sm transition ${
                           vendor.id === selectedVendorId
                             ? "border-cyan-300/40 bg-cyan-400/10 text-white"
                             : "border-white/10 bg-slate-950/40 text-slate-300"
@@ -863,16 +885,21 @@ export function PeptideDetailPage() {
                         onClick={() => setSelectedVendorId(vendor.id)}
                         type="button"
                       >
-                        <div className="font-semibold">{vendor.name}</div>
-                        <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                          {vendor.peptideCount} peptides
-                        </div>
-                        <div className="mt-2 text-[11px] uppercase tracking-[0.18em] text-slate-500">
-                          {usesFallbackLink
-                            ? "Fallback product source"
-                            : usesLegacyLink
-                              ? "Legacy exact source"
-                              : "Exact product source"}
+                        <div className="flex items-center gap-3">
+                          <VendorLogoTile size="sm" vendor={vendor} />
+                          <div className="min-w-0">
+                            <div className="font-semibold">{vendor.name}</div>
+                            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
+                              {vendor.peptideCount} peptides
+                            </div>
+                            <div className="mt-2 text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                              {usesFallbackLink
+                                ? "Fallback product source"
+                                : usesLegacyLink
+                                  ? "Legacy exact source"
+                                  : "Exact product source"}
+                            </div>
+                          </div>
                         </div>
                       </button>
                     );
@@ -903,16 +930,19 @@ export function PeptideDetailPage() {
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div>
-                          <div className="text-xl font-semibold text-white">
-                            {selectedProductLabel ?? item.name}
-                          </div>
-                          <div className="mt-1 text-sm text-slate-400">
-                            {selectedVendor?.name ?? "Vendor"}
-                          </div>
-                          <div className="mt-1 text-sm text-slate-400">
-                            {cleanDisplayText(selectedProduct.weight) ?? "Weight unknown"}
-                            {selectedProduct.purity ? ` / ${selectedProduct.purity}` : ""}
+                        <div className="flex items-start gap-3">
+                          {selectedVendor ? <VendorLogoTile size="sm" vendor={selectedVendor} /> : null}
+                          <div>
+                            <div className="text-xl font-semibold text-white">
+                              {selectedProductLabel ?? item.name}
+                            </div>
+                            <div className="mt-1 text-sm text-slate-400">
+                              {selectedVendor?.name ?? "Vendor"}
+                            </div>
+                            <div className="mt-1 text-sm text-slate-400">
+                              {cleanDisplayText(selectedProduct.weight) ?? "Weight unknown"}
+                              {selectedProduct.purity ? ` / ${selectedProduct.purity}` : ""}
+                            </div>
                           </div>
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -1013,13 +1043,7 @@ export function PeptideDetailPage() {
                 {legacyVendorProducts.length || fallbackVendorProducts.length ? (
                   <div className="mt-5 space-y-2">
                     <div className="flex items-center justify-between gap-3">
-                      <div className="eyebrow">Needs exact verification</div>
-                      <Link
-                        className="text-sm text-cyan-300"
-                        to={`/quality?scope=peptides&q=${encodeURIComponent(item.name)}`}
-                      >
-                        Review in quality
-                      </Link>
+                      <div className="eyebrow">Legacy and fallback vendor links</div>
                     </div>
                     <div className="grid gap-3 md:grid-cols-2">
                       {[...legacyVendorProducts, ...fallbackVendorProducts].map((product) => {
@@ -1156,8 +1180,13 @@ export function PeptideDetailPage() {
                     key={vendor.id}
                     to={`/vendors/${vendor.slug}`}
                   >
-                    <div className="font-semibold text-white">{vendor.name}</div>
-                    <div className="mt-2 text-slate-300">{vendor.shortDescription}</div>
+                    <div className="flex items-start gap-3">
+                      <VendorLogoTile size="sm" vendor={vendor} />
+                      <div className="min-w-0">
+                        <div className="font-semibold text-white">{vendor.name}</div>
+                        <div className="mt-2 text-slate-300">{vendor.shortDescription}</div>
+                      </div>
+                    </div>
                   </Link>
                 ))}
               </div>
@@ -1345,6 +1374,7 @@ export function PeptideDetailPage() {
               {[
                 ["Overview", "#overview"],
                 ["Chemical info", "#chemical-info"],
+                ...(peptipediaEnrichment ? [["Sequence metadata", "#sequence-metadata"] as const] : []),
                 ["Mechanism", "#mechanism"],
                 ["Research", "#research"],
                 ["Product", "#product"],

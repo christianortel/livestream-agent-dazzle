@@ -125,6 +125,26 @@ export interface ChemicalProfile {
   notes?: string;
 }
 
+export interface PeptipediaEnrichmentRecord {
+  peptideId: string;
+  matchedName: string;
+  matchedAliases: string[];
+  sequence?: string;
+  activities: string[];
+  descriptors: Record<string, string>;
+  externalLinks: {
+    label: string;
+    url: string;
+  }[];
+  confidence: number;
+  sourceAttribution: {
+    source: string;
+    url?: string;
+    license?: string;
+    note?: string;
+  };
+}
+
 export interface PeptideSideEffect {
   id: string;
   name: string;
@@ -202,6 +222,7 @@ export interface PeptideCompound {
   references: Reference[];
   quickFacts: QuickFact[];
   chemicalProfile?: ChemicalProfile;
+  peptipediaEnrichment?: PeptipediaEnrichmentRecord;
   potentialResearchFields?: string[];
   doseGuides?: PeptideDoseGuide[];
   vendorIds?: string[];
@@ -294,13 +315,41 @@ export interface VendorProduct {
   name: string;
   productUrl: string;
   imageUrl?: string;
+  price?: string;
   purity?: string;
   weight?: string;
+  stockStatus?: string;
+  aliasHints?: string[];
   certificateUrl?: string;
   couponCode?: string;
   importMeta?: ImportMeta;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface VendorImportUnresolvedProduct {
+  vendorId: string;
+  slug: string;
+  name: string;
+  productUrl: string;
+  imageUrl?: string;
+  price?: string;
+  purity?: string;
+  weight?: string;
+  stockStatus?: string;
+  aliasHints: string[];
+  notes?: string;
+  capturedAt: string;
+}
+
+export interface VendorImportBundle {
+  vendor: string;
+  sourceSite: string;
+  fetchedAt: string;
+  runNotes: string[];
+  vendors: Vendor[];
+  vendorProducts: VendorProduct[];
+  unresolvedProducts: VendorImportUnresolvedProduct[];
 }
 
 export interface Article {

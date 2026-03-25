@@ -64,7 +64,7 @@ async function importPayload(payload: ImportPayload) {
 }
 
 export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
-  const [drafts, setDrafts] = useState<Record<string, { query: string; target: string; limit: number }>>(
+  const [drafts, setDrafts] = useState<Record<string, { query: string; target: string; limit: number; sourceId?: string }>>(
     () =>
       Object.fromEntries(
         pipelineTemplates.map((template) => [
@@ -73,6 +73,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
             query: "",
             target: template.defaultTarget,
             limit: template.defaultLimit,
+            sourceId: template.sourceId,
           },
         ]),
       ),
@@ -491,6 +492,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                                 query: preset.query,
                                 target: preset.target ?? template.defaultTarget,
                                 limit: preset.limit ?? template.defaultLimit,
+                                sourceId: preset.sourceId ?? template.sourceId,
                               },
                             }))
                           }

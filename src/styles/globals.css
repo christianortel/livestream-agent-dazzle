@@ -25,21 +25,21 @@
 }
 
 .dark {
-  --background: 221 39% 8%;
+  --background: 221 42% 7%;
   --foreground: 211 100% 97%;
-  --card: 223 36% 12%;
+  --card: 222 32% 11%;
   --card-foreground: 211 100% 97%;
-  --popover: 223 36% 12%;
+  --popover: 222 32% 11%;
   --popover-foreground: 211 100% 97%;
-  --primary: 194 100% 67%;
+  --primary: 191 100% 68%;
   --primary-foreground: 221 39% 8%;
-  --accent: 218 27% 18%;
+  --accent: 216 27% 16%;
   --accent-foreground: 212 100% 96%;
-  --muted: 223 25% 16%;
+  --muted: 223 22% 14%;
   --muted-foreground: 218 17% 68%;
-  --border: 220 21% 23%;
-  --input: 220 21% 23%;
-  --ring: 194 100% 67%;
+  --border: 219 24% 20%;
+  --input: 219 24% 20%;
+  --ring: 191 100% 68%;
   --success: 158 64% 43%;
   --success-foreground: 155 100% 96%;
   --warning: 37 92% 56%;
@@ -58,8 +58,11 @@
   body {
     @apply min-h-screen bg-background text-foreground;
     background-image:
-      radial-gradient(circle at top, rgba(86, 168, 255, 0.18), transparent 42%),
-      linear-gradient(180deg, rgba(7, 11, 18, 0.98), rgba(7, 11, 18, 1));
+      radial-gradient(circle at top left, rgba(88, 188, 255, 0.18), transparent 30%),
+      radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 26%),
+      radial-gradient(circle at 50% 120%, rgba(15, 118, 110, 0.18), transparent 34%),
+      linear-gradient(180deg, rgba(4, 8, 15, 0.98), rgba(5, 9, 17, 1));
+    background-attachment: fixed;
   }
 
   body::before {
@@ -72,29 +75,50 @@
       linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(circle at center, black, transparent 90%);
-    opacity: 0.35;
+    opacity: 0.22;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at center, transparent 48%, rgba(2, 6, 12, 0.26) 100%),
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.035), transparent 42%);
+    mix-blend-mode: screen;
+    opacity: 0.7;
   }
 
   a {
     @apply transition-colors;
   }
+
+  ::selection {
+    background: rgba(103, 232, 249, 0.28);
+    color: white;
+  }
 }
 
 @layer components {
   .panel {
-    @apply rounded-3xl border border-white/10 bg-white/5 shadow-panel backdrop-blur-xl;
+    @apply rounded-3xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.03))] shadow-panel backdrop-blur-xl;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
   .panel-muted {
-    @apply rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-md;
+    @apply rounded-3xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.025))] backdrop-blur-md;
   }
 
   .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.24em] text-cyan-200/70;
+    @apply text-xs font-medium uppercase tracking-[0.24em] text-cyan-200/75;
   }
 
   .section-title {
     @apply text-2xl font-semibold tracking-tight text-white;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
   }
 
   .text-balance {
@@ -108,5 +132,123 @@
 
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+
+  .lightning-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: block;
+  }
+
+  .waves-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .particles-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .particles-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .liquidChrome-container {
+    width: 100%;
+    height: 100%;
+  }
+
+  .landing-wave-glow {
+    background:
+      radial-gradient(circle at center, rgba(108, 230, 255, 0.14), transparent 56%),
+      radial-gradient(circle at 15% 35%, rgba(203, 248, 255, 0.08), transparent 28%);
+    filter: blur(40px);
+  }
+
+  .landing-search-shell {
+    position: relative;
+  }
+
+  .landing-type-caret {
+    animation: landing-caret-blink 1s steps(1, end) infinite;
+  }
+
+  .landing-search-glass {
+    display: block;
+    position: relative;
+  }
+
+  .landing-search-glass .glass-surface__content {
+    padding: 0;
+  }
+
+  .landing-glass-inline {
+    display: inline-flex;
+    min-height: 0;
+  }
+
+  .landing-glass-inline .glass-surface__content {
+    padding: 0.34rem;
+  }
+
+  .landing-header-glass-link {
+    box-shadow: none;
+  }
+
+  .text-type {
+    display: inline-block;
+    white-space: pre-wrap;
+  }
+
+  .text-type__cursor {
+    margin-left: 0.25rem;
+    display: inline-block;
+    opacity: 1;
+    animation: text-type-cursor-blink var(--cursor-blink-duration, 0.5s) steps(1, end) infinite;
+  }
+
+  .text-type__cursor--hidden {
+    display: none;
+  }
+
+  .landing-hero-type {
+    color: rgba(153, 239, 255, 0.96);
+    text-shadow:
+      0 0 30px rgba(84, 228, 255, 0.12),
+      0 0 60px rgba(84, 228, 255, 0.06);
+  }
+}
+
+@keyframes landing-caret-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes text-type-cursor-blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
   }
 }

@@ -20,6 +20,7 @@ export interface PipelineTemplate {
     query: string;
     target?: string;
     limit?: number;
+    sourceId?: string;
   }>;
 }
 
@@ -32,6 +33,7 @@ export interface PipelineSweepPreset {
     query: string;
     target?: string;
     limit?: number;
+    sourceId?: string;
   }>;
 }
 
@@ -174,7 +176,7 @@ export const pipelineTemplates: PipelineTemplate[] = [
     description:
       "Create a transcript pipeline job for a channel or video URL. Transcript extraction is delegated to local tooling such as yt-dlp.",
     helperText:
-      "This is the right path for channel sweeps, but the actual caption fetch runs in the Node pipeline, not the browser app.",
+      "Use this for public creator ecosystems, podcast transcripts, and channel sweeps. The actual caption fetch runs in the Node pipeline, not the browser app.",
     inputLabel: "Search query",
     inputPlaceholder: "bpc-157, hcg, insulin sensitivity",
     targetLabel: "Channel or video URL",
@@ -183,9 +185,105 @@ export const pipelineTemplates: PipelineTemplate[] = [
     defaultLimit: 8,
     notes: "Requires local yt-dlp with transcript or auto-caption support.",
     presets: [
-      { label: "Vigorous Steve", query: "fertility", target: "https://www.youtube.com/@VigorousSteve", limit: 8 },
-      { label: "MPMD", query: "hcg", target: "https://www.youtube.com/@MorePlatesMoreDates", limit: 8 },
+      {
+        label: "Vigorous Steve / fertility",
+        query: "fertility",
+        target: "https://www.youtube.com/@VigorousSteve",
+        limit: 8,
+        sourceId: "src-vigorous-steve",
+      },
+      {
+        label: "MPMD / HCG",
+        query: "hcg",
+        target: "https://www.youtube.com/@MorePlatesMoreDates",
+        limit: 8,
+        sourceId: "src-mpmd",
+      },
       { label: "BPC-157 video", query: "bpc-157", target: "https://www.youtube.com/results?search_query=bpc-157", limit: 8 },
+      {
+        label: "Peptide Buddy / BPC-157",
+        query: "bpc-157",
+        target: "https://www.youtube.com/results?search_query=Peptide+Buddy+BPC-157",
+        limit: 8,
+        sourceId: "src-peptide-buddy",
+      },
+      {
+        label: "Tanner Tattered / peptides",
+        query: "peptides",
+        target: "https://www.youtube.com/results?search_query=Tanner+Tattered+peptides",
+        limit: 8,
+        sourceId: "src-tanner-tattered",
+      },
+      {
+        label: "Jacob Nachinson / peptides",
+        query: "peptides",
+        target: "https://www.youtube.com/@jacobnach",
+        limit: 8,
+        sourceId: "src-jacob-nach",
+      },
+      {
+        label: "Tclinic USA / TRT",
+        query: "trt",
+        target: "https://www.youtube.com/results?search_query=Tclinic+USA+TRT",
+        limit: 8,
+        sourceId: "src-tclinic-usa",
+      },
+      {
+        label: "The Man Lab / fertility",
+        query: "fertility",
+        target: "https://www.youtube.com/@the_manlab",
+        limit: 8,
+        sourceId: "src-the-man-lab",
+      },
+      {
+        label: "Chase Irons / bloodwork",
+        query: "bloodwork",
+        target: "https://www.youtube.com/results?search_query=Chase+Irons+bloodwork",
+        limit: 8,
+        sourceId: "src-chase-irons",
+      },
+      {
+        label: "Andrew Huberman / peptides",
+        query: "peptides",
+        target: "https://www.youtube.com/results?search_query=Andrew+Huberman+peptides",
+        limit: 8,
+        sourceId: "src-huberman",
+      },
+      {
+        label: "Peter Attia / bloodwork",
+        query: "bloodwork",
+        target: "https://www.youtube.com/results?search_query=Peter+Attia+bloodwork",
+        limit: 8,
+        sourceId: "src-peter-attia",
+      },
+      {
+        label: "Bryan Johnson / longevity",
+        query: "longevity",
+        target: "https://www.youtube.com/results?search_query=Bryan+Johnson+longevity",
+        limit: 8,
+        sourceId: "src-bryan-johnson",
+      },
+      {
+        label: "Gary Brecka / Ultimate Human",
+        query: "bloodwork",
+        target: "https://www.youtube.com/results?search_query=Ultimate+Human+Gary+Brecka+bloodwork",
+        limit: 8,
+        sourceId: "src-ultimate-human",
+      },
+      {
+        label: "Greg Doucette / bodybuilding",
+        query: "bodybuilding",
+        target: "https://www.youtube.com/results?search_query=Greg+Doucette+bodybuilding",
+        limit: 8,
+        sourceId: "src-greg-doucette",
+      },
+      {
+        label: "Squat University / rehab",
+        query: "rehab",
+        target: "https://www.youtube.com/results?search_query=Squat+University+rehab",
+        limit: 8,
+        sourceId: "src-squat-university",
+      },
     ],
   },
 ];
@@ -362,18 +460,133 @@ export const pipelineSweepPresets: PipelineSweepPreset[] = [
       { templateId: "pubmed-peptide", query: "mk-677 growth hormone", limit: 20 },
     ],
   },
+  {
+    id: "ped-bodybuilding-creator-sweep",
+    label: "PED and bodybuilding creator sweep",
+    description:
+      "Queue creator, archive, and community jobs around bodybuilding, PED use, bloodwork, cycle support, and practical performance education.",
+    items: [
+      { templateId: "vigorous-steve-archive", query: "bloodwork", limit: 20 },
+      { templateId: "vigorous-steve-archive", query: "cholesterol", limit: 20 },
+      { templateId: "mpmd-archive", query: "testosterone", limit: 20 },
+      { templateId: "mpmd-archive", query: "hair loss", limit: 20 },
+      {
+        templateId: "youtube-transcripts",
+        query: "bloodwork",
+        target: "https://www.youtube.com/results?search_query=Chase+Irons+bloodwork",
+        limit: 8,
+        sourceId: "src-chase-irons",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "bodybuilding",
+        target: "https://www.youtube.com/results?search_query=Greg+Doucette+bodybuilding",
+        limit: 8,
+        sourceId: "src-greg-doucette",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "trt",
+        target: "https://www.youtube.com/results?search_query=Tclinic+USA+TRT",
+        limit: 8,
+        sourceId: "src-tclinic-usa",
+      },
+    ],
+  },
+  {
+    id: "peptide-creator-sweep",
+    label: "Peptide creator sweep",
+    description:
+      "Queue peptide-first creator channels and related transcript jobs so the public research layer grows around recognizable peptide educators.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "bpc-157",
+        target: "https://www.youtube.com/results?search_query=Peptide+Buddy+BPC-157",
+        limit: 8,
+        sourceId: "src-peptide-buddy",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/@jacobnach",
+        limit: 8,
+        sourceId: "src-jacob-nach",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "fertility",
+        target: "https://www.youtube.com/@the_manlab",
+        limit: 8,
+        sourceId: "src-the-man-lab",
+      },
+      { templateId: "pubmed-peptide", query: "bpc-157 wound healing", limit: 20 },
+      { templateId: "pubmed-peptide", query: "pt-141 hypoactive sexual desire", limit: 20 },
+      { templateId: "mpmd-archive", query: "bpc-157", limit: 20 },
+    ],
+  },
+  {
+    id: "longevity-health-creator-sweep",
+    label: "Longevity and health creator sweep",
+    description:
+      "Queue creator transcript jobs around longevity, biomarkers, sleep, training, and public health optimization content.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/results?search_query=Andrew+Huberman+peptides",
+        limit: 8,
+        sourceId: "src-huberman",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "bloodwork",
+        target: "https://www.youtube.com/results?search_query=Peter+Attia+bloodwork",
+        limit: 8,
+        sourceId: "src-peter-attia",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "longevity",
+        target: "https://www.youtube.com/results?search_query=Bryan+Johnson+longevity",
+        limit: 8,
+        sourceId: "src-bryan-johnson",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "longevity",
+        target: "https://www.youtube.com/results?search_query=David+Sinclair+longevity",
+        limit: 8,
+        sourceId: "src-david-sinclair",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "fasting longevity",
+        target: "https://www.youtube.com/results?search_query=Valter+Longo+fasting+longevity",
+        limit: 8,
+        sourceId: "src-valter-longo",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "bloodwork",
+        target: "https://www.youtube.com/results?search_query=Ultimate+Human+Gary+Brecka+bloodwork",
+        limit: 8,
+        sourceId: "src-ultimate-human",
+      },
+    ],
+  },
 ];
 
 export function createIngestionJob(
   template: PipelineTemplate,
-  input: { query: string; target?: string; limit?: number },
+  input: { query: string; target?: string; limit?: number; sourceId?: string },
 ): IngestionJob {
   const now = new Date().toISOString();
   return {
     id: uid("job"),
     name: `${template.label} - ${input.query || template.defaultTarget}`,
     adapter: template.adapter,
-    sourceId: template.sourceId,
+    sourceId: input.sourceId ?? template.sourceId,
     query: input.query.trim(),
     target: (input.target || template.defaultTarget).trim(),
     status: "ready",
@@ -396,6 +609,7 @@ export function createIngestionJobsFromSweep(preset: PipelineSweepPreset) {
         query: item.query,
         target: item.target ?? template.defaultTarget,
         limit: item.limit ?? template.defaultLimit,
+        sourceId: item.sourceId ?? template.sourceId,
       }),
     ];
   });

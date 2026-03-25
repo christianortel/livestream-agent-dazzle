@@ -1,56 +1,44 @@
-import { ArrowRight, BrainCircuit, Calculator, FileStack, Star } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpenText,
+  BrainCircuit,
+  Calculator,
+  Compass,
+  FlaskConical,
+  Scale,
+  ShieldCheck,
+  Store,
+  TrendingUp,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useMemo, useState } from "react";
 import { GlobalSearch } from "@/components/global-search";
 import {
   ArticleCard,
+  CategoryCard,
   DocumentCard,
   PeptideCard,
-  SourceCard,
   TopicCard,
   TranscriptCard,
   VendorCard,
 } from "@/components/cards";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { StatCard } from "@/components/stat-card";
 import { branding } from "@/data/branding";
 import {
-  getCatalogQualityStats,
-  getDashboardStats,
-  getEntityPackContext,
-  getFallbackCoverageWatchlist,
   getFeaturedCollections,
-  getImportedPackSummaries,
-  getLinkedContentCounts,
-  getPackThemeSummary,
-  getPeptideCoverageSnapshot,
   getPeptidePresentation,
-  getQualityReport,
-  getSourceImportSummary,
-  getSourceMix,
   getVendorCoverageSummary,
 } from "@/lib/catalog";
 import { useVaultData } from "@/hooks/use-vault-data";
-import { useMemo, useState } from "react";
-import { StatCard } from "@/components/stat-card";
-import { Button } from "@/components/ui/button";
-import { downloadJson } from "@/lib/utils";
 
 export function HomePage() {
   const data = useVaultData();
   const featured = getFeaturedCollections(data);
-  const stats = getDashboardStats(data);
-  const qualityStats = getCatalogQualityStats(data);
-  const fallbackWatchlist = getFallbackCoverageWatchlist(data, 5);
-  const qualityReport = useMemo(() => getQualityReport(data), [data]);
-  const sourceMix = getSourceMix(data);
-  const importedPacks = useMemo(() => getImportedPackSummaries(data).slice(0, 4), [data]);
-  const packThemes = useMemo(() => getPackThemeSummary(data).slice(0, 6), [data]);
-  const sourceImportSummaries = useMemo(
-    () => new Map(data.sources.map((item) => [item.id, getSourceImportSummary(data, item.id)])),
-    [data],
-  );
-  const maxSourceMixValue = Math.max(...sourceMix.map((item) => item.value), 1);
   const [query, setQuery] = useState("");
+
   const featuredCompoundCards = useMemo(
     () =>
       featured.peptides.map((peptide) => ({
@@ -59,87 +47,197 @@ export function HomePage() {
       })),
     [data, featured.peptides],
   );
-  const recentAdded = [...data.articles, ...data.documents, ...data.transcripts]
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    .slice(0, 4);
-  const favoriteEntities = data.favorites
-    .map((favorite) => {
-      const packContext = getEntityPackContext(data, favorite.entityType, favorite.entityId);
-      const title =
-        data.peptides.find((item) => item.id === favorite.entityId)?.name ??
-        data.vendors.find((item) => item.id === favorite.entityId)?.name ??
-        data.sources.find((item) => item.id === favorite.entityId)?.name ??
-        data.articles.find((item) => item.id === favorite.entityId)?.title ??
-        data.documents.find((item) => item.id === favorite.entityId)?.title ??
-        data.transcripts.find((item) => item.id === favorite.entityId)?.title ??
-        favorite.entityId;
-      return { ...favorite, title, packContext };
-    })
-    .slice(0, 6);
-  const trendingPeptides = [...data.peptides]
-    .sort((left, right) => {
-      const leftCoverage = getPeptidePresentation(data, left).coverage;
-      const rightCoverage = getPeptidePresentation(data, right).coverage;
-      const exactDelta =
-        Number(rightCoverage.hasExactVendorCoverage) - Number(leftCoverage.hasExactVendorCoverage);
-      if (exactDelta !== 0) return exactDelta;
-      const completenessDelta = rightCoverage.completenessScore - leftCoverage.completenessScore;
-      if (completenessDelta !== 0) return completenessDelta;
-      return (right.vendorIds?.length ?? 0) - (left.vendorIds?.length ?? 0);
-    })
-    .slice(0, 4);
-  const featuredCategories = data.categories.filter((item) => item.featured).slice(0, 4);
+
+  const trendingPeptides = useMemo(
+    () =>
+      [...data.peptides]
+        .sort((left, right) => {
+          const leftCoverage = getPeptidePresentation(data, left).coverage;
+          const rightCoverage = getPeptidePresentation(data, right).coverage;
+          const exactDelta =
+            Number(rightCoverage.hasExactVendorCoverage) -
+            Number(leftCoverage.hasExactVendorCoverage);
+          if (exactDelta !== 0) return exactDelta;
+          const completenessDelta =
+            rightCoverage.completenessScore - leftCoverage.completenessScore;
+          if (completenessDelta !== 0) return completenessDelta;
+          return (right.vendorIds?.length ?? 0) - (left.vendorIds?.length ?? 0);
+        })
+        .slice(0, 6),
+    [data],
+  );
+
+  const featuredCategories = useMemo(
+    () =>
+      data.categories
+        .filter((item) => item.featured)
+        .slice(0, 4)
+        .map((category) => ({
+          category,
+          count:
+            data.peptides.filter((item) => item.categoryIds.includes(category.id)).length +
+            data.articles.filter((item) => item.categoryIds.includes(category.id)).length +
+            data.documents.filter((item) => item.categoryIds.includes(category.id)).length,
+          imageUrls: data.peptides
+            .filter((item) => item.categoryIds.includes(category.id))
+            .slice(0, 3)
+            .map((peptide) => getPeptidePresentation(data, peptide).displayImageUrl)
+            .filter(Boolean) as string[],
+        })),
+    [data.articles, data.categories, data.documents, data.peptides],
+  );
+
+  const researchHighlights = useMemo(
+    () =>
+      [...data.articles, ...data.documents, ...data.transcripts]
+        .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
+        .slice(0, 6),
+    [data.articles, data.documents, data.transcripts],
+  );
+
+  const publicStats = [
+    {
+      label: "Compounds",
+      value: data.peptides.length,
+      hint: "Peptides, PED-adjacent compounds, and profile pages",
+    },
+    {
+      label: "Research",
+      value: data.articles.length + data.documents.length + data.transcripts.length,
+      hint: "Studies, guides, creator articles, and transcript-backed material",
+    },
+    {
+      label: "Vendors",
+      value: data.vendors.length,
+      hint: "Supplier profiles and product shelves",
+    },
+    {
+      label: "Categories",
+      value: data.categories.length,
+      hint: "Recovery, endocrine, metabolic, performance, and more",
+    },
+  ];
+
+  const researchLanes = [
+    {
+      title: "Studies",
+      description: "PubMed-style literature and research-backed reading tied to compounds and health topics.",
+      to: "/research?view=studies",
+      icon: BookOpenText,
+    },
+    {
+      title: "Creator insights",
+      description: "Videos, transcripts, long-form articles, and explainers from the wider performance ecosystem.",
+      to: "/research?view=creator-insights",
+      icon: TrendingUp,
+    },
+    {
+      title: "Guides",
+      description: "Documents and practical reference material when you want deeper reading beyond headlines.",
+      to: "/research?view=guides",
+      icon: Compass,
+    },
+    {
+      title: "AI research",
+      description: "Ask questions across peptides, PEDs, bloodwork, recovery, training, and performance themes.",
+      to: "/assistant",
+      icon: BrainCircuit,
+    },
+  ];
+
+  const practicalShortcuts = [
+    {
+      title: "Calculator",
+      description: "Handle dose math, reconstitution, and practical measurement workflows faster.",
+      to: "/calculator",
+      icon: Calculator,
+    },
+    {
+      title: "Compare compounds",
+      description: "Put compounds side by side when you need the differences quickly.",
+      to: "/compare",
+      icon: Scale,
+    },
+    {
+      title: "Research",
+      description: "Jump into studies, guides, creator insights, and current research highlights.",
+      to: "/research",
+      icon: Compass,
+    },
+    {
+      title: "Vendors",
+      description: "Browse supplier profiles, product shelves, and compound coverage.",
+      to: "/vendors",
+      icon: Store,
+    },
+  ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-mesh p-6 shadow-panel lg:p-8 xl:p-10">
-        <div className="absolute right-0 top-0 h-52 w-52 rounded-full bg-cyan-400/20 blur-3xl" />
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.45fr)_360px]">
+        <div className="absolute left-[-5%] top-[-10%] h-56 w-56 rounded-full bg-cyan-400/15 blur-3xl" />
+        <div className="absolute bottom-[-12%] right-[-4%] h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
+
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.4fr)_380px]">
           <div className="space-y-6 xl:space-y-7">
-            <div className="eyebrow">Offline-first research workstation</div>
+            <div className="eyebrow">Peptide, PED, and performance knowledge site</div>
             <motion.h1
               animate={{ opacity: 1, y: 0 }}
-              className="max-w-3xl text-balance text-4xl font-semibold leading-[0.94] tracking-tight text-white md:text-5xl xl:text-[4.5rem]"
+              className="max-w-4xl text-balance text-4xl font-semibold leading-[0.94] tracking-tight text-white md:text-5xl xl:text-[4.6rem]"
               initial={{ opacity: 0, y: 14 }}
               transition={{ duration: 0.5 }}
             >
               {branding.heroTitle}
             </motion.h1>
-            <p className="max-w-2xl text-base leading-8 text-slate-200/95">
+            <p className="max-w-3xl text-base leading-8 text-slate-200/95">
               {branding.heroDescription}
             </p>
+
+            <div className="flex flex-wrap gap-2">
+              {["Peptides", "PED education", "Bloodwork", "Body composition", "Research-backed answers"].map(
+                (item) => (
+                  <div
+                    className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-200"
+                    key={item}
+                  >
+                    {item}
+                  </div>
+                ),
+              )}
+            </div>
+
             <GlobalSearch
               className="max-w-3xl"
               data={data}
               onQueryChange={setQuery}
               query={query}
             />
+
             <div className="flex flex-wrap gap-3">
               <Link
                 className="inline-flex items-center rounded-2xl bg-cyan-400 px-5 py-3 text-sm font-medium text-slate-950 shadow-glow"
                 to="/assistant"
               >
-                Open assistant
+                Ask the assistant
                 <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+              <Link
+                className="inline-flex items-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white"
+                to="/peptides"
+              >
+                Browse compounds
               </Link>
               <Link
                 className="inline-flex items-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white"
                 to="/research"
               >
-                Browse research
+                Explore research
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-400">
-              <span className="text-slate-500">Power-user views</span>
-              <Link className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-slate-300 transition hover:bg-white/[0.06] hover:text-white" to="/articles">Articles</Link>
-              <Link className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-slate-300 transition hover:bg-white/[0.06] hover:text-white" to="/documents">Documents</Link>
-              <Link className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-slate-300 transition hover:bg-white/[0.06] hover:text-white" to="/transcripts">Transcripts</Link>
-              <Link className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-slate-300 transition hover:bg-white/[0.06] hover:text-white" to="/sources">Sources</Link>
-              <Link className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-slate-300 transition hover:bg-white/[0.06] hover:text-white" to="/packs">Packs</Link>
-            </div>
+
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
-                <span className="font-medium text-white">Trending:</span>
+                <span className="font-medium text-white">Trending compounds:</span>
                 {trendingPeptides.map((item) => (
                   <Link
                     className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-cyan-100 transition hover:bg-cyan-400/20"
@@ -151,76 +249,55 @@ export function HomePage() {
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
-                <span className="font-medium text-white">Categories:</span>
-                {featuredCategories.map((item) => (
+                <span className="font-medium text-white">Popular categories:</span>
+                {featuredCategories.map(({ category }) => (
                   <Link
                     className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-slate-200 transition hover:bg-white/10"
-                    key={item.id}
-                    to={`/categories/${item.slug}`}
+                    key={category.id}
+                    to={`/categories/${category.slug}`}
                   >
-                    {item.name}
+                    {category.name}
                   </Link>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
-            <Card className="space-y-3 p-5">
-              <div className="eyebrow">Quick tools</div>
-              <div className="grid gap-3">
-                <Link
-                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10"
-                  to="/calculator"
-                >
-                  <span className="flex items-center gap-2">
-                    <Calculator className="h-4 w-4 text-cyan-300" />
-                    Calculator
-                  </span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10"
-                  to="/notes"
-                >
-                  <span className="flex items-center gap-2">
-                    <FileStack className="h-4 w-4 text-cyan-300" />
-                    Notes
-                  </span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10"
-                  to="/favorites"
-                >
-                  <span className="flex items-center gap-2">
-                    <Star className="h-4 w-4 text-cyan-300" />
-                    Favorites
-                  </span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+          <div className="space-y-4">
+            <Card className="space-y-4 p-5">
+              <div className="eyebrow">Start here</div>
+              <h2 className="text-xl font-semibold text-white">Use the site by outcome, not by tool</h2>
+              <div className="space-y-3 text-sm leading-7 text-slate-300">
+                <p>Browse compounds when you want the profile, mechanism, and vendor context.</p>
+                <p>Use research when you want studies, creator insights, guides, and deeper reading.</p>
+                <p>Open the assistant when you want faster answers across compounds, bloodwork, and performance topics.</p>
               </div>
             </Card>
 
             <Card className="space-y-4 p-5">
-              <div className="eyebrow">Source mix</div>
-              <div className="space-y-3">
-                {sourceMix.map((item) => (
-                  <div key={item.label}>
-                    <div className="mb-1 flex items-center justify-between text-sm text-slate-300">
-                      <span>{item.label}</span>
-                      <span>{item.value}</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-white/10">
-                      <div
-                        className={`${item.color} h-2 rounded-full`}
-                        style={{
-                          width: `${Math.max(10, (item.value / maxSourceMixValue) * 100)}%`,
-                        }}
-                      />
-                    </div>
-                  </div>
-                ))}
+              <div className="eyebrow">Practical shortcuts</div>
+              <div className="grid gap-3">
+                {practicalShortcuts.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      className="flex items-start justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10"
+                      key={item.title}
+                      to={item.to}
+                    >
+                      <div className="flex gap-3">
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-2 text-cyan-300">
+                          <Icon className="h-4 w-4" />
+                        </div>
+                        <div>
+                          <div className="font-medium text-white">{item.title}</div>
+                          <div className="mt-1 text-xs leading-6 text-slate-400">{item.description}</div>
+                        </div>
+                      </div>
+                      <ArrowRight className="mt-1 h-4 w-4 text-slate-500" />
+                    </Link>
+                  );
+                })}
               </div>
             </Card>
           </div>
@@ -228,347 +305,209 @@ export function HomePage() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {stats.map((stat) => (
+        {publicStats.map((stat) => (
           <StatCard hint={stat.hint} key={stat.label} label={stat.label} value={stat.value} />
         ))}
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        {qualityStats.map((stat) => (
-          <StatCard hint={stat.hint} key={stat.label} label={stat.label} value={stat.value} />
-        ))}
-      </section>
-
-      <div className="flex justify-end">
-        <div className="flex flex-wrap gap-2">
-          <Link to="/quality">
-            <Button size="sm" variant="ghost">
-              Open quality
-            </Button>
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">Explore by goal</div>
+            <h2 className="section-title">Start with a category</h2>
+          </div>
+          <Link className="text-sm text-cyan-300" to="/categories">
+            All categories
           </Link>
-          <Button
-            onClick={() => downloadJson("research-vault-quality-report.json", qualityReport)}
-            size="sm"
-            variant="secondary"
-          >
-            Export quality report
-          </Button>
         </div>
-      </div>
-
-      <section className="grid gap-8 xl:grid-cols-[1.4fr_0.8fr]">
-        <div className="space-y-8">
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="section-title">Featured compounds</h2>
-              <Link className="text-sm text-cyan-300" to="/peptides">
-                View all
-              </Link>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {featuredCompoundCards.map(({ peptide, preview }) => (
-                <PeptideCard key={peptide.id} peptide={peptide} preview={preview} />
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-8 xl:grid-cols-2">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="section-title">Topics</h2>
-                <Link className="text-sm text-cyan-300" to="/topics">
-                  All topics
-                </Link>
-              </div>
-              <div className="grid gap-4">
-                {featured.topics.slice(0, 4).map((item) => (
-                  <TopicCard key={item.id} topic={item} />
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="section-title">Vendors</h2>
-                <Link className="text-sm text-cyan-300" to="/vendors">
-                  Vendor atlas
-                </Link>
-              </div>
-              <div className="grid gap-4">
-                {featured.vendors.slice(0, 4).map((item) => (
-                  <VendorCard
-                    key={item.id}
-                    summary={getVendorCoverageSummary(data, item)}
-                    vendor={item}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {featuredCategories.map(({ category, count, imageUrls }) => (
+            <CategoryCard category={category} count={count} imageUrls={imageUrls} key={category.id} />
+          ))}
         </div>
+      </section>
 
-        <div className="space-y-6">
-          <Card className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <div className="eyebrow">Curated corpus</div>
-                <h3 className="text-lg font-semibold text-white">Imported packs</h3>
-              </div>
-              <Link className="text-sm text-cyan-300" to="/packs">
-                Open packs
-              </Link>
+      <section className="grid gap-8 xl:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="eyebrow">Research lanes</div>
+              <h2 className="section-title">Move through the content the way you think</h2>
             </div>
-            <div className="space-y-3">
-              {importedPacks.map((pack) => {
-                const recordCount = pack.articleCount + pack.documentCount + pack.transcriptCount;
-
-                return (
-                  <div
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
-                    key={pack.id}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <div className="font-medium text-white">{pack.label}</div>
-                        <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                          {recordCount} records / {pack.citationCount} citations
-                        </div>
-                      </div>
-                      <Link className="text-sm text-cyan-300" to={`/packs/${pack.id}`}>
-                        Open
-                      </Link>
-                    </div>
-                    {pack.tags.length ? (
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {pack.tags.slice(0, 3).map((tag) => (
-                          <div
-                            className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-slate-300"
-                            key={tag}
-                          >
-                            {tag}
-                          </div>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
-              {!importedPacks.length ? (
-                <div className="text-sm text-slate-400">
-                  Load a curated pack to surface imported research themes here.
-                </div>
-              ) : null}
-            </div>
-            {packThemes.length ? (
-              <div className="space-y-3 border-t border-white/10 pt-4">
-                <div className="eyebrow">Top themes</div>
-                <div className="flex flex-wrap gap-2">
-                  {packThemes.map((theme) => (
-                    <Link
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-slate-300 transition hover:bg-white/10"
-                      key={theme.tag}
-                      to={`/packs?tag=${encodeURIComponent(theme.tag)}`}
-                    >
-                      {theme.tag} · {theme.packCount}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </Card>
-
-          <Card className="space-y-4">
-            <div className="flex items-center gap-3">
-              <BrainCircuit className="h-5 w-5 text-cyan-300" />
-              <div>
-                <div className="eyebrow">Recent activity</div>
-                <h3 className="text-lg font-semibold text-white">Research trail</h3>
-              </div>
-            </div>
-            <div className="space-y-3">
-              {data.recentViews.map((view) => (
-                <div
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200"
-                  key={view.id}
-                >
+            <Link className="text-sm text-cyan-300" to="/research">
+              Open research hub
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {researchLanes.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Card className="space-y-4 p-5" key={item.title}>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="font-medium">{view.title}</div>
-                      {getEntityPackContext(data, view.entityType, view.entityId).packLabel ? (
-                        <div className="mt-1 text-[10px] uppercase tracking-[0.18em] text-cyan-300">
-                          {getEntityPackContext(data, view.entityType, view.entityId).packLabel}
-                        </div>
-                      ) : null}
+                      <div className="eyebrow">{item.title}</div>
+                      <h3 className="text-xl font-semibold text-white">{item.title}</h3>
                     </div>
-                    {getEntityPackContext(data, view.entityType, view.entityId).packId ? (
-                      <Link
-                        className="text-xs uppercase tracking-[0.18em] text-cyan-300"
-                        to={`/packs/${getEntityPackContext(data, view.entityType, view.entityId).packId}`}
-                      >
-                        Pack
-                      </Link>
-                    ) : null}
-                  </div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                    {view.entityType}
-                  </div>
-                </div>
-              ))}
-              {!data.recentViews.length ? (
-                <div className="text-sm text-slate-400">
-                  Detail pages you open are tracked here locally.
-                </div>
-              ) : null}
-            </div>
-          </Card>
-
-          <Card className="space-y-4">
-            <div className="eyebrow">Favorites preview</div>
-            <div className="space-y-2">
-              {favoriteEntities.map((favorite) => (
-                <div
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200"
-                  key={favorite.id}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="font-medium">{favorite.title}</div>
-                      {favorite.packContext.packLabel ? (
-                        <div className="mt-1 text-[10px] uppercase tracking-[0.18em] text-cyan-300">
-                          {favorite.packContext.packLabel}
-                        </div>
-                      ) : null}
-                    </div>
-                    {favorite.packContext.packId ? (
-                      <Link
-                        className="text-xs uppercase tracking-[0.18em] text-cyan-300"
-                        to={`/packs/${favorite.packContext.packId}`}
-                      >
-                        Pack
-                      </Link>
-                    ) : null}
-                  </div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                    {favorite.entityType}
-                  </div>
-                </div>
-              ))}
-              {!favoriteEntities.length ? (
-                <div className="text-sm text-slate-400">
-                  Favorite compounds and sources to keep a quick shortlist here.
-                </div>
-              ) : null}
-            </div>
-          </Card>
-
-          <Card className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <div className="eyebrow">Source quality</div>
-                <h3 className="text-lg font-semibold text-white">Fallback watchlist</h3>
-              </div>
-              <Link className="text-sm text-cyan-300" to="/quality?scope=peptides">
-                Review all
-              </Link>
-            </div>
-            <div className="space-y-3">
-              {fallbackWatchlist.map(({ peptide, vendorProductCount }) => {
-                const coverage = getPeptideCoverageSnapshot(data, peptide);
-
-                return (
-                  <Link
-                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10"
-                    key={peptide.id}
-                    to={`/quality?scope=peptides&q=${encodeURIComponent(peptide.name)}`}
-                  >
-                  <div>
-                    <div className="font-medium text-white">{peptide.name}</div>
-                    <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                      {vendorProductCount}{" "}
-                      {coverage.hasLegacyOnlyVendorCoverage
-                        ? "legacy-linked products"
-                        : "fallback-linked products"}
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-cyan-300">
+                      <Icon className="h-4 w-4" />
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-slate-400" />
+                  <p className="text-sm leading-7 text-slate-300">{item.description}</p>
+                  <Link className="inline-flex items-center text-sm font-medium text-cyan-300" to={item.to}>
+                    Open {item.title.toLowerCase()}
+                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
-                );
-              })}
-              {!fallbackWatchlist.length ? (
-                <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100">
-                  No fallback-only compounds are currently surfacing in the watchlist.
-                </div>
-              ) : null}
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <Card className="space-y-4 p-5">
+            <div className="flex items-center gap-3">
+              <div className="rounded-2xl border border-white/10 bg-cyan-400/10 p-3 text-cyan-200">
+                <BrainCircuit className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="eyebrow">Assistant</div>
+                <h2 className="text-2xl font-semibold text-white">Ask about compounds and performance</h2>
+              </div>
             </div>
+            <div className="space-y-3 text-sm leading-7 text-slate-300">
+              <p>Use the assistant to compare compounds, review evidence, and move faster through bloodwork, recovery, PED, and training questions.</p>
+              <p>It works best when you want a quick direction first and then the underlying studies, guides, or transcripts after that.</p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300">
+              <div className="mb-2 flex items-center gap-2 text-white">
+                <ShieldCheck className="h-4 w-4 text-cyan-300" />
+                Research-oriented, not prescriptive
+              </div>
+              The site is built for education, comparison, and evidence review. It is not a substitute for medical advice.
+            </div>
+            <Link to="/assistant">
+              <Button variant="secondary">Open assistant</Button>
+            </Link>
           </Card>
 
-          <Card className="space-y-4">
-            <div className="eyebrow">Recently added</div>
-            <div className="space-y-3">
-              {recentAdded.map((item) => (
-                <div
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200"
-                  key={item.id}
-                >
-                  <div className="font-medium">{item.title}</div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                    Updated {new Date(item.updatedAt).toLocaleDateString()}
-                  </div>
-                </div>
+          <Card className="space-y-4 p-5">
+            <div className="eyebrow">Popular themes</div>
+            <h2 className="text-2xl font-semibold text-white">Follow the bigger conversations</h2>
+            <div className="grid gap-4">
+              {featured.topics.slice(0, 3).map((topic) => (
+                <TopicCard key={topic.id} topic={topic} />
               ))}
             </div>
           </Card>
         </div>
       </section>
 
-      <section className="grid gap-8 xl:grid-cols-4">
+      <section className="grid gap-8 xl:grid-cols-[1.25fr_0.95fr]">
         <div className="space-y-4">
-          <h2 className="section-title">Sources</h2>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="eyebrow">Compound discovery</div>
+              <h2 className="section-title">Featured compounds</h2>
+            </div>
+            <Link className="text-sm text-cyan-300" to="/peptides">
+              View all compounds
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {featuredCompoundCards.map(({ peptide, preview }) => (
+              <PeptideCard key={peptide.id} peptide={peptide} preview={preview} />
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="eyebrow">Vendor discovery</div>
+              <h2 className="section-title">Featured vendors</h2>
+            </div>
+            <Link className="text-sm text-cyan-300" to="/vendors">
+              All vendors
+            </Link>
+          </div>
           <div className="grid gap-4">
-            {featured.sources.map((item) => (
-              <SourceCard
-                counts={{
-                  ...getLinkedContentCounts(data, item.id),
-                  importedRecords: sourceImportSummaries.get(item.id)?.importedRecords ?? 0,
-                  citationChunks: sourceImportSummaries.get(item.id)?.citationChunks ?? 0,
-                  importedPacks: sourceImportSummaries.get(item.id)?.packs.length ?? 0,
-                  packThemes: sourceImportSummaries.get(item.id)?.packTags.length ?? 0,
-                }}
+            {featured.vendors.slice(0, 4).map((item) => (
+              <VendorCard
                 key={item.id}
-                source={item}
+                summary={getVendorCoverageSummary(data, item)}
+                vendor={item}
               />
             ))}
           </div>
         </div>
-        <div className="space-y-4">
-          <h2 className="section-title">Articles</h2>
-          <div className="grid gap-4">
-            {featured.articles.map((item) => (
-              <ArticleCard article={item} key={item.id} />
-            ))}
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">Current reading</div>
+            <h2 className="section-title">Latest research highlights</h2>
           </div>
+          <Link className="text-sm text-cyan-300" to="/research">
+            Browse all research
+          </Link>
         </div>
-        <div className="space-y-4">
-          <h2 className="section-title">Documents</h2>
-          <div className="grid gap-4">
-            {featured.documents.map((item) => (
-              <DocumentCard document={item} key={item.id} />
-            ))}
-          </div>
-        </div>
-        <div className="space-y-4">
-          <h2 className="section-title">Transcripts</h2>
-          <div className="grid gap-4">
-            {featured.transcripts.map((item) => (
-              <TranscriptCard key={item.id} transcript={item} />
-            ))}
-          </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {researchHighlights.map((item) => {
+            if ("bodyText" in item) {
+              return <ArticleCard article={item} key={item.id} />;
+            }
+            if ("extractedText" in item) {
+              return <DocumentCard document={item} key={item.id} />;
+            }
+            return <TranscriptCard key={item.id} transcript={item} />;
+          })}
         </div>
       </section>
 
-      <footer className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 text-sm leading-7 text-slate-400">
-        {branding.disclaimer}
-      </footer>
+      <section className="grid gap-4 xl:grid-cols-3">
+        <Card className="space-y-3 p-5">
+          <div className="flex items-center gap-2 text-white">
+            <Calculator className="h-4 w-4 text-cyan-300" />
+            <h3 className="text-lg font-semibold">Dose math and practical tools</h3>
+          </div>
+          <p className="text-sm leading-7 text-slate-300">
+            Use the calculator and compare tools when you need practical help alongside the research.
+          </p>
+          <Link className="inline-flex items-center text-sm font-medium text-cyan-300" to="/calculator">
+            Open calculator
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Card>
+
+        <Card className="space-y-3 p-5">
+          <div className="flex items-center gap-2 text-white">
+            <FlaskConical className="h-4 w-4 text-cyan-300" />
+            <h3 className="text-lg font-semibold">Compound-first learning</h3>
+          </div>
+          <p className="text-sm leading-7 text-slate-300">
+            Jump from a compound into categories, vendors, studies, and related topics without leaving the main flow.
+          </p>
+          <Link className="inline-flex items-center text-sm font-medium text-cyan-300" to="/peptides">
+            Explore compounds
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Card>
+
+        <Card className="space-y-3 p-5">
+          <div className="flex items-center gap-2 text-white">
+            <Store className="h-4 w-4 text-cyan-300" />
+            <h3 className="text-lg font-semibold">Vendor and product context</h3>
+          </div>
+          <p className="text-sm leading-7 text-slate-300">
+            Compare supplier coverage and use vendor pages as part of research, not as a disconnected shopping list.
+          </p>
+          <Link className="inline-flex items-center text-sm font-medium text-cyan-300" to="/vendors">
+            Explore vendors
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Card>
+      </section>
     </div>
   );
 }

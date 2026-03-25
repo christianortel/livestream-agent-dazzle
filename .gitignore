@@ -8,7 +8,14 @@ data_source_files/
 
 # Generated data (large files, not for version control)
 public/import-presets/generated/
-src/data/generated/
+src/data/generated/*
+!src/data/generated/vendor-imports.json
+!src/data/generated/peptipedia-enrichment.json
+
+# Vendor ingestion working state
+data/vendor-ingestion/
+*.cookies.json
+*.session.json
 
 # OS
 .DS_Store
@@ -17,6 +24,9 @@ Thumbs.db
 # Editor
 .vscode/
 .idea/
+
+# Local dev logs
+dev-server-live.log
 
 # TypeScript build info
 *.tsbuildinfo

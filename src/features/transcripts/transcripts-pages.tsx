@@ -151,8 +151,8 @@ export function TranscriptsPage() {
   return (
     <div className="space-y-6">
       <ResearchWorkbenchHeader
-        description="Advanced transcript workbench for timestamp-aware listening material, imported channel sweeps, and compound-linked media evidence. Use Research for the overview, then stay here when you need the transcript-specific controls."
-        eyebrow="Advanced research workbench"
+        description="Deep transcript library for timestamp-aware interviews, podcasts, video transcripts, and creator commentary. Start in Research for the overview, then stay here when you want transcript-specific filters."
+        eyebrow="Deep transcript library"
         title="Transcripts"
       />
       <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">

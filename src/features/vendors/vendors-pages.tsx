@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { PeptideCard, VendorCard } from "@/components/cards";
+import { ArticleCard, DocumentCard, PeptideCard, TranscriptCard, VendorCard, VendorLogoTile } from "@/components/cards";
 import { DetailSection } from "@/components/detail-section";
 import { EmptyState } from "@/components/empty-state";
 import { FavoritesToggle } from "@/components/favorites-toggle";
@@ -14,6 +14,8 @@ import { getPeptidePresentation, getVendorCoverageSummary } from "@/lib/catalog"
 import {
   cleanDisplayText,
   cleanVendorProductName,
+  getVendorProductSourceTierLabel,
+  hasPurityValue,
   getVendorProductSourceTier,
   isFallbackVendorProduct,
   isLegacyVendorProduct,
@@ -31,6 +33,43 @@ function ratingRows(vendor: ReturnType<typeof useVaultData>["vendors"][number]) 
   ].filter((item) => typeof item.value === "number");
 }
 
+function hasPublicVendorCoverage(
+  data: ReturnType<typeof useVaultData>,
+  vendorId: string,
+) {
+  return data.vendorProducts.some((product) => product.vendorId === vendorId);
+}
+
+function hasTrackedVendorPresence(
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  return Boolean(vendor.websiteUrl || vendor.contact.length || vendor.sourceId);
+}
+
+function getSourceBackedVendorPeptideIds(
+  data: ReturnType<typeof useVaultData>,
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  if (!vendor.sourceId) return [];
+
+  const peptideIds = new Set<string>();
+  data.articles
+    .filter((item) => item.sourceId === vendor.sourceId)
+    .forEach((item) => item.relatedPeptideIds.forEach((peptideId) => peptideIds.add(peptideId)));
+  data.transcripts
+    .filter((item) => item.sourceId === vendor.sourceId)
+    .forEach((item) => item.relatedPeptideIds.forEach((peptideId) => peptideIds.add(peptideId)));
+  data.documents
+    .filter((item) => item.sourceId === vendor.sourceId)
+    .forEach((item) =>
+      item.relatedEntityIds.forEach((entityId) => {
+        if (data.peptides.some((peptide) => peptide.id === entityId)) peptideIds.add(entityId);
+      }),
+    );
+
+  return [...peptideIds];
+}
+
 export function VendorsPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
@@ -41,23 +80,26 @@ export function VendorsPage() {
   const audit = params.get("audit") ?? "";
 
   const coverage = useMemo(() => {
+    const publicVendors = data.vendors.filter((vendor) => hasPublicVendorCoverage(data, vendor.id));
     const mappedPeptideIds = new Set(data.vendorProducts.map((product) => product.peptideId));
 
     const counts = {
-      vendorsWithContact: data.vendors.filter((vendor) => vendor.contact.length > 0).length,
-      vendorsWithProducts: data.vendors.filter((vendor) =>
-        data.vendorProducts.some((product) => product.vendorId === vendor.id),
-      ).length,
-      vendorsWithProductImages: data.vendors.filter((vendor) =>
+      vendorsWithContact: publicVendors.filter((vendor) => vendor.contact.length > 0).length,
+      vendorsWithProducts: publicVendors.length,
+      vendorsWithProductImages: publicVendors.filter((vendor) =>
         data.vendorProducts.some((product) => product.vendorId === vendor.id && product.imageUrl),
       ).length,
-      vendorsWithCoa: data.vendors.filter((vendor) =>
+      vendorsWithCoa: publicVendors.filter((vendor) =>
         data.vendorProducts.some(
           (product) => product.vendorId === vendor.id && product.certificateUrl,
         ),
       ).length,
+      vendorsWithPurity: publicVendors.filter((vendor) =>
+        data.vendorProducts.some((product) => product.vendorId === vendor.id && hasPurityValue(product.purity)),
+      ).length,
       productsWithImages: data.vendorProducts.filter((product) => Boolean(product.imageUrl)).length,
       productsWithCoa: data.vendorProducts.filter((product) => Boolean(product.certificateUrl)).length,
+      productsWithPurity: data.vendorProducts.filter((product) => hasPurityValue(product.purity)).length,
       productsUsingLegacyLinks: data.vendorProducts.filter((product) =>
         isLegacyVendorProduct(product.importMeta?.sourceSite, product.productUrl),
       ).length,
@@ -65,7 +107,7 @@ export function VendorsPage() {
         isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl),
       ).length,
       mappedPeptides: mappedPeptideIds.size,
-      fullyPopulatedVendors: data.vendors.filter((vendor) => {
+      fullyPopulatedVendors: publicVendors.filter((vendor) => {
         const vendorProducts = data.vendorProducts.filter((product) => product.vendorId === vendor.id);
         return (
           vendor.contact.length > 0 &&
@@ -78,30 +120,6 @@ export function VendorsPage() {
 
     return counts;
   }, [data]);
-  const fallbackVendorWatchlist = useMemo(
-    () =>
-      [...data.vendors]
-        .map((vendor) => ({
-          vendor,
-          summary: getVendorCoverageSummary(data, vendor),
-        }))
-        .filter((entry) => entry.summary.legacyProducts > 0 || entry.summary.fallbackProducts > 0)
-        .sort((left, right) => {
-          if (left.summary.fallbackProducts !== right.summary.fallbackProducts) {
-            return right.summary.fallbackProducts - left.summary.fallbackProducts;
-          }
-          if (left.summary.legacyProducts !== right.summary.legacyProducts) {
-            return right.summary.legacyProducts - left.summary.legacyProducts;
-          }
-          if (left.summary.fallbackProducts !== right.summary.fallbackProducts) {
-            return right.summary.fallbackProducts - left.summary.fallbackProducts;
-          }
-          return left.vendor.name.localeCompare(right.vendor.name);
-        })
-        .slice(0, 4),
-    [data],
-  );
-
   const vendors = useMemo(
     () =>
       data.vendors
@@ -109,6 +127,10 @@ export function VendorsPage() {
           const vendorProducts = data.vendorProducts.filter(
             (product) => product.vendorId === vendor.id,
           );
+          const sourceBackedPeptideIds = getSourceBackedVendorPeptideIds(data, vendor);
+          if (!vendorProducts.length && !sourceBackedPeptideIds.length && !hasTrackedVendorPresence(vendor)) {
+            return false;
+          }
           const hasContact = vendor.contact.length > 0;
           const hasProductImages = vendorProducts.some((product) => Boolean(product.imageUrl));
           const hasCoa = vendorProducts.some((product) => Boolean(product.certificateUrl));
@@ -173,29 +195,113 @@ export function VendorsPage() {
   const hasMoreVendors = visibleVendors.length < vendors.length;
 
   const categories = [...new Set(data.vendors.flatMap((vendor) => vendor.categories))].sort();
+  const featuredCategories = categories.slice(0, 6);
+  const activeFilterBadges = [
+    category || null,
+    featured ? "Featured only" : null,
+  ].filter(Boolean) as string[];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <div className="eyebrow">Vendor atlas</div>
-        <h1 className="text-4xl font-semibold text-white">Vendors</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
-          Browse vendor coverage, mapped products, ratings, and coupon-aware product links without
-          opening each vendor site one by one.
-        </p>
-      </div>
+    <div className="space-y-8">
+      <section className="panel space-y-5 p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-4xl space-y-3">
+            <div className="eyebrow">Vendor explorer</div>
+            <h1 className="text-4xl font-semibold text-white">Vendors</h1>
+            <p className="text-sm leading-7 text-slate-300">
+              Compare suppliers by product coverage, public ratings, COA availability, and
+              compound support. The goal here is to make vendor research easier without forcing you
+              to open ten sites side by side.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/peptides">
+              <Button variant="secondary">Browse compounds</Button>
+            </Link>
+            <Link to="/research">
+              <Button variant="ghost">Open research</Button>
+            </Link>
+          </div>
+        </div>
 
-      <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">
+        <div className="flex flex-wrap gap-2">
+          {featuredCategories.map((item) => (
+            <button
+              className={`rounded-full border px-3 py-1 text-xs uppercase tracking-[0.18em] transition ${
+                category === item
+                  ? "border-cyan-300/40 bg-cyan-400/10 text-cyan-100"
+                  : "border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.06]"
+              }`}
+              key={item}
+              onClick={() =>
+                setParams((current) => {
+                  if (category === item) current.delete("category");
+                  else current.set("category", item);
+                  return current;
+                })
+              }
+              type="button"
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Vendors</div>
+          <div className="mt-3 text-2xl font-semibold text-white">{coverage.vendorsWithProducts}</div>
+          <div className="mt-1 text-sm text-slate-400">Suppliers with mapped public coverage</div>
+        </div>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Products</div>
+          <div className="mt-3 text-2xl font-semibold text-white">{data.vendorProducts.length}</div>
+          <div className="mt-1 text-sm text-slate-400">Mapped product cards across the vendor base</div>
+        </div>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">COA coverage</div>
+          <div className="mt-3 text-2xl font-semibold text-white">
+            {coverage.productsWithCoa}/{data.vendorProducts.length}
+          </div>
+          <div className="mt-1 text-sm text-slate-400">Products with a public certificate link</div>
+        </div>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Purity listed</div>
+          <div className="mt-3 text-2xl font-semibold text-white">
+            {coverage.productsWithPurity}/{data.vendorProducts.length}
+          </div>
+          <div className="mt-1 text-sm text-slate-400">Products exposing a public purity figure</div>
+        </div>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Mapped compounds</div>
+          <div className="mt-3 text-2xl font-semibold text-white">
+            {coverage.mappedPeptides}/{data.peptides.length}
+          </div>
+          <div className="mt-1 text-sm text-slate-400">Compounds already tied to vendor listings</div>
+        </div>
+      </section>
+
+      <div className="grid gap-6 xl:grid-cols-[0.82fr_2fr]">
         <div className="panel sticky top-24 h-fit space-y-4 p-5">
+          <div>
+            <div className="eyebrow">Filter vendors</div>
+            <div className="mt-2 text-sm leading-7 text-slate-300">
+              Narrow by vendor name, category, or featured status. Internal maintenance views still
+              exist behind the scenes, but the public flow stays focused on vendor comparison,
+              purity visibility, and public lab-document coverage.
+            </div>
+          </div>
           <input
             className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
             onChange={(event) =>
               setParams((current) => {
-                current.set("q", event.target.value);
+                if (event.target.value) current.set("q", event.target.value);
+                else current.delete("q");
                 return current;
               })
             }
-            placeholder="Search vendors"
+            placeholder="Search vendors, categories, or coupon codes"
             value={query}
           />
           <select
@@ -230,148 +336,17 @@ export function VendorsPage() {
             />
             Featured only
           </label>
-
-          <div className="space-y-3 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-            <div className="eyebrow">Vendor audit</div>
-            <div className="space-y-2">
-              {[
-                ["missing-contact", `Missing contact (${data.vendors.length - coverage.vendorsWithContact})`],
-                [
-                  "missing-product-images",
-                  `Missing product images (${coverage.vendorsWithProducts - coverage.vendorsWithProductImages})`,
-                ],
-                [
-                  "missing-coa",
-                  `Missing COA coverage (${coverage.vendorsWithProducts - coverage.vendorsWithCoa})`,
-                ],
-                [
-                  "legacy-product-links",
-                  `Legacy product links (${coverage.productsUsingLegacyLinks})`,
-                ],
-                [
-                  "fallback-product-links",
-                  `Fallback product links (${coverage.productsUsingFallbackLinks})`,
-                ],
-                ["fully-populated", `Fully populated (${coverage.fullyPopulatedVendors})`],
-              ].map(([value, label]) => (
-                <button
-                  className={`w-full rounded-2xl border px-3 py-3 text-left text-sm transition ${
-                    audit === value
-                      ? "border-cyan-300/40 bg-cyan-400/10 text-white"
-                      : "border-white/10 bg-slate-950/40 text-slate-300 hover:bg-white/[0.06]"
-                  }`}
-                  key={value}
-                  onClick={() =>
-                    setParams((current) => {
-                      if (audit === value) current.delete("audit");
-                      else current.set("audit", value);
-                      return current;
-                    })
-                  }
-                  type="button"
-                >
-                  {label}
-                </button>
-              ))}
+          <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300">
+            <div className="mb-2 flex items-center gap-2 text-white">
+              <ShieldCheck className="h-4 w-4 text-cyan-300" />
+              Public vendor research
             </div>
-            {audit ? (
-              <div className="grid gap-2 sm:grid-cols-2">
-                <Button
-                  className="w-full"
-                  onClick={() =>
-                    setParams((current) => {
-                      current.delete("audit");
-                      return current;
-                    })
-                  }
-                  size="sm"
-                  variant="ghost"
-                >
-                  Clear audit filter
-                </Button>
-                <Link to="/quality?scope=vendors">
-                  <Button className="w-full" size="sm" variant="secondary">
-                    Open quality
-                  </Button>
-                </Link>
-              </div>
-            ) : null}
-          </div>
-
-          <div className="space-y-3 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-            <div className="eyebrow">Fallback watchlist</div>
-            <div className="space-y-2">
-              {fallbackVendorWatchlist.map(({ vendor, summary }) => (
-                <Link
-                  className="block rounded-2xl border border-white/10 bg-slate-950/40 px-3 py-3 text-sm text-slate-200 transition hover:bg-white/[0.06]"
-                  key={vendor.id}
-                  to={`/quality?scope=vendors&q=${encodeURIComponent(vendor.name)}`}
-                >
-                  <div className="font-medium text-white">{vendor.name}</div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                    {summary.fallbackProducts} fallback / {summary.exactProducts} exact
-                    {summary.legacyProducts ? ` / ${summary.legacyProducts} legacy` : ""}
-                  </div>
-                </Link>
-              ))}
-              {!fallbackVendorWatchlist.length ? (
-                <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-3 text-sm text-emerald-100">
-                  No vendors currently need legacy or fallback link review.
-                </div>
-              ) : null}
-            </div>
+            Product link verification and maintenance still happen internally, but public vendor
+            pages now prioritize product shelves, purity visibility, COA access, and compound coverage.
           </div>
         </div>
 
         <div>
-          <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Public contact</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {coverage.vendorsWithContact}/{data.vendors.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">vendors with a public contact path</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Product imagery</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {coverage.productsWithImages}/{data.vendorProducts.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">product cards with public imagery</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">COA coverage</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {coverage.productsWithCoa}/{data.vendorProducts.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">product cards with certificate links</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Mapped compounds</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {coverage.mappedPeptides}/{data.peptides.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">compounds tied to vendor listings</div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Legacy links</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {coverage.productsUsingLegacyLinks}/{data.vendorProducts.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">
-                verified legacy-domain product pages still awaiting staging replacement
-              </div>
-            </div>
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-              <div className="eyebrow">Fallback links</div>
-              <div className="mt-3 text-2xl font-semibold text-white">
-                {coverage.productsUsingFallbackLinks}/{data.vendorProducts.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">
-                product cards still using legacy main-site URLs
-              </div>
-            </div>
-          </div>
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <Badge variant="muted">{vendors.length} results</Badge>
             {vendors.length ? (
@@ -379,15 +354,20 @@ export function VendorsPage() {
                 Showing {visibleVendors.length} of {vendors.length}
               </Badge>
             ) : null}
-            {audit ? <Badge variant="default">{audit.replace(/-/g, " ")}</Badge> : null}
+            {activeFilterBadges.map((item) => (
+              <Badge key={item} variant="muted">
+                {item}
+              </Badge>
+            ))}
+            {audit ? <Badge variant="default">special filtered view active</Badge> : null}
           </div>
           {vendors.length ? (
             <>
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {visibleVendors.map((vendor) => (
+              {visibleVendors.map((vendor) => (
                   <VendorCard
                     key={vendor.id}
-                    summary={getVendorCoverageSummary(data, vendor)}
+                    summary={hasPublicVendorCoverage(data, vendor.id) ? getVendorCoverageSummary(data, vendor) : undefined}
                     vendor={vendor}
                   />
                 ))}
@@ -427,7 +407,7 @@ export function VendorDetailPage() {
   if (!vendor) {
     return (
       <EmptyState
-        description="This vendor record is not available in the current local catalog."
+        description="This vendor record is not available in the current supplier directory."
         title="Vendor not found"
       />
     );
@@ -447,11 +427,107 @@ export function VendorDetailPage() {
       return rightImage - leftImage;
     },
   );
+  const sourceBackedPeptideIds = getSourceBackedVendorPeptideIds(data, vendor);
+  const sourceBackedPeptides = data.peptides.filter((item) => sourceBackedPeptideIds.includes(item.id));
+  const sourceArticles = data.articles.filter((item) => item.sourceId === vendor.sourceId);
+  const sourceDocuments = data.documents.filter((item) => item.sourceId === vendor.sourceId);
+  const sourceTranscripts = data.transcripts.filter((item) => item.sourceId === vendor.sourceId);
+
+  if (!vendorProducts.length) {
+    return (
+      <div className="space-y-6">
+        <Breadcrumbs items={[{ label: "Vendors", href: "/vendors" }, { label: vendor.name }]} />
+        <EmptyState
+          description={
+            sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
+              ? "This profile is currently represented through source-backed clinic and education coverage rather than mapped product cards."
+              : "This supplier has been added as a tracking target, but its public product catalog has not been mapped into the live vendor directory yet."
+          }
+          title={
+            sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
+              ? "Source-backed vendor coverage"
+              : "Catalog coverage pending"
+          }
+        />
+        <section className="panel p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <VendorLogoTile vendor={vendor} />
+                <div>
+                  <div className="eyebrow">Tracked vendor</div>
+                  <h1 className="text-4xl font-semibold text-white">{vendor.name}</h1>
+                </div>
+              </div>
+              <p className="max-w-3xl text-sm leading-7 text-slate-300">{vendor.description}</p>
+              <div
+                className={`rounded-2xl p-4 text-sm leading-7 ${
+                  sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
+                    ? "border border-cyan-400/20 bg-cyan-400/10 text-cyan-50"
+                    : "border border-amber-400/20 bg-amber-400/10 text-amber-100"
+                }`}
+              >
+                {sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
+                  ? `This vendor is live in the directory through ${sourceBackedPeptides.length} mapped compounds and ${sourceArticles.length + sourceDocuments.length + sourceTranscripts.length} linked research records from its source coverage.`
+                  : "Public vendor coverage will appear here after the product catalog is imported and mapped to compounds."}
+              </div>
+            </div>
+            {vendor.websiteUrl ? (
+              <a href={vendor.websiteUrl} rel="noreferrer" target="_blank">
+                <Button variant="secondary">
+                  Open site
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
+            ) : null}
+          </div>
+        </section>
+        {sourceBackedPeptides.length ? (
+          <DetailSection eyebrow="Mapped compounds" title={`${sourceBackedPeptides.length} source-backed compounds`}>
+            <div className="grid gap-4 md:grid-cols-2">
+              {sourceBackedPeptides.map((peptide) => (
+                <PeptideCard key={peptide.id} peptide={peptide} preview={getPeptidePresentation(data, peptide)} />
+              ))}
+            </div>
+          </DetailSection>
+        ) : null}
+        {sourceArticles.length ? (
+          <DetailSection eyebrow="Articles" title="Linked reading">
+            <div className="grid gap-4 md:grid-cols-2">
+              {sourceArticles.map((article) => (
+                <ArticleCard article={article} key={article.id} />
+              ))}
+            </div>
+          </DetailSection>
+        ) : null}
+        {sourceDocuments.length ? (
+          <DetailSection eyebrow="Documents" title="Guides and notes">
+            <div className="grid gap-4 md:grid-cols-2">
+              {sourceDocuments.map((document) => (
+                <DocumentCard document={document} key={document.id} />
+              ))}
+            </div>
+          </DetailSection>
+        ) : null}
+        {sourceTranscripts.length ? (
+          <DetailSection eyebrow="Transcripts" title="Recorded coverage">
+            <div className="grid gap-4 md:grid-cols-2">
+              {sourceTranscripts.map((transcript) => (
+                <TranscriptCard key={transcript.id} transcript={transcript} />
+              ))}
+            </div>
+          </DetailSection>
+        ) : null}
+      </div>
+    );
+  }
+
   const vendorPeptides = data.peptides.filter((item) =>
     vendorProducts.some((product) => product.peptideId === item.id),
   );
   const productImageCount = vendorProducts.filter((product) => Boolean(product.imageUrl)).length;
   const certificateCount = vendorProducts.filter((product) => Boolean(product.certificateUrl)).length;
+  const productsWithPurityCount = vendorProducts.filter((product) => hasPurityValue(product.purity)).length;
   const legacyLinkCount = vendorProducts.filter((product) =>
     isLegacyVendorProduct(product.importMeta?.sourceSite, product.productUrl),
   ).length;
@@ -465,6 +541,8 @@ export function VendorDetailPage() {
   const fallbackProducts = vendorProducts.filter((product) =>
     isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl),
   );
+  const certificateProducts = vendorProducts.filter((product) => Boolean(product.certificateUrl));
+  const vendorCoverage = getVendorCoverageSummary(data, vendor);
 
   return (
     <div className="space-y-6">
@@ -482,6 +560,7 @@ export function VendorDetailPage() {
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-4">
+              <VendorLogoTile vendor={vendor} />
               <h1 className="text-4xl font-semibold text-white">{vendor.name}</h1>
               <FavoritesToggle
                 entityId={vendor.id}
@@ -496,8 +575,9 @@ export function VendorDetailPage() {
                   Coupon: {code}
                 </Badge>
               ))}
-              {legacyLinkCount ? <Badge variant="muted">{legacyLinkCount} legacy links</Badge> : null}
-              {fallbackLinkCount ? <Badge variant="muted">{fallbackLinkCount} fallback links</Badge> : null}
+              {productImageCount ? <Badge variant="muted">{productImageCount} product images</Badge> : null}
+              {certificateCount ? <Badge variant="muted">{certificateCount} COA links</Badge> : null}
+              {productsWithPurityCount ? <Badge variant="muted">{productsWithPurityCount} purity listed</Badge> : null}
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -527,6 +607,34 @@ export function VendorDetailPage() {
             ))}
           </div>
 
+          <DetailSection eyebrow="Public quality snapshot" title="Purity and COA visibility">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="eyebrow">Exact listings</div>
+                <div className="mt-3 text-2xl font-semibold text-white">{vendorCoverage.exactProducts}</div>
+                <div className="mt-1 text-sm text-slate-400">Products tied to direct current listing pages</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="eyebrow">Purity listed</div>
+                <div className="mt-3 text-2xl font-semibold text-white">{vendorCoverage.productsWithPurity}</div>
+                <div className="mt-1 text-sm text-slate-400">Products exposing a public purity figure</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="eyebrow">COA links</div>
+                <div className="mt-3 text-2xl font-semibold text-white">{vendorCoverage.productsWithCoa}</div>
+                <div className="mt-1 text-sm text-slate-400">Products with a public certificate or lab document link</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="eyebrow">Exact + COA</div>
+                <div className="mt-3 text-2xl font-semibold text-white">{vendorCoverage.exactProductsWithCoa}</div>
+                <div className="mt-1 text-sm text-slate-400">Strongest public combination in the current listings</div>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm leading-7 text-cyan-50">
+              Purity and COA visibility are shown here as public research signals. They help users compare transparency across suppliers, but they are not substitutes for independent testing or medical guidance.
+            </div>
+          </DetailSection>
+
           <DetailSection eyebrow="Mapped products" title={`${vendorProducts.length} vendor products`}>
             <div className="grid gap-4 md:grid-cols-2">
               {vendorProducts.map((product) => {
@@ -537,19 +645,16 @@ export function VendorDetailPage() {
                 const adminLabel =
                   peptide?.doseGuides?.find((guide) => guide.recommended)?.administrationMethod.name ??
                   peptide?.doseGuides?.[0]?.administrationMethod.name;
-                const usesFallbackLink = isFallbackVendorProduct(
+                const productTier = getVendorProductSourceTier(
                   product.importMeta?.sourceSite,
                   product.productUrl,
                 );
-                const usesLegacyLink = isLegacyVendorProduct(
-                  product.importMeta?.sourceSite,
-                  product.productUrl,
-                );
+                const hasPurity = hasPurityValue(product.purity);
 
                 return (
                   <div
                     className={`rounded-[1.6rem] border p-5 ${
-                      usesFallbackLink || usesLegacyLink
+                      productTier !== "exact"
                         ? "border-amber-500/20 bg-amber-500/[0.05]"
                         : "border-white/10 bg-white/[0.03]"
                     }`}
@@ -582,19 +687,14 @@ export function VendorDetailPage() {
                               <Badge variant="muted">{categoryLabel}</Badge>
                             ) : null}
                             {adminLabel ? <Badge variant="default">{adminLabel}</Badge> : null}
-                            {usesFallbackLink ? (
-                              <Badge variant="muted">Fallback source</Badge>
-                            ) : usesLegacyLink ? (
-                              <Badge variant="muted">Legacy exact source</Badge>
-                            ) : (
-                              <Badge variant="muted">Exact source</Badge>
-                            )}
+                            <Badge variant="muted">{getVendorProductSourceTierLabel(productTier)}</Badge>
                             {product.importMeta?.sourceSite ? (
                               <Badge variant="muted">{product.importMeta.sourceSite}</Badge>
                             ) : null}
+                            {hasPurity ? <Badge variant="muted">{cleanDisplayText(product.purity)}</Badge> : null}
                           </div>
                         </div>
-                        <div className="grid gap-2 sm:grid-cols-2">
+                        <div className="grid gap-2 sm:grid-cols-3">
                           <div className="rounded-2xl border border-white/10 bg-black/20 p-3">
                             <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
                               Weight
@@ -608,7 +708,15 @@ export function VendorDetailPage() {
                               Purity
                             </div>
                             <div className="mt-2 text-sm font-medium text-white">
-                              {product.purity ?? "Not listed"}
+                              {cleanDisplayText(product.purity) ?? "Not listed"}
+                            </div>
+                          </div>
+                          <div className="rounded-2xl border border-white/10 bg-black/20 p-3">
+                            <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                              Lab document
+                            </div>
+                            <div className="mt-2 text-sm font-medium text-white">
+                              {product.certificateUrl ? "Public COA link" : "No public COA"}
                             </div>
                           </div>
                         </div>
@@ -621,7 +729,10 @@ export function VendorDetailPage() {
                               <ShieldCheck className="mr-1 h-3 w-3" />
                               COA available
                             </Badge>
-                          ) : null}
+                          ) : (
+                            <Badge variant="muted">No public COA</Badge>
+                          )}
+                          <Badge variant="muted">{getVendorProductSourceTierLabel(productTier)}</Badge>
                         </div>
                         {product.importMeta?.notes ? (
                           <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs leading-6 text-amber-100">
@@ -658,6 +769,47 @@ export function VendorDetailPage() {
             </div>
           </DetailSection>
 
+          {certificateProducts.length ? (
+            <DetailSection eyebrow="Certificate shelf" title="Products with public COA links">
+              <div className="grid gap-4 md:grid-cols-2">
+                {certificateProducts.map((product) => {
+                  const peptide = data.peptides.find((item) => item.id === product.peptideId);
+                  const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
+                  const productTier = getVendorProductSourceTier(
+                    product.importMeta?.sourceSite,
+                    product.productUrl,
+                  );
+
+                  return (
+                    <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={`coa-${product.id}`}>
+                      <div className="space-y-2">
+                        <div className="text-lg font-semibold text-white">{productLabel}</div>
+                        <div className="flex flex-wrap gap-2">
+                          <Badge variant="muted">{getVendorProductSourceTierLabel(productTier)}</Badge>
+                          {hasPurityValue(product.purity) ? (
+                            <Badge variant="muted">{cleanDisplayText(product.purity)}</Badge>
+                          ) : null}
+                          {peptide ? <Badge variant="muted">{peptide.name}</Badge> : null}
+                        </div>
+                      </div>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        <a href={product.productUrl} rel="noreferrer" target="_blank">
+                          <Button size="sm" variant="secondary">
+                            Open product
+                            <ExternalLink className="ml-2 h-4 w-4" />
+                          </Button>
+                        </a>
+                        <a href={product.certificateUrl} rel="noreferrer" target="_blank">
+                          <Button size="sm" variant="ghost">Open COA</Button>
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </DetailSection>
+          ) : null}
+
           <div className="space-y-4">
             <h2 className="section-title">Vendor peptides</h2>
             <div className="grid gap-4 md:grid-cols-2">
@@ -692,6 +844,14 @@ export function VendorDetailPage() {
                 <span className="text-white">{certificateCount}</span>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+                <span>Purity listed</span>
+                <span className="text-white">{productsWithPurityCount}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+                <span>Exact listings with COA</span>
+                <span className="text-white">{vendorCoverage.exactProductsWithCoa}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
                 <span>Legacy product links</span>
                 <span className="text-white">{legacyLinkCount}</span>
               </div>
@@ -706,21 +866,20 @@ export function VendorDetailPage() {
             </div>
           </DetailSection>
 
-          <DetailSection eyebrow="Source quality" title="Verification status">
+          <DetailSection eyebrow="Public verification view" title="Purity, COA, and listing strength">
             <div className="space-y-4 text-sm text-slate-300">
-              {fallbackLinkCount ? (
-                <Link to={`/quality?scope=vendors&q=${encodeURIComponent(vendor.name)}`}>
-                  <Button className="w-full" variant="secondary">
-                    Open quality queue
-                  </Button>
-                </Link>
-              ) : null}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-emerald-200">
                     Exact products
                   </div>
                   <div className="mt-2 text-2xl font-semibold text-white">{exactProductCount}</div>
+                </div>
+                <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-200">
+                    Purity listed
+                  </div>
+                  <div className="mt-2 text-2xl font-semibold text-white">{productsWithPurityCount}</div>
                 </div>
                 <div className="rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-amber-200">
@@ -739,8 +898,8 @@ export function VendorDetailPage() {
               {legacyLinkCount || fallbackLinkCount ? (
                 <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4 text-amber-100">
                   {fallbackLinkCount
-                    ? "Some product cards for this vendor are still fallback-linked and need stronger source verification."
-                    : "Some product cards for this vendor are confirmed on the legacy Kits4Less domain, but exact staging replacement pages are still not fully verified."}
+                    ? "Some product cards for this vendor still rely on fallback public links and may need stronger verification."
+                    : "Some product cards for this vendor still rely on legacy public links rather than the strongest current product pages."}
                 </div>
               ) : (
                 <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-emerald-100">
@@ -748,9 +907,16 @@ export function VendorDetailPage() {
                 </div>
               )}
 
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Public transparency snapshot</div>
+                <div className="mt-2 text-sm leading-7 text-slate-300">
+                  This vendor currently exposes {productsWithPurityCount} purity figures and {certificateCount} public COA links across {vendorProducts.length} mapped products.
+                </div>
+              </div>
+
               {legacyProducts.length || fallbackProducts.length ? (
                 <div className="space-y-2">
-                  <div className="eyebrow">Needs exact verification</div>
+                  <div className="eyebrow">Legacy and fallback product links</div>
                   {[...legacyProducts, ...fallbackProducts].map((product) => {
                     const peptide = data.peptides.find((item) => item.id === product.peptideId);
                     const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);

@@ -142,8 +142,8 @@ export function PacksPage() {
     <div className="space-y-6">
       <Breadcrumbs items={[{ label: "Packs" }]} />
       <ResearchWorkbenchHeader
-        description="Advanced collection workbench for themed external research packs. Use it to inspect pack makeup, load state, source mix, and direct article or transcript views scoped to a collection."
-        eyebrow="Collection workbench"
+        description="Deep collections view for themed research bundles, collection makeup, source mix, and scoped reading paths. Most users can stay in Research unless they want collection-level inspection."
+        eyebrow="Curated collections"
         title="Research packs"
       />
 

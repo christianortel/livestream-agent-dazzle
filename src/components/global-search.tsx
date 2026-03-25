@@ -56,12 +56,12 @@ export function GlobalSearch({
     if (!hasQuery) return [];
     const normalizedQuery = deferredQuery.trim().toLowerCase();
     const routeShortcuts: SearchResult[] = [
-      { id: "workspace-research", entityType: "workspace" as const, title: "Research", subtitle: "workspace shortcut", href: "/research", matchText: "research hub articles documents transcripts sources packs", tags: ["research"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-articles", entityType: "workspace" as const, title: "Articles", subtitle: "advanced workbench", href: "/articles", matchText: "articles literature imported articles advanced workbench", tags: ["articles"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-documents", entityType: "workspace" as const, title: "Documents", subtitle: "advanced workbench", href: "/documents", matchText: "documents files ingestion import workbench", tags: ["documents"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-transcripts", entityType: "workspace" as const, title: "Transcripts", subtitle: "advanced workbench", href: "/transcripts", matchText: "transcripts youtube vigorous steve mpmd advanced workbench", tags: ["transcripts"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-sources", entityType: "workspace" as const, title: "Sources", subtitle: "provenance workbench", href: "/sources", matchText: "sources provenance origins registry", tags: ["sources"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-packs", entityType: "workspace" as const, title: "Packs", subtitle: "collection workbench", href: "/packs", matchText: "packs collections themed research", tags: ["packs"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "workspace-home", entityType: "workspace" as const, title: "Home", subtitle: "site page", href: "/", matchText: "home trending compounds categories vendors assistant", tags: ["home"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "workspace-compounds", entityType: "workspace" as const, title: "Compounds", subtitle: "site page", href: "/peptides", matchText: "compounds peptides directory mechanisms categories", tags: ["compounds"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "workspace-research", entityType: "workspace" as const, title: "Research", subtitle: "site page", href: "/research", matchText: "research studies creator insights guides ai research", tags: ["research"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "workspace-vendors", entityType: "workspace" as const, title: "Vendors", subtitle: "site page", href: "/vendors", matchText: "vendors supplier products peptides coa quality", tags: ["vendors"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "workspace-calculator", entityType: "workspace" as const, title: "Calculator", subtitle: "site page", href: "/calculator", matchText: "calculator vial draw reconstitution dosage", tags: ["calculator"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "workspace-assistant", entityType: "workspace" as const, title: "Assistant", subtitle: "site page", href: "/assistant", matchText: "assistant chat peptides peds bloodwork training", tags: ["assistant"], packLabel: undefined, packTags: [] as string[], score: 0 },
     ].filter((item) => `${item.title} ${item.matchText}`.toLowerCase().includes(normalizedQuery));
 
     return [...routeShortcuts, ...runSearch(searchIndex, deferredQuery)].slice(0, 8);
@@ -74,7 +74,7 @@ export function GlobalSearch({
         <input
           className="h-14 w-full rounded-3xl border border-white/10 bg-slate-950/70 pl-12 pr-5 text-sm text-white outline-none ring-0 placeholder:text-slate-500 focus:border-cyan-300/50"
           onChange={(event) => onQueryChange(event.target.value)}
-          placeholder="Search compounds, vendors, notes, and research workbenches"
+          placeholder="Search compounds, vendors, research, topics, and public pages"
           value={query}
         />
       </label>
@@ -89,9 +89,9 @@ export function GlobalSearch({
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-sm font-semibold text-white">{result.title}</div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
-                    {result.subtitle || result.entityType}
+                <div className="text-sm font-semibold text-white">{result.title}</div>
+                <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                  {result.subtitle || result.entityType}
                   </div>
                   {result.packLabel ? (
                     <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-300">
@@ -113,14 +113,14 @@ export function GlobalSearch({
                   ) : null}
                 </div>
                 <div className="text-xs uppercase tracking-[0.18em] text-cyan-300">
-                  {result.entityType}
+                  {result.entityType === "workspace" ? "page" : result.entityType}
                 </div>
               </div>
             </Link>
           ))}
           {!results.length ? (
             <div className="px-4 py-5 text-sm text-slate-400">
-              No matches in the current offline vault.
+              No matches in the current site index.
             </div>
           ) : null}
         </div>

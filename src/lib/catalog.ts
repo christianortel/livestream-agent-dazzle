@@ -17,7 +17,12 @@ import type {
   VendorProduct,
   VaultEntityType,
 } from "@/types/models";
-import { getVendorProductSourceTier, isFallbackVendorProduct, isLegacyVendorProduct } from "@/lib/utils";
+import {
+  getVendorProductSourceTier,
+  hasPurityValue,
+  isFallbackVendorProduct,
+  isLegacyVendorProduct,
+} from "@/lib/utils";
 
 const searchIndexCache = new WeakMap<CatalogInput, SearchResult[]>();
 const importedPackSummaryCache = new WeakMap<object, ImportedPackSummary[]>();
@@ -73,6 +78,9 @@ export interface VendorCoverageSummary {
   fallbackProducts: number;
   productsWithImages: number;
   productsWithCoa: number;
+  productsWithPurity: number;
+  exactProductsWithCoa: number;
+  exactProductsWithPurity: number;
 }
 
 export interface QualityReportEntry {
@@ -451,6 +459,17 @@ export function getVendorCoverageSummary(
     fallbackProducts: vendorProducts.length - exactProducts - legacyProducts,
     productsWithImages: vendorProducts.filter((product) => Boolean(product.imageUrl)).length,
     productsWithCoa: vendorProducts.filter((product) => Boolean(product.certificateUrl)).length,
+    productsWithPurity: vendorProducts.filter((product) => hasPurityValue(product.purity)).length,
+    exactProductsWithCoa: vendorProducts.filter(
+      (product) =>
+        getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl) === "exact" &&
+        Boolean(product.certificateUrl),
+    ).length,
+    exactProductsWithPurity: vendorProducts.filter(
+      (product) =>
+        getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl) === "exact" &&
+        hasPurityValue(product.purity),
+    ).length,
   };
 }
 

@@ -11,7 +11,9 @@
     "import:provided-corpus": "node scripts/build-provided-corpus.mjs",
     "import:pepti": "node scripts/scrape-pepti-wiki.mjs",
     "import:pipeline": "node scripts/run-import-pipeline.mjs",
-    "bootstrap:corpus": "node scripts/bootstrap-external-corpus.mjs"
+    "bootstrap:corpus": "node scripts/bootstrap-external-corpus.mjs",
+    "vendor:ingest": "node scripts/run-vendor-ingestion.mjs",
+    "enrich:peptipedia": "node scripts/build-peptipedia-enrichment.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.1.0",
@@ -22,13 +24,16 @@
     "dexie-react-hooks": "^1.1.7",
     "framer-motion": "^11.15.0",
     "fuse.js": "^7.0.0",
+    "gsap": "^3.14.2",
     "lucide-react": "^0.468.0",
     "mammoth": "^1.12.0",
+    "ogl": "^1.0.11",
     "pdfjs-dist": "^4.10.38",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.1",
     "tailwind-merge": "^2.6.0",
+    "three": "^0.183.2",
     "zustand": "^5.0.2"
   },
   "devDependencies": {

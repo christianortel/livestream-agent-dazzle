@@ -1,37 +1,13 @@
-import {
-  BookOpenText,
-  FileStack,
-  Files,
-  Layers3,
-  Mic2,
-  SatelliteDish,
-} from "lucide-react";
+import { BookOpenText, BrainCircuit, FileStack, Mic2, SearchCheck, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
-import {
-  ArticleCard,
-  DocumentCard,
-  SourceCard,
-  TranscriptCard,
-} from "@/components/cards";
-import { Badge } from "@/components/ui/badge";
+import { ArticleCard, DocumentCard, TopicCard, TranscriptCard } from "@/components/cards";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useVaultData } from "@/hooks/use-vault-data";
-import {
-  getImportedPackSummaries,
-  getLinkedContentCounts,
-  getPackThemeSummary,
-  getSourceImportSummary,
-} from "@/lib/catalog";
+import { getLinkedContentCounts, getSourceImportSummary } from "@/lib/catalog";
 
-type ResearchView =
-  | "overview"
-  | "literature"
-  | "articles"
-  | "transcripts"
-  | "documents"
-  | "collections"
-  | "sources";
+type ResearchView = "overview" | "studies" | "creator-insights" | "guides" | "ai-research";
 
 const viewConfig: Array<{
   id: ResearchView;
@@ -43,142 +19,203 @@ const viewConfig: Array<{
   {
     id: "overview",
     label: "Overview",
-    icon: Layers3,
-    description: "Unified front door across the imported research corpus.",
+    icon: Sparkles,
+    description: "Start with the strongest current reading, the main research paths, and the best next place to dig deeper.",
     deepLink: "/research",
   },
   {
-    id: "literature",
-    label: "Literature",
+    id: "studies",
+    label: "Studies",
     icon: BookOpenText,
-    description: "PubMed-oriented evidence and study-backed article records.",
+    description: "PubMed-style literature, study-backed reading, and research-driven material tied to compounds and health topics.",
     deepLink: "/articles?track=pubmed",
   },
   {
-    id: "articles",
-    label: "Articles",
-    icon: Files,
-    description: "Imported long-form article material across sources.",
-    deepLink: "/articles",
-  },
-  {
-    id: "transcripts",
-    label: "Transcripts",
+    id: "creator-insights",
+    label: "Creator insights",
     icon: Mic2,
-    description: "Timestamp-aware transcript evidence and listening material.",
+    description: "Long-form articles, interviews, podcasts, and transcripts from the broader performance ecosystem.",
     deepLink: "/transcripts",
   },
   {
-    id: "documents",
-    label: "Documents",
+    id: "guides",
+    label: "Guides",
     icon: FileStack,
-    description: "Imported PDFs and extracted document records.",
+    description: "Documents, explainers, and reference-style material when you want more structure than a single article.",
     deepLink: "/documents",
   },
   {
-    id: "collections",
-    label: "Collections",
-    icon: Layers3,
-    description: "Curated themed packs for focused research workflows.",
-    deepLink: "/packs",
-  },
-  {
-    id: "sources",
-    label: "Sources",
-    icon: SatelliteDish,
-    description: "Advanced provenance registry and source-origin inspection.",
-    deepLink: "/sources",
+    id: "ai-research",
+    label: "AI research",
+    icon: BrainCircuit,
+    description: "Use the assistant to compare compounds, connect sources, and move faster through complex research themes.",
+    deepLink: "/assistant",
   },
 ];
-
-function PackListCard({
-  id,
-  label,
-  recordCount,
-  citationCount,
-  tags,
-}: {
-  id: string;
-  label: string;
-  recordCount: number;
-  citationCount: number;
-  tags: string[];
-}) {
-  return (
-    <Link
-      className="block rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 transition hover:bg-white/[0.06]"
-      to={`/packs/${id}`}
-    >
-      <div className="text-base font-semibold text-white">{label}</div>
-      <div className="mt-2 flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.18em] text-slate-400">
-        <div className="rounded-full border border-white/10 px-2 py-1">{recordCount} records</div>
-        <div className="rounded-full border border-white/10 px-2 py-1">{citationCount} citations</div>
-      </div>
-      {tags.length ? (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {tags.slice(0, 4).map((tag) => (
-            <Badge key={tag} variant="muted">
-              {tag}
-            </Badge>
-          ))}
-        </div>
-      ) : null}
-    </Link>
-  );
-}
 
 export function ResearchPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
-  const view = (params.get("view") as ResearchView) || "overview";
+  const rawView = params.get("view") ?? "overview";
+  const view: ResearchView =
+    rawView === "literature"
+      ? "studies"
+      : rawView === "articles" || rawView === "transcripts"
+        ? "creator-insights"
+        : rawView === "documents"
+          ? "guides"
+          : rawView === "assistant"
+            ? "ai-research"
+            : "overview";
 
-  const importedPacks = useMemo(() => getImportedPackSummaries(data), [data]);
-  const packThemes = useMemo(() => getPackThemeSummary(data).slice(0, 8), [data]);
-  const sourceImportSummaries = useMemo(
-    () => new Map(data.sources.map((item) => [item.id, getSourceImportSummary(data, item.id)])),
-    [data],
-  );
-
-  const recentResearch = useMemo(
-    () =>
-      [...data.articles, ...data.documents, ...data.transcripts]
-        .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
-        .slice(0, 6),
-    [data.articles, data.documents, data.transcripts],
-  );
-
-  const literatureArticles = useMemo(
+  const currentView = viewConfig.find((item) => item.id === view) ?? viewConfig[0];
+  const studies = useMemo(
     () => data.articles.filter((item) => item.sourceId === "src-pubmed").slice(0, 9),
     [data.articles],
   );
-  const featuredArticles = useMemo(() => data.articles.slice(0, 9), [data.articles]);
-  const featuredTranscripts = useMemo(() => data.transcripts.slice(0, 9), [data.transcripts]);
-  const featuredDocuments = useMemo(() => data.documents.slice(0, 9), [data.documents]);
-  const featuredSources = useMemo(() => data.sources.slice(0, 9), [data.sources]);
-  const featuredPacks = useMemo(() => importedPacks.slice(0, 9), [importedPacks]);
+  const creatorArticles = useMemo(
+    () => data.articles.filter((item) => item.sourceId !== "src-pubmed").slice(0, 6),
+    [data.articles],
+  );
+  const creatorTranscripts = useMemo(() => data.transcripts.slice(0, 6), [data.transcripts]);
+  const guides = useMemo(() => data.documents.slice(0, 6), [data.documents]);
+  const featuredTopics = data.topics.filter((item) => item.featured).slice(0, 4);
+  const recentHighlights = [...data.articles, ...data.documents, ...data.transcripts]
+    .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
+    .slice(0, 6);
 
-  const stats = {
-    articles: data.articles.length,
-    transcripts: data.transcripts.length,
-    documents: data.documents.length,
-    citations: data.sourceCitations.length,
-    packs: importedPacks.length,
-    sources: data.sources.length,
-  };
+  const stats = [
+    {
+      label: "Studies",
+      value: data.articles.filter((item) => item.sourceId === "src-pubmed").length,
+      hint: "PubMed-style literature currently available",
+    },
+    {
+      label: "Creator insights",
+      value: data.articles.filter((item) => item.sourceId !== "src-pubmed").length + data.transcripts.length,
+      hint: "Creator articles, interviews, and transcript-backed material",
+    },
+    {
+      label: "Guides",
+      value: data.documents.length,
+      hint: "Documents and structured long-form references",
+    },
+    {
+      label: "Topics",
+      value: data.topics.length,
+      hint: "Performance, endocrine, recovery, and health themes",
+    },
+  ];
 
-  const currentView = viewConfig.find((item) => item.id === view) ?? viewConfig[0];
+  const researchPaths = [
+    {
+      title: "Studies",
+      description: "Go here when you want the literature and abstract-backed side of the corpus first.",
+      to: "/research?view=studies",
+      icon: BookOpenText,
+    },
+    {
+      title: "Creator insights",
+      description: "Use creator material when you want practical interpretation, interviews, and applied discussion.",
+      to: "/research?view=creator-insights",
+      icon: Mic2,
+    },
+    {
+      title: "Guides",
+      description: "Use guides for longer-form reading, documents, and reference-style explainers.",
+      to: "/research?view=guides",
+      icon: FileStack,
+    },
+    {
+      title: "AI research",
+      description: "Use the assistant when you want quicker synthesis before opening the deeper reading.",
+      to: "/research?view=ai-research",
+      icon: BrainCircuit,
+    },
+  ];
+
+  const advancedLinks = [
+    { label: "Article library", href: "/articles" },
+    { label: "Document library", href: "/documents" },
+    { label: "Transcript library", href: "/transcripts" },
+  ];
+  const creatorSourceGroups = useMemo(() => {
+    const sourceMap = new Map(data.sources.map((source) => [source.id, source]));
+    const buildGroup = (title: string, description: string, sourceIds: string[]) => ({
+      title,
+      description,
+      items: sourceIds
+        .map((sourceId) => {
+          const source = sourceMap.get(sourceId);
+          if (!source) return null;
+          const counts = getLinkedContentCounts(data, sourceId);
+          const importSummary = getSourceImportSummary(data, sourceId);
+          const linkedRecords = counts.articles + counts.documents + counts.transcripts;
+          return {
+            source,
+            counts,
+            importSummary,
+            linkedRecords,
+          };
+        })
+        .filter((item): item is NonNullable<typeof item> => Boolean(item)),
+    });
+
+    return [
+      buildGroup(
+        "PED and bodybuilding voices",
+        "The main public creator lane for bodybuilding, PED education, bloodwork, and applied performance discussion.",
+        [
+          "src-mpmd",
+          "src-vigorous-steve",
+          "src-chase-irons",
+          "src-greg-doucette",
+          "src-tclinic-usa",
+          "src-the-man-lab",
+          "src-first-detachment",
+        ],
+      ),
+      buildGroup(
+        "Peptide-first voices",
+        "Peptide explainers, public study review, and peptide-centered channels that fit the product directly.",
+        ["src-peptide-buddy", "src-tanner-tattered", "src-jacob-nach", "src-nyle-nayga"],
+      ),
+      buildGroup(
+        "Longevity and health voices",
+        "Secondary expansion lanes for longevity, biomarkers, sleep, training, and broader health optimization.",
+        [
+          "src-huberman",
+          "src-peter-attia",
+          "src-bryan-johnson",
+          "src-david-sinclair",
+          "src-valter-longo",
+          "src-gary-brecka",
+          "src-ultimate-human",
+          "src-leo-longevity",
+          "src-paul-saladino",
+          "src-santa-cruz-paleo",
+          "src-squat-university",
+        ],
+      ),
+      buildGroup(
+        "Catalog and vendor expansion targets",
+        "Public product-catalog sources that broaden vendor shelves, supplies, aliases, and compound discovery.",
+        ["src-omegamino", "src-alpha-biomed-labs", "src-ruobio"],
+      ),
+    ];
+  }, [data]);
 
   return (
     <div className="space-y-8">
       <section className="panel space-y-5 p-6">
-        <div className="eyebrow">Unified research workspace</div>
+        <div className="eyebrow">Research hub</div>
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-3">
+          <div className="max-w-4xl space-y-3">
             <h1 className="text-4xl font-semibold text-white">Research</h1>
-            <p className="max-w-4xl text-sm leading-7 text-slate-300">
-              This is the consolidated front door for the imported corpus. The system still stores
-              articles, documents, transcripts, sources, and curated packs as distinct internal
-              types, but the user-facing goal here is one connected research workflow.
+            <p className="text-sm leading-7 text-slate-300">
+              Explore studies, creator insights, guides, and AI-assisted research tied to peptides,
+              PEDs, bloodwork, recovery, training, and broader performance topics. The public path
+              starts here, then the deeper record libraries stay available when you want full filters.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -220,350 +257,304 @@ export function ResearchPage() {
           <div className="text-sm font-medium text-white">{currentView.label}</div>
           <div className="mt-2 text-sm leading-7 text-slate-300">{currentView.description}</div>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-          <div className="eyebrow">Power-user workbenches</div>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {viewConfig
-              .filter((item) => item.id !== "overview")
-              .map((item) => (
-                <Link
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs uppercase tracking-[0.18em] text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
-                  key={item.id}
-                  to={item.deepLink}
-                >
-                  {item.label}
-                </Link>
-              ))}
-          </div>
-          <div className="mt-3 text-sm leading-7 text-slate-300">
-            Research is the coordination layer. The raw article, document, transcript, source, and
-            pack surfaces remain directly available when you want the full advanced filter stack.
-          </div>
-        </div>
       </section>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Research records</div>
-          <div className="text-2xl font-semibold text-white">
-            {stats.articles + stats.documents + stats.transcripts}
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {stats.map((stat) => (
+          <div className="panel space-y-2 p-4" key={stat.label}>
+            <div className="eyebrow">{stat.label}</div>
+            <div className="text-2xl font-semibold text-white">{stat.value}</div>
+            <div className="text-sm text-slate-400">{stat.hint}</div>
           </div>
-          <div className="text-sm text-slate-400">Imported reading and listening material</div>
-        </div>
-        <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Citation chunks</div>
-          <div className="text-2xl font-semibold text-white">{stats.citations}</div>
-          <div className="text-sm text-slate-400">Grounded retrieval passages across the corpus</div>
-        </div>
-        <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Curated packs</div>
-          <div className="text-2xl font-semibold text-white">{stats.packs}</div>
-          <div className="text-sm text-slate-400">Focused collections ready for scoped research</div>
-        </div>
-        <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Sources</div>
-          <div className="text-2xl font-semibold text-white">{stats.sources}</div>
-          <div className="text-sm text-slate-400">Provenance registries and import origins</div>
-        </div>
-      </div>
+        ))}
+      </section>
 
       {view === "overview" ? (
         <>
-          <section className="space-y-4">
-            <div>
-              <div className="eyebrow">Surfaces</div>
-              <h2 className="text-2xl font-semibold text-white">Research views</h2>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {viewConfig
-                .filter((item) => item.id !== "overview")
-                .map((section) => {
-                  const Icon = section.icon;
-                  const count =
-                    section.id === "articles" || section.id === "literature"
-                      ? stats.articles
-                      : section.id === "transcripts"
-                        ? stats.transcripts
-                        : section.id === "documents"
-                          ? stats.documents
-                          : section.id === "collections"
-                            ? stats.packs
-                            : stats.sources;
+          <section className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
+            <div className="space-y-4">
+              <div>
+                <div className="eyebrow">Research paths</div>
+                <h2 className="section-title">Choose how you want to learn</h2>
+              </div>
+              <div className="grid gap-4 md:grid-cols-2">
+                {researchPaths.map((item) => {
+                  const Icon = item.icon;
                   return (
-                    <button
-                      className="panel block space-y-4 p-5 text-left transition hover:border-cyan-300/30 hover:bg-white/[0.05]"
-                      key={section.id}
-                      onClick={() =>
-                        setParams((current) => {
-                          current.set("view", section.id);
-                          return current;
-                        })
-                      }
-                      type="button"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-200">
-                          <Icon className="h-5 w-5" />
+                    <Card className="space-y-4 p-5" key={item.title}>
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <div className="eyebrow">{item.title}</div>
+                          <h3 className="text-xl font-semibold text-white">{item.title}</h3>
                         </div>
-                        <Badge variant="muted">{count}</Badge>
-                      </div>
-                      <div>
-                        <div className="text-lg font-semibold text-white">{section.label}</div>
-                        <div className="mt-2 text-sm leading-7 text-slate-300">
-                          {section.description}
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-cyan-300">
+                          <Icon className="h-4 w-4" />
                         </div>
                       </div>
-                    </button>
+                      <p className="text-sm leading-7 text-slate-300">{item.description}</p>
+                      <Link className="inline-flex items-center text-sm font-medium text-cyan-300" to={item.to}>
+                        Open {item.title.toLowerCase()}
+                      </Link>
+                    </Card>
                   );
                 })}
+              </div>
             </div>
+
+            <Card className="space-y-4 p-5">
+              <div className="flex items-center gap-3">
+                <SearchCheck className="h-5 w-5 text-cyan-300" />
+                <div>
+                  <div className="eyebrow">Deep filters</div>
+                  <h2 className="text-2xl font-semibold text-white">Advanced research views</h2>
+                </div>
+              </div>
+              <p className="text-sm leading-7 text-slate-300">
+                Most users should start from the hub, but the deeper research libraries are still
+                available when you want full filters and raw reading access. The public path stays
+                focused on studies, creator coverage, guides, and assistant-led exploration.
+              </p>
+              <div className="grid gap-3">
+                {advancedLinks.map((item) => (
+                  <Link
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200 transition hover:bg-white/[0.06]"
+                    key={item.href}
+                    to={item.href}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </Card>
           </section>
 
-          <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-            <section className="panel space-y-4 p-5">
+          <section className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+            <div className="panel space-y-4 p-5">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="eyebrow">Recent imported material</div>
-                  <h2 className="text-2xl font-semibold text-white">Latest research additions</h2>
+                  <div className="eyebrow">Current reading</div>
+                  <h2 className="text-2xl font-semibold text-white">Latest research highlights</h2>
                 </div>
-                <button
-                  className="text-sm text-cyan-300"
-                  onClick={() =>
-                    setParams((current) => {
-                      current.set("view", "articles");
-                      return current;
-                    })
-                  }
-                  type="button"
-                >
-                  Open article view
-                </button>
+                <Link className="text-sm text-cyan-300" to="/assistant">
+                  AI research
+                </Link>
               </div>
               <div className="space-y-3">
-                {recentResearch.map((item) => {
-                  const href =
-                    "bodyText" in item
-                      ? `/articles/${item.slug}`
-                      : "extractedText" in item
-                        ? `/documents/${item.slug}`
-                        : `/transcripts/${item.slug}`;
-                  const kind =
-                    "bodyText" in item
-                      ? "article"
-                      : "extractedText" in item
-                        ? "document"
-                        : "transcript";
-                  return (
-                    <Link
-                      className="block rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 transition hover:bg-white/[0.06]"
-                      key={item.id}
-                      to={href}
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="muted">{kind}</Badge>
-                        {item.importMeta?.packLabel ? (
-                          <Badge variant="default">{item.importMeta.packLabel}</Badge>
-                        ) : null}
-                      </div>
-                      <div className="mt-3 text-base font-semibold text-white">{item.title}</div>
-                      <div className="mt-2 text-sm leading-7 text-slate-300">
-                        {item.summary || "Imported research record."}
-                      </div>
-                    </Link>
-                  );
+                {recentHighlights.map((item) => {
+                  if ("bodyText" in item) return <ArticleCard article={item} key={item.id} />;
+                  if ("extractedText" in item) return <DocumentCard document={item} key={item.id} />;
+                  return <TranscriptCard key={item.id} transcript={item} />;
                 })}
               </div>
-            </section>
+            </div>
 
             <div className="space-y-6">
               <section className="panel space-y-4 p-5">
-                <div className="eyebrow">Top themes</div>
-                <h2 className="text-2xl font-semibold text-white">Pack themes</h2>
-                <div className="flex flex-wrap gap-2">
-                  {packThemes.map((theme) => (
-                    <button
-                      key={theme.tag}
-                      onClick={() =>
-                        setParams((current) => {
-                          current.set("view", "collections");
-                          return current;
-                        })
-                      }
-                      type="button"
-                    >
-                      <Badge variant="muted">
-                        {theme.tag} / {theme.recordCount}
-                      </Badge>
-                    </button>
-                  ))}
+                <div className="flex items-center gap-3">
+                  <BrainCircuit className="h-5 w-5 text-cyan-300" />
+                  <div>
+                    <div className="eyebrow">AI research</div>
+                    <h2 className="text-2xl font-semibold text-white">Ask better questions faster</h2>
+                  </div>
                 </div>
+                <p className="text-sm leading-7 text-slate-300">
+                  Use the assistant to compare compounds, connect reading across sources, and move
+                  faster through endocrine, recovery, body-composition, and training topics.
+                </p>
+                <Link to="/assistant">
+                  <Button variant="secondary">Open assistant</Button>
+                </Link>
               </section>
 
               <section className="panel space-y-4 p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <div className="eyebrow">Collections</div>
-                    <h2 className="text-2xl font-semibold text-white">Top curated packs</h2>
-                  </div>
-                  <button
-                    className="text-sm text-cyan-300"
-                    onClick={() =>
-                      setParams((current) => {
-                        current.set("view", "collections");
-                        return current;
-                      })
-                    }
-                    type="button"
-                  >
-                    Open collection view
-                  </button>
+                <div>
+                  <div className="eyebrow">Popular themes</div>
+                  <h2 className="text-2xl font-semibold text-white">Featured topics</h2>
                 </div>
-                <div className="space-y-3">
-                  {featuredPacks.slice(0, 4).map((pack) => (
-                    <PackListCard
-                      citationCount={pack.citationCount}
-                      id={pack.id}
-                      key={pack.id}
-                      label={pack.label}
-                      recordCount={pack.articleCount + pack.documentCount + pack.transcriptCount}
-                      tags={pack.tags}
-                    />
+                <div className="grid gap-4">
+                  {featuredTopics.map((topic) => (
+                    <TopicCard key={topic.id} topic={topic} />
                   ))}
                 </div>
               </section>
             </div>
-          </div>
+          </section>
         </>
       ) : null}
 
-      {view === "literature" ? (
+      {view === "studies" ? (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <div className="eyebrow">PubMed-oriented</div>
-              <h2 className="text-2xl font-semibold text-white">Literature preview</h2>
+              <div className="eyebrow">Study-backed reading</div>
+              <h2 className="text-2xl font-semibold text-white">Studies</h2>
             </div>
             <Link className="text-sm text-cyan-300" to="/articles?track=pubmed">
-              Open full literature
+              Open full studies view
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {literatureArticles.map((item) => (
+            {studies.map((item) => (
               <ArticleCard article={item} key={item.id} />
             ))}
           </div>
         </section>
       ) : null}
 
-      {view === "articles" ? (
-        <section className="space-y-4">
+      {view === "creator-insights" ? (
+        <section className="space-y-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <div className="eyebrow">Imported articles</div>
-              <h2 className="text-2xl font-semibold text-white">Article preview</h2>
-            </div>
-            <Link className="text-sm text-cyan-300" to="/articles">
-              Open full article library
-            </Link>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {featuredArticles.map((item) => (
-              <ArticleCard article={item} key={item.id} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {view === "transcripts" ? (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="eyebrow">Transcript material</div>
-              <h2 className="text-2xl font-semibold text-white">Transcript preview</h2>
+              <div className="eyebrow">Creator ecosystem</div>
+              <h2 className="text-2xl font-semibold text-white">Creator insights</h2>
             </div>
             <Link className="text-sm text-cyan-300" to="/transcripts">
-              Open full transcript library
+              Open full creator view
             </Link>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {featuredTranscripts.map((item) => (
-              <TranscriptCard key={item.id} transcript={item} />
+          <div className="space-y-6">
+            {creatorSourceGroups.map((group) => (
+              <Card className="space-y-4 p-5" key={group.title}>
+                <div className="space-y-2">
+                  <div className="eyebrow">{group.title}</div>
+                  <p className="text-sm leading-7 text-slate-300">{group.description}</p>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  {group.items.map(({ source, counts, importSummary, linkedRecords }) => {
+                    const hasLiveCoverage = linkedRecords > 0 || importSummary.importedRecords > 0;
+                    const coverageLabel = hasLiveCoverage ? "Live coverage" : "Expansion target";
+                    return (
+                      <div
+                        className="rounded-3xl border border-white/10 bg-white/[0.03] p-4"
+                        key={source.id}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <div className="eyebrow">{coverageLabel}</div>
+                            <h3 className="text-lg font-semibold text-white">{source.name}</h3>
+                          </div>
+                          <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-slate-300">
+                            {source.type.replace(/-/g, " ")}
+                          </span>
+                        </div>
+                        <p className="mt-3 text-sm leading-7 text-slate-300">{source.shortDescription}</p>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {source.tags.slice(0, 4).map((tag) => (
+                            <span
+                              className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] uppercase tracking-[0.16em] text-slate-300"
+                              key={tag}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="mt-4 text-sm text-slate-400">
+                          {hasLiveCoverage
+                            ? `${linkedRecords} linked records • ${importSummary.citationChunks} citations • ${counts.compounds} linked compounds`
+                            : "Tracked for public research expansion as the site grows its creator and catalog coverage."}
+                        </div>
+                        <div className="mt-4 flex flex-wrap gap-3">
+                          <Link className="text-sm font-medium text-cyan-300" to="/assistant">
+                            Ask assistant
+                          </Link>
+                          {source.baseUrl ? (
+                            <a
+                              className="text-sm text-slate-300"
+                              href={source.baseUrl}
+                              rel="noreferrer"
+                              target="_blank"
+                            >
+                              Visit source
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </Card>
             ))}
+          </div>
+          <div className="grid gap-6 xl:grid-cols-2">
+            <div className="space-y-4">
+              <div className="eyebrow">Articles and explainers</div>
+              <div className="grid gap-4">
+                {creatorArticles.map((item) => (
+                  <ArticleCard article={item} key={item.id} />
+                ))}
+              </div>
+            </div>
+            <div className="space-y-4">
+              <div className="eyebrow">Transcripts and interviews</div>
+              <div className="grid gap-4">
+                {creatorTranscripts.map((item) => (
+                  <TranscriptCard key={item.id} transcript={item} />
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       ) : null}
 
-      {view === "documents" ? (
+      {view === "guides" ? (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <div className="eyebrow">Document material</div>
-              <h2 className="text-2xl font-semibold text-white">Document preview</h2>
+              <div className="eyebrow">Long-form reading</div>
+              <h2 className="text-2xl font-semibold text-white">Guides</h2>
             </div>
             <Link className="text-sm text-cyan-300" to="/documents">
-              Open full document library
+              Open full guides view
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {featuredDocuments.map((item) => (
+            {guides.map((item) => (
               <DocumentCard document={item} key={item.id} />
             ))}
           </div>
         </section>
       ) : null}
 
-      {view === "collections" ? (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="eyebrow">Curated collections</div>
-              <h2 className="text-2xl font-semibold text-white">Pack preview</h2>
+      {view === "ai-research" ? (
+        <section className="grid gap-6 xl:grid-cols-[1fr_0.9fr]">
+          <Card className="space-y-4 p-5">
+            <div className="flex items-center gap-3">
+              <BrainCircuit className="h-5 w-5 text-cyan-300" />
+              <div>
+                <div className="eyebrow">AI-assisted research</div>
+                <h2 className="text-2xl font-semibold text-white">Use the assistant as your first pass</h2>
+              </div>
             </div>
-            <Link className="text-sm text-cyan-300" to="/packs">
-              Open full pack explorer
+            <div className="space-y-3 text-sm leading-7 text-slate-300">
+              <p>Start with the assistant when you want faster direction through studies, creator material, guides, and compound pages.</p>
+              <p>It works best when you need comparison, synthesis, or help narrowing down what to read next.</p>
+            </div>
+            <Link to="/assistant">
+              <Button variant="secondary">Open assistant</Button>
             </Link>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {featuredPacks.map((pack) => (
-              <PackListCard
-                citationCount={pack.citationCount}
-                id={pack.id}
-                key={pack.id}
-                label={pack.label}
-                recordCount={pack.articleCount + pack.documentCount + pack.transcriptCount}
-                tags={pack.tags}
-              />
-            ))}
-          </div>
-        </section>
-      ) : null}
+          </Card>
 
-      {view === "sources" ? (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
+          <Card className="space-y-4 p-5">
             <div>
-              <div className="eyebrow">Advanced provenance</div>
-              <h2 className="text-2xl font-semibold text-white">Source preview</h2>
+              <div className="eyebrow">Prompt ideas</div>
+              <h3 className="text-xl font-semibold text-white">Suggested starting questions</h3>
             </div>
-            <Link className="text-sm text-cyan-300" to="/sources">
-              Open full source registry
-            </Link>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {featuredSources.map((source) => (
-              <SourceCard
-                counts={{
-                  ...getLinkedContentCounts(data, source.id),
-                  importedRecords: sourceImportSummaries.get(source.id)?.importedRecords ?? 0,
-                  citationChunks: sourceImportSummaries.get(source.id)?.citationChunks ?? 0,
-                  importedPacks: sourceImportSummaries.get(source.id)?.packs.length ?? 0,
-                  packThemes: sourceImportSummaries.get(source.id)?.packTags.length ?? 0,
-                }}
-                key={source.id}
-                source={source}
-              />
-            ))}
-          </div>
+            <div className="space-y-3">
+              {[
+                "Compare BPC-157 and TB-500 for soft-tissue recovery research.",
+                "Show me the strongest peptide-related reading for growth hormone support.",
+                "What does the current research mix say about semaglutide versus tirzepatide?",
+                "Give me the main creator and literature angles on enclomiphene and HCG.",
+              ].map((prompt) => (
+                <div
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200"
+                  key={prompt}
+                >
+                  {prompt}
+                </div>
+              ))}
+            </div>
+          </Card>
         </section>
       ) : null}
     </div>

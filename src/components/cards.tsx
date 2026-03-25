@@ -1,9 +1,17 @@
+import { useMemo, useState } from "react";
 import { ArrowUpRight, Database, FileText, FlaskConical, Layers3, PackageCheck, PlayCircle, Radar, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { PeptidePresentation, VendorCoverageSummary } from "@/lib/catalog";
-import { cleanDisplayText, cn, formatDate, getVendorProductSourceTier, truncate } from "@/lib/utils";
+import {
+  cleanDisplayText,
+  cn,
+  formatDate,
+  getVendorLogoCandidates,
+  getVendorProductSourceTier,
+  truncate,
+} from "@/lib/utils";
 import type {
   Article,
   Category,
@@ -68,6 +76,130 @@ function CardLink({
         ) : null}
       </Card>
     </Link>
+  );
+}
+
+function VisualImage({
+  alt,
+  className,
+  src,
+}: {
+  alt: string;
+  className?: string;
+  src?: string;
+}) {
+  if (!src) return null;
+  return <img alt={alt} className={className} src={src} />;
+}
+
+function CategoryVisual({
+  imageUrls,
+  title,
+}: {
+  imageUrls?: string[];
+  title: string;
+}) {
+  const visuals = (imageUrls ?? []).filter(Boolean).slice(0, 3);
+
+  return (
+    <div className="relative h-36 overflow-hidden rounded-[1.4rem] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.18),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.16),transparent_38%),linear-gradient(180deg,rgba(6,12,20,0.6),rgba(5,10,20,0.96))]">
+      {visuals.length ? (
+        <>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.02),transparent_45%)]" />
+          <div className="absolute -left-2 bottom-0 flex h-full w-[42%] items-end justify-center">
+            <VisualImage
+              alt={`${title} visual 1`}
+              className="max-h-[82%] w-auto object-contain opacity-90 drop-shadow-[0_16px_30px_rgba(0,0,0,0.45)]"
+              src={visuals[0]}
+            />
+          </div>
+          {visuals[1] ? (
+            <div className="absolute left-[30%] top-[16%] flex h-[68%] w-[32%] items-center justify-center rounded-[1.2rem] border border-white/10 bg-white/[0.05] p-2 backdrop-blur">
+              <VisualImage alt={`${title} visual 2`} className="max-h-full w-auto object-contain opacity-90" src={visuals[1]} />
+            </div>
+          ) : null}
+          {visuals[2] ? (
+            <div className="absolute bottom-2 right-3 flex h-[58%] w-[30%] items-center justify-center rounded-[1.2rem] border border-white/10 bg-white/[0.05] p-2 backdrop-blur">
+              <VisualImage alt={`${title} visual 3`} className="max-h-full w-auto object-contain opacity-90" src={visuals[2]} />
+            </div>
+          ) : null}
+        </>
+      ) : (
+        <div className="flex h-full flex-col items-center justify-center gap-3 text-slate-400">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200">
+            <Layers3 className="h-5 w-5" />
+          </div>
+          <div className="text-xs uppercase tracking-[0.22em] text-slate-500">Category visual</div>
+        </div>
+      )}
+      <div className="absolute left-4 top-4 rounded-full border border-white/10 bg-slate-950/55 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-slate-200 backdrop-blur">
+        Category
+      </div>
+    </div>
+  );
+}
+
+export function VendorLogoTile({
+  vendor,
+  size = "md",
+}: {
+  vendor: Vendor;
+  size?: "sm" | "md";
+}) {
+  const candidates = useMemo(
+    () => getVendorLogoCandidates(vendor.websiteUrl, vendor.logoUrl),
+    [vendor.logoUrl, vendor.websiteUrl],
+  );
+  const [candidateIndex, setCandidateIndex] = useState(0);
+  const activeLogo = candidates[candidateIndex];
+  const dimension = size === "sm" ? "h-14 w-14 rounded-2xl" : "h-16 w-16 rounded-2xl";
+  const isAlgoRx = vendor.slug === "algorx";
+  const brandTileStyles: Record<string, { tile?: string; image?: string }> = {
+    algorx: {
+      tile: "bg-[#0b0b0b]",
+      image: size === "sm" ? "p-2 object-contain" : "p-2.5 object-contain",
+    },
+    kits4less: {
+      image: size === "sm" ? "p-1.5 object-contain scale-[1.28]" : "p-2 object-contain scale-[1.34]",
+    },
+    "strate-labs": {
+      image: size === "sm" ? "p-1 object-contain scale-[1.12]" : "p-1.5 object-contain scale-[1.16]",
+    },
+    moglabs: {
+      image: size === "sm" ? "p-2 object-contain object-center translate-x-[1px]" : "p-2.5 object-contain object-center translate-x-[1px]",
+    },
+  };
+  const brandStyle = brandTileStyles[vendor.slug];
+  const imageClassName =
+    brandStyle?.image ?? (size === "sm" ? "p-2.5 object-contain" : "p-3 object-contain");
+
+  return (
+    <div
+      className={cn(
+        "flex items-center justify-center overflow-hidden border border-white/10",
+        brandStyle?.tile ?? (isAlgoRx ? "bg-[#0b0b0b]" : "bg-white"),
+        dimension,
+      )}
+    >
+      {activeLogo ? (
+        <img
+          alt={`${vendor.name} logo`}
+          className={cn("h-full w-full transition", imageClassName)}
+          onError={() => {
+            if (candidateIndex < candidates.length - 1) setCandidateIndex((value) => value + 1);
+          }}
+          src={activeLogo}
+        />
+      ) : (
+        <div className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-900">
+          {vendor.name
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((part) => part[0])
+            .join("")}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -228,26 +360,52 @@ export function VendorCard({
   const average = values.length
     ? (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1)
     : "N/A";
+  const hasMappedProducts = Boolean(summary?.totalProducts);
   const footer = summary
-    ? `${summary.exactProducts} exact / ${summary.legacyProducts} legacy / ${summary.fallbackProducts} fallback / ${average}/5 avg`
+    ? hasMappedProducts
+      ? `${summary.productsWithCoa} COAs / ${summary.productsWithPurity} purity listed / ${average}/5 avg`
+      : "Catalog coverage pending"
     : `${vendor.peptideCount} peptides / ${average}/5 avg`;
   const chips = [
     ...vendor.categories.slice(0, 2),
-    ...(summary?.legacyProducts ? [`${summary.legacyProducts} legacy`] : []),
-    ...(summary?.fallbackProducts ? [`${summary.fallbackProducts} fallback`] : []),
+    ...(hasMappedProducts && summary?.productsWithCoa ? [`${summary.productsWithCoa} COAs`] : []),
+    ...(hasMappedProducts && summary?.productsWithPurity ? [`${summary.productsWithPurity} purity`] : []),
+    ...(hasMappedProducts && summary?.legacyProducts ? [`${summary.legacyProducts} legacy`] : []),
+    ...(hasMappedProducts && summary?.fallbackProducts ? [`${summary.fallbackProducts} fallback`] : []),
+    ...(!hasMappedProducts ? ["Coverage pending"] : []),
     ...vendor.couponCodes.slice(0, 1),
   ];
 
   return (
-    <CardLink
-      to={`/vendors/${vendor.slug}`}
-      title={vendor.name}
-      subtitle="Vendor"
-      description={vendor.shortDescription}
-      chips={chips}
-      footer={footer}
-      icon={<Database className="h-4 w-4" />}
-    />
+    <Link to={`/vendors/${vendor.slug}`}>
+      <Card className="group h-full space-y-4 p-5 transition hover:-translate-y-1 hover:bg-white/[0.07]">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <VendorLogoTile size="sm" vendor={vendor} />
+            <div className="space-y-2">
+              <div className="eyebrow">Vendor</div>
+              <h3 className="text-lg font-semibold text-white">{vendor.name}</h3>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200 transition group-hover:bg-cyan-400/10">
+            <Database className="h-4 w-4" />
+          </div>
+        </div>
+        <p className="text-sm leading-6 text-slate-300">{truncate(vendor.shortDescription, 170)}</p>
+        {chips.length ? (
+          <div className="flex flex-wrap gap-2">
+            {chips.slice(0, 4).map((chip) => (
+              <Badge key={chip} variant="muted">
+                {chip}
+              </Badge>
+            ))}
+          </div>
+        ) : null}
+        <div className="border-t border-white/10 pt-4 text-xs uppercase tracking-[0.18em] text-slate-500">
+          {footer}
+        </div>
+      </Card>
+    </Link>
   );
 }
 
@@ -265,18 +423,46 @@ export function TopicCard({ topic }: { topic: Topic }) {
   );
 }
 
-export function CategoryCard({ category, count }: { category: Category; count: number }) {
+export function CategoryCard({
+  category,
+  count,
+  imageUrls,
+}: {
+  category: Category;
+  count: number;
+  imageUrls?: string[];
+}) {
   return (
-    <CardLink
-      to={`/categories/${category.slug}`}
-      title={category.name}
-      subtitle="Category"
-      description={category.description}
-      chips={[`${count} entities`]}
-      footer={category.featured ? "Featured cluster" : "Category"}
-      icon={<Layers3 className="h-4 w-4" />}
-      className={cn("bg-gradient-to-br", category.color)}
-    />
+    <Link to={`/categories/${category.slug}`}>
+      <Card
+        className={cn(
+          "group h-full space-y-4 overflow-hidden p-4 transition hover:-translate-y-1 hover:bg-white/[0.07]",
+          "bg-gradient-to-br",
+          category.color,
+        )}
+      >
+        <CategoryVisual imageUrls={imageUrls} title={category.name} />
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-2">
+              <div className="eyebrow">Category</div>
+              <h3 className="text-lg font-semibold text-white">{category.name}</h3>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200 transition group-hover:bg-cyan-400/10">
+              <Layers3 className="h-4 w-4" />
+            </div>
+          </div>
+          <p className="text-sm leading-6 text-slate-300">{truncate(category.description, 170)}</p>
+          <div className="flex flex-wrap gap-2">
+            <Badge variant="muted">{count} entities</Badge>
+            {category.featured ? <Badge variant="default">Featured</Badge> : null}
+          </div>
+          <div className="border-t border-white/10 pt-4 text-xs uppercase tracking-[0.18em] text-slate-500">
+            {category.featured ? "Featured cluster" : "Category"}
+          </div>
+        </div>
+      </Card>
+    </Link>
   );
 }
 

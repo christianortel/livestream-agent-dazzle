@@ -65,6 +65,11 @@ export function cleanDisplayText(value?: string) {
     .trim();
 }
 
+export function hasPurityValue(value?: string) {
+  const cleaned = cleanDisplayText(value);
+  return Boolean(cleaned && cleaned.toLowerCase() !== "not listed");
+}
+
 export function copyToClipboard(value: string) {
   return navigator.clipboard.writeText(value);
 }
@@ -97,6 +102,12 @@ export function isFallbackVendorProduct(sourceSite?: string, productUrl?: string
   return getVendorProductSourceTier(sourceSite, productUrl) === "fallback";
 }
 
+export function getVendorProductSourceTierLabel(tier: VendorProductSourceTier) {
+  if (tier === "exact") return "Exact listing";
+  if (tier === "legacy-exact") return "Legacy exact listing";
+  return "Fallback reference";
+}
+
 export function downloadJson(filename: string, payload: unknown) {
   const blob = new Blob([JSON.stringify(payload, null, 2)], {
     type: "application/json",
@@ -124,4 +135,19 @@ export function uid(prefix: string) {
 
 export function isExternalUrl(value?: string) {
   return Boolean(value && /^https?:\/\//.test(value));
+}
+
+export function getWebsiteOrigin(value?: string) {
+  if (!value) return undefined;
+  try {
+    return new URL(value).origin;
+  } catch {
+    return undefined;
+  }
+}
+
+export function getVendorLogoCandidates(websiteUrl?: string, logoUrl?: string) {
+  const origin = getWebsiteOrigin(websiteUrl);
+  return [logoUrl, origin ? `${origin}/apple-touch-icon.png` : undefined, origin ? `${origin}/favicon.ico` : undefined]
+    .filter(Boolean) as string[];
 }
