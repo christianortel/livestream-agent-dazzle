@@ -4524,6 +4524,72 @@ const localVendors: Vendor[] = [
     updatedAt: iso("2026-03-24"),
   },
   {
+    id: "vendor-alpha-biomed-labs",
+    slug: "alpha-biomed-labs",
+    name: "Alpha Bio Med Labs",
+    description:
+      "Public peptide catalog source being tracked for broader product-shelf coverage, vendor differentiation, and future COA / transparency surfacing.",
+    shortDescription: "Public peptide catalog target for vendor and product expansion.",
+    websiteUrl: "https://alphabiomedlabs.com/",
+    peptideCount: 0,
+    categories: ["Peptides", "Catalog expansion"],
+    ratings: {},
+    contact: [
+      {
+        label: "Website",
+        value: "https://alphabiomedlabs.com/",
+        url: "https://alphabiomedlabs.com/",
+      },
+    ],
+    sourceId: "src-alpha-biomed-labs",
+    importMeta: {
+      sourceSite: "alphabiomedlabs.com",
+      fetchedAt: iso("2026-03-25"),
+      detailUrl: "https://alphabiomedlabs.com/collections/all-peptides",
+      fieldOrigins: {
+        description: "local-source-to-vendor-promotion",
+        contact: "vendor-site",
+      },
+    },
+    couponCodes: [],
+    featured: false,
+    createdAt: iso("2026-03-25"),
+    updatedAt: iso("2026-03-25"),
+  },
+  {
+    id: "vendor-activepharm",
+    slug: "activepharm",
+    name: "ActivePharm",
+    description:
+      "Public peptide catalog source being tracked for future product ingestion, compound mapping, and broader support-product visibility in the vendor directory.",
+    shortDescription: "Public peptide catalog target for supplier expansion.",
+    websiteUrl: "https://theactivepharm.com/",
+    peptideCount: 0,
+    categories: ["Peptides", "Catalog expansion"],
+    ratings: {},
+    contact: [
+      {
+        label: "Website",
+        value: "https://theactivepharm.com/",
+        url: "https://theactivepharm.com/",
+      },
+    ],
+    sourceId: "src-activepharm",
+    importMeta: {
+      sourceSite: "theactivepharm.com",
+      fetchedAt: iso("2026-03-25"),
+      detailUrl: "https://theactivepharm.com/",
+      fieldOrigins: {
+        description: "local-source-to-vendor-promotion",
+        contact: "vendor-site",
+      },
+    },
+    couponCodes: [],
+    featured: false,
+    createdAt: iso("2026-03-25"),
+    updatedAt: iso("2026-03-25"),
+  },
+  {
     id: "vendor-algorx",
     slug: "algorx",
     name: "AlgoRX",

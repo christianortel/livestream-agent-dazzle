@@ -332,7 +332,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
           <div className="mt-3 max-w-4xl space-y-3">
             <h2 className="text-2xl font-semibold text-white">Remote sources run through pipeline jobs, not browser paste fields</h2>
             <p className="text-sm leading-7 text-slate-300">
-              The browser UI is your local vault. Remote collection belongs in a local pipeline runner so you can query PubMed, subreddit archives, site article libraries, and YouTube captions without pretending the app should scrape the web by hand.
+              The browser UI is the public site. Remote collection belongs in a local pipeline runner so you can query PubMed, subreddit archives, site article libraries, and YouTube captions without pretending the app should scrape the web by hand.
             </p>
             <div className="flex flex-wrap gap-3 pt-2 text-xs uppercase tracking-[0.18em]">
               <div className={`rounded-full px-3 py-1 ${isAvailable ? "bg-emerald-400/10 text-emerald-200" : "bg-amber-400/10 text-amber-200"}`}>
@@ -354,7 +354,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
               <div className="eyebrow">Sweep packs</div>
               <h3 className="mt-2 text-xl font-semibold text-white">Launch common research collections as job sets</h3>
               <p className="mt-3 text-sm leading-7 text-slate-300">
-                These packs create multiple pipeline jobs at once, so you can queue a literature and archive sweep around a topic instead of building each run manually.
+                These collections create multiple pipeline jobs at once, so you can queue a literature and archive sweep around a topic instead of building each run manually.
               </p>
             </div>
           </div>
@@ -603,7 +603,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
           <div className="flex items-center justify-between gap-4">
             <div>
               <div className="eyebrow">Generated bundles</div>
-              <h3 className="mt-2 text-xl font-semibold text-white">Load pipeline output into the vault</h3>
+              <h3 className="mt-2 text-xl font-semibold text-white">Load pipeline output into the site index</h3>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button
@@ -627,10 +627,10 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
             <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/35 p-5">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <div className="eyebrow">Curated research packs</div>
-                  <h4 className="mt-2 text-lg font-semibold text-white">Import the vault by theme instead of raw sweep output</h4>
+                  <div className="eyebrow">Curated research collections</div>
+                  <h4 className="mt-2 text-lg font-semibold text-white">Import the site by theme instead of raw sweep output</h4>
                   <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">
-                    These packs consolidate successful live sweeps into topical intake bundles so you can load fertility, bloodwork, hair, cognition, recovery, or longevity coverage directly.
+                    These collections consolidate successful live sweeps into topical intake bundles so you can load fertility, bloodwork, hair, cognition, recovery, or longevity coverage directly.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -639,7 +639,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                     onClick={() => void importBundleGroup(curatedPacks.filter((bundle) => !loadedBundleIds.includes(bundle.id)))}
                     size="sm"
                   >
-                    Load all new packs
+                    Load all new collections
                   </Button>
                   <Button
                     onClick={() => {
@@ -655,13 +655,13 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                     size="sm"
                     variant="subtle"
                   >
-                    Focus pack queue
+                    Focus collection queue
                   </Button>
                 </div>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
                 <div className="rounded-[1.1rem] border border-white/10 bg-slate-950/40 p-4">
-                  <div className="eyebrow">Packs</div>
+                  <div className="eyebrow">Collections</div>
                   <div className="mt-2 text-2xl font-semibold text-white">{curatedPackStats.total}</div>
                 </div>
                 <div className="rounded-[1.1rem] border border-white/10 bg-slate-950/40 p-4">
@@ -687,20 +687,20 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
             <div className="rounded-[1.5rem] border border-cyan-400/20 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.16),transparent_48%),rgba(8,15,30,0.92)] p-5">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-2xl">
-                  <div className="eyebrow">Recommended pack</div>
+                  <div className="eyebrow">Recommended collection</div>
                   <div className="mt-2 text-lg font-semibold text-white">{recommendedPack.label}</div>
                   <p className="mt-2 text-sm leading-6 text-slate-300">
                     {recommendedPack.packSummary?.description ??
-                      "This curated bundle rolls up the strongest non-empty live sweeps into one import target so you can bring a meaningful external corpus into the vault immediately."}
+                      "This curated bundle rolls up the strongest non-empty live sweeps into one import target so you can bring a meaningful external corpus into the site index immediately."}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {loadedBundleIds.includes(recommendedPack.id) ? (
                       <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-emerald-100">
-                        Loaded into vault
+                        Loaded into site index
                       </span>
                     ) : (
                       <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-cyan-100">
-                        New curated pack
+                        New curated collection
                       </span>
                     )}
                     {(recommendedPack.packSummary?.tags ?? []).map((tag) => (
@@ -715,7 +715,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button onClick={() => void importBundle(recommendedPack)}>
-                    Load recommended pack
+                    Load recommended collection
                   </Button>
                   <Button
                     onClick={() => {
@@ -775,9 +775,9 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                 <div className="mt-4 rounded-[1.2rem] border border-white/10 bg-slate-950/40 p-4">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <div className="eyebrow">More research packs</div>
+                      <div className="eyebrow">More research collections</div>
                       <div className="mt-1 text-sm text-slate-300">
-                        Search and filter topical packs by theme, source mix, and load state.
+                        Search and filter topical collections by theme, source mix, and load state.
                       </div>
                     </div>
                     <Button
@@ -790,14 +790,14 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                       size="sm"
                       variant="subtle"
                     >
-                      Clear pack filters
+                      Clear collection filters
                     </Button>
                   </div>
                   <div className="mt-4 grid gap-3 xl:grid-cols-[1.3fr_0.8fr_0.8fr_0.8fr]">
                     <input
                       className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 text-sm text-white"
                       onChange={(event) => setPackQuery(event.target.value)}
-                      placeholder="Search topical packs"
+                      placeholder="Search topical collections"
                       value={packQuery}
                     />
                     <select
@@ -836,7 +836,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                   </div>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
                     <div className="rounded-[1.1rem] border border-white/10 bg-slate-950/40 p-4">
-                      <div className="eyebrow">Visible packs</div>
+                      <div className="eyebrow">Visible collections</div>
                       <div className="mt-2 text-2xl font-semibold text-white">{filteredPackStats.total}</div>
                     </div>
                     <div className="rounded-[1.1rem] border border-white/10 bg-slate-950/40 p-4">
@@ -872,7 +872,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                                 </span>
                               ) : (
                                 <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-cyan-100">
-                                  New pack
+                                  New collection
                                 </span>
                               )}
                             </div>
@@ -929,7 +929,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                   </div>
                   {!filteredTopicalPacks.length ? (
                     <div className="mt-4 rounded-[1rem] border border-dashed border-white/10 bg-slate-950/40 p-4 text-sm text-slate-400">
-                      No topical packs match the current gallery filters.
+                      No topical collections match the current gallery filters.
                     </div>
                   ) : null}
                 </div>
@@ -964,7 +964,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                     value={bundleKind}
                   >
                     <option value="all">All bundle kinds</option>
-                    <option value="packs">Curated packs</option>
+                    <option value="packs">Curated collections</option>
                     <option value="sweeps">Raw sweeps</option>
                   </select>
                   <select
@@ -975,7 +975,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                     <option value="all">All bundle states</option>
                     <option value="new">New only</option>
                     <option value="loaded">Loaded only</option>
-                    <option value="covered">Covered by loaded pack</option>
+                    <option value="covered">Covered by loaded collection</option>
                   </select>
                 </div>
               </div>
@@ -985,7 +985,7 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                   <div className="mt-2 text-2xl font-semibold text-white">{filteredBundles.length}</div>
                 </div>
                 <div className="rounded-[1.2rem] border border-white/10 bg-slate-950/40 p-4">
-                  <div className="eyebrow">Curated packs</div>
+                  <div className="eyebrow">Curated collections</div>
                   <div className="mt-2 text-2xl font-semibold text-white">
                     {filteredBundles.filter((bundle) => String(bundle.query ?? "").startsWith("curated-pack")).length}
                   </div>
@@ -1021,11 +1021,11 @@ export function IngestionPipelinePanel({ jobs }: { jobs: IngestionJob[] }) {
                       </div>
                       {loadedBundleIds.includes(bundle.id) ? (
                         <div className="mt-2 inline-flex rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-emerald-100">
-                          Loaded into vault
+                          Loaded into site index
                         </div>
                       ) : coveredBundleIds.has(bundle.id) ? (
                         <div className="mt-2 inline-flex rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-amber-100">
-                          Covered by loaded pack
+                          Covered by loaded collection
                         </div>
                       ) : (
                         <div className="mt-2 inline-flex rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-cyan-100">

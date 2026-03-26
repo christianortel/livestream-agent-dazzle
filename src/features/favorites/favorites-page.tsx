@@ -74,12 +74,12 @@ export function FavoritesPage() {
           <div className="text-sm text-slate-400">Saved entities in the shortlist</div>
         </div>
         <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Pack mapped</div>
+          <div className="eyebrow">Collection mapped</div>
           <div className="text-2xl font-semibold text-white">{packMappedFavoriteCount}</div>
-          <div className="text-sm text-slate-400">Visible favorites tied to curated packs</div>
+          <div className="text-sm text-slate-400">Visible favorites tied to curated collections</div>
         </div>
         <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Pack themes</div>
+          <div className="eyebrow">Collection themes</div>
           <div className="text-2xl font-semibold text-white">{packTagOptions.length}</div>
           <div className="text-sm text-slate-400">Themes represented in imported favorites</div>
         </div>
@@ -87,17 +87,17 @@ export function FavoritesPage() {
       <div className="grid gap-4 md:grid-cols-[minmax(0,260px)_auto]">
         <div className="panel space-y-4 p-5">
           <select className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setPackTag(event.target.value)} value={packTag}>
-            <option value="">All pack themes</option>
+            <option value="">All collection themes</option>
             {packTagOptions.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
           <label className="flex items-center gap-3 text-sm text-slate-300">
             <input checked={packMappedOnly} onChange={(event) => setPackMappedOnly(event.target.checked)} type="checkbox" />
-            Pack mapped only
+            Collection mapped only
           </label>
         </div>
         <div className="flex items-center justify-end">
-          <Link className="text-sm text-cyan-300" to="/packs">
-            Open pack explorer
+          <Link className="text-sm text-cyan-300" to="/internal/collections">
+            Open collection explorer
           </Link>
         </div>
       </div>

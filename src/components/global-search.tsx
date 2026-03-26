@@ -46,6 +46,7 @@ export function GlobalSearch({
   showResults = true,
   data,
 }: GlobalSearchProps) {
+  const hiddenPrefixes = ["/sources", "/notes", "/saved", "/packs", "/quality", "/internal"];
   const deferredQuery = useDeferredValue(query);
   const hasQuery = deferredQuery.trim().length > 0;
   const searchIndex = useMemo(() => {
@@ -64,7 +65,9 @@ export function GlobalSearch({
       { id: "workspace-assistant", entityType: "workspace" as const, title: "Assistant", subtitle: "site page", href: "/assistant", matchText: "assistant chat peptides peds bloodwork training", tags: ["assistant"], packLabel: undefined, packTags: [] as string[], score: 0 },
     ].filter((item) => `${item.title} ${item.matchText}`.toLowerCase().includes(normalizedQuery));
 
-    return [...routeShortcuts, ...runSearch(searchIndex, deferredQuery)].slice(0, 8);
+    return [...routeShortcuts, ...runSearch(searchIndex, deferredQuery)]
+      .filter((item) => !hiddenPrefixes.some((prefix) => item.href.startsWith(prefix)))
+      .slice(0, 8);
   }, [deferredQuery, hasQuery, searchIndex]);
 
   return (

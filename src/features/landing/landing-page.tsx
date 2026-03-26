@@ -206,7 +206,7 @@ export function LandingPage() {
               >
                 <div className="inline-flex items-center gap-2 px-4 py-2 text-[11px] uppercase tracking-[0.28em] text-cyan-100/70">
                   <Sparkles className="h-3.5 w-3.5" />
-                  AI-powered peptide, PED, and performance search
+                  AI-powered peptide, PED, and performance answers
                 </div>
               </GlassSurface>
             </motion.div>
@@ -239,7 +239,7 @@ export function LandingPage() {
               initial={{ opacity: 0, y: 18 }}
               transition={{ duration: 0.55, delay: 0.12 }}
             >
-              Explore compounds, research, vendors, categories, bloodwork-adjacent topics, and AI-assisted answers without getting dropped straight into a dashboard.
+              Explore compounds, studies, vendors, categories, bloodwork topics, and creator-backed answers built for lifters, coaches, and performance-focused researchers.
             </motion.p>
 
             <motion.form

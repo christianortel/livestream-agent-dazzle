@@ -1,4 +1,4 @@
-import { Activity, ArrowRight, BrainCircuit, BookOpenText, Sparkles } from "lucide-react";
+import { Activity, ArrowRight, BrainCircuit, BookOpenText, Images, Sparkles } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -16,7 +16,12 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
-import { getLinkedContentCounts, getPackCoverageForRecords, getPeptidePresentation, getSourceImportSummary } from "@/lib/catalog";
+import {
+  getLinkedContentCounts,
+  getPackCoverageForRecords,
+  getPeptidePresentation,
+  getSourceImportSummary,
+} from "@/lib/catalog";
 
 function getCategoryRecordCount(
   data: ReturnType<typeof useVaultData>,
@@ -34,48 +39,231 @@ function getCategoryRecordCount(
   );
 }
 
+function getCategorySummary(
+  data: ReturnType<typeof useVaultData>,
+  category: ReturnType<typeof useVaultData>["categories"][number],
+) {
+  const peptides = data.peptides.filter((item) => item.categoryIds.includes(category.id));
+  const peptideIds = new Set(peptides.map((item) => item.id));
+  const articles = data.articles.filter((item) => item.categoryIds.includes(category.id));
+  const documents = data.documents.filter((item) => item.categoryIds.includes(category.id));
+  const transcripts = data.transcripts.filter((item) =>
+    item.relatedPeptideIds.some((peptideId) => peptideIds.has(peptideId)),
+  );
+  const topics = data.topics.filter((topic) =>
+    peptides.some((item) => item.topicIds.includes(topic.id)),
+  );
+  const sourceIds = new Set<string>();
+  for (const peptide of peptides) {
+    for (const sourceId of peptide.sourceIds) sourceIds.add(sourceId);
+  }
+  for (const item of [...articles, ...documents, ...transcripts]) {
+    if (item.sourceId) sourceIds.add(item.sourceId);
+  }
+
+  const linkedVendorIds = new Set<string>();
+  for (const peptide of peptides) {
+    for (const vendorId of peptide.vendorIds ?? []) linkedVendorIds.add(vendorId);
+  }
+
+  const peptidePresentations = peptides.map((peptide) => ({
+    peptide,
+    preview: getPeptidePresentation(data, peptide),
+  }));
+
+  return {
+    category,
+    peptides,
+    peptidePresentations,
+    articles,
+    documents,
+    transcripts,
+    topics,
+    sourceCount: sourceIds.size,
+    vendorCount: linkedVendorIds.size,
+    readingCount: articles.length + documents.length + transcripts.length,
+    recordCount: peptides.length + articles.length + documents.length + transcripts.length,
+    imageUrls: peptidePresentations
+      .map(({ preview }) => preview.displayImageUrl)
+      .filter(Boolean)
+      .slice(0, 3) as string[],
+    topPeptideNames: peptides.slice(0, 3).map((peptide) => peptide.name),
+  };
+}
+
+function sortCategorySummaries<T extends { category: { featured: boolean }; recordCount: number; peptides: unknown[] }>(
+  items: T[],
+) {
+  return [...items].sort((left, right) => {
+    const featuredDelta = Number(right.category.featured) - Number(left.category.featured);
+    if (featuredDelta !== 0) return featuredDelta;
+    if (right.recordCount !== left.recordCount) return right.recordCount - left.recordCount;
+    return right.peptides.length - left.peptides.length;
+  });
+}
+
+function matchesSpotlightKeyword(slug: string, name: string, terms: string[]) {
+  return terms.some((term) => slug.includes(term) || name.includes(term));
+}
+
+function getAdjacentPeptidePresentations(
+  data: ReturnType<typeof useVaultData>,
+  directPeptides: ReturnType<typeof useVaultData>["peptides"],
+  topics: ReturnType<typeof useVaultData>["topics"],
+  limit = 6,
+) {
+  const directIds = new Set(directPeptides.map((item) => item.id));
+  const relatedIds = new Set<string>();
+  const topicIds = new Set(topics.map((item) => item.id));
+
+  for (const peptide of directPeptides) {
+    for (const relatedId of peptide.relatedPeptideIds) relatedIds.add(relatedId);
+    for (const topicId of peptide.topicIds) topicIds.add(topicId);
+  }
+
+  return data.peptides
+    .filter((peptide) => {
+      if (directIds.has(peptide.id)) return false;
+      const sharedTopics = peptide.topicIds.filter((topicId) => topicIds.has(topicId)).length;
+      return sharedTopics > 0 || relatedIds.has(peptide.id);
+    })
+    .map((peptide) => {
+      const preview = getPeptidePresentation(data, peptide);
+      const sharedTopics = peptide.topicIds.filter((topicId) => topicIds.has(topicId)).length;
+      const relatedScore = relatedIds.has(peptide.id) ? 2 : 0;
+      const imageScore = preview.displayImageUrl ? 2 : 0;
+      const featuredScore = peptide.featured ? 1 : 0;
+
+      return {
+        peptide,
+        preview,
+        score: sharedTopics * 3 + relatedScore + imageScore + featuredScore,
+      };
+    })
+    .sort((left, right) => right.score - left.score || left.peptide.name.localeCompare(right.peptide.name))
+    .slice(0, limit)
+    .map(({ peptide, preview }) => ({ peptide, preview }));
+}
+
 export function CategoriesPage() {
   const data = useVaultData();
 
   const categorySummaries = useMemo(
-    () =>
-      data.categories.map((category) => {
-        const peptides = data.peptides.filter((item) => item.categoryIds.includes(category.id));
-        const articles = data.articles.filter((item) => item.categoryIds.includes(category.id));
-        const documents = data.documents.filter((item) => item.categoryIds.includes(category.id));
-        const transcripts = data.transcripts.filter((item) =>
-          item.relatedPeptideIds.some((peptideId) => peptides.some((peptide) => peptide.id === peptideId)),
-        );
-
-        return {
-          category,
-          peptides,
-          recordCount: peptides.length + articles.length + documents.length + transcripts.length,
-          imageUrls: peptides
-            .slice(0, 3)
-            .map((peptide) => getPeptidePresentation(data, peptide).displayImageUrl)
-            .filter(Boolean) as string[],
-        };
-      }),
+    () => sortCategorySummaries(data.categories.map((category) => getCategorySummary(data, category))),
     [data],
   );
 
-  const featuredCategories = categorySummaries.filter((item) => item.category.featured).slice(0, 4);
+  const featuredCategories = categorySummaries.slice(0, 6);
   const topCategories = [...categorySummaries]
     .sort((left, right) => right.recordCount - left.recordCount)
-    .slice(0, 3);
+    .slice(0, 4);
+  const specialtyCategories = categorySummaries
+    .filter((item) => item.peptides.length < 6)
+    .slice(0, 4);
+  const totalReadingCount = categorySummaries.reduce((sum, item) => sum + item.readingCount, 0);
+  const totalVisualCategories = categorySummaries.filter((item) => item.imageUrls.length > 0).length;
+
+  const spotlightLanes = useMemo(() => {
+    const assigned = new Set<string>();
+    const definitions = [
+      {
+        title: "Performance, growth, and hormone support",
+        description:
+          "The most bodybuilder-relevant lanes: GH, anabolic education, endocrine support, and performance compounds.",
+        terms: [
+          "growth-hormone-axis",
+          "ped-education",
+          "endocrine-fertility",
+          "anabolic",
+          "hormonal",
+          "performance-conditioning",
+        ],
+      },
+      {
+        title: "Recovery, tissue repair, and longevity",
+        description:
+          "Regeneration, anti-inflammatory research, long-horizon resilience, and tissue-remodeling categories.",
+        terms: [
+          "recovery-healing",
+          "anti-inflammatory",
+          "regeneration",
+          "tissue-remodeling",
+          "immune-longevity",
+          "longevity",
+          "bioregulator",
+          "immune-modulation",
+        ],
+      },
+      {
+        title: "Metabolic, appearance, and specialty research",
+        description:
+          "Weight-loss, looks-focused, cognition, and specialty compound categories that round out the site.",
+        terms: [
+          "metabolic-regulation",
+          "metabolic",
+          "cosmetic-tanning",
+          "cognition",
+          "nootropic",
+          "neuropeptide",
+        ],
+      },
+    ];
+
+    return definitions
+      .map((definition) => {
+        const categories = categorySummaries.filter((item) => {
+          if (assigned.has(item.category.id)) return false;
+          const slug = item.category.slug.toLowerCase();
+          const name = item.category.name.toLowerCase();
+          return matchesSpotlightKeyword(slug, name, definition.terms);
+        });
+
+        const chosen = categories.slice(0, 4);
+        for (const item of chosen) assigned.add(item.category.id);
+
+        return {
+          ...definition,
+          categories: chosen,
+        };
+      })
+      .filter((lane) => lane.categories.length > 0);
+  }, [categorySummaries]);
+
+  const visualShelfPeptides = useMemo(() => {
+    const seen = new Set<string>();
+    const entries: Array<{
+      categoryName: string;
+      peptide: ReturnType<typeof getCategorySummary>["peptides"][number];
+      preview: ReturnType<typeof getCategorySummary>["peptidePresentations"][number]["preview"];
+    }> = [];
+
+    for (const summary of categorySummaries) {
+      for (const item of summary.peptidePresentations) {
+        if (!item.preview.displayImageUrl || seen.has(item.peptide.id)) continue;
+        seen.add(item.peptide.id);
+        entries.push({
+          categoryName: summary.category.name,
+          peptide: item.peptide,
+          preview: item.preview,
+        });
+        if (entries.length >= 6) return entries;
+      }
+    }
+
+    return entries;
+  }, [categorySummaries]);
 
   return (
     <div className="space-y-8">
-      <section className="panel space-y-5 p-6">
+      <section className="panel space-y-6 p-6">
         <div className="eyebrow">Category explorer</div>
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-3">
-            <h1 className="text-4xl font-semibold text-white">Categories</h1>
-            <p className="max-w-4xl text-sm leading-7 text-slate-300">
-              Browse compounds and research by goal: recovery, growth hormone support, endocrine
-              function, metabolic support, cosmetic applications, immune signaling, and broader
-              performance themes.
+          <div className="max-w-4xl space-y-3">
+            <h1 className="text-4xl font-semibold text-white">Browse by outcome, system, or use case</h1>
+            <p className="text-sm leading-7 text-slate-300">
+              Categories help users start with the goal they care about: growth hormone support,
+              recovery, longevity, metabolic control, cognition, cosmetic applications, and broader
+              bodybuilding research themes.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -87,74 +275,199 @@ export function CategoriesPage() {
             </Link>
           </div>
         </div>
-      </section>
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {featuredCategories.map(({ category, recordCount, imageUrls }) => (
-          <CategoryCard category={category} count={recordCount} imageUrls={imageUrls} key={category.id} />
-        ))}
-      </section>
-
-      <section className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <div className="space-y-4">
-          <div>
-            <div className="eyebrow">All categories</div>
-            <h2 className="section-title">Choose the branch you want to explore</h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {categorySummaries.map(({ category, recordCount, imageUrls }) => (
-              <CategoryCard category={category} count={recordCount} imageUrls={imageUrls} key={category.id} />
-            ))}
-          </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <Card className="space-y-2 p-4">
+            <div className="eyebrow">Coverage</div>
+            <div className="text-2xl font-semibold text-white">{categorySummaries.length}</div>
+            <div className="text-sm text-slate-400">Public-facing categories now visible across the site</div>
+          </Card>
+          <Card className="space-y-2 p-4">
+            <div className="eyebrow">Compounds</div>
+            <div className="text-2xl font-semibold text-white">{data.peptides.length}</div>
+            <div className="text-sm text-slate-400">Structured compound profiles mapped into category lanes</div>
+          </Card>
+          <Card className="space-y-2 p-4">
+            <div className="eyebrow">Visuals</div>
+            <div className="text-2xl font-semibold text-white">{totalVisualCategories}</div>
+            <div className="text-sm text-slate-400">Categories already showing public compound visuals</div>
+          </Card>
+          <Card className="space-y-2 p-4">
+            <div className="eyebrow">Reading</div>
+            <div className="text-2xl font-semibold text-white">{totalReadingCount}</div>
+            <div className="text-sm text-slate-400">Studies, guides, and transcript-backed category reading</div>
+          </Card>
         </div>
+      </section>
 
-        <div className="space-y-4">
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">Featured categories</div>
+            <h2 className="section-title">The most complete lanes right now</h2>
+          </div>
+          <Link className="text-sm text-cyan-300" to="/peptides">
+            Browse all compounds
+          </Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {featuredCategories.map(({ category, recordCount, imageUrls, topPeptideNames }) => (
+            <CategoryCard
+              category={category}
+              count={recordCount}
+              highlights={topPeptideNames}
+              imageUrls={imageUrls}
+              key={category.id}
+            />
+          ))}
+        </div>
+      </section>
+
+      {visualShelfPeptides.length ? (
+        <section className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
           <Card className="space-y-4 p-5">
             <div className="flex items-center gap-2 text-white">
-              <Sparkles className="h-4 w-4 text-cyan-300" />
-              <h3 className="text-lg font-semibold">Why categories matter</h3>
+              <Images className="h-4 w-4 text-cyan-300" />
+              <div>
+                <div className="eyebrow">Visual shelf</div>
+                <h2 className="text-lg font-semibold">Start from the compounds people actually recognize</h2>
+              </div>
             </div>
-            <div className="space-y-3 text-sm leading-7 text-slate-300">
-              <p>Categories make it easier to start with an outcome instead of memorizing every compound name.</p>
-              <p>Each category brings compounds, related topics, and supporting reading into one place.</p>
-              <p>The goal is to help users move from “I care about recovery or thyroid” to the right compounds and evidence faster.</p>
-            </div>
-          </Card>
-
-          <Card className="space-y-4 p-5">
-            <div>
-              <div className="eyebrow">Most active right now</div>
-              <h3 className="text-lg font-semibold text-white">High-coverage categories</h3>
-            </div>
-            <div className="space-y-3">
-              {topCategories.map(({ category, peptides, recordCount }) => (
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {visualShelfPeptides.map(({ categoryName, peptide, preview }) => (
                 <Link
-                  className="block rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.06]"
-                  key={category.id}
-                  to={`/categories/${category.slug}`}
+                  className="group rounded-[1.4rem] border border-white/10 bg-white/[0.03] p-3 transition hover:bg-white/[0.06]"
+                  key={peptide.id}
+                  to={`/peptides/${peptide.slug}`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="text-sm font-semibold text-white">{category.name}</div>
-                      <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                        {recordCount} linked records
-                      </div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-slate-500" />
+                  <div className="flex h-32 items-center justify-center overflow-hidden rounded-[1.2rem] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.14),transparent_45%),linear-gradient(180deg,rgba(6,12,20,0.4),rgba(5,10,20,0.92))] p-3">
+                    <img
+                      alt={`${peptide.name} visual`}
+                      className="max-h-full w-auto object-contain opacity-95 transition duration-300 group-hover:scale-[1.03]"
+                      src={preview.displayImageUrl}
+                    />
                   </div>
-                  {peptides.length ? (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {peptides.slice(0, 3).map((peptide) => (
-                        <Badge key={peptide.id} variant="muted">
-                          {peptide.name}
-                        </Badge>
-                      ))}
-                    </div>
-                  ) : null}
+                  <div className="mt-3 space-y-1">
+                    <div className="text-sm font-semibold text-white">{peptide.name}</div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{categoryName}</div>
+                  </div>
                 </Link>
               ))}
             </div>
           </Card>
+
+          <div className="space-y-4">
+            <Card className="space-y-4 p-5">
+              <div className="flex items-center gap-2 text-white">
+                <Sparkles className="h-4 w-4 text-cyan-300" />
+                <h3 className="text-lg font-semibold">Why categories matter</h3>
+              </div>
+              <div className="space-y-3 text-sm leading-7 text-slate-300">
+                <p>Categories let users start from the outcome they want instead of memorizing every compound name.</p>
+                <p>Each category pulls together compounds, reading, topic clusters, vendors, and creator coverage in one lane.</p>
+                <p>The goal is to make it easy to move from “I care about recovery, thyroid, libido, or longevity” to the right next pages.</p>
+              </div>
+            </Card>
+
+            <Card className="space-y-4 p-5">
+              <div>
+                <div className="eyebrow">High-coverage categories</div>
+                <h3 className="text-lg font-semibold text-white">Good places to start right now</h3>
+              </div>
+              <div className="space-y-3">
+                {topCategories.map(({ category, peptides, recordCount }) => (
+                  <Link
+                    className="block rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.06]"
+                    key={category.id}
+                    to={`/categories/${category.slug}`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="text-sm font-semibold text-white">{category.name}</div>
+                        <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
+                          {recordCount} linked records
+                        </div>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-slate-500" />
+                    </div>
+                    {peptides.length ? (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {peptides.slice(0, 3).map((peptide) => (
+                          <Badge key={peptide.id} variant="muted">
+                            {peptide.name}
+                          </Badge>
+                        ))}
+                      </div>
+                    ) : null}
+                  </Link>
+                ))}
+              </div>
+            </Card>
+          </div>
+        </section>
+      ) : null}
+
+      {spotlightLanes.map((lane) => (
+        <section className="space-y-4" key={lane.title}>
+          <div>
+            <div className="eyebrow">Goal map</div>
+            <h2 className="section-title">{lane.title}</h2>
+            <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-300">{lane.description}</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {lane.categories.map(({ category, recordCount, imageUrls, topPeptideNames }) => (
+              <CategoryCard
+                category={category}
+                count={recordCount}
+                highlights={topPeptideNames}
+                imageUrls={imageUrls}
+                key={category.id}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {specialtyCategories.length ? (
+        <section className="space-y-4">
+          <div>
+            <div className="eyebrow">Specialty lanes</div>
+            <h2 className="section-title">Smaller categories that still matter</h2>
+            <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-300">
+              Some lanes are narrower today, but they still matter for recovery, inflammation,
+              solvents, immune signaling, or specialty research. These are good candidates for
+              deeper expansion next.
+            </p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {specialtyCategories.map(({ category, recordCount, imageUrls, topPeptideNames }) => (
+              <CategoryCard
+                category={category}
+                count={recordCount}
+                highlights={topPeptideNames}
+                imageUrls={imageUrls}
+                key={category.id}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="space-y-4">
+        <div>
+          <div className="eyebrow">All categories</div>
+          <h2 className="section-title">Browse the full category map</h2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {categorySummaries.map(({ category, recordCount, imageUrls, topPeptideNames }) => (
+            <CategoryCard
+              category={category}
+              count={recordCount}
+              highlights={topPeptideNames}
+              imageUrls={imageUrls}
+              key={category.id}
+            />
+          ))}
         </div>
       </section>
     </div>
@@ -199,7 +512,11 @@ export function CategoryDetailPage() {
       ).length;
       return { category: item, sharedPeptides };
     })
-    .sort((left, right) => right.sharedPeptides - left.sharedPeptides || Number(right.category.featured) - Number(left.category.featured))
+    .sort(
+      (left, right) =>
+        right.sharedPeptides - left.sharedPeptides ||
+        Number(right.category.featured) - Number(left.category.featured),
+    )
     .slice(0, 4);
   const importedRecords = [...articles, ...documents, ...transcripts].filter((item) => item.importMeta);
   const packCoverage = getPackCoverageForRecords(data, importedRecords);
@@ -231,16 +548,44 @@ export function CategoryDetailPage() {
       return Number(right.featured) - Number(left.featured);
     });
   const referenceSources = sources.filter((source) => !creatorSources.some((item) => item.id === source.id));
-  const featuredPeptides = peptides.slice(0, 4).map((peptide) => ({
+  const featuredPeptides = peptides.slice(0, 6).map((peptide) => ({
     peptide,
     preview: getPeptidePresentation(data, peptide),
   }));
-  const categoryVisuals = featuredPeptides
+  const adjacentPeptides = peptides.length < 6 ? getAdjacentPeptidePresentations(data, peptides, topics, 6) : [];
+  const visualPeptides = [...featuredPeptides];
+  for (const item of adjacentPeptides) {
+    if (visualPeptides.some((entry) => entry.peptide.id === item.peptide.id)) continue;
+    visualPeptides.push(item);
+    if (visualPeptides.length >= 6) break;
+  }
+  const categoryVisuals = visualPeptides
     .map(({ preview }) => preview.displayImageUrl)
     .filter(Boolean) as string[];
   const relatedReading = [...articles, ...documents, ...transcripts]
     .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
     .slice(0, 6);
+  const vendorProductCountByVendorId = new Map<string, number>();
+  for (const product of data.vendorProducts.filter((item) => peptideIds.has(item.peptideId))) {
+    vendorProductCountByVendorId.set(
+      product.vendorId,
+      (vendorProductCountByVendorId.get(product.vendorId) ?? 0) + 1,
+    );
+  }
+  const linkedVendors = data.vendors
+    .filter((vendor) => vendorProductCountByVendorId.has(vendor.id))
+    .sort(
+      (left, right) =>
+        (vendorProductCountByVendorId.get(right.id) ?? 0) - (vendorProductCountByVendorId.get(left.id) ?? 0),
+    );
+  const categorySignals = [
+    ...topics.map((topic) => topic.name),
+    ...peptides.flatMap((item) => item.researchApplications ?? []),
+  ]
+    .filter(Boolean)
+    .filter((value, index, array) => array.indexOf(value) === index)
+    .slice(0, 8);
+  const thinCoverage = peptides.length < 6;
 
   return (
     <div className="space-y-8">
@@ -256,13 +601,14 @@ export function CategoryDetailPage() {
               <Badge variant="default">{peptides.length} compounds</Badge>
               <Badge variant="muted">{topics.length} topics</Badge>
               <Badge variant="muted">{articles.length + documents.length + transcripts.length} research items</Badge>
+              {linkedVendors.length ? <Badge variant="muted">{linkedVendors.length} vendor options</Badge> : null}
             </div>
           </div>
 
           <div className="flex flex-wrap gap-3">
             {primaryPack ? (
               <Link to={`/assistant?pack=${primaryPack.id}`}>
-                <Button variant="secondary">Ask assistant in best pack</Button>
+                <Button variant="secondary">Ask assistant in best collection</Button>
               </Link>
             ) : (
               <Link to="/assistant">
@@ -299,19 +645,170 @@ export function CategoryDetailPage() {
           <div className="text-sm text-slate-400">Profiles linked to this category</div>
         </Card>
         <Card className="space-y-2 p-4">
+          <div className="eyebrow">Vendor options</div>
+          <div className="text-2xl font-semibold text-white">{linkedVendors.length}</div>
+          <div className="text-sm text-slate-400">Suppliers currently mapped to compounds in this lane</div>
+        </Card>
+        <Card className="space-y-2 p-4">
           <div className="eyebrow">Reading</div>
           <div className="text-2xl font-semibold text-white">{articles.length + documents.length + transcripts.length}</div>
-          <div className="text-sm text-slate-400">Articles, guides, and transcript-backed items</div>
+          <div className="text-sm text-slate-400">Studies, guides, and transcript-backed items</div>
         </Card>
         <Card className="space-y-2 p-4">
           <div className="eyebrow">Topics</div>
           <div className="text-2xl font-semibold text-white">{topics.length}</div>
           <div className="text-sm text-slate-400">Themes connected to these compounds</div>
         </Card>
-        <Card className="space-y-2 p-4">
-          <div className="eyebrow">Research sets</div>
-          <div className="text-2xl font-semibold text-white">{packCoverage.length}</div>
-          <div className="text-sm text-slate-400">Focused imported research touching this theme</div>
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+        <Card className="space-y-4 p-5">
+          <div className="flex items-center gap-2 text-white">
+            <Images className="h-4 w-4 text-cyan-300" />
+            <div>
+              <div className="eyebrow">Compound lineup</div>
+              <h2 className="text-lg font-semibold">Visual guide to the main compounds in this category</h2>
+            </div>
+          </div>
+          {visualPeptides.length ? (
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {visualPeptides.map(({ peptide, preview }) => {
+                const isDirect = peptides.some((item) => item.id === peptide.id);
+                return (
+                <Link
+                  className="group rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-3 transition hover:bg-white/[0.06]"
+                  key={peptide.id}
+                  to={`/peptides/${peptide.slug}`}
+                >
+                  <div className="flex h-28 items-center justify-center overflow-hidden rounded-[1.1rem] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.16),transparent_42%),linear-gradient(180deg,rgba(6,12,20,0.4),rgba(5,10,20,0.92))] p-3">
+                    {preview.displayImageUrl ? (
+                      <img
+                        alt={`${peptide.name} visual`}
+                        className="max-h-full w-auto object-contain opacity-95 transition duration-300 group-hover:scale-[1.03]"
+                        src={preview.displayImageUrl}
+                      />
+                    ) : (
+                      <div className="text-xs uppercase tracking-[0.2em] text-slate-500">No image</div>
+                    )}
+                  </div>
+                  <div className="mt-3 space-y-1">
+                    <div className="text-sm font-semibold text-white">{peptide.name}</div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                      {preview.administrationLabel ?? preview.categoryName ?? "Compound"}
+                    </div>
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-300">
+                      {isDirect ? "Direct category compound" : "Adjacent related compound"}
+                    </div>
+                  </div>
+                </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <EmptyState
+              description="Compound visuals will appear here as soon as this lane has mapped image coverage."
+              title="No visuals yet"
+            />
+          )}
+        </Card>
+
+        <Card className="space-y-5 p-5">
+          <div className="flex items-center gap-2 text-white">
+            <Sparkles className="h-4 w-4 text-cyan-300" />
+            <h3 className="text-lg font-semibold">Category at a glance</h3>
+          </div>
+
+          {categorySignals.length ? (
+            <div className="space-y-3">
+              <div className="eyebrow">What this lane usually covers</div>
+              <div className="flex flex-wrap gap-2">
+                {categorySignals.map((signal) => (
+                  <Badge key={signal} variant="muted">
+                    {signal}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {linkedVendors.length ? (
+            <div className="space-y-3">
+              <div className="eyebrow">Vendor options</div>
+              <div className="flex flex-wrap gap-2">
+                {linkedVendors.slice(0, 6).map((vendor) => (
+                  <Link key={vendor.id} to={`/vendors/${vendor.slug}`}>
+                    <Badge variant="muted">
+                      {vendor.name} • {vendorProductCountByVendorId.get(vendor.id) ?? 0}
+                    </Badge>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {thinCoverage ? (
+            <div className="space-y-3">
+              <div className="eyebrow">Coverage note</div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
+                This is still a thinner lane in the current catalog. You have {peptides.length} direct compounds here,
+                plus {adjacentPeptides.length} adjacent compounds that share topics or peptide relationships and are
+                worth checking next.
+              </div>
+            </div>
+          ) : null}
+
+          <div className="space-y-3">
+            <div className="eyebrow">Reading mix</div>
+            <div className="grid gap-3 md:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="text-lg font-semibold text-white">{articles.length}</div>
+                <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Articles</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="text-lg font-semibold text-white">{documents.length}</div>
+                <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Documents</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+                <div className="text-lg font-semibold text-white">{transcripts.length}</div>
+                <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Transcripts</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3 text-sm leading-7 text-slate-300">
+            <p>
+              Category pages are the fastest way to move from a goal like recovery, metabolic
+              regulation, or longevity into the compounds, vendors, and reading that matter.
+            </p>
+            <p>
+              The assistant can still help synthesize this lane, but the page itself should already
+              give you the public map: compounds, vendor options, topic clusters, and reading.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            {primaryPack ? (
+              <Link to={`/assistant?pack=${primaryPack.id}`}>
+                <Button variant="secondary">Ask in focused collection</Button>
+              </Link>
+            ) : (
+              <Link to="/assistant">
+                <Button variant="secondary">Ask assistant</Button>
+              </Link>
+            )}
+            <Link to="/research">
+              <Button variant="ghost">Open research</Button>
+            </Link>
+          </div>
+
+          {referenceSources.length ? (
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="text-sm font-semibold text-white">Reference context</div>
+              <div className="mt-2 text-sm leading-7 text-slate-300">
+                {referenceSources.map((source) => source.name).join(", ")}
+              </div>
+            </div>
+          ) : null}
         </Card>
       </section>
 
@@ -326,8 +823,27 @@ export function CategoryDetailPage() {
               View all compounds
             </Link>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {featuredPeptides.map(({ peptide, preview }) => (
+              <PeptideCard key={peptide.id} peptide={peptide} preview={preview} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {adjacentPeptides.length ? (
+        <section className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="eyebrow">Adjacent compounds</div>
+              <h2 className="section-title">Worth exploring next in nearby lanes</h2>
+            </div>
+            <Link className="text-sm text-cyan-300" to="/categories">
+              Browse more categories
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {adjacentPeptides.map(({ peptide, preview }) => (
               <PeptideCard key={peptide.id} peptide={peptide} preview={preview} />
             ))}
           </div>
@@ -419,18 +935,18 @@ export function CategoryDetailPage() {
           </div>
           <div className="space-y-3 text-sm leading-7 text-slate-300">
             <p>
-              Category pages are the fastest way to move from a goal like recovery, growth hormone
-              support, or endocrine function into the right compounds and reading.
+              Use the assistant when you want synthesis across the compounds, studies, transcripts,
+              and vendors connected to this lane.
             </p>
             <p>
-              If you want the assistant to stay closer to the strongest imported research on this
-              theme, launch it from the best matching research set.
+              The strongest category pages should already feel complete on their own, and the
+              assistant should become the follow-up layer rather than the only way to explore.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             {primaryPack ? (
               <Link to={`/assistant?pack=${primaryPack.id}`}>
-                <Button variant="secondary">Ask in focused research</Button>
+                <Button variant="secondary">Ask in focused collection</Button>
               </Link>
             ) : (
               <Link to="/assistant">
@@ -441,14 +957,6 @@ export function CategoryDetailPage() {
               <Button variant="ghost">Open research</Button>
             </Link>
           </div>
-          {referenceSources.length ? (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-              <div className="text-sm font-semibold text-white">Reference and catalog context</div>
-              <div className="mt-2 text-sm leading-7 text-slate-300">
-                {referenceSources.map((source) => source.name).join(", ")}
-              </div>
-            </div>
-          ) : null}
         </Card>
       </section>
 
@@ -478,7 +986,7 @@ export function CategoryDetailPage() {
           <div className="flex items-center gap-4">
             <div>
               <div className="eyebrow">Focused research</div>
-              <h2 className="section-title">Research sets connected to this category</h2>
+              <h2 className="section-title">Research collections connected to this category</h2>
             </div>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -507,7 +1015,7 @@ export function CategoryDetailPage() {
                     Ask assistant
                   </Link>
                   <Link className="text-sm text-cyan-300" to={`/articles?pack=${pack.id}&category=${category.id}`}>
-                    Focused articles
+                    Collection articles
                   </Link>
                 </div>
               </Card>
@@ -527,18 +1035,18 @@ export function CategoryDetailPage() {
           </Link>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {relatedCategories.map(({ category: item }) => (
-            <CategoryCard
-              category={item}
-              count={getCategoryRecordCount(data, item.id)}
-              imageUrls={data.peptides
-                .filter((peptide) => peptide.categoryIds.includes(item.id))
-                .slice(0, 3)
-                .map((peptide) => getPeptidePresentation(data, peptide).displayImageUrl)
-                .filter(Boolean) as string[]}
-              key={item.id}
-            />
-          ))}
+          {relatedCategories.map(({ category: item }) => {
+            const summary = getCategorySummary(data, item);
+            return (
+              <CategoryCard
+                category={item}
+                count={summary.recordCount}
+                highlights={summary.topPeptideNames}
+                imageUrls={summary.imageUrls}
+                key={item.id}
+              />
+            );
+          })}
         </div>
       </section>
     </div>

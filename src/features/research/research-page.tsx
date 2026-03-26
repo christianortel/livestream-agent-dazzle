@@ -20,7 +20,7 @@ const viewConfig: Array<{
     id: "overview",
     label: "Overview",
     icon: Sparkles,
-    description: "Start with the strongest current reading, the main research paths, and the best next place to dig deeper.",
+    description: "Start with the strongest current reading, the main research paths, and the best next place to keep exploring.",
     deepLink: "/research",
   },
   {
@@ -110,7 +110,7 @@ export function ResearchPage() {
   const researchPaths = [
     {
       title: "Studies",
-      description: "Go here when you want the literature and abstract-backed side of the corpus first.",
+      description: "Go here when you want the literature and abstract-backed side of the site first.",
       to: "/research?view=studies",
       icon: BookOpenText,
     },
@@ -134,10 +134,10 @@ export function ResearchPage() {
     },
   ];
 
-  const advancedLinks = [
-    { label: "Article library", href: "/articles" },
-    { label: "Document library", href: "/documents" },
-    { label: "Transcript library", href: "/transcripts" },
+  const browseLinks = [
+    { label: "Browse all studies", href: "/articles?track=pubmed" },
+    { label: "Browse creator reading", href: "/transcripts" },
+    { label: "Browse guides", href: "/documents" },
   ];
   const creatorSourceGroups = useMemo(() => {
     const sourceMap = new Map(data.sources.map((source) => [source.id, source]));
@@ -199,11 +199,14 @@ export function ResearchPage() {
       ),
       buildGroup(
         "Catalog and vendor expansion targets",
-        "Public product-catalog sources that broaden vendor shelves, supplies, aliases, and compound discovery.",
-        ["src-omegamino", "src-alpha-biomed-labs", "src-ruobio"],
+        "Public product-catalog sources that broaden vendor shelves, supplies, aliases, and compound discovery across peptides and adjacent support products.",
+        ["src-omegamino", "src-alpha-biomed-labs", "src-activepharm", "src-ruobio"],
       ),
     ];
   }, [data]);
+
+  const researchTileClassName =
+    "group relative overflow-hidden rounded-[1.35rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] shadow-[0_18px_45px_rgba(2,8,20,0.24)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
 
   return (
     <div className="space-y-8">
@@ -214,8 +217,9 @@ export function ResearchPage() {
             <h1 className="text-4xl font-semibold text-white">Research</h1>
             <p className="text-sm leading-7 text-slate-300">
               Explore studies, creator insights, guides, and AI-assisted research tied to peptides,
-              PEDs, bloodwork, recovery, training, and broader performance topics. The public path
-              starts here, then the deeper record libraries stay available when you want full filters.
+              PEDs, bloodwork, recovery, training, and broader performance topics. Start here when
+              you want the strongest public reading paths first, with the assistant and reading hubs
+              helping you decide what to open next.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -253,7 +257,9 @@ export function ResearchPage() {
             );
           })}
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+        <div className={`${researchTileClassName} p-4`}>
+          <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+          <div className="absolute right-[-20%] top-[-24%] h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
           <div className="text-sm font-medium text-white">{currentView.label}</div>
           <div className="mt-2 text-sm leading-7 text-slate-300">{currentView.description}</div>
         </div>
@@ -305,17 +311,16 @@ export function ResearchPage() {
               <div className="flex items-center gap-3">
                 <SearchCheck className="h-5 w-5 text-cyan-300" />
                 <div>
-                  <div className="eyebrow">Deep filters</div>
-                  <h2 className="text-2xl font-semibold text-white">Advanced research views</h2>
+                  <div className="eyebrow">Keep exploring</div>
+                  <h2 className="text-2xl font-semibold text-white">More ways to browse the research</h2>
                 </div>
               </div>
               <p className="text-sm leading-7 text-slate-300">
-                Most users should start from the hub, but the deeper research libraries are still
-                available when you want full filters and raw reading access. The public path stays
-                focused on studies, creator coverage, guides, and assistant-led exploration.
+                Start from the hub first, then open one of the broader reading sections when you
+                want to keep going through studies, creator material, or longer-form guides.
               </p>
               <div className="grid gap-3">
-                {advancedLinks.map((item) => (
+                {browseLinks.map((item) => (
                   <Link
                     className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200 transition hover:bg-white/[0.06]"
                     key={item.href}
@@ -390,7 +395,7 @@ export function ResearchPage() {
               <h2 className="text-2xl font-semibold text-white">Studies</h2>
             </div>
             <Link className="text-sm text-cyan-300" to="/articles?track=pubmed">
-              Open full studies view
+              Browse more studies
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -409,7 +414,7 @@ export function ResearchPage() {
               <h2 className="text-2xl font-semibold text-white">Creator insights</h2>
             </div>
             <Link className="text-sm text-cyan-300" to="/transcripts">
-              Open full creator view
+              Browse more creator reading
             </Link>
           </div>
           <div className="space-y-6">
@@ -504,7 +509,7 @@ export function ResearchPage() {
               <h2 className="text-2xl font-semibold text-white">Guides</h2>
             </div>
             <Link className="text-sm text-cyan-300" to="/documents">
-              Open full guides view
+              Browse more guides
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

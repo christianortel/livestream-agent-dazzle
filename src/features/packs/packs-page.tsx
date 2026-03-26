@@ -140,11 +140,11 @@ export function PacksPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Packs" }]} />
+      <Breadcrumbs items={[{ label: "Collections" }]} />
       <ResearchWorkbenchHeader
-        description="Deep collections view for themed research bundles, collection makeup, source mix, and scoped reading paths. Most users can stay in Research unless they want collection-level inspection."
+        description="Deeper view for themed research collections, source makeup, and scoped reading paths. Most users can stay in Research unless they want collection-level inspection."
         eyebrow="Curated collections"
-        title="Research packs"
+        title="Research collections"
       />
 
       <div className="grid gap-6 xl:grid-cols-[0.82fr_2fr]">
@@ -152,7 +152,7 @@ export function PacksPage() {
           <input
             className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search packs"
+            placeholder="Search collections"
             value={query}
           />
           <select
@@ -204,24 +204,24 @@ export function PacksPage() {
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div className="panel space-y-2 p-4">
-              <div className="eyebrow">Visible packs</div>
+              <div className="eyebrow">Visible collections</div>
               <div className="text-2xl font-semibold text-white">{stats.total}</div>
-              <div className="text-sm text-slate-400">Curated pack records in this view</div>
+              <div className="text-sm text-slate-400">Curated collections in this view</div>
             </div>
             <div className="panel space-y-2 p-4">
               <div className="eyebrow">Loaded</div>
               <div className="text-2xl font-semibold text-white">{stats.loaded}</div>
-              <div className="text-sm text-slate-400">Visible packs already imported into the vault</div>
+              <div className="text-sm text-slate-400">Visible collections already imported into the site index</div>
             </div>
             <div className="panel space-y-2 p-4">
               <div className="eyebrow">Articles</div>
               <div className="text-2xl font-semibold text-white">{stats.articles}</div>
-              <div className="text-sm text-slate-400">Pack-level imported article volume</div>
+              <div className="text-sm text-slate-400">Collection-level imported article volume</div>
             </div>
             <div className="panel space-y-2 p-4">
               <div className="eyebrow">Citation chunks</div>
               <div className="text-2xl font-semibold text-white">{stats.citations}</div>
-              <div className="text-sm text-slate-400">Grounded passages across the visible packs</div>
+              <div className="text-sm text-slate-400">Grounded passages across the visible collections</div>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -241,10 +241,10 @@ export function PacksPage() {
                   <div className="panel space-y-5 p-5" key={pack.id}>
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="space-y-2">
-                        <div className="eyebrow">{isLoaded ? "Loaded pack" : "Available pack"}</div>
+                        <div className="eyebrow">{isLoaded ? "Loaded collection" : "Available collection"}</div>
                         <h2 className="text-2xl font-semibold text-white">{pack.label}</h2>
                         <p className="max-w-3xl text-sm leading-7 text-slate-300">
-                          {pack.packSummary?.description ?? "Curated external corpus pack."}
+                          {pack.packSummary?.description ?? "Curated external research collection."}
                         </p>
                       </div>
                       <div
@@ -254,7 +254,7 @@ export function PacksPage() {
                             : "border border-amber-400/20 bg-amber-400/10 text-amber-100"
                         }`}
                       >
-                        {isLoaded ? "Loaded into vault" : "Not loaded yet"}
+                        {isLoaded ? "Loaded into site index" : "Not loaded yet"}
                       </div>
                     </div>
 
@@ -271,7 +271,7 @@ export function PacksPage() {
 
                     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
                       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                        <div className="eyebrow">Pack articles</div>
+                        <div className="eyebrow">Collection articles</div>
                         <div className="mt-3 text-xl font-semibold text-white">{pack.recordCounts.articles}</div>
                       </div>
                       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
@@ -307,7 +307,7 @@ export function PacksPage() {
                     ) : null}
 
                     <div className="flex flex-wrap gap-3">
-                      <Link to={`/packs/${pack.id}`}>
+                      <Link to={`/internal/collections/${pack.id}`}>
                         <Button variant="secondary">Open detail</Button>
                       </Link>
                       {!isLoaded ? (
@@ -316,7 +316,7 @@ export function PacksPage() {
                           onClick={() => void loadPack(pack)}
                           variant="ghost"
                         >
-                          {activeLoadId === pack.id ? "Loading pack" : "Load pack"}
+                          {activeLoadId === pack.id ? "Loading collection" : "Load collection"}
                         </Button>
                       ) : null}
                       <Link to={`/articles?pack=${pack.id}`}>
@@ -347,15 +347,15 @@ export function PacksPage() {
                     onClick={() => setVisibleCount((current) => current + LOAD_MORE_PACKS)}
                     variant="secondary"
                   >
-                    Load more packs
+                    Load more collections
                   </Button>
                 </div>
               ) : null}
             </div>
           ) : (
             <EmptyState
-              title="No packs matched"
-              description="Try broader pack filters or load generated bundles again from the documents intake panel."
+              title="No collections matched"
+              description="Try broader collection filters or load generated bundles again from the documents intake panel."
             />
           )}
         </div>
@@ -453,10 +453,10 @@ export function PackDetailPage() {
   if (!pack) {
     return (
       <div className="space-y-6">
-        <Breadcrumbs items={[{ label: "Packs", href: "/packs" }, { label: "Pack not found" }]} />
+        <Breadcrumbs items={[{ label: "Collections", href: "/internal/collections" }, { label: "Collection not found" }]} />
         <EmptyState
-          title="Pack not found"
-          description="This curated pack is not available in the generated manifest."
+          title="Collection not found"
+          description="This curated collection is not available in the generated manifest."
         />
       </div>
     );
@@ -466,14 +466,14 @@ export function PackDetailPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Packs", href: "/packs" }, { label: pack.label }]} />
+      <Breadcrumbs items={[{ label: "Collections", href: "/internal/collections" }, { label: pack.label }]} />
       <section className="panel space-y-5 p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2">
-            <div className="eyebrow">{isLoaded ? "Loaded pack" : "Available pack"}</div>
+            <div className="eyebrow">{isLoaded ? "Loaded collection" : "Available collection"}</div>
             <h1 className="text-4xl font-semibold text-white">{pack.label}</h1>
             <p className="max-w-4xl text-sm leading-7 text-slate-300">
-              {pack.packSummary?.description ?? "Curated external corpus pack."}
+              {pack.packSummary?.description ?? "Curated external research collection."}
             </p>
           </div>
           <div
@@ -483,7 +483,7 @@ export function PackDetailPage() {
                 : "border border-amber-400/20 bg-amber-400/10 text-amber-100"
             }`}
           >
-            {isLoaded ? "Loaded into vault" : "Not loaded yet"}
+            {isLoaded ? "Loaded into site index" : "Not loaded yet"}
           </div>
         </div>
 
@@ -500,7 +500,7 @@ export function PackDetailPage() {
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <div className="panel space-y-2 p-4">
-            <div className="eyebrow">Pack articles</div>
+            <div className="eyebrow">Collection articles</div>
             <div className="text-2xl font-semibold text-white">{pack.recordCounts.articles}</div>
           </div>
           <div className="panel space-y-2 p-4">
@@ -524,7 +524,7 @@ export function PackDetailPage() {
         <div className="flex flex-wrap gap-3">
           {!isLoaded ? (
             <Button disabled={activeLoadId === pack.id} onClick={() => void loadBundle(pack)} variant="secondary">
-              {activeLoadId === pack.id ? "Loading pack" : "Load pack"}
+              {activeLoadId === pack.id ? "Loading collection" : "Load collection"}
             </Button>
           ) : null}
           <Link to={`/articles?pack=${pack.id}`}>
@@ -562,7 +562,7 @@ export function PackDetailPage() {
           <div className="flex items-center justify-between gap-4">
             <div>
               <div className="eyebrow">Atlas coverage</div>
-              <h2 className="text-lg font-semibold text-white">Topics and categories fed by this pack</h2>
+              <h2 className="text-lg font-semibold text-white">Topics and categories fed by this collection</h2>
             </div>
             <Link className="text-sm text-cyan-300" to="/topics">
               Open atlas
@@ -579,7 +579,7 @@ export function PackDetailPage() {
                         <div>
                           <div className="text-lg font-semibold text-white">{topic.name}</div>
                           <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                            {count} imported records in this pack
+                            {count} imported records in this collection
                           </div>
                         </div>
                         <Link className="text-sm text-cyan-300" to={`/topics/${topic.slug}`}>
@@ -600,7 +600,7 @@ export function PackDetailPage() {
                       ) : null}
                       <div className="flex flex-wrap gap-3">
                         <Link className="text-sm text-cyan-300" to={`/articles?pack=${pack.id}&topic=${topic.id}`}>
-                          Pack articles
+                          Collection articles
                         </Link>
                         <Link className="text-sm text-cyan-300" to={`/assistant?pack=${pack.id}`}>
                           Ask assistant
@@ -611,7 +611,7 @@ export function PackDetailPage() {
                 </div>
               ) : (
                 <div className="rounded-2xl border border-dashed border-white/10 p-6 text-sm text-slate-400">
-                  No imported topic links are attached to this pack yet.
+                  No imported topic links are attached to this collection yet.
                 </div>
               )}
             </div>
@@ -625,7 +625,7 @@ export function PackDetailPage() {
                         <div>
                           <div className="text-lg font-semibold text-white">{category.name}</div>
                           <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                            {count} imported records in this pack
+                            {count} imported records in this collection
                           </div>
                         </div>
                         <Link className="text-sm text-cyan-300" to={`/categories/${category.slug}`}>
@@ -640,7 +640,7 @@ export function PackDetailPage() {
                           className="text-sm text-cyan-300"
                           to={`/articles?pack=${pack.id}&packTag=${encodeURIComponent((pack.packSummary?.tags ?? [])[0] ?? "")}`}
                         >
-                          Pack articles
+                          Collection articles
                         </Link>
                       </div>
                     </div>
@@ -648,7 +648,7 @@ export function PackDetailPage() {
                 </div>
               ) : (
                 <div className="rounded-2xl border border-dashed border-white/10 p-6 text-sm text-slate-400">
-                  No imported category links are attached to this pack yet.
+                  No imported category links are attached to this collection yet.
                 </div>
               )}
             </div>
@@ -680,7 +680,8 @@ export function PackDetailPage() {
                             : "border border-white/10 bg-white/[0.03] text-slate-300"
                       }`}
                     >
-                      {childLoaded ? "Loaded" : isLoaded ? "Covered by pack" : "Available"}
+                      {childLoaded ? "Loaded" : isLoaded ? "Covered by collection" : "Available"}
+                      
                     </div>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-3">

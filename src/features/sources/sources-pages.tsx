@@ -190,7 +190,7 @@ export function SourcesPage() {
             <option value="coverage">Sort by linked coverage</option>
             <option value="citations">Sort by citation chunks</option>
             <option value="imported">Sort by imported records</option>
-            <option value="packs">Sort by curated packs</option>
+            <option value="packs">Sort by curated collections</option>
           </select>
           <select
             className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
@@ -203,7 +203,7 @@ export function SourcesPage() {
             }
             value={packTag}
           >
-            <option value="">All pack themes</option>
+            <option value="">All collection themes</option>
             {packTagOptions.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -250,7 +250,7 @@ export function SourcesPage() {
               }
               type="checkbox"
             />
-            Pack mapped only
+            Collection mapped only
           </label>
           <label className="flex items-center gap-3 text-sm text-slate-300">
             <input
@@ -346,7 +346,7 @@ export function SourceDetailPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Sources", href: "/sources" }, { label: source.name }]} />
+      <Breadcrumbs items={[{ label: "Sources", href: "/internal/sources" }, { label: source.name }]} />
       <section className="panel p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -418,7 +418,7 @@ export function SourceDetailPage() {
               <div className="text-3xl font-semibold text-white">
                 {linkedCounts.articles + linkedCounts.documents + linkedCounts.transcripts}
               </div>
-              <div className="text-sm text-slate-400">Linked records in the local vault</div>
+              <div className="text-sm text-slate-400">Linked records in the site knowledge graph</div>
             </div>
             <div className="panel space-y-2 p-5">
               <div className="eyebrow">Citation chunks</div>
@@ -442,13 +442,13 @@ export function SourceDetailPage() {
                 Imported records: <span className="text-white">{importedArticles.length + importedDocuments.length + importedTranscripts.length}</span>
               </div>
               <div>
-                Curated packs: <span className="text-white">{importSummary.packs.length}</span>
+                Curated collections: <span className="text-white">{importSummary.packs.length}</span>
               </div>
             </div>
           </div>
           {importSummary.packs.length ? (
             <div className="panel space-y-4 p-5">
-              <div className="eyebrow">Curated pack coverage</div>
+              <div className="eyebrow">Curated collection coverage</div>
               {importSummary.packTags.length ? (
                 <div className="flex flex-wrap gap-2">
                   {importSummary.packTags.map((tag) => (
@@ -468,7 +468,7 @@ export function SourceDetailPage() {
                           {pack.count} imported records from this source
                         </div>
                       </div>
-                      <Link className="text-sm text-cyan-300" to={`/packs/${pack.id}`}>
+                      <Link className="text-sm text-cyan-300" to={`/internal/collections/${pack.id}`}>
                         Open
                       </Link>
                     </div>
@@ -477,7 +477,7 @@ export function SourceDetailPage() {
                         Ask assistant
                       </Link>
                       <Link className="text-sm text-cyan-300" to={`/articles?pack=${pack.id}&source=${source.id}`}>
-                        Pack articles
+                        Collection articles
                       </Link>
                     </div>
                   </div>

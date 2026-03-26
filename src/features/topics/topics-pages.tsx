@@ -43,7 +43,7 @@ export function TopicDetailPage() {
 
   if (!topic) {
     return (
-      <EmptyState description="This topic is missing from the current vault." title="Topic not found" />
+      <EmptyState description="This topic is missing from the current site index." title="Topic not found" />
     );
   }
 
@@ -112,7 +112,7 @@ export function TopicDetailPage() {
           {primaryPack ? (
             <div className="flex flex-wrap gap-3">
               <Link className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white" to={`/assistant?pack=${primaryPack.id}`}>
-                Ask assistant in focused research
+                Ask assistant in focused collection
               </Link>
               <Link className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100" to={`/articles?pack=${primaryPack.id}&topic=${topic.id}`}>
                 Open focused reading
@@ -126,7 +126,7 @@ export function TopicDetailPage() {
           <div className="flex items-center justify-between gap-4">
             <div>
               <div className="eyebrow">Focused research</div>
-              <h2 className="text-lg font-semibold text-white">Relevant research sets</h2>
+              <h2 className="text-lg font-semibold text-white">Relevant research collections</h2>
             </div>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -238,12 +238,12 @@ export function TopicDetailPage() {
           </div>
           <div className="space-y-3 text-sm leading-7 text-slate-300">
             <p>Use topic pages to move from a question to compounds, supporting reading, and the main public voices discussing that area.</p>
-            <p>When imported research exists, the best matching research set gives the assistant a tighter evidence boundary for the same theme.</p>
+            <p>When imported research exists, the best matching collection gives the assistant a tighter evidence boundary for the same theme.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             {primaryPack ? (
               <Link to={`/assistant?pack=${primaryPack.id}`}>
-                <Button variant="secondary">Ask in focused research</Button>
+                <Button variant="secondary">Ask in focused collection</Button>
               </Link>
             ) : (
               <Link to="/assistant">

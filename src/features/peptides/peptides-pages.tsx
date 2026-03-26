@@ -12,9 +12,6 @@ import { ArticleCard, DocumentCard, PeptideCard, TranscriptCard, VendorLogoTile 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DetailSection } from "@/components/detail-section";
 import { EmptyState } from "@/components/empty-state";
-import { FavoritesToggle } from "@/components/favorites-toggle";
-import { NoteEditor } from "@/components/note-editor";
-import { SourceCitationCard } from "@/components/source-citation-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useVaultData } from "@/hooks/use-vault-data";
@@ -30,6 +27,7 @@ import {
   cleanDisplayText,
   cleanVendorProductName,
   getVendorProductSourceTier,
+  hasPurityValue,
   isFallbackVendorProduct,
   isLegacyVendorProduct,
 } from "@/lib/utils";
@@ -377,11 +375,6 @@ export function PeptidesPage() {
                 {item}
               </Badge>
             ))}
-            {audit ? (
-              <Badge variant="default">
-                special filtered view active
-              </Badge>
-            ) : null}
           </div>
           {items.length ? (
             <>
@@ -448,7 +441,6 @@ export function PeptideDetailPage() {
   );
   const relatedTopics = data.topics.filter((topic) => item.topicIds.includes(topic.id));
   const relatedPeptides = data.peptides.filter((entry) => item.relatedPeptideIds.includes(entry.id));
-  const citations = data.sourceCitations.filter((citation) => citation.entityId === item.id);
   const categoryBadges = data.categories.filter((category) => item.categoryIds.includes(category.id));
   const vendorProducts = [...data.vendorProducts.filter((product) => product.peptideId === item.id)].sort(
     (left, right) => {
@@ -486,7 +478,6 @@ export function PeptideDetailPage() {
       const rightImage = Number(Boolean(rightProduct?.imageUrl));
       return rightImage - leftImage;
     });
-  const linkedSources = data.sources.filter((source) => item.sourceIds.includes(source.id));
 
   useEffect(() => {
     if (!vendorProducts.length) {
@@ -517,22 +508,8 @@ export function PeptideDetailPage() {
   const selectedProductLabel = selectedProduct
     ? cleanVendorProductName(selectedProduct.name, selectedVendor?.name, item.name)
     : undefined;
-  const selectedProductUsesFallbackLink = selectedProduct
-    ? isFallbackVendorProduct(selectedProduct.importMeta?.sourceSite, selectedProduct.productUrl)
-    : false;
-  const selectedProductSourceTier = selectedProduct
-    ? getVendorProductSourceTier(selectedProduct.importMeta?.sourceSite, selectedProduct.productUrl)
-    : "fallback";
-  const exactVendorProductCount = vendorProducts.filter(
-    (product) =>
-      getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl) === "exact",
-  ).length;
-  const legacyVendorProducts = vendorProducts.filter((product) =>
-    isLegacyVendorProduct(product.importMeta?.sourceSite, product.productUrl),
-  );
-  const fallbackVendorProducts = vendorProducts.filter((product) =>
-    isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl),
-  );
+  const productsWithCertificateCount = vendorProducts.filter((product) => Boolean(product.certificateUrl)).length;
+  const productsWithPurityCount = vendorProducts.filter((product) => hasPurityValue(product.purity)).length;
   const selectedGuide =
     item.doseGuides?.find((guide) => guide.id === selectedGuideId) ?? item.doseGuides?.[0];
   const selectedGuideEffects = useMemo(
@@ -576,7 +553,6 @@ export function PeptideDetailPage() {
               {vendors.length ? <Badge variant="muted">{vendors.length} vendors</Badge> : null}
             </div>
           </div>
-          <FavoritesToggle entityId={item.id} entityType="peptide" favorites={data.favorites} />
         </div>
         <p className="max-w-5xl text-base leading-8 text-slate-200">{item.summary}</p>
       </section>
@@ -806,7 +782,7 @@ export function PeptideDetailPage() {
           {vendorProducts.length ? (
             <div className="space-y-4" id="product">
               <div className="flex items-center justify-between">
-                <h2 className="section-title">Product information</h2>
+                <h2 className="section-title">Vendor options</h2>
                 <Link to="/assistant">
                   <Button size="sm" variant="secondary">
                     Ask assistant
@@ -816,63 +792,36 @@ export function PeptideDetailPage() {
 
               <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5">
                 <div className="mb-5 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
-                    <div className="text-[11px] uppercase tracking-[0.18em] text-emerald-200">
-                      Exact products
+                  <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                      Vendor options
                     </div>
                     <div className="mt-2 text-2xl font-semibold text-white">
-                      {exactVendorProductCount}
+                      {vendorProducts.length}
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4">
-                    <div className="text-[11px] uppercase tracking-[0.18em] text-amber-200">
-                      Legacy exact
+                  <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                      COA links
                     </div>
                     <div className="mt-2 text-2xl font-semibold text-white">
-                      {legacyVendorProducts.length}
+                      {productsWithCertificateCount}
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-rose-400/20 bg-rose-400/10 p-4">
-                    <div className="text-[11px] uppercase tracking-[0.18em] text-rose-200">
-                      Fallback products
+                  <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                      Purity listed
                     </div>
                     <div className="mt-2 text-2xl font-semibold text-white">
-                      {fallbackVendorProducts.length}
+                      {productsWithPurityCount}
                     </div>
                   </div>
                 </div>
-
-                {legacyVendorProducts.length || fallbackVendorProducts.length ? (
-                  <div className="mb-5 rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4 text-sm text-amber-100">
-                    <div className="space-y-3">
-                      <div>
-                        {fallbackVendorProducts.length
-                          ? "Some vendor products for this compound still rely on fallback source links and may need stronger public verification."
-                          : "Some vendor products for this compound are still mapped through legacy source links rather than the strongest current public product pages."}
-                      </div>
-                      <div className="text-xs uppercase tracking-[0.18em] text-amber-200">
-                        Verification notes stay internal while public pages focus on the compound and vendor context.
-                      </div>
-                    </div>
-                  </div>
-                ) : null}
 
                 <div className="flex flex-wrap gap-3">
                   {vendors.map((vendor) => {
                     const vendorProduct =
                       vendorProducts.find((product) => product.vendorId === vendor.id) ?? null;
-                    const usesFallbackLink = vendorProduct
-                      ? isFallbackVendorProduct(
-                          vendorProduct.importMeta?.sourceSite,
-                          vendorProduct.productUrl,
-                        )
-                      : false;
-                    const usesLegacyLink = vendorProduct
-                      ? isLegacyVendorProduct(
-                          vendorProduct.importMeta?.sourceSite,
-                          vendorProduct.productUrl,
-                        )
-                      : false;
 
                     return (
                       <button
@@ -892,13 +841,11 @@ export function PeptideDetailPage() {
                             <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
                               {vendor.peptideCount} peptides
                             </div>
-                            <div className="mt-2 text-[11px] uppercase tracking-[0.18em] text-slate-500">
-                              {usesFallbackLink
-                                ? "Fallback product source"
-                                : usesLegacyLink
-                                  ? "Legacy exact source"
-                                  : "Exact product source"}
-                            </div>
+                            {vendorProduct?.couponCode ? (
+                              <div className="mt-2 text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                                Coupon available
+                              </div>
+                            ) : null}
                           </div>
                         </div>
                       </button>
@@ -923,11 +870,7 @@ export function PeptideDetailPage() {
                     </div>
 
                     <div
-                      className={`space-y-4 rounded-[1.6rem] border p-5 ${
-                        selectedProductUsesFallbackLink
-                          ? "border-amber-500/20 bg-amber-500/[0.05]"
-                          : "border-white/10 bg-slate-950/35"
-                      }`}
+                      className="space-y-4 rounded-[1.6rem] border border-white/10 bg-slate-950/35 p-5"
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="flex items-start gap-3">
@@ -949,13 +892,6 @@ export function PeptideDetailPage() {
                           {selectedProduct.couponCode ? (
                             <Badge variant="default">{selectedProduct.couponCode}</Badge>
                           ) : null}
-                          <Badge variant="muted">
-                            {selectedProductSourceTier === "legacy-exact"
-                              ? "Legacy exact source"
-                              : selectedProductUsesFallbackLink
-                                ? "Fallback source"
-                                : "Exact source"}
-                          </Badge>
                           {selectedProduct.importMeta?.sourceSite ? (
                             <Badge variant="muted">{selectedProduct.importMeta.sourceSite}</Badge>
                           ) : null}
@@ -1008,12 +944,6 @@ export function PeptideDetailPage() {
                         ) : null}
                       </div>
 
-                      {selectedProduct.importMeta?.notes ? (
-                        <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs leading-6 text-amber-100">
-                          {selectedProduct.importMeta.notes}
-                        </div>
-                      ) : null}
-
                       <div className="flex flex-wrap gap-2">
                         {selectedVendor ? (
                           <Link to={`/vendors/${selectedVendor.slug}`}>
@@ -1036,41 +966,6 @@ export function PeptideDetailPage() {
                           </a>
                         ) : null}
                       </div>
-                    </div>
-                  </div>
-                ) : null}
-
-                {legacyVendorProducts.length || fallbackVendorProducts.length ? (
-                  <div className="mt-5 space-y-2">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="eyebrow">Legacy and fallback vendor links</div>
-                    </div>
-                    <div className="grid gap-3 md:grid-cols-2">
-                      {[...legacyVendorProducts, ...fallbackVendorProducts].map((product) => {
-                        const fallbackVendor = vendors.find((vendor) => vendor.id === product.vendorId);
-                        const fallbackLabel = cleanVendorProductName(
-                          product.name,
-                          fallbackVendor?.name,
-                          item.name,
-                        );
-                        const productTier = getVendorProductSourceTier(
-                          product.importMeta?.sourceSite,
-                          product.productUrl,
-                        );
-
-                        return (
-                          <div
-                            className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200"
-                            key={`fallback-${product.id}`}
-                          >
-                            <div className="font-medium text-white">{fallbackLabel}</div>
-                            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                              {fallbackVendor?.name ?? "Vendor"} /{" "}
-                              {productTier === "legacy-exact" ? "legacy exact" : "fallback"}
-                            </div>
-                          </div>
-                        );
-                      })}
                     </div>
                   </div>
                 ) : null}
@@ -1161,19 +1056,9 @@ export function PeptideDetailPage() {
             </DetailSection>
           ) : null}
 
-          {(linkedSources.length || vendors.length) ? (
-            <DetailSection eyebrow="Sources" title="Source coverage">
+          {vendors.length ? (
+            <DetailSection eyebrow="Vendors" title="Vendor profiles">
               <div className="grid gap-4 md:grid-cols-2">
-                {linkedSources.map((source) => (
-                  <Link
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200 transition hover:bg-white/10"
-                    key={source.id}
-                    to={`/sources/${source.slug}`}
-                  >
-                    <div className="font-semibold text-white">{source.name}</div>
-                    <div className="mt-2 text-slate-300">{source.shortDescription}</div>
-                  </Link>
-                ))}
                 {vendors.map((vendor) => (
                   <Link
                     className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200 transition hover:bg-white/10"
@@ -1192,19 +1077,6 @@ export function PeptideDetailPage() {
               </div>
             </DetailSection>
           ) : null}
-
-          {citations.length ? (
-            <div className="space-y-4">
-              <h2 className="section-title">Source citations</h2>
-              <div className="grid gap-4">
-                {citations.map((citation) => (
-                  <SourceCitationCard citation={citation} key={citation.id} />
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          <NoteEditor entityId={item.id} entityType="peptide" notes={data.notes} />
         </div>
 
         <aside className="space-y-6 xl:sticky xl:top-24 xl:h-fit">

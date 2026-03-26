@@ -23,6 +23,12 @@ import type {
   Vendor,
 } from "@/types/models";
 
+const TILE_CARD_BASE =
+  "group relative h-full overflow-hidden border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.025))] shadow-[0_18px_45px_rgba(2,8,20,0.28)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
+
+const TILE_ICON_BASE =
+  "rounded-[1.15rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-3 text-cyan-200 transition group-hover:border-cyan-400/25 group-hover:bg-cyan-400/10";
+
 function CardLink({
   to,
   title,
@@ -46,16 +52,19 @@ function CardLink({
     <Link to={to}>
       <Card
         className={cn(
-          "group h-full space-y-4 p-5 transition hover:-translate-y-1 hover:bg-white/[0.07]",
+          TILE_CARD_BASE,
+          "space-y-4 p-5",
           className,
         )}
       >
+        <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+        <div className="absolute right-[-18%] top-[-16%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-2">
             <div className="eyebrow">{subtitle ?? "Record"}</div>
             <h3 className="text-lg font-semibold text-white">{title}</h3>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200 transition group-hover:bg-cyan-400/10">
+          <div className={TILE_ICON_BASE}>
             {icon ?? <ArrowUpRight className="h-4 w-4" />}
           </div>
         </div>
@@ -291,13 +300,14 @@ export function PeptideCard({
             </div>
           ) : null}
         </div>
-        <div className="space-y-4 p-5">
+        <div className="relative space-y-4 p-5">
+          <div className="absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/30 to-transparent" />
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-2">
               <div className="eyebrow">{peptide.aliases[0] || "Compound"}</div>
               <h3 className="text-xl font-semibold text-white">{peptide.name}</h3>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200 transition group-hover:bg-cyan-400/10">
+            <div className={TILE_ICON_BASE}>
               <Sparkles className="h-4 w-4" />
             </div>
           </div>
@@ -307,23 +317,15 @@ export function PeptideCard({
               <div
                 className={cn(
                   "rounded-2xl border px-3 py-2",
-                  coverage.hasDirectExactVendorCoverage
-                    ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
-                    : coverage.hasLegacyVendorCoverage
-                      ? "border-amber-400/20 bg-amber-400/10 text-amber-100"
-                    : coverage.hasFallbackOnlyVendorCoverage
-                      ? "border-rose-400/20 bg-rose-400/10 text-rose-100"
+                  coverage.hasVendorCoverage
+                    ? coverage.hasDirectExactVendorCoverage
+                      ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
+                      : "border-cyan-400/20 bg-cyan-400/10 text-cyan-100"
                     : "border-white/10 bg-white/[0.03] text-slate-400",
                 )}
               >
                 <PackageCheck className="mb-1 h-3.5 w-3.5" />
-                {coverage.hasDirectExactVendorCoverage
-                  ? "Exact vendor"
-                  : coverage.hasLegacyVendorCoverage
-                    ? "Legacy vendor"
-                    : coverage.hasFallbackOnlyVendorCoverage
-                      ? "Fallback vendor"
-                    : "No vendor"}
+                {coverage.hasVendorCoverage ? "Vendor listed" : "No vendor"}
               </div>
               <div
                 className={cn(
@@ -363,22 +365,23 @@ export function VendorCard({
   const hasMappedProducts = Boolean(summary?.totalProducts);
   const footer = summary
     ? hasMappedProducts
-      ? `${summary.productsWithCoa} COAs / ${summary.productsWithPurity} purity listed / ${average}/5 avg`
-      : "Catalog coverage pending"
+      ? `${summary.totalProducts} products / ${summary.productsWithCoa} COAs / ${summary.productsWithPurity} purity listed`
+      : `Supplier profile / ${average}/5 avg`
     : `${vendor.peptideCount} peptides / ${average}/5 avg`;
   const chips = [
     ...vendor.categories.slice(0, 2),
+    ...(hasMappedProducts && summary?.totalProducts ? [`${summary.totalProducts} products`] : []),
     ...(hasMappedProducts && summary?.productsWithCoa ? [`${summary.productsWithCoa} COAs`] : []),
-    ...(hasMappedProducts && summary?.productsWithPurity ? [`${summary.productsWithPurity} purity`] : []),
-    ...(hasMappedProducts && summary?.legacyProducts ? [`${summary.legacyProducts} legacy`] : []),
-    ...(hasMappedProducts && summary?.fallbackProducts ? [`${summary.fallbackProducts} fallback`] : []),
-    ...(!hasMappedProducts ? ["Coverage pending"] : []),
+    ...(hasMappedProducts && summary?.productsWithPurity ? [`${summary.productsWithPurity} purity listed`] : []),
+    ...(!hasMappedProducts ? ["Profile building"] : []),
     ...vendor.couponCodes.slice(0, 1),
   ];
 
   return (
     <Link to={`/vendors/${vendor.slug}`}>
-      <Card className="group h-full space-y-4 p-5 transition hover:-translate-y-1 hover:bg-white/[0.07]">
+      <Card className={cn(TILE_CARD_BASE, "space-y-4 p-5")}>
+        <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+        <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <VendorLogoTile size="sm" vendor={vendor} />
@@ -387,7 +390,7 @@ export function VendorCard({
               <h3 className="text-lg font-semibold text-white">{vendor.name}</h3>
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200 transition group-hover:bg-cyan-400/10">
+          <div className={TILE_ICON_BASE}>
             <Database className="h-4 w-4" />
           </div>
         </div>
@@ -427,20 +430,25 @@ export function CategoryCard({
   category,
   count,
   imageUrls,
+  highlights,
 }: {
   category: Category;
   count: number;
   imageUrls?: string[];
+  highlights?: string[];
 }) {
   return (
     <Link to={`/categories/${category.slug}`}>
       <Card
         className={cn(
-          "group h-full space-y-4 overflow-hidden p-4 transition hover:-translate-y-1 hover:bg-white/[0.07]",
+          TILE_CARD_BASE,
+          "space-y-4 p-4",
           "bg-gradient-to-br",
           category.color,
         )}
       >
+        <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+        <div className="absolute right-[-18%] top-[-16%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
         <CategoryVisual imageUrls={imageUrls} title={category.name} />
         <div className="space-y-4">
           <div className="flex items-start justify-between gap-3">
@@ -448,12 +456,17 @@ export function CategoryCard({
               <div className="eyebrow">Category</div>
               <h3 className="text-lg font-semibold text-white">{category.name}</h3>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-cyan-200 transition group-hover:bg-cyan-400/10">
+            <div className={TILE_ICON_BASE}>
               <Layers3 className="h-4 w-4" />
             </div>
           </div>
           <p className="text-sm leading-6 text-slate-300">{truncate(category.description, 170)}</p>
           <div className="flex flex-wrap gap-2">
+            {(highlights ?? []).slice(0, 3).map((highlight) => (
+              <Badge key={highlight} variant="muted">
+                {highlight}
+              </Badge>
+            ))}
             <Badge variant="muted">{count} entities</Badge>
             {category.featured ? <Badge variant="default">Featured</Badge> : null}
           </div>
@@ -487,20 +500,20 @@ export function SourceCard({
     ...source.contentModes.slice(0, 2),
     source.evidenceStyle,
     ...(counts.importedRecords ? [`${counts.importedRecords} imported`] : []),
-    ...(counts.importedPacks ? [`${counts.importedPacks} packs`] : []),
+    ...(counts.importedPacks ? [`${counts.importedPacks} collections`] : []),
     ...(counts.citationChunks ? [`${counts.citationChunks} citations`] : []),
   ].slice(0, 5);
 
   return (
     <CardLink
-      to={`/sources/${source.slug}`}
+      to={`/internal/sources/${source.slug}`}
       title={source.name}
       subtitle={source.type}
       description={source.shortDescription}
       chips={chips}
       footer={
         counts.packThemes
-          ? `${linkedRecords} linked records / ${counts.compounds} compounds / ${counts.packThemes} pack themes`
+          ? `${linkedRecords} linked records / ${counts.compounds} compounds / ${counts.packThemes} collection themes`
           : `${linkedRecords} linked records / ${counts.compounds} compounds`
       }
       icon={<Database className="h-4 w-4" />}

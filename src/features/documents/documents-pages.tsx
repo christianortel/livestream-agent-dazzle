@@ -1,26 +1,13 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { AssistantChatPanel } from "@/components/assistant-chat-panel";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DocumentCard, PeptideCard, TopicCard } from "@/components/cards";
 import { EmptyState } from "@/components/empty-state";
-import { NoteEditor } from "@/components/note-editor";
 import { ResearchWorkbenchHeader } from "@/components/research-workbench-header";
 import { SourceCitationCard } from "@/components/source-citation-card";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
 import { formatCitationPageRange } from "@/lib/utils";
-
-const IngestionPipelinePanel = lazy(() =>
-  import("@/components/ingestion-pipeline-panel").then((module) => ({
-    default: module.IngestionPipelinePanel,
-  })),
-);
-const UploadImportPanel = lazy(() =>
-  import("@/components/upload-import-panel").then((module) => ({
-    default: module.UploadImportPanel,
-  })),
-);
 
 const INITIAL_VISIBLE_DOCUMENTS = 18;
 const LOAD_MORE_DOCUMENTS = 18;
@@ -28,31 +15,9 @@ const LOAD_MORE_DOCUMENTS = 18;
 export function DocumentsPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
-  const [showIntakeWorkspace, setShowIntakeWorkspace] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_DOCUMENTS);
   const query = params.get("q") ?? "";
   const source = params.get("source") ?? "";
-  const pack = params.get("pack") ?? "";
-  const packTag = params.get("packTag") ?? "";
-  const importedOnly = params.get("imported") === "true";
-  const packOptions = useMemo(
-    () =>
-      [
-        ...new Map(
-          data.documents
-            .filter((item) => item.importMeta?.packId && item.importMeta.packLabel)
-            .map((item) => [item.importMeta?.packId as string, { id: item.importMeta?.packId as string, label: item.importMeta?.packLabel as string }]),
-        ).values(),
-      ].sort((left, right) => left.label.localeCompare(right.label)),
-    [data.documents],
-  );
-  const packTagOptions = useMemo(
-    () =>
-      [...new Set(data.documents.flatMap((item) => item.importMeta?.packTags ?? []))]
-        .filter(Boolean)
-        .sort((left, right) => left.localeCompare(right)),
-    [data.documents],
-  );
   const items = useMemo(
     () =>
       data.documents.filter(
@@ -61,21 +26,17 @@ export function DocumentsPage() {
             `${item.title} ${item.summary} ${item.extractedText}`
               .toLowerCase()
               .includes(query.toLowerCase())) &&
-          (!source || item.sourceId === source) &&
-          (!pack || item.importMeta?.packId === pack) &&
-          (!packTag || (item.importMeta?.packTags ?? []).includes(packTag)) &&
-          (!importedOnly || Boolean(item.importMeta)),
+          (!source || item.sourceId === source),
       ),
-    [data.documents, importedOnly, pack, packTag, query, source],
+    [data.documents, query, source],
   );
   const visibleCitationCount = data.sourceCitations.filter((citation) =>
     items.some((item) => citation.entityType === "document" && citation.entityId === item.id),
   ).length;
-  const packMappedCount = items.filter((item) => item.importMeta?.packId).length;
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_DOCUMENTS);
-  }, [importedOnly, items.length, pack, packTag, query, source]);
+  }, [items.length, query, source]);
 
   const visibleItems = useMemo(() => items.slice(0, visibleCount), [items, visibleCount]);
   const hasMoreItems = visibleItems.length < items.length;
@@ -83,50 +44,10 @@ export function DocumentsPage() {
   return (
     <div className="space-y-8">
       <ResearchWorkbenchHeader
-        description="Deep document library for PDFs, guides, protocols, and structured long-form references. Start in Research for the public overview, then use this page when you want the full document filters."
-        eyebrow="Deep document library"
+        description="Browse PDFs, guides, protocols, and structured long-form references. Use this page when you want to read and search the document catalog directly."
+        eyebrow="Document catalog"
         title="Documents"
-      >
-        <Link className="text-sm text-cyan-300" to="/packs">
-          Open curated collections
-        </Link>
-        <button
-          className="text-sm text-slate-300 transition hover:text-white"
-          onClick={() => setShowIntakeWorkspace((current) => !current)}
-          type="button"
-        >
-          {showIntakeWorkspace ? "Hide import tools" : "Open import tools"}
-        </button>
-      </ResearchWorkbenchHeader>
-      {showIntakeWorkspace ? (
-        <Suspense
-          fallback={
-            <div className="panel p-5 text-sm text-slate-400">Loading ingestion workspace.</div>
-          }
-        >
-          <div className="space-y-8">
-            <IngestionPipelinePanel jobs={data.ingestionJobs} />
-            <UploadImportPanel sources={data.sources} />
-          </div>
-        </Suspense>
-      ) : (
-        <div className="panel flex flex-wrap items-center justify-between gap-4 p-5">
-          <div>
-            <div className="eyebrow">Import tools</div>
-            <div className="mt-2 text-sm text-slate-300">
-              File intake, curated collection loading, and bulk import tools stay tucked away until
-              you need them.
-            </div>
-          </div>
-          <button
-            className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:bg-white/10"
-            onClick={() => setShowIntakeWorkspace(true)}
-            type="button"
-          >
-            Open import tools
-          </button>
-        </div>
-      )}
+      />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <div className="panel space-y-2 p-4">
           <div className="eyebrow">Visible docs</div>
@@ -134,21 +55,21 @@ export function DocumentsPage() {
           <div className="text-sm text-slate-400">Documents in the current view</div>
         </div>
         <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Imported</div>
+          <div className="eyebrow">With source context</div>
           <div className="text-2xl font-semibold text-white">
             {items.filter((item) => item.importMeta).length}
           </div>
-          <div className="text-sm text-slate-400">Visible documents with import provenance</div>
+          <div className="text-sm text-slate-400">Visible documents carrying source details</div>
         </div>
         <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Pack mapped</div>
-          <div className="text-2xl font-semibold text-white">{packMappedCount}</div>
-          <div className="text-sm text-slate-400">Visible documents tied to curated packs</div>
+          <div className="eyebrow">Linked compounds</div>
+          <div className="text-2xl font-semibold text-white">{items.filter((item) => item.relatedEntityIds.length > 0).length}</div>
+          <div className="text-sm text-slate-400">Visible documents connected to compound pages</div>
         </div>
         <div className="panel space-y-2 p-4">
-          <div className="eyebrow">Citation chunks</div>
+          <div className="eyebrow">Supporting passages</div>
           <div className="text-2xl font-semibold text-white">{visibleCitationCount}</div>
-          <div className="text-sm text-slate-400">Grounded document chunks in this view</div>
+          <div className="text-sm text-slate-400">Relevant passages indexed across the current view</div>
         </div>
       </div>
       <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">
@@ -158,18 +79,6 @@ export function DocumentsPage() {
             <option value="">All sources</option>
             {data.sources.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
-          <select className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setParams((current) => { if (event.target.value) current.set("pack", event.target.value); else current.delete("pack"); return current; })} value={pack}>
-            <option value="">All curated packs</option>
-            {packOptions.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-          </select>
-          <select className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setParams((current) => { if (event.target.value) current.set("packTag", event.target.value); else current.delete("packTag"); return current; })} value={packTag}>
-            <option value="">All pack themes</option>
-            {packTagOptions.map((item) => <option key={item} value={item}>{item}</option>)}
-          </select>
-          <label className="flex items-center gap-3 text-sm text-slate-300">
-            <input checked={importedOnly} onChange={(event) => setParams((current) => { if (event.target.checked) current.set("imported", "true"); else current.delete("imported"); return current; })} type="checkbox" />
-            Imported only
-          </label>
           <button
             className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10"
             onClick={() => setParams(new URLSearchParams())}
@@ -204,7 +113,7 @@ export function DocumentsPage() {
               ) : null}
             </>
           ) : (
-            <EmptyState description="Try broader filters or open import tools when you want to add more files." title="No documents matched" />
+            <EmptyState description="Try a broader search or a different source filter." title="No documents matched" />
           )}
         </div>
       </div>
@@ -222,13 +131,12 @@ export function DocumentDetailPage() {
     if (item) void recordRecentView("document", item.id, item.title, item.slug);
   }, [item]);
 
-  if (!item) return <EmptyState description="This document is not available in the vault." title="Document not found" />;
+  if (!item) return <EmptyState description="This document is not available in the current site index." title="Document not found" />;
 
   const source = data.sources.find((entry) => entry.id === item.sourceId);
   const topics = data.topics.filter((entry) => item.topicIds.includes(entry.id));
   const peptides = data.peptides.filter((entry) => item.relatedEntityIds.includes(entry.id));
   const citations = data.sourceCitations.filter((citation) => citation.entityType === "document" && citation.entityId === item.id);
-  const importedPackId = item.importMeta?.packId;
   const importedPackLabel = item.importMeta?.packLabel;
   const importedPackTags = item.importMeta?.packTags ?? [];
   const filteredCitations = useMemo(() => {
@@ -285,12 +193,12 @@ export function DocumentDetailPage() {
                   <div>
                     <h2 className="section-title">Source citations</h2>
                     <p className="mt-2 text-sm text-slate-400">
-                      This document is indexed into smaller local evidence chunks for search and assistant retrieval.
+                      Relevant passages from this document that the site can reference when answering related questions.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.18em] text-slate-400">
                     <div className="rounded-full border border-white/10 px-3 py-2">
-                      {citationStats.total} chunks
+                      {citationStats.total} passages
                     </div>
                     {citationStats.sections ? (
                       <div className="rounded-full border border-white/10 px-3 py-2">
@@ -319,25 +227,24 @@ export function DocumentDetailPage() {
                 </div>
               ) : (
                 <div className="rounded-3xl border border-dashed border-white/10 p-6 text-sm text-slate-400">
-                  No citation chunks matched that filter.
+                  No passages matched that filter.
                 </div>
               )}
             </section>
           ) : null}
-          <NoteEditor entityId={item.id} entityType="document" notes={data.notes} />
         </div>
         <div className="space-y-6">
           {source ? <div className="panel p-5"><div className="eyebrow">Source</div><div className="mt-3 text-lg font-semibold text-white">{source.name}</div><div className="mt-2 text-sm text-slate-300">{source.shortDescription}</div></div> : null}
           {item.importMeta ? (
             <div className="panel space-y-4 p-5">
-              <div className="eyebrow">Import provenance</div>
+              <div className="eyebrow">Source details</div>
               <div className="space-y-2 text-sm text-slate-300">
                 <div>
                   Source site: <span className="text-white">{item.importMeta.sourceSite}</span>
                 </div>
                 {importedPackLabel ? (
                   <div>
-                    Curated pack: <span className="text-white">{importedPackLabel}</span>
+                    Curated collection: <span className="text-white">{importedPackLabel}</span>
                   </div>
                 ) : null}
                 {item.importMeta.bundleLabel ? (
@@ -355,24 +262,11 @@ export function DocumentDetailPage() {
                   ))}
                 </div>
               ) : null}
-              <div className="flex flex-wrap gap-3">
-                {importedPackId ? (
-                  <Link className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white" to={`/packs/${importedPackId}`}>
-                    Open pack detail
-                  </Link>
-                ) : null}
-                {importedPackId ? (
-                  <Link className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white" to={`/assistant?pack=${importedPackId}`}>
-                    Ask assistant in pack
-                  </Link>
-                ) : null}
-              </div>
             </div>
           ) : null}
           {item.localPath ? <div className="panel p-5"><div className="eyebrow">Local path</div><div className="mt-3 break-all text-sm text-slate-300">{item.localPath}</div></div> : null}
           {topics.length ? <div className="space-y-4"><h2 className="section-title">Topics</h2><div className="grid gap-4">{topics.map((topic) => <TopicCard key={topic.id} topic={topic} />)}</div></div> : null}
           {peptides.length ? <div className="space-y-4"><h2 className="section-title">Related compounds</h2><div className="grid gap-4">{peptides.map((peptide) => <PeptideCard key={peptide.id} peptide={peptide} />)}</div></div> : null}
-          <AssistantChatPanel articles={data.articles} documents={data.documents} initialScope="documents" messages={data.chatMessages} notes={data.notes} peptides={data.peptides} selectedPackId={importedPackId} sessions={data.chatSessions} sourceCitations={data.sourceCitations} sources={data.sources} transcripts={data.transcripts} />
         </div>
       </div>
     </div>

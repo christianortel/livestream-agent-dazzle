@@ -14,6 +14,7 @@ export function CommandPalette() {
   const setCommandPaletteOpen = useUiStore((state) => state.setCommandPaletteOpen);
   const navigate = useNavigate();
   const hasQuery = deferredQuery.trim().length > 0;
+  const hiddenPrefixes = ["/sources", "/notes", "/saved", "/packs", "/quality", "/internal"];
 
   const quickLinks = [
     { label: "Open Home", href: "/" },
@@ -49,7 +50,9 @@ export function CommandPalette() {
   }, [data, hasQuery]);
   const searchResults = useMemo(() => {
     if (!hasQuery) return [];
-    return [...routeShortcuts, ...runSearch(searchIndex, deferredQuery)].slice(0, 10);
+    return [...routeShortcuts, ...runSearch(searchIndex, deferredQuery)]
+      .filter((item) => !hiddenPrefixes.some((prefix) => item.href.startsWith(prefix)))
+      .slice(0, 10);
   }, [deferredQuery, hasQuery, routeShortcuts, searchIndex]);
 
   return (

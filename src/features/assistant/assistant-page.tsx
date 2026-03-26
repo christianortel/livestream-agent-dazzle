@@ -6,6 +6,8 @@ export function AssistantPage() {
   const data = useVaultData();
   const [params] = useSearchParams();
   const selectedPackId = params.get("pack") ?? undefined;
+  const assistantTileClassName =
+    "group relative overflow-hidden rounded-[1.35rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-4 shadow-[0_18px_45px_rgba(2,8,20,0.24)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
   return (
     <div className="space-y-8">
       <div className="space-y-4">
@@ -13,28 +15,34 @@ export function AssistantPage() {
         <h1 className="text-4xl font-semibold text-white">Assistant</h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
           Ask direct questions about peptides, PEDs, bloodwork, recovery, training, vendors, and
-          research themes through a cleaner chat-first interface. The deeper source and collection
-          controls are still available, but they stay out of the way until you need them.
+          research themes through a normal chat-first interface. The assistant searches broadly by
+          default so you can focus on the question first.
         </p>
         <div className="grid gap-3 md:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+          <div className={assistantTileClassName}>
+            <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+            <div className="absolute right-[-20%] top-[-24%] h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
             <div className="eyebrow">Compare compounds</div>
             <div className="mt-2 text-sm leading-7 text-slate-300">
               Use it to compare mechanisms, recovery use cases, appetite tools, endocrine support,
               and related research angles.
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+          <div className={assistantTileClassName}>
+            <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+            <div className="absolute right-[-20%] top-[-24%] h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
             <div className="eyebrow">Find stronger reading</div>
             <div className="mt-2 text-sm leading-7 text-slate-300">
               Let the assistant point you toward studies, guides, transcripts, and creator material
               worth opening next.
             </div>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+          <div className={assistantTileClassName}>
+            <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+            <div className="absolute right-[-20%] top-[-24%] h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
             <div className="eyebrow">Stay evidence-aware</div>
             <div className="mt-2 text-sm leading-7 text-slate-300">
-              Answers surface grounded, weak, or insufficient evidence states so the confidence stays visible.
+              Answers surface grounded, weak, or insufficient evidence states so confidence stays visible without extra setup.
             </div>
           </div>
         </div>

@@ -644,7 +644,7 @@ export function QualityPage() {
                 <Link className="text-sm text-cyan-300" to="/peptides?audit=fallback-vendor-coverage">
                   Open peptide audit
                 </Link>
-                <Link className="text-sm text-cyan-300" to={`/quality${buildSearch({ scope: "peptides" })}`}>
+                <Link className="text-sm text-cyan-300" to={`/internal/quality${buildSearch({ scope: "peptides" })}`}>
                   Scope only
                 </Link>
               </div>
@@ -668,7 +668,7 @@ export function QualityPage() {
                       <Link to={`/peptides/${entry.slug}`}>
                         <Button size="sm" variant="ghost">View</Button>
                       </Link>
-                      <Link to={`/quality${buildSearch({ q: entry.name, scope: "peptides", reason: reasonFilter })}`}>
+                      <Link to={`/internal/quality${buildSearch({ q: entry.name, scope: "peptides", reason: reasonFilter })}`}>
                         <Button size="sm" variant="secondary">Focus</Button>
                       </Link>
                     </div>
@@ -708,7 +708,7 @@ export function QualityPage() {
                 <Link className="text-sm text-cyan-300" to="/vendors?audit=fallback-product-links">
                   Open vendor audit
                 </Link>
-                <Link className="text-sm text-cyan-300" to={`/quality${buildSearch({ scope: "vendors" })}`}>
+                <Link className="text-sm text-cyan-300" to={`/internal/quality${buildSearch({ scope: "vendors" })}`}>
                   Scope only
                 </Link>
               </div>
@@ -732,7 +732,7 @@ export function QualityPage() {
                       <Link to={`/vendors/${entry.slug}`}>
                         <Button size="sm" variant="ghost">View</Button>
                       </Link>
-                      <Link to={`/quality${buildSearch({ q: entry.name, scope: "vendors", reason: reasonFilter })}`}>
+                      <Link to={`/internal/quality${buildSearch({ q: entry.name, scope: "vendors", reason: reasonFilter })}`}>
                         <Button size="sm" variant="secondary">Focus</Button>
                       </Link>
                     </div>

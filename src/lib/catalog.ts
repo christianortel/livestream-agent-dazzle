@@ -592,11 +592,11 @@ export function entityHref(type: VaultEntityType, slugOrId: string) {
     vendor: `/vendors/${slugOrId}`,
     category: `/categories/${slugOrId}`,
     topic: `/topics/${slugOrId}`,
-    source: `/sources/${slugOrId}`,
+    source: `/internal/sources/${slugOrId}`,
     article: `/articles/${slugOrId}`,
     document: `/documents/${slugOrId}`,
     transcript: `/transcripts/${slugOrId}`,
-    note: `/notes`,
+    note: `/internal/notes`,
   };
 
   return mapping[type];
@@ -688,7 +688,7 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
     entityType: "note" as const,
     title: note.title,
     subtitle: note.entityType,
-    href: "/notes",
+    href: "/internal/notes",
     matchText: note.body,
     tags: note.tags,
     score: 0,

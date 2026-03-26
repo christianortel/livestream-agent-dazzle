@@ -147,20 +147,9 @@ export function AssistantChatPanel({
   const activePack = packOptions.find((item) => item.id === activePackId);
   const sourceSelectionNeedsScope =
     selectedSourceIds.length > 0 && scope !== "selected-sources" && answerStyle !== "my-notes-only";
-
-  const activeContextChips = useMemo(() => {
-    const chips: string[] = [];
-    if (activePack?.label) chips.push(activePack.label);
-    if (scope !== "all" && answerStyle !== "my-notes-only") {
-      chips.push(scope.replace(/-/g, " "));
-    }
-    if (scope === "selected-sources" && selectedSourceIds.length) {
-      chips.push(`${selectedSourceIds.length} selected sources`);
-    }
-    if (answerStyle === "synthesized-summary") chips.push("cross-source summary");
-    if (answerStyle === "my-notes-only") chips.push("my notes only");
-    return chips;
-  }, [activePack?.label, answerStyle, scope, selectedSourceIds.length]);
+  const contextSummary = activePack?.label
+    ? `Focused on ${activePack.label}.`
+    : "Using the default full-site research scope.";
 
   async function ensureSession() {
     if (activeSessionId) return activeSessionId;
@@ -168,7 +157,7 @@ export function AssistantChatPanel({
     const sessionId = uid("chat");
     await db.chatSessions.add({
       id: sessionId,
-      title: "New research thread",
+      title: "New chat",
       scope,
       createdAt: now,
       updatedAt: now,
@@ -182,7 +171,7 @@ export function AssistantChatPanel({
     const sessionId = uid("chat");
     await db.chatSessions.add({
       id: sessionId,
-      title: "New research thread",
+      title: "New chat",
       scope,
       createdAt: now,
       updatedAt: now,
@@ -284,20 +273,11 @@ export function AssistantChatPanel({
                 <Bot className="h-5 w-5" />
               </div>
               <div className="space-y-2">
-                <div className="text-lg font-semibold text-white">Performance Research Assistant</div>
+                <div className="text-lg font-semibold text-white">Peptide and Performance Assistant</div>
                 <div className="text-sm text-slate-400">
                   Ask about peptides, PEDs, bloodwork, recovery, training, vendors, and related research.
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {(activeContextChips.length ? activeContextChips : ["Default research context"]).map((item) => (
-                    <div
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-slate-300"
-                      key={item}
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
+                <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{contextSummary}</div>
               </div>
             </div>
 
@@ -313,21 +293,7 @@ export function AssistantChatPanel({
               >
                 <span className="inline-flex items-center gap-2">
                   <History className="h-4 w-4" />
-                  History
-                </span>
-              </button>
-              <button
-                className={`rounded-2xl border px-4 py-2 text-sm transition ${
-                  showAdvancedControls
-                    ? "border-cyan-300/30 bg-cyan-400/10 text-white"
-                    : "border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.08] hover:text-white"
-                }`}
-                onClick={() => setShowAdvancedControls((current) => !current)}
-                type="button"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <SlidersHorizontal className="h-4 w-4" />
-                  Advanced
+                  Chats
                 </span>
               </button>
               <button
@@ -343,7 +309,7 @@ export function AssistantChatPanel({
             </div>
           </div>
 
-          {sourceSelectionNeedsScope ? (
+          {showAdvancedControls && sourceSelectionNeedsScope ? (
             <div className="mt-4 rounded-2xl border border-amber-400/20 bg-amber-400/10 p-3 text-sm text-amber-100">
               Source filters are selected but not active right now.
               <button
@@ -363,7 +329,7 @@ export function AssistantChatPanel({
               <div className="space-y-4">
                 <div>
                   <div className="eyebrow">History</div>
-                  <h3 className="text-lg font-semibold text-white">Local chat threads</h3>
+                  <h3 className="text-lg font-semibold text-white">Recent chats</h3>
                 </div>
                 <div className="space-y-2">
                   {sessions.map((session) => (
@@ -385,7 +351,7 @@ export function AssistantChatPanel({
                   ))}
                   {!sessions.length ? (
                     <div className="rounded-2xl border border-dashed border-white/10 p-4 text-sm text-slate-400">
-                      Your research threads will appear here.
+                      Your recent chats will appear here.
                     </div>
                   ) : null}
                 </div>
@@ -396,9 +362,9 @@ export function AssistantChatPanel({
               <div className="space-y-4">
                 <div>
                   <div className="eyebrow">Advanced controls</div>
-                  <h3 className="text-lg font-semibold text-white">Narrow the assistant only when you need to</h3>
+                  <h3 className="text-lg font-semibold text-white">Use tighter retrieval controls only when needed</h3>
                   <p className="mt-2 text-sm leading-7 text-slate-300">
-                    Most people can keep the default research context. Use these controls when you want one source group, one imported collection, or stricter evidence behavior.
+                    The default mode searches broadly across the site. Open these controls when you want one source group, one imported collection, or stricter answer behavior.
                   </p>
                 </div>
 
@@ -434,7 +400,7 @@ export function AssistantChatPanel({
                 </div>
 
                 <div className="space-y-2 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Curated pack</div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Imported collection</div>
                   <select
                     className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
                     onChange={(event) => setActivePackId(event.target.value)}
@@ -448,7 +414,7 @@ export function AssistantChatPanel({
                     ))}
                   </select>
                   <div className="text-sm text-slate-400">
-                    Use a pack when you want retrieval constrained to one imported research collection.
+                    Use a single imported collection when you want retrieval constrained to one focused content set.
                   </div>
                 </div>
 
@@ -636,6 +602,20 @@ export function AssistantChatPanel({
                 </button>
               ))}
             </div>
+            <div className="mb-3 flex items-center justify-end">
+              <button
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs uppercase tracking-[0.18em] transition ${
+                  showAdvancedControls
+                    ? "border-cyan-300/30 bg-cyan-400/10 text-white"
+                    : "border-white/10 bg-white/[0.03] text-slate-400 hover:bg-white/[0.08] hover:text-white"
+                }`}
+                onClick={() => setShowAdvancedControls((current) => !current)}
+                type="button"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                Advanced controls
+              </button>
+            </div>
             <div className="flex gap-3">
               <Input
                 disabled={isSubmitting}
@@ -658,11 +638,7 @@ export function AssistantChatPanel({
                 <ShieldCheck className="h-4 w-4 text-cyan-300" />
                 Research-grounded guidance only, not medical advice.
               </div>
-              <div>
-                {showAdvancedControls
-                  ? "Advanced constraints are open."
-                  : "Need tighter control? Open Advanced."}
-              </div>
+              <div>{showAdvancedControls ? "Advanced controls are open." : "Default full-site mode is active."}</div>
             </div>
           </div>
         </div>

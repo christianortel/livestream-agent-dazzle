@@ -5,7 +5,6 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ArticleCard, DocumentCard, PeptideCard, TranscriptCard, VendorCard, VendorLogoTile } from "@/components/cards";
 import { DetailSection } from "@/components/detail-section";
 import { EmptyState } from "@/components/empty-state";
-import { FavoritesToggle } from "@/components/favorites-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useVaultData } from "@/hooks/use-vault-data";
@@ -14,9 +13,7 @@ import { getPeptidePresentation, getVendorCoverageSummary } from "@/lib/catalog"
 import {
   cleanDisplayText,
   cleanVendorProductName,
-  getVendorProductSourceTierLabel,
   hasPurityValue,
-  getVendorProductSourceTier,
   isFallbackVendorProduct,
   isLegacyVendorProduct,
 } from "@/lib/utils";
@@ -286,10 +283,9 @@ export function VendorsPage() {
         <div className="panel sticky top-24 h-fit space-y-4 p-5">
           <div>
             <div className="eyebrow">Filter vendors</div>
-            <div className="mt-2 text-sm leading-7 text-slate-300">
-              Narrow by vendor name, category, or featured status. Internal maintenance views still
-              exist behind the scenes, but the public flow stays focused on vendor comparison,
-              purity visibility, and public lab-document coverage.
+          <div className="mt-2 text-sm leading-7 text-slate-300">
+              Narrow by vendor name, category, or featured status. This page stays focused on
+              supplier comparison, product shelves, purity visibility, and public COA access.
             </div>
           </div>
           <input
@@ -359,7 +355,6 @@ export function VendorsPage() {
                 {item}
               </Badge>
             ))}
-            {audit ? <Badge variant="default">special filtered view active</Badge> : null}
           </div>
           {vendors.length ? (
             <>
@@ -440,13 +435,13 @@ export function VendorDetailPage() {
         <EmptyState
           description={
             sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
-              ? "This profile is currently represented through source-backed clinic and education coverage rather than mapped product cards."
-              : "This supplier has been added as a tracking target, but its public product catalog has not been mapped into the live vendor directory yet."
+              ? "This vendor already has linked reading and compound context, but its product shelf is not mapped into the public directory yet."
+              : "This vendor is listed in the directory, but its public product shelf has not been mapped yet."
           }
           title={
             sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
-              ? "Source-backed vendor coverage"
-              : "Catalog coverage pending"
+              ? "Research-linked vendor"
+              : "Product shelf coming soon"
           }
         />
         <section className="panel p-6">
@@ -455,7 +450,7 @@ export function VendorDetailPage() {
               <div className="flex flex-wrap items-center gap-4">
                 <VendorLogoTile vendor={vendor} />
                 <div>
-                  <div className="eyebrow">Tracked vendor</div>
+                  <div className="eyebrow">Vendor profile</div>
                   <h1 className="text-4xl font-semibold text-white">{vendor.name}</h1>
                 </div>
               </div>
@@ -468,8 +463,8 @@ export function VendorDetailPage() {
                 }`}
               >
                 {sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
-                  ? `This vendor is live in the directory through ${sourceBackedPeptides.length} mapped compounds and ${sourceArticles.length + sourceDocuments.length + sourceTranscripts.length} linked research records from its source coverage.`
-                  : "Public vendor coverage will appear here after the product catalog is imported and mapped to compounds."}
+                  ? `This vendor already connects to ${sourceBackedPeptides.length} mapped compounds and ${sourceArticles.length + sourceDocuments.length + sourceTranscripts.length} linked reading records.`
+                  : "This page will expand once the public product shelf is imported and matched to compounds."}
               </div>
             </div>
             {vendor.websiteUrl ? (
@@ -528,19 +523,6 @@ export function VendorDetailPage() {
   const productImageCount = vendorProducts.filter((product) => Boolean(product.imageUrl)).length;
   const certificateCount = vendorProducts.filter((product) => Boolean(product.certificateUrl)).length;
   const productsWithPurityCount = vendorProducts.filter((product) => hasPurityValue(product.purity)).length;
-  const legacyLinkCount = vendorProducts.filter((product) =>
-    isLegacyVendorProduct(product.importMeta?.sourceSite, product.productUrl),
-  ).length;
-  const fallbackLinkCount = vendorProducts.filter((product) =>
-    isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl),
-  ).length;
-  const exactProductCount = vendorProducts.length - legacyLinkCount - fallbackLinkCount;
-  const legacyProducts = vendorProducts.filter((product) =>
-    isLegacyVendorProduct(product.importMeta?.sourceSite, product.productUrl),
-  );
-  const fallbackProducts = vendorProducts.filter((product) =>
-    isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl),
-  );
   const certificateProducts = vendorProducts.filter((product) => Boolean(product.certificateUrl));
   const vendorCoverage = getVendorCoverageSummary(data, vendor);
 
@@ -562,11 +544,6 @@ export function VendorDetailPage() {
             <div className="flex flex-wrap items-center gap-4">
               <VendorLogoTile vendor={vendor} />
               <h1 className="text-4xl font-semibold text-white">{vendor.name}</h1>
-              <FavoritesToggle
-                entityId={vendor.id}
-                entityType="vendor"
-                favorites={data.favorites}
-              />
             </div>
             <p className="max-w-4xl text-sm leading-7 text-slate-300">{vendor.description}</p>
             <div className="flex flex-wrap gap-2">
@@ -607,7 +584,7 @@ export function VendorDetailPage() {
             ))}
           </div>
 
-          <DetailSection eyebrow="Public quality snapshot" title="Purity and COA visibility">
+          <DetailSection eyebrow="Transparency" title="Purity and COA visibility">
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="eyebrow">Exact listings</div>
@@ -635,7 +612,7 @@ export function VendorDetailPage() {
             </div>
           </DetailSection>
 
-          <DetailSection eyebrow="Mapped products" title={`${vendorProducts.length} vendor products`}>
+          <DetailSection eyebrow="Product shelf" title={`${vendorProducts.length} mapped products`}>
             <div className="grid gap-4 md:grid-cols-2">
               {vendorProducts.map((product) => {
                 const peptide = data.peptides.find((item) => item.id === product.peptideId);
@@ -645,21 +622,10 @@ export function VendorDetailPage() {
                 const adminLabel =
                   peptide?.doseGuides?.find((guide) => guide.recommended)?.administrationMethod.name ??
                   peptide?.doseGuides?.[0]?.administrationMethod.name;
-                const productTier = getVendorProductSourceTier(
-                  product.importMeta?.sourceSite,
-                  product.productUrl,
-                );
                 const hasPurity = hasPurityValue(product.purity);
 
                 return (
-                  <div
-                    className={`rounded-[1.6rem] border p-5 ${
-                      productTier !== "exact"
-                        ? "border-amber-500/20 bg-amber-500/[0.05]"
-                        : "border-white/10 bg-white/[0.03]"
-                    }`}
-                    key={product.id}
-                  >
+                  <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={product.id}>
                     <div className="flex gap-4">
                       <div className="h-28 w-24 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/60">
                         {product.imageUrl ? (
@@ -687,7 +653,6 @@ export function VendorDetailPage() {
                               <Badge variant="muted">{categoryLabel}</Badge>
                             ) : null}
                             {adminLabel ? <Badge variant="default">{adminLabel}</Badge> : null}
-                            <Badge variant="muted">{getVendorProductSourceTierLabel(productTier)}</Badge>
                             {product.importMeta?.sourceSite ? (
                               <Badge variant="muted">{product.importMeta.sourceSite}</Badge>
                             ) : null}
@@ -732,13 +697,7 @@ export function VendorDetailPage() {
                           ) : (
                             <Badge variant="muted">No public COA</Badge>
                           )}
-                          <Badge variant="muted">{getVendorProductSourceTierLabel(productTier)}</Badge>
                         </div>
-                        {product.importMeta?.notes ? (
-                          <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs leading-6 text-amber-100">
-                            {product.importMeta.notes}
-                          </div>
-                        ) : null}
                         <div className="flex flex-wrap gap-2">
                           {peptide ? (
                             <Link to={`/peptides/${peptide.slug}`}>
@@ -775,17 +734,12 @@ export function VendorDetailPage() {
                 {certificateProducts.map((product) => {
                   const peptide = data.peptides.find((item) => item.id === product.peptideId);
                   const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
-                  const productTier = getVendorProductSourceTier(
-                    product.importMeta?.sourceSite,
-                    product.productUrl,
-                  );
 
                   return (
                     <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={`coa-${product.id}`}>
                       <div className="space-y-2">
                         <div className="text-lg font-semibold text-white">{productLabel}</div>
                         <div className="flex flex-wrap gap-2">
-                          <Badge variant="muted">{getVendorProductSourceTierLabel(productTier)}</Badge>
                           {hasPurityValue(product.purity) ? (
                             <Badge variant="muted">{cleanDisplayText(product.purity)}</Badge>
                           ) : null}
@@ -811,7 +765,7 @@ export function VendorDetailPage() {
           ) : null}
 
           <div className="space-y-4">
-            <h2 className="section-title">Vendor peptides</h2>
+            <h2 className="section-title">Mapped compounds</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {vendorPeptides.map((peptide) => (
                 <PeptideCard
@@ -851,14 +805,6 @@ export function VendorDetailPage() {
                 <span>Exact listings with COA</span>
                 <span className="text-white">{vendorCoverage.exactProductsWithCoa}</span>
               </div>
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-                <span>Legacy product links</span>
-                <span className="text-white">{legacyLinkCount}</span>
-              </div>
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-                <span>Fallback product links</span>
-                <span className="text-white">{fallbackLinkCount}</span>
-              </div>
               <div className="flex items-center justify-between gap-4">
                 <span>Coupon codes</span>
                 <span className="text-white">{vendor.couponCodes.join(", ") || "None"}</span>
@@ -866,14 +812,14 @@ export function VendorDetailPage() {
             </div>
           </DetailSection>
 
-          <DetailSection eyebrow="Public verification view" title="Purity, COA, and listing strength">
+          <DetailSection eyebrow="Transparency notes" title="Public transparency snapshot">
             <div className="space-y-4 text-sm text-slate-300">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-emerald-200">
                     Exact products
                   </div>
-                  <div className="mt-2 text-2xl font-semibold text-white">{exactProductCount}</div>
+                  <div className="mt-2 text-2xl font-semibold text-white">{vendorCoverage.exactProducts}</div>
                 </div>
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-200">
@@ -881,31 +827,13 @@ export function VendorDetailPage() {
                   </div>
                   <div className="mt-2 text-2xl font-semibold text-white">{productsWithPurityCount}</div>
                 </div>
-                <div className="rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4">
-                  <div className="text-[11px] uppercase tracking-[0.18em] text-amber-200">
-                    Legacy products
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                    COA links
                   </div>
-                  <div className="mt-2 text-2xl font-semibold text-white">{legacyLinkCount}</div>
-                </div>
-                <div className="rounded-2xl border border-rose-400/20 bg-rose-400/10 p-4">
-                  <div className="text-[11px] uppercase tracking-[0.18em] text-rose-200">
-                    Fallback products
-                  </div>
-                  <div className="mt-2 text-2xl font-semibold text-white">{fallbackLinkCount}</div>
+                  <div className="mt-2 text-2xl font-semibold text-white">{certificateCount}</div>
                 </div>
               </div>
-
-              {legacyLinkCount || fallbackLinkCount ? (
-                <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4 text-amber-100">
-                  {fallbackLinkCount
-                    ? "Some product cards for this vendor still rely on fallback public links and may need stronger verification."
-                    : "Some product cards for this vendor still rely on legacy public links rather than the strongest current product pages."}
-                </div>
-              ) : (
-                <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4 text-emerald-100">
-                  All current product cards for this vendor are using exact-source links.
-                </div>
-              )}
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Public transparency snapshot</div>
@@ -913,33 +841,6 @@ export function VendorDetailPage() {
                   This vendor currently exposes {productsWithPurityCount} purity figures and {certificateCount} public COA links across {vendorProducts.length} mapped products.
                 </div>
               </div>
-
-              {legacyProducts.length || fallbackProducts.length ? (
-                <div className="space-y-2">
-                  <div className="eyebrow">Legacy and fallback product links</div>
-                  {[...legacyProducts, ...fallbackProducts].map((product) => {
-                    const peptide = data.peptides.find((item) => item.id === product.peptideId);
-                    const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
-                    const productTier = getVendorProductSourceTier(
-                      product.importMeta?.sourceSite,
-                      product.productUrl,
-                    );
-
-                    return (
-                      <div
-                        className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
-                        key={`fallback-${product.id}`}
-                      >
-                        <div className="font-medium text-white">{productLabel}</div>
-                        <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                          {peptide?.name ?? "Unmapped peptide"} /{" "}
-                          {productTier === "legacy-exact" ? "legacy exact" : "fallback"}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : null}
             </div>
           </DetailSection>
 

@@ -9,7 +9,7 @@ function entityHref(entityType: string, slug?: string) {
   if (!slug) return "/";
   if (entityType === "peptide") return `/peptides/${slug}`;
   if (entityType === "vendor") return `/vendors/${slug}`;
-  if (entityType === "source") return `/sources/${slug}`;
+  if (entityType === "source") return `/internal/sources/${slug}`;
   if (entityType === "article") return `/articles/${slug}`;
   if (entityType === "document") return `/documents/${slug}`;
   if (entityType === "transcript") return `/transcripts/${slug}`;
@@ -89,8 +89,8 @@ export function SavedPage() {
         <div className="eyebrow">Saved workflow</div>
         <h1 className="text-4xl font-semibold text-white">Saved</h1>
         <p className="max-w-4xl text-sm leading-7 text-slate-300">
-          This is the personal side of the vault: favorites, notes, and recent activity. The goal is
-          to make saved work feel like one area instead of scattering it across multiple top-level routes.
+          Keep track of favorites, notes, and recent activity in one place instead of scattering them
+          across multiple sections of the site.
         </p>
       </section>
 
@@ -105,7 +105,7 @@ export function SavedPage() {
           <div className="text-lg font-semibold text-white">Favorites</div>
           <div className="text-sm leading-7 text-slate-300">Pinned compounds, vendors, sources, and imported research records.</div>
         </Link>
-        <Link className="panel space-y-3 p-5 transition hover:bg-white/[0.05]" to="/notes">
+        <Link className="panel space-y-3 p-5 transition hover:bg-white/[0.05]" to="/internal/notes">
           <div className="flex items-center justify-between gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-200">
               <FileText className="h-5 w-5" />
@@ -113,7 +113,7 @@ export function SavedPage() {
             <Badge variant="muted">{data.notes.length}</Badge>
           </div>
           <div className="text-lg font-semibold text-white">Notes</div>
-          <div className="text-sm leading-7 text-slate-300">Entity-linked notes and local annotations across the vault.</div>
+          <div className="text-sm leading-7 text-slate-300">Entity-linked notes and annotations across the site.</div>
         </Link>
         <div className="panel space-y-3 p-5">
           <div className="flex items-center justify-between gap-3">
@@ -123,7 +123,7 @@ export function SavedPage() {
             <Badge variant="muted">{data.recentViews.length}</Badge>
           </div>
           <div className="text-lg font-semibold text-white">Recent activity</div>
-          <div className="text-sm leading-7 text-slate-300">The latest pages you opened locally inside the vault.</div>
+          <div className="text-sm leading-7 text-slate-300">The latest pages you opened across the site.</div>
         </div>
       </div>
 
@@ -200,7 +200,7 @@ export function SavedPage() {
               <div className="eyebrow">Notes</div>
               <h2 className="text-xl font-semibold text-white">Latest notes</h2>
             </div>
-            <Link className="text-sm text-cyan-300" to="/notes">
+            <Link className="text-sm text-cyan-300" to="/internal/notes">
               Open notes
             </Link>
           </div>

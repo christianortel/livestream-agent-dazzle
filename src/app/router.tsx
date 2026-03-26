@@ -1,5 +1,5 @@
 import { Suspense, lazy, type ReactElement } from "react";
-import { useRoutes } from "react-router-dom";
+import { Navigate, useLocation, useRoutes } from "react-router-dom";
 import { AppShell } from "@/components/app-shell";
 
 const LandingPage = lazy(() =>
@@ -100,7 +100,7 @@ function RouteFallback() {
     <div className="panel flex min-h-[40vh] items-center justify-center p-6">
       <div className="space-y-3 text-center">
         <div className="eyebrow">Loading</div>
-        <div className="text-sm text-slate-400">Preparing this workspace view.</div>
+        <div className="text-sm text-slate-400">Preparing this page.</div>
       </div>
     </div>
   );
@@ -108,6 +108,18 @@ function RouteFallback() {
 
 function withSuspense(element: ReactElement) {
   return <Suspense fallback={<RouteFallback />}>{element}</Suspense>;
+}
+
+function LegacyInternalRedirect({
+  from,
+  to,
+}: {
+  from: string;
+  to: string;
+}) {
+  const location = useLocation();
+  const nextPath = location.pathname.replace(new RegExp(`^/${from}(?=/|$)`), to);
+  return <Navigate replace to={`${nextPath}${location.search}${location.hash}`} />;
 }
 
 export function RouterProvider() {
@@ -127,24 +139,33 @@ export function RouterProvider() {
         { path: "categories/:slug", element: withSuspense(<CategoryDetailPage />) },
         { path: "topics", element: withSuspense(<TopicsPage />) },
         { path: "topics/:slug", element: withSuspense(<TopicDetailPage />) },
-        { path: "sources", element: withSuspense(<SourcesPage />) },
-        { path: "sources/:slug", element: withSuspense(<SourceDetailPage />) },
+        { path: "sources", element: <LegacyInternalRedirect from="sources" to="/internal/sources" /> },
+        { path: "sources/:slug", element: <LegacyInternalRedirect from="sources" to="/internal/sources" /> },
+        { path: "internal/sources", element: withSuspense(<SourcesPage />) },
+        { path: "internal/sources/:slug", element: withSuspense(<SourceDetailPage />) },
         { path: "articles", element: withSuspense(<ArticlesPage />) },
         { path: "articles/:slug", element: withSuspense(<ArticleDetailPage />) },
         { path: "documents", element: withSuspense(<DocumentsPage />) },
         { path: "documents/:slug", element: withSuspense(<DocumentDetailPage />) },
-        { path: "packs", element: withSuspense(<PacksPage />) },
-        { path: "packs/:packId", element: withSuspense(<PackDetailPage />) },
+        { path: "internal/documents", element: withSuspense(<DocumentsPage />) },
+        { path: "internal/documents/:slug", element: withSuspense(<DocumentDetailPage />) },
+        { path: "packs", element: <LegacyInternalRedirect from="packs" to="/internal/collections" /> },
+        { path: "packs/:packId", element: <LegacyInternalRedirect from="packs" to="/internal/collections" /> },
+        { path: "internal/collections", element: withSuspense(<PacksPage />) },
+        { path: "internal/collections/:packId", element: withSuspense(<PackDetailPage />) },
         { path: "transcripts", element: withSuspense(<TranscriptsPage />) },
         { path: "transcripts/:slug", element: withSuspense(<TranscriptDetailPage />) },
         { path: "calculator", element: withSuspense(<CalculatorPage />) },
         { path: "assistant", element: withSuspense(<AssistantPage />) },
         { path: "internal", element: withSuspense(<InternalPage />) },
         { path: "internal/ingestion", element: withSuspense(<InternalIngestionPage />) },
-        { path: "saved", element: withSuspense(<SavedPage />) },
+        { path: "saved", element: <LegacyInternalRedirect from="saved" to="/internal/saved" /> },
+        { path: "internal/saved", element: withSuspense(<SavedPage />) },
         { path: "favorites", element: withSuspense(<FavoritesPage />) },
-        { path: "notes", element: withSuspense(<NotesPage />) },
-        { path: "quality", element: withSuspense(<QualityPage />) },
+        { path: "notes", element: <LegacyInternalRedirect from="notes" to="/internal/notes" /> },
+        { path: "internal/notes", element: withSuspense(<NotesPage />) },
+        { path: "quality", element: <LegacyInternalRedirect from="quality" to="/internal/quality" /> },
+        { path: "internal/quality", element: withSuspense(<QualityPage />) },
         { path: "compare", element: withSuspense(<ComparePage />) },
       ],
     },

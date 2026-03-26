@@ -172,6 +172,9 @@ export function HomePage() {
     },
   ];
 
+  const homeTileClassName =
+    "group relative overflow-hidden border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] shadow-[0_18px_45px_rgba(2,8,20,0.24)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
+
   return (
     <div className="space-y-10">
       <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-mesh p-6 shadow-panel lg:p-8 xl:p-10">
@@ -180,7 +183,7 @@ export function HomePage() {
 
         <div className="grid gap-8 xl:grid-cols-[minmax(0,1.4fr)_380px]">
           <div className="space-y-6 xl:space-y-7">
-            <div className="eyebrow">Peptide, PED, and performance knowledge site</div>
+            <div className="eyebrow">Public peptide, PED, and performance knowledge site</div>
             <motion.h1
               animate={{ opacity: 1, y: 0 }}
               className="max-w-4xl text-balance text-4xl font-semibold leading-[0.94] tracking-tight text-white md:text-5xl xl:text-[4.6rem]"
@@ -264,29 +267,33 @@ export function HomePage() {
           </div>
 
           <div className="space-y-4">
-            <Card className="space-y-4 p-5">
+            <Card className={`${homeTileClassName} space-y-4 p-5`}>
+              <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+              <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
               <div className="eyebrow">Start here</div>
               <h2 className="text-xl font-semibold text-white">Use the site by outcome, not by tool</h2>
               <div className="space-y-3 text-sm leading-7 text-slate-300">
-                <p>Browse compounds when you want the profile, mechanism, and vendor context.</p>
-                <p>Use research when you want studies, creator insights, guides, and deeper reading.</p>
-                <p>Open the assistant when you want faster answers across compounds, bloodwork, and performance topics.</p>
+                <p>Browse compounds when you want the profile, mechanism, use-case context, and vendor coverage.</p>
+                <p>Use research when you want studies, creator insights, guides, and deeper reading without digging through raw source systems.</p>
+                <p>Open the assistant when you want faster answers across compounds, bloodwork, recovery, PED, and performance topics.</p>
               </div>
             </Card>
 
-            <Card className="space-y-4 p-5">
+            <Card className={`${homeTileClassName} space-y-4 p-5`}>
+              <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+              <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
               <div className="eyebrow">Practical shortcuts</div>
               <div className="grid gap-3">
                 {practicalShortcuts.map((item) => {
                   const Icon = item.icon;
                   return (
                     <Link
-                      className="flex items-start justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-200 transition hover:bg-white/10"
+                      className="group/shortcut flex items-start justify-between rounded-[1.35rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02))] px-4 py-3 text-sm text-slate-200 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-400/20 hover:bg-white/10"
                       key={item.title}
                       to={item.to}
                     >
                       <div className="flex gap-3">
-                        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-2 text-cyan-300">
+                        <div className="rounded-[1rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-2 text-cyan-300 transition group-hover/shortcut:border-cyan-400/25 group-hover/shortcut:bg-cyan-400/10">
                           <Icon className="h-4 w-4" />
                         </div>
                         <div>
@@ -294,7 +301,7 @@ export function HomePage() {
                           <div className="mt-1 text-xs leading-6 text-slate-400">{item.description}</div>
                         </div>
                       </div>
-                      <ArrowRight className="mt-1 h-4 w-4 text-slate-500" />
+                      <ArrowRight className="mt-1 h-4 w-4 text-slate-500 transition group-hover/shortcut:text-cyan-300" />
                     </Link>
                   );
                 })}
@@ -342,13 +349,15 @@ export function HomePage() {
             {researchLanes.map((item) => {
               const Icon = item.icon;
               return (
-                <Card className="space-y-4 p-5" key={item.title}>
+                <Card className={`${homeTileClassName} space-y-4 p-5`} key={item.title}>
+                  <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+                  <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="eyebrow">{item.title}</div>
                       <h3 className="text-xl font-semibold text-white">{item.title}</h3>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-cyan-300">
+                    <div className="rounded-[1.15rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-3 text-cyan-300 transition group-hover:border-cyan-400/25 group-hover:bg-cyan-400/10">
                       <Icon className="h-4 w-4" />
                     </div>
                   </div>
@@ -364,9 +373,11 @@ export function HomePage() {
         </div>
 
         <div className="space-y-4">
-          <Card className="space-y-4 p-5">
+          <Card className={`${homeTileClassName} space-y-4 p-5`}>
+            <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+            <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
             <div className="flex items-center gap-3">
-              <div className="rounded-2xl border border-white/10 bg-cyan-400/10 p-3 text-cyan-200">
+              <div className="rounded-[1.15rem] border border-cyan-400/20 bg-cyan-400/10 p-3 text-cyan-200">
                 <BrainCircuit className="h-5 w-5" />
               </div>
               <div>
@@ -390,7 +401,9 @@ export function HomePage() {
             </Link>
           </Card>
 
-          <Card className="space-y-4 p-5">
+          <Card className={`${homeTileClassName} space-y-4 p-5`}>
+            <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+            <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
             <div className="eyebrow">Popular themes</div>
             <h2 className="text-2xl font-semibold text-white">Follow the bigger conversations</h2>
             <div className="grid gap-4">
@@ -466,7 +479,9 @@ export function HomePage() {
       </section>
 
       <section className="grid gap-4 xl:grid-cols-3">
-        <Card className="space-y-3 p-5">
+        <Card className={`${homeTileClassName} space-y-3 p-5`}>
+          <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+          <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
           <div className="flex items-center gap-2 text-white">
             <Calculator className="h-4 w-4 text-cyan-300" />
             <h3 className="text-lg font-semibold">Dose math and practical tools</h3>
@@ -480,7 +495,9 @@ export function HomePage() {
           </Link>
         </Card>
 
-        <Card className="space-y-3 p-5">
+        <Card className={`${homeTileClassName} space-y-3 p-5`}>
+          <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+          <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
           <div className="flex items-center gap-2 text-white">
             <FlaskConical className="h-4 w-4 text-cyan-300" />
             <h3 className="text-lg font-semibold">Compound-first learning</h3>
@@ -494,7 +511,9 @@ export function HomePage() {
           </Link>
         </Card>
 
-        <Card className="space-y-3 p-5">
+        <Card className={`${homeTileClassName} space-y-3 p-5`}>
+          <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+          <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
           <div className="flex items-center gap-2 text-white">
             <Store className="h-4 w-4 text-cyan-300" />
             <h3 className="text-lg font-semibold">Vendor and product context</h3>
