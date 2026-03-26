@@ -224,21 +224,21 @@ export const pipelineTemplates: PipelineTemplate[] = [
       {
         label: "Tclinic USA / TRT",
         query: "trt",
-        target: "https://www.youtube.com/results?search_query=Tclinic+USA+TRT",
+        target: "https://www.youtube.com/watch?v=KXOx2jQdk4A",
         limit: 8,
         sourceId: "src-tclinic-usa",
       },
       {
-        label: "The Man Lab / fertility",
-        query: "fertility",
-        target: "https://www.youtube.com/@the_manlab",
+        label: "The Man Lab / testosterone",
+        query: "testosterone",
+        target: "https://www.youtube.com/@the_manlab/videos",
         limit: 8,
         sourceId: "src-the-man-lab",
       },
       {
         label: "Chase Irons / bloodwork",
         query: "bloodwork",
-        target: "https://www.youtube.com/results?search_query=Chase+Irons+bloodwork",
+        target: "https://www.youtube.com/watch?v=rYhIoZYgAPw",
         limit: 8,
         sourceId: "src-chase-irons",
       },
@@ -251,8 +251,8 @@ export const pipelineTemplates: PipelineTemplate[] = [
       },
       {
         label: "Peter Attia / bloodwork",
-        query: "bloodwork",
-        target: "https://www.youtube.com/results?search_query=Peter+Attia+bloodwork",
+        query: "lab tests",
+        target: "https://www.youtube.com/watch?v=lY4L-hLxRlk",
         limit: 8,
         sourceId: "src-peter-attia",
       },
@@ -265,22 +265,22 @@ export const pipelineTemplates: PipelineTemplate[] = [
       },
       {
         label: "Gary Brecka / Ultimate Human",
-        query: "bloodwork",
-        target: "https://www.youtube.com/results?search_query=Ultimate+Human+Gary+Brecka+bloodwork",
+        query: "peptides",
+        target: "https://www.youtube.com/watch?v=Kfz_9xDyjL4",
         limit: 8,
         sourceId: "src-ultimate-human",
       },
       {
         label: "Greg Doucette / bodybuilding",
-        query: "bodybuilding",
-        target: "https://www.youtube.com/results?search_query=Greg+Doucette+bodybuilding",
+        query: "build muscle",
+        target: "https://www.youtube.com/watch?v=OrUGo-uxG3o",
         limit: 8,
         sourceId: "src-greg-doucette",
       },
       {
         label: "Squat University / rehab",
-        query: "rehab",
-        target: "https://www.youtube.com/results?search_query=Squat+University+rehab",
+        query: "tendon",
+        target: "https://www.youtube.com/watch?v=0M0zzzhI82c",
         limit: 8,
         sourceId: "src-squat-university",
       },
@@ -289,6 +289,322 @@ export const pipelineTemplates: PipelineTemplate[] = [
 ];
 
 export const pipelineSweepPresets: PipelineSweepPreset[] = [
+  {
+    id: "creator-phase-1-sweep",
+    label: "Creator Phase 1 sweep",
+    description:
+      "Run the first creator-backed expansion pass across MPMD, Vigorous Steve, Tanner/Tattered, Tclinic USA, The Man Lab, Chase Irons, and Peptide Buddy using the currently verified working targets.",
+    items: [
+      { templateId: "mpmd-archive", query: "testosterone", limit: 20, sourceId: "src-mpmd" },
+      {
+        templateId: "youtube-transcripts",
+        query: "testosterone",
+        target: "https://www.youtube.com/results?search_query=More+Plates+More+Dates+testosterone",
+        limit: 8,
+        sourceId: "src-mpmd",
+      },
+      { templateId: "vigorous-steve-archive", query: "fertility", limit: 20, sourceId: "src-vigorous-steve" },
+      {
+        templateId: "youtube-transcripts",
+        query: "prolactin",
+        target: "https://www.youtube.com/results?search_query=Vigorous+Steve+prolactin",
+        limit: 8,
+        sourceId: "src-vigorous-steve",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/results?search_query=Tanner+Tattered+peptides",
+        limit: 8,
+        sourceId: "src-tanner-tattered",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "testosterone",
+        target: "https://www.youtube.com/watch?v=KXOx2jQdk4A",
+        limit: 8,
+        sourceId: "src-tclinic-usa",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "testosterone",
+        target: "https://www.youtube.com/@the_manlab/videos",
+        limit: 8,
+        sourceId: "src-the-man-lab",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "bloodwork",
+        target: "https://www.youtube.com/watch?v=rYhIoZYgAPw",
+        limit: 8,
+        sourceId: "src-chase-irons",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "bpc-157",
+        target: "https://www.youtube.com/results?search_query=Peptide+Buddy+BPC-157",
+        limit: 8,
+        sourceId: "src-peptide-buddy",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-1-mpmd",
+    label: "Creator Phase 1 - More Plates More Dates",
+    description: "Run the Phase 1 archive and transcript pass for More Plates More Dates.",
+    items: [
+      { templateId: "mpmd-archive", query: "testosterone", limit: 20, sourceId: "src-mpmd" },
+      {
+        templateId: "youtube-transcripts",
+        query: "testosterone",
+        target: "https://www.youtube.com/results?search_query=More+Plates+More+Dates+testosterone",
+        limit: 8,
+        sourceId: "src-mpmd",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-1-tanner-tattered",
+    label: "Creator Phase 1 - Tanner/Tattered",
+    description: "Run the Phase 1 public interview and transcript pass for Tanner/Tattered coverage.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/results?search_query=Tanner+Tattered+peptides",
+        limit: 8,
+        sourceId: "src-tanner-tattered",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-1-vigorous-steve",
+    label: "Creator Phase 1 - Vigorous Steve",
+    description: "Run the Phase 1 archive and transcript pass for Vigorous Steve.",
+    items: [
+      { templateId: "vigorous-steve-archive", query: "fertility", limit: 20, sourceId: "src-vigorous-steve" },
+      {
+        templateId: "youtube-transcripts",
+        query: "prolactin",
+        target: "https://www.youtube.com/results?search_query=Vigorous+Steve+prolactin",
+        limit: 8,
+        sourceId: "src-vigorous-steve",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-1-tclinic-manlab",
+    label: "Creator Phase 1 - Tclinic USA and The Man Lab",
+    description: "Run the Phase 1 clinic-adjacent hormone and peptide transcript pass for Tclinic USA and The Man Lab.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "testosterone",
+        target: "https://www.youtube.com/watch?v=KXOx2jQdk4A",
+        limit: 8,
+        sourceId: "src-tclinic-usa",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "testosterone",
+        target: "https://www.youtube.com/@the_manlab/videos",
+        limit: 8,
+        sourceId: "src-the-man-lab",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-1-chase-irons",
+    label: "Creator Phase 1 - Chase Irons",
+    description: "Run the Phase 1 interview-based transcript pass for Chase Irons bloodwork coverage.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "bloodwork",
+        target: "https://www.youtube.com/watch?v=rYhIoZYgAPw",
+        limit: 8,
+        sourceId: "src-chase-irons",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-1-peptide-buddy",
+    label: "Creator Phase 1 - Peptide Buddy",
+    description: "Run the Phase 1 peptide explainer transcript pass for Peptide Buddy.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "bpc-157",
+        target: "https://www.youtube.com/results?search_query=Peptide+Buddy+BPC-157",
+        limit: 8,
+        sourceId: "src-peptide-buddy",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-2-sweep",
+    label: "Creator Phase 2 sweep",
+    description:
+      "Run the next public-education expansion pass across Huberman, Bryan Johnson, Peter Attia, Gary Brecka, Ultimate Human, Greg Doucette, and Squat University using the currently verified working targets.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/results?search_query=Andrew+Huberman+peptides",
+        limit: 8,
+        sourceId: "src-huberman",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "longevity",
+        target: "https://www.youtube.com/results?search_query=Bryan+Johnson+longevity",
+        limit: 8,
+        sourceId: "src-bryan-johnson",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "lab tests",
+        target: "https://www.youtube.com/watch?v=lY4L-hLxRlk",
+        limit: 8,
+        sourceId: "src-peter-attia",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "bloodwork",
+        target: "https://www.youtube.com/results?search_query=Gary+Brecka+bloodwork",
+        limit: 8,
+        sourceId: "src-gary-brecka",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/watch?v=Kfz_9xDyjL4",
+        limit: 8,
+        sourceId: "src-ultimate-human",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "build muscle",
+        target: "https://www.youtube.com/watch?v=OrUGo-uxG3o",
+        limit: 8,
+        sourceId: "src-greg-doucette",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "tendon",
+        target: "https://www.youtube.com/watch?v=0M0zzzhI82c",
+        limit: 8,
+        sourceId: "src-squat-university",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-3-sweep",
+    label: "Creator Phase 3 sweep",
+    description:
+      "Run the next niche-coverage expansion pass across Nyle Nayga, Jacob Nach, 1st Detachment, Leo Longevity, David Sinclair, Valter Longo, Paul Saladino, and Santa Cruz Paleo using the currently verified working targets.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/results?search_query=Nyle+Nayga+peptides",
+        limit: 8,
+        sourceId: "src-nyle-nayga",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/watch?v=0FjEVJutz4c",
+        limit: 8,
+        sourceId: "src-jacob-nach",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/watch?v=ZMGFhaqI3-c",
+        limit: 8,
+        sourceId: "src-first-detachment",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "hcg",
+        target: "https://www.youtube.com/watch?v=b65ntfGurn8",
+        limit: 8,
+        sourceId: "src-leo-longevity",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "longevity",
+        target: "https://www.youtube.com/results?search_query=David+Sinclair+longevity",
+        limit: 8,
+        sourceId: "src-david-sinclair",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "fasting",
+        target: "https://www.youtube.com/results?search_query=Valter+Longo+fasting",
+        limit: 8,
+        sourceId: "src-valter-longo",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "diet",
+        target: "https://www.youtube.com/results?search_query=Paul+Saladino+diet",
+        limit: 8,
+        sourceId: "src-paul-saladino",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/watch?v=kq4IwfLGjI4",
+        limit: 8,
+        sourceId: "src-santa-cruz-paleo",
+      },
+    ],
+  },
+  {
+    id: "creator-phase-3-depth-sweep",
+    label: "Creator Phase 3 depth sweep",
+    description:
+      "Run the verified depth-follow-up targets for the thinner Phase 3 lanes so Jacob Nach, 1st Detachment, Leo Longevity, and Santa Cruz Paleo gain additional exact transcript coverage.",
+    items: [
+      {
+        templateId: "youtube-transcripts",
+        query: "fat loss",
+        target: "https://www.youtube.com/watch?v=d_Wmi9YbJ6w",
+        limit: 8,
+        sourceId: "src-jacob-nach",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "tanner",
+        target: "https://www.youtube.com/watch?v=iLtSvTYRK3w",
+        limit: 8,
+        sourceId: "src-first-detachment",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "trt",
+        target: "https://www.youtube.com/watch?v=dbtjONkejlU",
+        limit: 8,
+        sourceId: "src-first-detachment",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "mk-677",
+        target: "https://www.youtube.com/watch?v=Rfr0_B6mkWE",
+        limit: 8,
+        sourceId: "src-leo-longevity",
+      },
+      {
+        templateId: "youtube-transcripts",
+        query: "peptides",
+        target: "https://www.youtube.com/watch?v=W5e4iWu5FXI",
+        limit: 8,
+        sourceId: "src-santa-cruz-paleo",
+      },
+    ],
+  },
   {
     id: "fertility-research-sweep",
     label: "Fertility sweep",
@@ -479,8 +795,8 @@ export const pipelineSweepPresets: PipelineSweepPreset[] = [
       },
       {
         templateId: "youtube-transcripts",
-        query: "bodybuilding",
-        target: "https://www.youtube.com/results?search_query=Greg+Doucette+bodybuilding",
+        query: "build muscle",
+        target: "https://www.youtube.com/watch?v=OrUGo-uxG3o",
         limit: 8,
         sourceId: "src-greg-doucette",
       },
@@ -540,8 +856,8 @@ export const pipelineSweepPresets: PipelineSweepPreset[] = [
       },
       {
         templateId: "youtube-transcripts",
-        query: "bloodwork",
-        target: "https://www.youtube.com/results?search_query=Peter+Attia+bloodwork",
+        query: "lab tests",
+        target: "https://www.youtube.com/watch?v=lY4L-hLxRlk",
         limit: 8,
         sourceId: "src-peter-attia",
       },
@@ -568,8 +884,8 @@ export const pipelineSweepPresets: PipelineSweepPreset[] = [
       },
       {
         templateId: "youtube-transcripts",
-        query: "bloodwork",
-        target: "https://www.youtube.com/results?search_query=Ultimate+Human+Gary+Brecka+bloodwork",
+        query: "peptides",
+        target: "https://www.youtube.com/watch?v=Kfz_9xDyjL4",
         limit: 8,
         sourceId: "src-ultimate-human",
       },
@@ -642,5 +958,20 @@ export async function loadGeneratedBundles() {
     return [] as GeneratedImportBundle[];
   }
 
-  return (await response.json()) as GeneratedImportBundle[];
+  const bundles = (await response.json()) as GeneratedImportBundle[];
+  return bundles.filter((bundle) => {
+    const counts = bundle.recordCounts ?? {
+      articles: 0,
+      documents: 0,
+      transcripts: 0,
+      sourceCitations: 0,
+    };
+    return (
+      counts.articles +
+      counts.documents +
+      counts.transcripts +
+      (counts.sourceCitations ?? 0) >
+      0
+    );
+  });
 }

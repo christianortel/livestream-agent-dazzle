@@ -6,28 +6,28 @@ import { Button } from "@/components/ui/button";
 const workstreams = [
   {
     name: "Alpha Bio Med Labs",
-    status: "Recommended first target",
+    status: "Live imported shelf in place",
     type: "Public catalog",
     why: "Faster public win for vendor breadth, product shelves, and compound mapping.",
     constraints: [
-      "Public collection and product capture",
-      "Needs stable product normalization",
-      "Needs vendor/product import QA",
+      "Shopify listing capture now rate-limits mid-run",
+      "Manifest recovery fallback is required when capture ends early",
+      "Still worth broader follow-up if the live shelf changes materially",
     ],
     outputs: [
       "raw/alpha-biomed-labs capture",
       "normalized vendor/product payload",
-      "final imported vendor records",
+      "generated vendor-import bundle with mapped and unresolved products",
     ],
     acceptance: [
-      "Vendor appears with real product shelf",
-      "Exact product URLs preserved",
-      "Compound mapping improves public vendor and compound pages",
+      "Vendor appears with a real imported product shelf",
+      "Exact product URLs are preserved from the live catalog",
+      "Mapped products and unresolved products are both retained honestly",
     ],
   },
   {
     name: "OmegAmino",
-    status: "Second target after public catalog work",
+    status: "Live authenticated shelf in place",
     type: "Authenticated catalog",
     why: "High-value source for aliases, taxonomy, and product breadth, but more complex because the site is login-gated.",
     constraints: [
@@ -44,6 +44,27 @@ const workstreams = [
       "Authenticated capture works from local session state",
       "Vendor shelf grows materially",
       "No secrets leak into repo files or import payloads",
+    ],
+  },
+  {
+    name: "ActivePharm",
+    status: "Exact URL shelf recovered",
+    type: "Public catalog",
+    why: "Useful shelf expansion for peptide coverage and adjacent support products once the shared pipeline is stable.",
+    constraints: [
+      "Real product metadata is still gated behind the Zoho store sign-in wall",
+      "The recoverable public layer is the store sitemap, so many entries stay partial",
+      "Blend-heavy and opaque private-label SKUs still need stronger normalization before they can map safely",
+    ],
+    outputs: [
+      "raw/activepharm capture with the Zoho store sitemap preserved",
+      "normalized vendor/product payload with mapped and unresolved exact-url items",
+      "final imported vendor records emitted into the generated bundle",
+    ],
+    acceptance: [
+      "Vendor appears with a real imported exact-url shelf",
+      "Single-product URLs map safely where the sitemap names them clearly",
+      "Blend/support/opaque entries remain unresolved honestly instead of being forced into bad peptide matches",
     ],
   },
 ];
@@ -106,7 +127,7 @@ export function InternalIngestionPage() {
         ))}
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-2">
+      <section className="grid gap-6 xl:grid-cols-3">
         {workstreams.map((stream) => (
           <Card className="space-y-5 p-5" key={stream.name}>
             <div className="flex items-start justify-between gap-4">
@@ -163,9 +184,9 @@ export function InternalIngestionPage() {
           <h2 className="text-2xl font-semibold text-white">What happens next</h2>
         </div>
         <div className="space-y-3 text-sm leading-7 text-slate-300">
-          <p>Start with Alpha Bio Med Labs because it is the cleaner public-catalog target and should deliver the fastest public product improvement.</p>
-          <p>Then move to OmegAmino once the vendor-import workflow is stable enough to justify session-aware ingestion.</p>
-          <p>After those ingestion paths are real, the next product-facing wins are category image polish and exact site-logo work across vendor tiles.</p>
+          <p>Alpha Bio Med Labs now has a real imported shelf in place, using a manifest-recovery fallback so partial rate-limited captures can still normalize cleanly.</p>
+          <p>OmegAmino remains the strongest authenticated vendor lane and is already live in the generated vendor-import flow.</p>
+          <p>ActivePharm now has a recovered exact-url shelf from its gated Zoho store sitemap, so the next work there is deeper normalization and metadata recovery rather than basic target discovery.</p>
         </div>
       </section>
     </div>

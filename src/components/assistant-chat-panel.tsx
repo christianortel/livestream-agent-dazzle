@@ -361,10 +361,10 @@ export function AssistantChatPanel({
             {showAdvancedControls ? (
               <div className="space-y-4">
                 <div>
-                  <div className="eyebrow">Advanced controls</div>
+                  <div className="eyebrow">Refine retrieval</div>
                   <h3 className="text-lg font-semibold text-white">Use tighter retrieval controls only when needed</h3>
                   <p className="mt-2 text-sm leading-7 text-slate-300">
-                    The default mode searches broadly across the site. Open these controls when you want one source group, one imported collection, or stricter answer behavior.
+                    The default mode searches broadly across the site. Only open these controls when you want one source group, one focused reading set, or stricter answer behavior.
                   </p>
                 </div>
 
@@ -400,13 +400,13 @@ export function AssistantChatPanel({
                 </div>
 
                 <div className="space-y-2 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Imported collection</div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Focused reading set</div>
                   <select
                     className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
                     onChange={(event) => setActivePackId(event.target.value)}
                     value={activePackId}
                   >
-                    <option value="">All imported collections</option>
+                    <option value="">All reading sets</option>
                     {packOptions.map((pack) => (
                       <option key={pack.id} value={pack.id}>
                         {pack.label}
@@ -414,7 +414,7 @@ export function AssistantChatPanel({
                     ))}
                   </select>
                   <div className="text-sm text-slate-400">
-                    Use a single imported collection when you want retrieval constrained to one focused content set.
+                    Use a single reading set when you want retrieval constrained to one focused content slice.
                   </div>
                 </div>
 
@@ -602,18 +602,21 @@ export function AssistantChatPanel({
                 </button>
               ))}
             </div>
-            <div className="mb-3 flex items-center justify-end">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <div className="text-xs text-slate-500">
+                Default mode searches broadly across the site.
+              </div>
               <button
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs uppercase tracking-[0.18em] transition ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] transition ${
                   showAdvancedControls
                     ? "border-cyan-300/30 bg-cyan-400/10 text-white"
-                    : "border-white/10 bg-white/[0.03] text-slate-400 hover:bg-white/[0.08] hover:text-white"
+                    : "border-white/10 bg-transparent text-slate-500 hover:border-white/15 hover:text-slate-300"
                 }`}
                 onClick={() => setShowAdvancedControls((current) => !current)}
                 type="button"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
-                Advanced controls
+                {showAdvancedControls ? "Hide retrieval controls" : "Need tighter retrieval controls?"}
               </button>
             </div>
             <div className="flex gap-3">
@@ -638,7 +641,7 @@ export function AssistantChatPanel({
                 <ShieldCheck className="h-4 w-4 text-cyan-300" />
                 Research-grounded guidance only, not medical advice.
               </div>
-              <div>{showAdvancedControls ? "Advanced controls are open." : "Default full-site mode is active."}</div>
+              <div>{showAdvancedControls ? "Retrieval controls are open." : "Broad site mode is active."}</div>
             </div>
           </div>
         </div>

@@ -1,0 +1,5 @@
+
+> research-vault@0.1.0 server
+> node server/local-companion.mjs
+
+Research Vault companion listening on http://127.0.0.1:8787

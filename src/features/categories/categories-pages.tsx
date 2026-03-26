@@ -259,7 +259,7 @@ export function CategoriesPage() {
         <div className="eyebrow">Category explorer</div>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-4xl space-y-3">
-            <h1 className="text-4xl font-semibold text-white">Browse by outcome, system, or use case</h1>
+            <h1 className="text-3xl font-semibold text-white sm:text-4xl">Browse by outcome, system, or use case</h1>
             <p className="text-sm leading-7 text-slate-300">
               Categories help users start with the goal they care about: growth hormone support,
               recovery, longevity, metabolic control, cognition, cosmetic applications, and broader
@@ -595,7 +595,7 @@ export function CategoryDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-4xl space-y-4">
             <div className="eyebrow">Category</div>
-            <h1 className="text-4xl font-semibold text-white">{category.name}</h1>
+            <h1 className="text-3xl font-semibold text-white sm:text-4xl">{category.name}</h1>
             <p className="text-sm leading-7 text-slate-100">{category.description}</p>
             <div className="flex flex-wrap gap-2">
               <Badge variant="default">{peptides.length} compounds</Badge>
@@ -606,22 +606,16 @@ export function CategoryDetailPage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            {primaryPack ? (
-              <Link to={`/assistant?pack=${primaryPack.id}`}>
-                <Button variant="secondary">Ask assistant in best collection</Button>
-              </Link>
-            ) : (
-              <Link to="/assistant">
-                <Button variant="secondary">Ask assistant</Button>
-              </Link>
-            )}
+            <Link to="/assistant">
+              <Button variant="secondary">Ask assistant</Button>
+            </Link>
             <Link to={`/peptides?category=${category.id}`}>
               <Button variant="ghost">Browse category compounds</Button>
             </Link>
           </div>
         </div>
         {categoryVisuals.length ? (
-          <div className="mt-6 grid gap-3 md:grid-cols-4">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {categoryVisuals.slice(0, 4).map((imageUrl, index) => (
               <div
                 className="flex h-36 items-center justify-center overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-950/35 p-3 backdrop-blur"
@@ -759,7 +753,7 @@ export function CategoryDetailPage() {
 
           <div className="space-y-3">
             <div className="eyebrow">Reading mix</div>
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
                 <div className="text-lg font-semibold text-white">{articles.length}</div>
                 <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Articles</div>
@@ -787,15 +781,9 @@ export function CategoryDetailPage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            {primaryPack ? (
-              <Link to={`/assistant?pack=${primaryPack.id}`}>
-                <Button variant="secondary">Ask in focused collection</Button>
-              </Link>
-            ) : (
-              <Link to="/assistant">
-                <Button variant="secondary">Ask assistant</Button>
-              </Link>
-            )}
+            <Link to="/assistant">
+              <Button variant="secondary">Ask assistant</Button>
+            </Link>
             <Link to="/research">
               <Button variant="ghost">Open research</Button>
             </Link>
@@ -944,15 +932,9 @@ export function CategoryDetailPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {primaryPack ? (
-              <Link to={`/assistant?pack=${primaryPack.id}`}>
-                <Button variant="secondary">Ask in focused collection</Button>
-              </Link>
-            ) : (
-              <Link to="/assistant">
-                <Button variant="secondary">Ask assistant</Button>
-              </Link>
-            )}
+            <Link to="/assistant">
+              <Button variant="secondary">Ask assistant</Button>
+            </Link>
             <Link to="/research">
               <Button variant="ghost">Open research</Button>
             </Link>
@@ -986,7 +968,7 @@ export function CategoryDetailPage() {
           <div className="flex items-center gap-4">
             <div>
               <div className="eyebrow">Focused research</div>
-              <h2 className="section-title">Research collections connected to this category</h2>
+              <h2 className="section-title">Reading sets connected to this category</h2>
             </div>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -1011,11 +993,11 @@ export function CategoryDetailPage() {
                   </div>
                 ) : null}
                 <div className="flex flex-wrap gap-3">
-                  <Link className="text-sm text-cyan-300" to={`/assistant?pack=${pack.id}`}>
+                  <Link className="text-sm text-cyan-300" to="/assistant">
                     Ask assistant
                   </Link>
-                  <Link className="text-sm text-cyan-300" to={`/articles?pack=${pack.id}&category=${category.id}`}>
-                    Collection articles
+                  <Link className="text-sm text-cyan-300" to={`/articles?category=${category.id}`}>
+                    Related articles
                   </Link>
                 </div>
               </Card>

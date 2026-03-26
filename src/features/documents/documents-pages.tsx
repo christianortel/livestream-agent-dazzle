@@ -73,7 +73,7 @@ export function DocumentsPage() {
         </div>
       </div>
       <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">
-        <div className="panel sticky top-24 h-fit space-y-4 p-5">
+        <div className="panel space-y-4 p-5 xl:sticky xl:top-24 xl:h-fit">
           <input className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setParams((current) => { current.set("q", event.target.value); return current; })} placeholder="Search documents" value={query} />
           <select className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setParams((current) => { if (event.target.value) current.set("source", event.target.value); else current.delete("source"); return current; })} value={source}>
             <option value="">All sources</option>
@@ -113,7 +113,10 @@ export function DocumentsPage() {
               ) : null}
             </>
           ) : (
-            <EmptyState description="Try a broader search or a different source filter." title="No documents matched" />
+            <EmptyState
+              description="Try a broader search, clear the source filter, or head back to research to browse guides and longer-form reading by lane."
+              title="No documents matched"
+            />
           )}
         </div>
       </div>
@@ -131,7 +134,13 @@ export function DocumentDetailPage() {
     if (item) void recordRecentView("document", item.id, item.title, item.slug);
   }, [item]);
 
-  if (!item) return <EmptyState description="This document is not available in the current site index." title="Document not found" />;
+  if (!item)
+    return (
+      <EmptyState
+        description="This document is not available in the current site index. Try the document catalog or the research hub for nearby guides."
+        title="Document not found"
+      />
+    );
 
   const source = data.sources.find((entry) => entry.id === item.sourceId);
   const topics = data.topics.filter((entry) => item.topicIds.includes(entry.id));
@@ -244,7 +253,7 @@ export function DocumentDetailPage() {
                 </div>
                 {importedPackLabel ? (
                   <div>
-                    Curated collection: <span className="text-white">{importedPackLabel}</span>
+                    Focused reading set: <span className="text-white">{importedPackLabel}</span>
                   </div>
                 ) : null}
                 {item.importMeta.bundleLabel ? (

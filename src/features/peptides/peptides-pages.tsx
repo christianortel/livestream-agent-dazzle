@@ -196,7 +196,7 @@ export function PeptidesPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-4xl space-y-3">
             <div className="eyebrow">Compound explorer</div>
-            <h1 className="text-4xl font-semibold text-white">Peptides & compounds</h1>
+            <h1 className="text-3xl font-semibold text-white sm:text-4xl">Peptides & compounds</h1>
             <p className="text-sm leading-7 text-slate-300">
               Browse compounds by category, mechanism, vendor context, dose guidance, and related
               research. This page is built for public exploration first, so you can move from a
@@ -267,12 +267,12 @@ export function PeptidesPage() {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[0.84fr_2fr]">
-        <div className="panel sticky top-24 h-fit space-y-4 p-5">
+        <div className="panel space-y-4 p-5 xl:sticky xl:top-24 xl:h-fit">
           <div>
             <div className="eyebrow">Filter compounds</div>
             <div className="mt-2 text-sm leading-7 text-slate-300">
-              Narrow by compound name, category, vendor, or favorites. The deeper maintenance and
-              audit filters stay out of the public flow now.
+              Narrow by compound name, category, vendor, or favorites. The main public filters stay
+              focused on browsing and comparison instead of admin-style workflows.
             </div>
           </div>
           <input
@@ -357,8 +357,8 @@ export function PeptidesPage() {
               <ShieldCheck className="h-4 w-4 text-cyan-300" />
               Research-first browsing
             </div>
-            Use categories and compare mode when you want a faster public browsing path. Internal
-            maintenance filters still work by URL, but they are no longer the default experience.
+            Use categories and compare mode when you want a faster public browsing path. Category,
+            evidence, and vendor-coverage filters are there when you need to narrow the list further.
           </div>
         </div>
 
@@ -535,7 +535,7 @@ export function PeptideDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-3">
             <div className="eyebrow">Compound profile</div>
-            <h1 className="text-4xl font-semibold text-white">{item.name}</h1>
+            <h1 className="text-3xl font-semibold text-white sm:text-4xl">{item.name}</h1>
             {item.aliases.length ? (
               <p className="text-sm text-slate-400">{joinText(item.aliases)}</p>
             ) : null}
@@ -791,7 +791,7 @@ export function PeptideDetailPage() {
               </div>
 
               <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5">
-                <div className="mb-5 grid gap-3 sm:grid-cols-3">
+                <div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
                     <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
                       Vendor options

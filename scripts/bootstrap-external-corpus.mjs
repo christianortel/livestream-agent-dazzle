@@ -60,8 +60,12 @@ async function main() {
     payload,
   });
 
-  console.log(`Wrote bootstrap corpus to ${outputPath}`);
-  console.log(JSON.stringify(manifestEntry, null, 2));
+  if (manifestEntry && outputPath) {
+    console.log(`Wrote bootstrap corpus to ${outputPath}`);
+    console.log(JSON.stringify(manifestEntry, null, 2));
+  } else {
+    console.log("Starter external corpus emitted no bundle because the aggregated payload was empty.");
+  }
   if (failures.length) {
     console.log(JSON.stringify({ failures }, null, 2));
   }

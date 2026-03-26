@@ -95,6 +95,10 @@ function normalizeSearchValue(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function compactSearchValue(value) {
+  return normalizeSearchValue(value).replace(/\s+/g, "");
+}
+
 function stripHtml(value) {
   return normalizeWhitespace(
     decodeEntities(
@@ -289,7 +293,9 @@ function extractArrayBlock(text, exportName) {
   const marker = `export const ${exportName}`;
   const markerIndex = text.indexOf(marker);
   if (markerIndex === -1) return "";
-  const startIndex = text.indexOf("[", markerIndex);
+  const equalsIndex = text.indexOf("=", markerIndex);
+  if (equalsIndex === -1) return "";
+  const startIndex = text.indexOf("[", equalsIndex);
   if (startIndex === -1) return "";
   let depth = 0;
   for (let index = startIndex; index < text.length; index += 1) {
@@ -355,6 +361,21 @@ function extractStringArrayField(block, field) {
 }
 
 let cachedLinker = null;
+const sourceTermOverrides = {
+  "src-mpmd": ["mpmd", "derek from mpmd"],
+  "src-vigorous-steve": ["vigorousclips", "vigorous clips"],
+  "src-tclinic-usa": [
+    "the t clinic",
+    "thetclinic",
+    "men s t clinic",
+    "mens t clinic",
+    "mens total wellness optimization",
+    "men s total wellness optimization",
+  ],
+  "src-the-man-lab": ["the manlab", "the man lab", "themanlab", "@the_manlab"],
+  "src-leo-longevity": ["leo and longevity", "leo longevity", "@leoandlongevity"],
+  "src-santa-cruz-paleo": ["santa cruz medicinals", "santa cruz paleo", "@santacruzmedicinals"],
+};
 
 async function loadVaultLinker() {
   if (cachedLinker) return cachedLinker;
@@ -362,6 +383,14 @@ async function loadVaultLinker() {
   const source = await fs.readFile(SEED_PATH, "utf8");
   const peptideBlock = extractArrayBlock(source, "peptides");
   const topicBlock = extractArrayBlock(source, "topics");
+  const sourceBlock = extractArrayBlock(source, "sources");
+
+  const expandTerms = (values) =>
+    [...new Set(values.flatMap((value) => {
+      const normalized = normalizeSearchValue(value);
+      const compact = compactSearchValue(value);
+      return [normalized, compact];
+    }))].filter((term) => term.length >= 3);
 
   const peptides = splitTopLevelObjects(peptideBlock).map((block) => {
     const id = extractStringField(block, "id");
@@ -370,9 +399,7 @@ async function loadVaultLinker() {
     const aliases = extractStringArrayField(block, "aliases");
     const categoryIds = extractStringArrayField(block, "categoryIds");
     const tags = extractStringArrayField(block, "tagIds");
-    const terms = [...new Set([name, slug.replace(/-/g, " "), ...aliases])]
-      .map((term) => normalizeSearchValue(term))
-      .filter((term) => term.length >= 3);
+    const terms = expandTerms([name, slug, slug.replace(/-/g, " "), ...aliases]);
     return { id, slug, name, aliases, categoryIds, tags, terms };
   });
 
@@ -381,24 +408,49 @@ async function loadVaultLinker() {
     const slug = extractStringField(block, "slug");
     const name = extractStringField(block, "name");
     const tags = extractStringArrayField(block, "tags");
-    const terms = [...new Set([name, slug.replace(/-/g, " "), ...tags])]
-      .map((term) => normalizeSearchValue(term))
-      .filter((term) => term.length >= 3);
+    const terms = expandTerms([name, slug, slug.replace(/-/g, " "), ...tags]);
     return { id, slug, name, tags, terms };
   });
 
-  cachedLinker = { peptides, topics };
+  const sources = splitTopLevelObjects(sourceBlock).map((block) => {
+    const id = extractStringField(block, "id");
+    const slug = extractStringField(block, "slug");
+    const name = extractStringField(block, "name");
+    const baseUrl = extractStringField(block, "baseUrl");
+    let channelHandle = "";
+    try {
+      const parsed = new URL(baseUrl);
+      channelHandle = parsed.pathname.split("/").filter(Boolean).at(-1) || "";
+    } catch {
+      channelHandle = "";
+    }
+    const terms = expandTerms([
+      name,
+      slug,
+      slug.replace(/-/g, " "),
+      channelHandle.replace(/^@/, ""),
+      channelHandle,
+      ...(sourceTermOverrides[id] ?? []),
+    ].filter(Boolean));
+    return { id, slug, name, baseUrl, terms };
+  });
+
+  cachedLinker = { peptides, topics, sources };
   return cachedLinker;
 }
 
 async function inferVaultLinks({ title, summary = "", bodyText = "", query = "" }) {
   const linker = await loadVaultLinker();
   const haystack = normalizeSearchValue([title, summary, bodyText, query].filter(Boolean).join(" "));
+  const compactHaystack = compactSearchValue([title, summary, bodyText, query].filter(Boolean).join(" "));
 
   const matchedPeptides = linker.peptides
     .map((peptide) => ({
       ...peptide,
-      score: peptide.terms.reduce((score, term) => score + (haystack.includes(term) ? term.length : 0), 0),
+      score: peptide.terms.reduce(
+        (score, term) => score + (haystack.includes(term) || compactHaystack.includes(term) ? term.length : 0),
+        0,
+      ),
     }))
     .filter((peptide) => peptide.score > 0)
     .sort((left, right) => right.score - left.score)
@@ -407,7 +459,10 @@ async function inferVaultLinks({ title, summary = "", bodyText = "", query = "" 
   const matchedTopics = linker.topics
     .map((topic) => ({
       ...topic,
-      score: topic.terms.reduce((score, term) => score + (haystack.includes(term) ? term.length : 0), 0),
+      score: topic.terms.reduce(
+        (score, term) => score + (haystack.includes(term) || compactHaystack.includes(term) ? term.length : 0),
+        0,
+      ),
     }))
     .filter((topic) => topic.score > 0)
     .sort((left, right) => right.score - left.score)
@@ -423,6 +478,17 @@ async function inferVaultLinks({ title, summary = "", bodyText = "", query = "" 
     peptideTags: matchedPeptides.flatMap((peptide) => peptide.tags).slice(0, 8),
     topicTags: matchedTopics.flatMap((topic) => topic.tags).slice(0, 8),
   };
+}
+
+async function matchesSourceLane({ sourceId, title = "", channelName = "", uploader = "", url = "" }) {
+  if (!sourceId) return true;
+  const linker = await loadVaultLinker();
+  const source = linker.sources.find((item) => item.id === sourceId);
+  if (!source?.terms?.length) return true;
+
+  const haystack = normalizeSearchValue([title, channelName, uploader, url].filter(Boolean).join(" "));
+  const compactHaystack = compactSearchValue([title, channelName, uploader, url].filter(Boolean).join(" "));
+  return source.terms.some((term) => haystack.includes(term) || compactHaystack.includes(term));
 }
 
 async function fetchJson(url, init) {
@@ -940,6 +1006,18 @@ function extractYoutubeEntries(target) {
     }
   }
 
+  const metadata = fetchYoutubeMetadata(target);
+  if (metadata?.webpageUrl) {
+    return [
+      {
+        id: metadata.id || "",
+        title: metadata.title || target,
+        channelName: metadata.channelName || "",
+        url: metadata.webpageUrl,
+      },
+    ];
+  }
+
   return [
     {
       id: "",
@@ -1142,9 +1220,14 @@ async function runYouTube({ query, limit, target, sourceId }) {
   }
 
   const entries = extractYoutubeEntries(target)
-    .filter((entry) =>
-      query ? `${entry.title} ${entry.url}`.toLowerCase().includes(query.toLowerCase()) : true,
-    )
+    .filter((entry) => {
+      if (!query) return true;
+      const haystack = normalizeSearchValue(`${entry.title} ${entry.url}`);
+      const compactHaystack = compactSearchValue(`${entry.title} ${entry.url}`);
+      const queryValue = normalizeSearchValue(query);
+      const compactQueryValue = compactSearchValue(query);
+      return haystack.includes(queryValue) || compactHaystack.includes(compactQueryValue);
+    })
     .slice(0, limit);
 
   const transcripts = [];
@@ -1153,6 +1236,17 @@ async function runYouTube({ query, limit, target, sourceId }) {
   for (const entry of entries) {
     const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "rv-youtube-"));
     const metadata = fetchYoutubeMetadata(entry.url);
+    const sourceMatch = await matchesSourceLane({
+      sourceId,
+      title: metadata?.title || entry.title,
+      channelName: metadata?.channelName || entry.channelName || "",
+      uploader: metadata?.uploader || "",
+      url: metadata?.webpageUrl || entry.url,
+    });
+    if (!sourceMatch) {
+      await fs.rm(tempDir, { recursive: true, force: true });
+      continue;
+    }
     const command = [
       "--skip-download",
       "--write-auto-subs",
@@ -1167,11 +1261,13 @@ async function runYouTube({ query, limit, target, sourceId }) {
     ];
     const result = runYtDlp(command);
     if (result.status !== 0) {
+      await fs.rm(tempDir, { recursive: true, force: true });
       continue;
     }
 
     const transcriptPayload = await readTranscriptFromTemp(tempDir);
     if (!transcriptPayload.text) {
+      await fs.rm(tempDir, { recursive: true, force: true });
       continue;
     }
 
@@ -1245,6 +1341,8 @@ async function runYouTube({ query, limit, target, sourceId }) {
         }),
       );
     }
+
+    await fs.rm(tempDir, { recursive: true, force: true });
   }
 
   return { articles: [], transcripts, documents: [], notes: [], sources: [], favorites: [], sourceCitations };
@@ -1273,6 +1371,103 @@ export async function runPipeline(args) {
   }
 }
 
+function buildRecordCounts(payload) {
+  return {
+    articles: payload.articles?.length ?? 0,
+    documents: payload.documents?.length ?? 0,
+    transcripts: payload.transcripts?.length ?? 0,
+    sourceCitations: payload.sourceCitations?.length ?? 0,
+  };
+}
+
+function totalRecordCount(recordCounts) {
+  return (
+    (recordCounts.articles ?? 0) +
+    (recordCounts.documents ?? 0) +
+    (recordCounts.transcripts ?? 0) +
+    (recordCounts.sourceCitations ?? 0)
+  );
+}
+
+function isBundlePayloadEmpty(payload) {
+  return totalRecordCount(buildRecordCounts(payload)) === 0;
+}
+
+async function readManifestEntries() {
+  try {
+    const raw = await fs.readFile(MANIFEST_PATH, "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeManifestEntries(entries) {
+  const sortedManifest = [...entries].sort(
+    (left, right) => new Date(right.createdAt || 0).getTime() - new Date(left.createdAt || 0).getTime(),
+  );
+  await fs.writeFile(
+    MANIFEST_PATH,
+    `${JSON.stringify(sortedManifest.slice(0, MAX_MANIFEST_ENTRIES), null, 2)}\n`,
+    "utf8",
+  );
+}
+
+export async function pruneGeneratedBundles({ pruneEmpty = true } = {}) {
+  await fs.mkdir(OUTPUT_DIR, { recursive: true });
+  const manifestEntries = await readManifestEntries();
+  const manifestById = new Map(manifestEntries.map((entry) => [entry.id, entry]));
+  const files = (await fs.readdir(OUTPUT_DIR))
+    .filter((file) => file.endsWith(".json") && file !== "manifest.json");
+
+  const keptEntries = [];
+  const removedFiles = [];
+
+  for (const fileName of files) {
+    const bundlePath = path.join(OUTPUT_DIR, fileName);
+    let payload = null;
+    try {
+      payload = JSON.parse(await fs.readFile(bundlePath, "utf8"));
+    } catch {
+      removedFiles.push(fileName);
+      await fs.rm(bundlePath, { force: true });
+      continue;
+    }
+
+    const id = fileName.replace(/\.json$/i, "");
+    const existingEntry = manifestById.get(id);
+    const recordCounts = buildRecordCounts(payload);
+    const isEmpty = totalRecordCount(recordCounts) === 0;
+
+    if (pruneEmpty && isEmpty) {
+      removedFiles.push(fileName);
+      await fs.rm(bundlePath, { force: true });
+      continue;
+    }
+
+    keptEntries.push({
+      id,
+      label: existingEntry?.label ?? id,
+      adapter: existingEntry?.adapter ?? "workspace-files",
+      sourceId: existingEntry?.sourceId ?? undefined,
+      query: existingEntry?.query ?? undefined,
+      createdAt:
+        existingEntry?.createdAt ??
+        `${id.slice(0, 10)}T00:00:00.000Z`,
+      recordCounts,
+      packSummary: existingEntry?.packSummary,
+      href: `/import-presets/generated/${fileName}`,
+    });
+  }
+
+  await writeManifestEntries(keptEntries);
+  return {
+    kept: keptEntries.length,
+    removedFiles,
+  };
+}
+
 export async function writeBundle({ label, adapter, query, sourceId, payload }) {
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
   const createdAt = new Date().toISOString();
@@ -1281,13 +1476,26 @@ export async function writeBundle({ label, adapter, query, sourceId, payload }) 
   const href = `/import-presets/generated/${fileId}.json`;
   const outputPath = path.join(OUTPUT_DIR, `${fileId}.json`);
 
+  if (isBundlePayloadEmpty(payload)) {
+    await pruneGeneratedBundles({ pruneEmpty: true });
+    return { outputPath: null, manifestEntry: undefined };
+  }
+
   await fs.writeFile(outputPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
 
-  let manifest = [];
-  try {
-    manifest = JSON.parse(await fs.readFile(MANIFEST_PATH, "utf8"));
-  } catch {
-    manifest = [];
+  const manifest = await readManifestEntries();
+
+  const existingEntries = [];
+  for (const entry of manifest) {
+    const href = typeof entry?.href === "string" ? entry.href : "";
+    const fileName = href ? path.basename(href) : "";
+    if (!fileName || fileName === "manifest.json") continue;
+    try {
+      await fs.access(path.join(OUTPUT_DIR, fileName));
+      existingEntries.push(entry);
+    } catch {
+      // Drop stale manifest entries whose bundle file no longer exists.
+    }
   }
 
   const nextEntry = {
@@ -1297,25 +1505,13 @@ export async function writeBundle({ label, adapter, query, sourceId, payload }) 
     sourceId: sourceId || undefined,
     query: query || undefined,
     createdAt,
-    recordCounts: {
-      articles: payload.articles?.length ?? 0,
-      documents: payload.documents?.length ?? 0,
-      transcripts: payload.transcripts?.length ?? 0,
-      sourceCitations: payload.sourceCitations?.length ?? 0,
-    },
+    recordCounts: buildRecordCounts(payload),
     href,
   };
 
-  const filtered = manifest.filter((entry) => entry.id !== fileId);
+  const filtered = existingEntries.filter((entry) => entry.id !== fileId);
   filtered.unshift(nextEntry);
-  const sortedManifest = filtered.sort(
-    (left, right) => new Date(right.createdAt || 0).getTime() - new Date(left.createdAt || 0).getTime(),
-  );
-  await fs.writeFile(
-    MANIFEST_PATH,
-    `${JSON.stringify(sortedManifest.slice(0, MAX_MANIFEST_ENTRIES), null, 2)}\n`,
-    "utf8",
-  );
+  await writeManifestEntries(filtered);
 
   return { outputPath, manifestEntry: nextEntry };
 }

@@ -12,13 +12,13 @@ export function AssistantPage() {
     <div className="space-y-8">
       <div className="space-y-4">
         <div className="eyebrow">Peptide and performance chat</div>
-        <h1 className="text-4xl font-semibold text-white">Assistant</h1>
+        <h1 className="text-3xl font-semibold text-white sm:text-4xl">Assistant</h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
           Ask direct questions about peptides, PEDs, bloodwork, recovery, training, vendors, and
           research themes through a normal chat-first interface. The assistant searches broadly by
           default so you can focus on the question first.
         </p>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           <div className={assistantTileClassName}>
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
             <div className="absolute right-[-20%] top-[-24%] h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />

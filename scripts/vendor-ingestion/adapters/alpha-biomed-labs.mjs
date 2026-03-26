@@ -1,3 +1,4 @@
+import fs from "node:fs/promises";
 import path from "node:path";
 import { VENDOR_ALIAS_MAP } from "../manual-aliases.mjs";
 import {
@@ -8,6 +9,7 @@ import {
   certificateUrlFromHtml,
   ensureDir,
   extractLinks,
+  extractMetaContent,
   fetchPage,
   firstImageFromHtml,
   getRunDir,
@@ -66,6 +68,40 @@ function vendorRecord() {
   };
 }
 
+async function buildManifestFromRawDir(rawRunDir) {
+  const dirEntries = await fs.readdir(rawRunDir, { withFileTypes: true });
+  const fileNames = dirEntries.filter((entry) => entry.isFile()).map((entry) => entry.name);
+  const listingFiles = fileNames.filter((name) => /^listing-\d+\.html$/i.test(name)).sort();
+  const productFiles = fileNames.filter((name) => /^product-.*\.html$/i.test(name)).sort();
+
+  const listingPages = listingFiles.map((fileName, index) => ({
+    url: index === 0 ? START_URLS[0] : `${START_URLS[0]}?page=${index + 1}`,
+    fileName,
+  }));
+
+  const productPages = [];
+  for (const fileName of productFiles) {
+    const rawHtml = await readText(path.join(rawRunDir, fileName));
+    const inferredUrl =
+      extractMetaContent(rawHtml, "og:url") ??
+      `https://${SOURCE_SITE}/products/${fileName.replace(/^product-/, "").replace(/\.html$/i, "")}`;
+    productPages.push({
+      url: inferredUrl,
+      slug: productSlugFromUrl(inferredUrl),
+      fileName,
+    });
+  }
+
+  return {
+    vendor: VENDOR,
+    sourceSite: SOURCE_SITE,
+    fetchedAt: new Date().toISOString(),
+    listingPages,
+    productPages,
+    warnings: ["Manifest was reconstructed from raw HTML files after an incomplete capture run."],
+  };
+}
+
 export async function capture(args) {
   const rawVendorDir = path.join(RAW_BASE_DIR, VENDOR);
   const runStamp = args.run ?? timestampStamp();
@@ -77,6 +113,7 @@ export async function capture(args) {
   const seenProducts = new Set();
   const listingPages = [];
   const productPages = [];
+  const warnings = [];
 
   while (queue.length) {
     const url = queue.shift();
@@ -84,7 +121,13 @@ export async function capture(args) {
     seenListings.add(url);
     const response = await fetchPage(url);
     if (!response.ok) {
-      throw new Error(`Alpha Bio Med Labs listing fetch failed (${response.status}) for ${url}`);
+      if (response.status === 429) {
+        warnings.push(`Rate limited on listing capture (${response.status}) for ${url}. Partial run retained.`);
+        break;
+      }
+
+      warnings.push(`Listing fetch failed (${response.status}) for ${url}. Skipping this page.`);
+      continue;
     }
 
     const fileName = `listing-${String(listingPages.length + 1).padStart(2, "0")}.html`;
@@ -114,6 +157,7 @@ export async function capture(args) {
     fetchedAt: new Date().toISOString(),
     listingPages,
     productPages,
+    warnings,
   };
   await writeJson(path.join(runDir, "manifest.json"), manifest);
   return manifest;
@@ -125,7 +169,10 @@ export async function normalize(args) {
     throw new Error("No Alpha Bio Med Labs raw capture run found.");
   }
 
-  const manifest = await readJson(path.join(rawRunDir, "manifest.json"));
+  let manifest = await readJson(path.join(rawRunDir, "manifest.json"));
+  if (!manifest?.productPages?.length) {
+    manifest = await buildManifestFromRawDir(rawRunDir);
+  }
   const normalizedRunDir = path.join(NORMALIZED_BASE_DIR, VENDOR, path.basename(rawRunDir));
   await ensureDir(normalizedRunDir);
 
@@ -193,7 +240,7 @@ export async function normalize(args) {
     vendor: VENDOR,
     sourceSite: SOURCE_SITE,
     fetchedAt: new Date().toISOString(),
-    runNotes: ["Imported from public catalog pages."],
+    runNotes: ["Imported from public catalog pages.", ...(manifest.warnings ?? [])],
     vendors: [vendorRecord()],
     vendorProducts,
     unresolvedProducts,

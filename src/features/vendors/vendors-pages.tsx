@@ -67,6 +67,14 @@ function getSourceBackedVendorPeptideIds(
   return [...peptideIds];
 }
 
+function getVendorSource(
+  data: ReturnType<typeof useVaultData>,
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  if (!vendor.sourceId) return undefined;
+  return data.sources.find((item) => item.id === vendor.sourceId);
+}
+
 export function VendorsPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
@@ -204,7 +212,7 @@ export function VendorsPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-4xl space-y-3">
             <div className="eyebrow">Vendor explorer</div>
-            <h1 className="text-4xl font-semibold text-white">Vendors</h1>
+            <h1 className="text-3xl font-semibold text-white sm:text-4xl">Vendors</h1>
             <p className="text-sm leading-7 text-slate-300">
               Compare suppliers by product coverage, public ratings, COA availability, and
               compound support. The goal here is to make vendor research easier without forcing you
@@ -280,7 +288,7 @@ export function VendorsPage() {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[0.82fr_2fr]">
-        <div className="panel sticky top-24 h-fit space-y-4 p-5">
+        <div className="panel space-y-4 p-5 xl:sticky xl:top-24 xl:h-fit">
           <div>
             <div className="eyebrow">Filter vendors</div>
           <div className="mt-2 text-sm leading-7 text-slate-300">
@@ -337,8 +345,8 @@ export function VendorsPage() {
               <ShieldCheck className="h-4 w-4 text-cyan-300" />
               Public vendor research
             </div>
-            Product link verification and maintenance still happen internally, but public vendor
-            pages now prioritize product shelves, purity visibility, COA access, and compound coverage.
+            These vendor pages prioritize product shelves, purity visibility, COA access, and
+            compound coverage so you can compare suppliers faster.
           </div>
         </div>
 
@@ -427,23 +435,18 @@ export function VendorDetailPage() {
   const sourceArticles = data.articles.filter((item) => item.sourceId === vendor.sourceId);
   const sourceDocuments = data.documents.filter((item) => item.sourceId === vendor.sourceId);
   const sourceTranscripts = data.transcripts.filter((item) => item.sourceId === vendor.sourceId);
+  const vendorSource = getVendorSource(data, vendor);
+  const relatedReadingCount =
+    sourceArticles.length + sourceDocuments.length + sourceTranscripts.length;
+  const hasSourceContext =
+    Boolean(vendorSource) ||
+    Boolean(sourceBackedPeptides.length) ||
+    Boolean(relatedReadingCount);
 
   if (!vendorProducts.length) {
     return (
       <div className="space-y-6">
         <Breadcrumbs items={[{ label: "Vendors", href: "/vendors" }, { label: vendor.name }]} />
-        <EmptyState
-          description={
-            sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
-              ? "This vendor already has linked reading and compound context, but its product shelf is not mapped into the public directory yet."
-              : "This vendor is listed in the directory, but its public product shelf has not been mapped yet."
-          }
-          title={
-            sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
-              ? "Research-linked vendor"
-              : "Product shelf coming soon"
-          }
-        />
         <section className="panel p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-4">
@@ -451,20 +454,31 @@ export function VendorDetailPage() {
                 <VendorLogoTile vendor={vendor} />
                 <div>
                   <div className="eyebrow">Vendor profile</div>
-                  <h1 className="text-4xl font-semibold text-white">{vendor.name}</h1>
+                  <h1 className="text-3xl font-semibold text-white sm:text-4xl">{vendor.name}</h1>
                 </div>
               </div>
               <p className="max-w-3xl text-sm leading-7 text-slate-300">{vendor.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {vendor.categories.slice(0, 3).map((item) => (
+                  <Badge key={item} variant="muted">
+                    {item}
+                  </Badge>
+                ))}
+                {vendorSource ? <Badge variant="muted">{vendorSource.trustLevel}</Badge> : null}
+                {vendorSource ? (
+                  <Badge variant="muted">{cleanDisplayText(vendorSource.evidenceStyle)}</Badge>
+                ) : null}
+              </div>
               <div
                 className={`rounded-2xl p-4 text-sm leading-7 ${
-                  sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
+                  hasSourceContext
                     ? "border border-cyan-400/20 bg-cyan-400/10 text-cyan-50"
                     : "border border-amber-400/20 bg-amber-400/10 text-amber-100"
                 }`}
               >
-                {sourceBackedPeptides.length || sourceArticles.length || sourceDocuments.length || sourceTranscripts.length
-                  ? `This vendor already connects to ${sourceBackedPeptides.length} mapped compounds and ${sourceArticles.length + sourceDocuments.length + sourceTranscripts.length} linked reading records.`
-                  : "This page will expand once the public product shelf is imported and matched to compounds."}
+                {hasSourceContext
+                  ? `This vendor is already represented through related reading${sourceBackedPeptides.length ? `, ${sourceBackedPeptides.length} mapped compounds` : ""}${relatedReadingCount ? `, and ${relatedReadingCount} linked reading records` : ""}. A broader public shelf is still being added.`
+                  : "This vendor profile is live so people can track the supplier while the broader public shelf is still being mapped."}
               </div>
             </div>
             {vendor.websiteUrl ? (
@@ -477,6 +491,32 @@ export function VendorDetailPage() {
             ) : null}
           </div>
         </section>
+        <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+          <div className="space-y-6">
+            <DetailSection eyebrow="Coverage status" title="What is public already">
+              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="eyebrow">Product shelf</div>
+                  <div className="mt-3 text-2xl font-semibold text-white">Coming online</div>
+                  <div className="mt-1 text-sm text-slate-400">Public profile is live even though the broader shelf is still being mapped</div>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="eyebrow">Mapped compounds</div>
+                  <div className="mt-3 text-2xl font-semibold text-white">{sourceBackedPeptides.length}</div>
+                  <div className="mt-1 text-sm text-slate-400">Compound context already linked through source coverage</div>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="eyebrow">Reading records</div>
+                  <div className="mt-3 text-2xl font-semibold text-white">{relatedReadingCount}</div>
+                  <div className="mt-1 text-sm text-slate-400">Articles, documents, or transcripts tied to this vendor source</div>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="eyebrow">Site access</div>
+                  <div className="mt-3 text-2xl font-semibold text-white">{vendor.websiteUrl ? "Public" : "Tracked"}</div>
+                  <div className="mt-1 text-sm text-slate-400">Supplier site is visible while product coverage keeps filling in</div>
+                </div>
+              </div>
+            </DetailSection>
         {sourceBackedPeptides.length ? (
           <DetailSection eyebrow="Mapped compounds" title={`${sourceBackedPeptides.length} source-backed compounds`}>
             <div className="grid gap-4 md:grid-cols-2">
@@ -496,7 +536,7 @@ export function VendorDetailPage() {
           </DetailSection>
         ) : null}
         {sourceDocuments.length ? (
-          <DetailSection eyebrow="Documents" title="Guides and notes">
+          <DetailSection eyebrow="Documents" title="Guides and reading">
             <div className="grid gap-4 md:grid-cols-2">
               {sourceDocuments.map((document) => (
                 <DocumentCard document={document} key={document.id} />
@@ -513,6 +553,42 @@ export function VendorDetailPage() {
             </div>
           </DetailSection>
         ) : null}
+          </div>
+          <aside className="space-y-6 xl:sticky xl:top-24 xl:h-fit">
+            <DetailSection eyebrow="Source transparency" title="How this vendor is represented">
+              <div className="space-y-3 text-sm text-slate-300">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Source status</div>
+                  <div className="mt-2 text-base font-semibold text-white">
+                    {vendorSource ? vendorSource.name : "Vendor-only profile"}
+                  </div>
+                  <div className="mt-2 leading-7">
+                    {vendorSource
+                      ? vendorSource.shortDescription
+                      : "This record stays public so supplier context is still visible while the fuller shelf keeps growing."}
+                  </div>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Trust context</div>
+                    <div className="mt-2 text-sm font-medium text-white">
+                      {vendorSource?.trustLevel ?? "Public supplier profile"}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Evidence style</div>
+                    <div className="mt-2 text-sm font-medium text-white">
+                      {vendorSource ? cleanDisplayText(vendorSource.evidenceStyle) : "Commercial"}
+                    </div>
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm leading-7 text-cyan-50">
+                  Some vendor pages go live before every product, COA, and purity field is mapped. That keeps the supplier visible while the catalog fills in.
+                </div>
+              </div>
+            </DetailSection>
+          </aside>
+        </div>
       </div>
     );
   }
@@ -543,7 +619,7 @@ export function VendorDetailPage() {
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <VendorLogoTile vendor={vendor} />
-              <h1 className="text-4xl font-semibold text-white">{vendor.name}</h1>
+              <h1 className="text-3xl font-semibold text-white sm:text-4xl">{vendor.name}</h1>
             </div>
             <p className="max-w-4xl text-sm leading-7 text-slate-300">{vendor.description}</p>
             <div className="flex flex-wrap gap-2">
@@ -659,7 +735,7 @@ export function VendorDetailPage() {
                             {hasPurity ? <Badge variant="muted">{cleanDisplayText(product.purity)}</Badge> : null}
                           </div>
                         </div>
-                        <div className="grid gap-2 sm:grid-cols-3">
+                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                           <div className="rounded-2xl border border-white/10 bg-black/20 p-3">
                             <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
                               Weight
@@ -805,9 +881,51 @@ export function VendorDetailPage() {
                 <span>Exact listings with COA</span>
                 <span className="text-white">{vendorCoverage.exactProductsWithCoa}</span>
               </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+                <span>Linked reading</span>
+                <span className="text-white">{relatedReadingCount}</span>
+              </div>
               <div className="flex items-center justify-between gap-4">
                 <span>Coupon codes</span>
                 <span className="text-white">{vendor.couponCodes.join(", ") || "None"}</span>
+              </div>
+            </div>
+          </DetailSection>
+
+          <DetailSection eyebrow="Source transparency" title="Source and evidence context">
+            <div className="space-y-4 text-sm text-slate-300">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Source context</div>
+                <div className="mt-2 text-base font-semibold text-white">
+                  {vendorSource ? vendorSource.name : "Direct vendor shelf"}
+                </div>
+                <div className="mt-2 leading-7">
+                  {vendorSource
+                    ? vendorSource.description
+                    : "This vendor is represented directly through mapped product pages, public contact links, and current listing coverage."}
+                </div>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Trust context</div>
+                  <div className="mt-2 text-sm font-medium text-white">
+                    {vendorSource?.trustLevel ?? "Direct vendor listing"}
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Evidence style</div>
+                  <div className="mt-2 text-sm font-medium text-white">
+                    {vendorSource ? cleanDisplayText(vendorSource.evidenceStyle) : "Commercial"}
+                  </div>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Related reading</div>
+                <div className="mt-2 text-sm leading-7 text-slate-300">
+                  {relatedReadingCount
+                    ? `${relatedReadingCount} linked reading records connect this vendor to broader research and educational context.`
+                    : "This vendor is currently represented mainly through product-shelf coverage rather than a linked reading library."}
+                </div>
               </div>
             </div>
           </DetailSection>
@@ -873,6 +991,36 @@ export function VendorDetailPage() {
           </DetailSection>
         </aside>
       </div>
+
+      {sourceArticles.length ? (
+        <DetailSection eyebrow="Articles" title="Related reading">
+          <div className="grid gap-4 md:grid-cols-2">
+            {sourceArticles.map((article) => (
+              <ArticleCard article={article} key={article.id} />
+            ))}
+          </div>
+        </DetailSection>
+      ) : null}
+
+      {sourceDocuments.length ? (
+        <DetailSection eyebrow="Documents" title="Guides and notes">
+          <div className="grid gap-4 md:grid-cols-2">
+            {sourceDocuments.map((document) => (
+              <DocumentCard document={document} key={document.id} />
+            ))}
+          </div>
+        </DetailSection>
+      ) : null}
+
+      {sourceTranscripts.length ? (
+        <DetailSection eyebrow="Transcripts" title="Recorded coverage">
+          <div className="grid gap-4 md:grid-cols-2">
+            {sourceTranscripts.map((transcript) => (
+              <TranscriptCard key={transcript.id} transcript={transcript} />
+            ))}
+          </div>
+        </DetailSection>
+      ) : null}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import {
   buildVendorProduct,
   certificateUrlFromHtml,
   ensureDir,
+  extractMetaContent,
   extractLinks,
   fetchPage,
   firstImageFromHtml,
@@ -28,16 +29,62 @@ import {
 
 const VENDOR = "activepharm";
 const SOURCE_SITE = "theactivepharm.com";
+const STORE_SITE = "store.theactivepharm.com";
 const VENDOR_ID = "vendor-activepharm";
 const START_URLS = ["https://theactivepharm.com/"];
+const STORE_SITEMAP_INDEX_URL = "https://store.theactivepharm.com/sitemap.xml";
+const STORE_SITEMAP_URL = "https://store.theactivepharm.com/sitemap-store.xml";
 
 function productSlugFromUrl(url) {
   try {
     const parsed = new URL(url);
-    return parsed.pathname.split("/").filter(Boolean).at(-1) ?? slugify(url);
+    const segments = parsed.pathname.split("/").filter(Boolean);
+    const last = segments.at(-1);
+    if (last && /^\d{8,}$/.test(last)) {
+      return segments.at(-2) ?? slugify(url);
+    }
+    return last ?? slugify(url);
   } catch {
     return slugify(url);
   }
+}
+
+function extractSitemapUrls(xml, pattern) {
+  const matches = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gi)];
+  const urls = new Set();
+  for (const match of matches) {
+    const url = match[1]?.trim();
+    if (!url) continue;
+    if (pattern && !pattern.test(url)) continue;
+    urls.add(url);
+  }
+  return [...urls];
+}
+
+function titleFromSlug(slug) {
+  if (!slug) return undefined;
+  if (/^[a-f0-9]{10,}$/i.test(slug) && !slug.includes("-")) {
+    return undefined;
+  }
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((part) => {
+      if (/^\d+(?:mg|mcg|ml|iu)$/i.test(part)) return part.toUpperCase();
+      if (/^[a-z]{1,3}\d+$/i.test(part)) return part.toUpperCase();
+      return part.charAt(0).toUpperCase() + part.slice(1);
+    })
+    .join(" ");
+}
+
+function matchedPeptideIds(title, aliasMap) {
+  const normalizedTitle = title.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  const matched = new Set();
+  for (const [alias, peptideId] of Object.entries(aliasMap)) {
+    if (!normalizedTitle.includes(alias)) continue;
+    matched.add(peptideId);
+  }
+  return [...matched];
 }
 
 function vendorRecord() {
@@ -77,6 +124,7 @@ export async function capture(args) {
   const seenProducts = new Set();
   const listingPages = [];
   const productPages = [];
+  const warnings = [];
 
   while (queue.length) {
     const url = queue.shift();
@@ -108,12 +156,41 @@ export async function capture(args) {
     }
   }
 
+  const storeSitemapIndexResponse = await fetchPage(STORE_SITEMAP_INDEX_URL);
+  if (storeSitemapIndexResponse.ok) {
+    const fileName = "store-sitemap-index.xml";
+    await writeText(path.join(runDir, fileName), storeSitemapIndexResponse.text);
+    listingPages.push({ url: storeSitemapIndexResponse.url, fileName });
+  } else {
+    warnings.push(`Store sitemap index fetch failed (${storeSitemapIndexResponse.status}).`);
+  }
+
+  const storeSitemapResponse = await fetchPage(STORE_SITEMAP_URL);
+  if (storeSitemapResponse.ok) {
+    const fileName = "store-sitemap.xml";
+    await writeText(path.join(runDir, fileName), storeSitemapResponse.text);
+    listingPages.push({ url: storeSitemapResponse.url, fileName });
+
+    for (const productUrl of extractSitemapUrls(storeSitemapResponse.text, /\/products\//i)) {
+      if (seenProducts.has(productUrl)) continue;
+      seenProducts.add(productUrl);
+      productPages.push({
+        url: productUrl,
+        slug: productSlugFromUrl(productUrl),
+        fileName: null,
+      });
+    }
+  } else {
+    warnings.push(`Store sitemap fetch failed (${storeSitemapResponse.status}).`);
+  }
+
   const manifest = {
     vendor: VENDOR,
     sourceSite: SOURCE_SITE,
     fetchedAt: new Date().toISOString(),
     listingPages,
     productPages,
+    warnings,
   };
   await writeJson(path.join(runDir, "manifest.json"), manifest);
   return manifest;
@@ -134,20 +211,39 @@ export async function normalize(args) {
   const unresolvedProducts = [];
 
   for (const page of manifest.productPages ?? []) {
-    const rawHtml = await readText(path.join(rawRunDir, page.fileName));
-    const title = titleFromHtml(rawHtml);
+    const slug = productSlugFromUrl(page.url);
+    let rawHtml = "";
+    let title;
+    let pageText = "";
+    let imageUrl;
+    let price;
+    let purity;
+    let weight;
+    let stockStatus;
+    let certificateUrl;
+
+    if (page.fileName) {
+      rawHtml = await readText(path.join(rawRunDir, page.fileName));
+      title = titleFromHtml(rawHtml);
+      pageText = stripHtml(rawHtml);
+      imageUrl = firstImageFromHtml(rawHtml, page.url);
+      price = priceFromHtml(rawHtml);
+      purity = purityFromText(pageText);
+      weight = weightFromText(`${title ?? ""} ${pageText}`);
+      stockStatus = stockFromHtml(rawHtml);
+      certificateUrl = certificateUrlFromHtml(rawHtml, page.url);
+    } else {
+      title = titleFromSlug(slug) ?? `ActivePharm product ${slug}`;
+    }
+
     if (!title) continue;
 
-    const pageText = stripHtml(rawHtml);
-    const slug = productSlugFromUrl(page.url);
-    const imageUrl = firstImageFromHtml(rawHtml, page.url);
-    const price = priceFromHtml(rawHtml);
-    const purity = purityFromText(pageText);
-    const weight = weightFromText(`${title} ${pageText}`);
-    const stockStatus = stockFromHtml(rawHtml);
-    const certificateUrl = certificateUrlFromHtml(rawHtml, page.url);
     const aliasHints = aliasHintsFromTitle(title);
-    const peptideId = resolvePeptideId(title, aliasMap);
+    const matchedIds = matchedPeptideIds(title, aliasMap);
+    const looksLikeBlend = /\bblend\b/i.test(title) || matchedIds.length > 1;
+    const peptideId = looksLikeBlend ? undefined : resolvePeptideId(title, aliasMap);
+    const gatedMetadataNote =
+      "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.";
 
     if (!peptideId) {
       unresolvedProducts.push({
@@ -161,7 +257,11 @@ export async function normalize(args) {
         weight,
         stockStatus,
         aliasHints,
-        notes: "No safe peptide mapping found in the manual alias table.",
+        notes: looksLikeBlend
+          ? `Multiple actives or blend naming detected. ${gatedMetadataNote}`
+          : page.fileName
+            ? "No safe peptide mapping found in the manual alias table."
+            : `No safe peptide mapping found in the manual alias table. ${gatedMetadataNote}`,
         capturedAt: new Date().toISOString(),
       });
       continue;
@@ -184,7 +284,9 @@ export async function normalize(args) {
         certificateUrl,
         sourceSite: SOURCE_SITE,
         detailUrl: page.url,
-        notes: "Imported from public ActivePharm catalog capture.",
+        notes: page.fileName
+          ? "Imported from public ActivePharm catalog capture."
+          : gatedMetadataNote,
       }),
     );
   }
@@ -193,7 +295,10 @@ export async function normalize(args) {
     vendor: VENDOR,
     sourceSite: SOURCE_SITE,
     fetchedAt: new Date().toISOString(),
-    runNotes: ["Imported from public catalog pages."],
+    runNotes: [
+      "Imported from public marketing pages and the gated Zoho store sitemap.",
+      ...(manifest.warnings ?? []),
+    ],
     vendors: [vendorRecord()],
     vendorProducts,
     unresolvedProducts,

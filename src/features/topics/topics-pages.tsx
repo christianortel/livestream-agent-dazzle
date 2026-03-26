@@ -109,16 +109,16 @@ export function TopicDetailPage() {
             <h1 className="mt-3 text-4xl font-semibold text-white">{topic.name}</h1>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">{topic.description}</p>
           </div>
-          {primaryPack ? (
-            <div className="flex flex-wrap gap-3">
-              <Link className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white" to={`/assistant?pack=${primaryPack.id}`}>
-                Ask assistant in focused collection
-              </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white" to="/assistant">
+              Ask assistant
+            </Link>
+            {primaryPack ? (
               <Link className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100" to={`/articles?pack=${primaryPack.id}&topic=${topic.id}`}>
                 Open focused reading
               </Link>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </div>
       </section>
       {packCoverage.length ? (
@@ -151,7 +151,7 @@ export function TopicDetailPage() {
                   </div>
                 ) : null}
                 <div className="mt-3 flex flex-wrap gap-3">
-                  <Link className="text-sm text-cyan-300" to={`/assistant?pack=${pack.id}`}>
+                  <Link className="text-sm text-cyan-300" to="/assistant">
                     Ask assistant
                   </Link>
                   <Link className="text-sm text-cyan-300" to={`/articles?pack=${pack.id}&topic=${topic.id}`}>
@@ -238,18 +238,12 @@ export function TopicDetailPage() {
           </div>
           <div className="space-y-3 text-sm leading-7 text-slate-300">
             <p>Use topic pages to move from a question to compounds, supporting reading, and the main public voices discussing that area.</p>
-            <p>When imported research exists, the best matching collection gives the assistant a tighter evidence boundary for the same theme.</p>
+            <p>When focused reading exists, you can open it directly without turning the public page into a collection-management flow.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {primaryPack ? (
-              <Link to={`/assistant?pack=${primaryPack.id}`}>
-                <Button variant="secondary">Ask in focused collection</Button>
-              </Link>
-            ) : (
-              <Link to="/assistant">
-                <Button variant="secondary">Ask assistant</Button>
-              </Link>
-            )}
+            <Link to="/assistant">
+              <Button variant="secondary">Ask assistant</Button>
+            </Link>
             <Link to="/research">
               <Button variant="ghost">Open research</Button>
             </Link>

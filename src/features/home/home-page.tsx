@@ -147,28 +147,28 @@ export function HomePage() {
 
   const practicalShortcuts = [
     {
-      title: "Calculator",
-      description: "Handle dose math, reconstitution, and practical measurement workflows faster.",
-      to: "/calculator",
+      title: "Reconstitution math",
+      description: "Open the main vial calculator when you need the dose, concentration, and estimated uses fast.",
+      to: "/calculator#dose-math",
       icon: Calculator,
     },
     {
+      title: "Draw guides",
+      description: "Jump straight to the insulin and IM syringe visuals when you want to see where the plunger should land.",
+      to: "/calculator#draw-guides",
+      icon: FlaskConical,
+    },
+    {
+      title: "Bloodwork checkpoints",
+      description: "Use the quick reference for the markers people usually care about around recovery, PEDs, and endocrine questions.",
+      to: "/calculator#bloodwork-checkpoints",
+      icon: ShieldCheck,
+    },
+    {
       title: "Compare compounds",
-      description: "Put compounds side by side when you need the differences quickly.",
+      description: "Put compounds side by side when you need the mechanism, use-case, and vendor differences quickly.",
       to: "/compare",
       icon: Scale,
-    },
-    {
-      title: "Research",
-      description: "Jump into studies, guides, creator insights, and current research highlights.",
-      to: "/research",
-      icon: Compass,
-    },
-    {
-      title: "Vendors",
-      description: "Browse supplier profiles, product shelves, and compound coverage.",
-      to: "/vendors",
-      icon: Store,
     },
   ];
 
@@ -283,6 +283,11 @@ export function HomePage() {
               <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
               <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
               <div className="eyebrow">Practical shortcuts</div>
+              <p className="text-sm leading-7 text-slate-300">
+                Start with the tools that answer the most common practical questions first: how much
+                to draw, what that looks like on the syringe, which markers to review, and how two
+                compounds differ side by side.
+              </p>
               <div className="grid gap-3">
                 {practicalShortcuts.map((item) => {
                   const Icon = item.icon;

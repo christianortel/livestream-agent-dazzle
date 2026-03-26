@@ -24,9 +24,6 @@ export function ResearchWorkbenchHeader({
           >
             Back to research
           </Link>
-          <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-cyan-200">
-            Deep filters
-          </span>
         </div>
         {children ? <div className="flex flex-wrap gap-3">{children}</div> : null}
       </div>

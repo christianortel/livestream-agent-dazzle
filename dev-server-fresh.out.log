@@ -1,0 +1,326 @@
+
+> research-vault@0.1.0 dev
+> vite --host 127.0.0.1
+
+
+  [32m[1mVITE[22m v6.4.1[39m  [2mready in [0m[1m2411[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m12:36:29 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/top-nav.tsx, /src/features/home/home-page.tsx[22m
+[2m12:36:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/landing/landing-page.tsx, /src/styles/globals.css[22m
+[2m12:37:21 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m12:37:50 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:38:35 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/assistant-chat-panel.tsx[22m
+[2m12:38:58 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/router.tsx, /src/styles/globals.css[22m
+[2m12:43:55 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m12:44:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:44:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:45:45 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:46:12 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:47:32 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:54:10 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:54:10 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:54:10 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:59:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:59:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m12:59:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/assistant-chat-panel.tsx[22m
+[2m12:59:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/ingestion-pipeline-panel.tsx[22m
+[2m1:02:14 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/router.tsx, /src/styles/globals.css[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/global-search.tsx, /src/styles/globals.css[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:28:27 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m1:29:29 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/router.tsx, /src/styles/globals.css[22m
+[2m9:05:08 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m9:05:39 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m9:06:00 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m9:07:04 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m9:07:50 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m9:08:19 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m9:09:35 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m9:10:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m11:54:30 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/router.tsx, /src/styles/globals.css[22m
+[2m11:54:56 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/features/landing/landing-page.tsx, /src/features/home/home-page.tsx, /src/components/global-search.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m11:55:23 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m2:41:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/assistant-chat-panel.tsx[22m
+[2m2:41:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m5:28:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m5:35:26 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m5:36:09 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m5:38:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m5:38:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m6:29:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/calculator-panel.tsx, /src/styles/globals.css[22m
+[2m6:29:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/calculator/calculator-page.tsx, /src/styles/globals.css[22m
+[2m6:31:15 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/calculator-panel.tsx, /src/styles/globals.css[22m
+[2m7:08:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m7:13:08 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx, /src/styles/globals.css[22m
+[2m7:17:17 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:18:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:20:42 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:30:35 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:31:09 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:31:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:34:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:34:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:34:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx[22m
+[2m7:39:12 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m7:39:38 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/stat-card.tsx, /src/styles/globals.css[22m
+[2m7:41:27 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m7:42:05 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m7:42:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m7:43:05 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m7:43:31 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m7:45:12 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m7:45:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m7:47:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m7:50:56 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/router.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/assistant-chat-panel.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/calculator-panel.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/global-search.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/calculator/calculator-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/ingestion-pipeline-panel.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/stat-card.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/landing/landing-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/top-nav.tsx, /src/features/home/home-page.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/global-search.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/features/landing/landing-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/top-nav.tsx, /src/features/home/home-page.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/global-search.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/router.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/assistant-chat-panel.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/calculator/calculator-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/landing/landing-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/features/landing/landing-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/app/router.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/assistant-chat-panel.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/calculator-panel.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/global-search.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/ingestion-pipeline-panel.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/stat-card.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/top-nav.tsx, /src/features/home/home-page.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/calculator/calculator-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/landing/landing-page.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m8:36:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m9:21:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/research-workbench-header.tsx[22m
+[2m9:21:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/components/assistant-chat-panel.tsx[22m
+[2m9:21:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx, /src/styles/globals.css[22m
+[2m9:21:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m11:47:04 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m11:47:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/calculator-panel.tsx, /src/styles/globals.css[22m
+[2m11:47:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m11:47:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m11:48:23 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m11:49:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m11:49:53 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m11:59:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m11:59:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m11:59:58 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m12:00:17 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m1:06:36 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/pipelines.ts[22m
+[2m1:12:00 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/calculator-panel.tsx, /src/styles/globals.css[22m
+[2m1:12:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/calculator/calculator-page.tsx, /src/styles/globals.css[22m
+[2m1:12:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/home/home-page.tsx, /src/styles/globals.css[22m
+[2m1:14:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m1:14:21 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx, /src/styles/globals.css[22m
+[2m1:14:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m1:23:38 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:23:50 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:23:59 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:25:16 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:25:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx, /src/styles/globals.css[22m
+[2m1:27:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:27:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:27:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:27:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m1:27:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m1:28:23 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m1:32:24 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/cards.tsx, /src/styles/globals.css[22m
+[2m1:32:42 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/stat-card.tsx, /src/styles/globals.css[22m
+[2m1:38:40 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m1:42:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:42:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/calculator/calculator-page.tsx, /src/styles/globals.css[22m
+[2m1:42:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/categories/categories-pages.tsx, /src/styles/globals.css[22m
+[2m1:42:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/peptides/peptides-pages.tsx, /src/styles/globals.css[22m
+[2m1:42:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m1:42:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/features/vendors/vendors-pages.tsx, /src/styles/globals.css[22m
+[2m1:49:07 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/pipelines.ts[22m
+[2m1:52:50 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/pipelines.ts[22m
+[2m2:00:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/activepharm/2026-03-26T18-00-01-299Z/listing-01.html[22m
+[2m2:00:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-01.html[22m
+[2m2:00:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-2x-blend-cjc-1295-no-dac-5mg-ipamorelin-5mg.html[22m
+[2m2:00:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-2x-blend-tesamorelin-10mg-ipamorelin-2mg.html[22m
+[2m2:00:03 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-2x-blend-tesamorelin-10mg-ipamorelin-5mg.html[22m
+[2m2:00:04 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-3x-blend-tesamorelin-mgf-ipa.html[22m
+[2m2:00:04 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-4x-blend-g2-tesamorelin-mgf-ipa.html[22m
+[2m2:00:05 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-5-amino-1mq-50mg-x-60-tablets.html[22m
+[2m2:00:05 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-a-klotho-mab-10mcg-x2-vials-presale.html[22m
+[2m2:00:06 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-aod-9604.html[22m
+[2m2:00:06 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ara-290-14mg.html[22m
+[2m2:00:07 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-atx-304-100mg-x-60-tablets.html[22m
+[2m2:00:07 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-bdnf-brain-derived-neurotrophic-factor-10mg.html[22m
+[2m2:00:08 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-bpc-157-10mg.html[22m
+[2m2:00:09 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-bpc-157-10mg-acetylated.html[22m
+[2m2:00:09 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-bpc-157-20mg.html[22m
+[2m2:00:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-bpc-157-500mcg-x-30-tablets.html[22m
+[2m2:00:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-bpc157.html[22m
+[2m2:00:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-dihexa-tesofensine-bpc-157-10-0-25-0-125mg-x-60-tablets.html[22m
+[2m2:00:12 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-cardiogen-25mg.html[22m
+[2m2:00:13 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-cartalax-25mg.html[22m
+[2m2:00:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-cjc-1295-no-dac-10mg.html[22m
+[2m2:00:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-cjc-1295-with-dac-10mg.html[22m
+[2m2:00:15 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-cu-glow-anti-aging-serum-30ml.html[22m
+[2m2:00:15 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-cu-glow-eye-rescue-balm-15ml.html[22m
+[2m2:00:16 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-cu-glow-moisturizing-face-cream-50ml.html[22m
+[2m2:00:16 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-02.html[22m
+[2m2:00:16 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-thymalin-20mg.html[22m
+[2m2:00:17 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-slu-pp-332-200mg-x-60-tablets.html[22m
+[2m2:00:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-dual-regulator.html[22m
+[2m2:00:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-triple-regulator.html[22m
+[2m2:00:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-single-regulator-sia-31-c18.html[22m
+[2m2:00:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-pt-141-10mg.html[22m
+[2m2:00:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-thymosin-alpha-1-ta1-complex-thymulin-10mg-6-4mg.html[22m
+[2m2:00:21 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-methblue-25mg-methylliberine-50mg-x-60-tablets.html[22m
+[2m2:00:21 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-semax.html[22m
+[2m2:00:21 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-tesofensine-250mcg-dihexa-10mg-x-60-tablets.html[22m
+[2m2:00:22 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-weight-loss-blend-slu-pp-332-250mcg-5-amino-1mq-25mg-bpc-157-125mcg-x-90-tablets-copy.html[22m
+[2m2:00:23 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-dihexa-30mg-x-30-tablets.html[22m
+[2m2:00:23 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ll-37-10mg.html[22m
+[2m2:00:24 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-dihexa-10mg-x-30-tablets.html[22m
+[2m2:00:24 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-dsip-10mg.html[22m
+[2m2:00:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-03.html[22m
+[2m2:00:26 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-curcumin-600mg.html[22m
+[2m2:00:27 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-epithalon-10mg.html[22m
+[2m2:00:27 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-epithalon.html[22m
+[2m2:00:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-follistatin-flgr242-5mg-x2-vials.html[22m
+[2m2:00:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-follistatin-344-95.html[22m
+[2m2:00:29 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-foxo4dri-15mg.html[22m
+[2m2:00:29 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ghk-cu-100mg-6ml.html[22m
+[2m2:00:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ghk-cu.html[22m
+[2m2:00:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ghk-cu-75mg-6ml-vial.html[22m
+[2m2:00:31 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ghrp-2-10mg.html[22m
+[2m2:00:31 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ghrp-2.html[22m
+[2m2:00:32 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ghrp-6.html[22m
+[2m2:00:32 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-glow-ghk-cu-30mg-bpc-157-10mg-tb500-10mg.html[22m
+[2m2:00:32 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-glow-ghk-cu-50mg-bpc-157-10mg-tb500-10mg-1.html[22m
+[2m2:00:33 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-gonadorelin-10mg.html[22m
+[2m2:00:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-gonadorelin-5mg.html[22m
+[2m2:00:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-hexarelin.html[22m
+[2m2:00:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-igf-1lr3.html[22m
+[2m2:00:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-04.html[22m
+[2m2:00:36 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-05.html[22m
+[2m2:00:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-06.html[22m
+[2m2:00:37 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-pt-141-pt-141-2-mg-oxytocin-25-mcg-aminophenpyrrole-20-mg.html[22m
+[2m2:00:38 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-cjc-1295-ipamorelin-500-mcg-cjc-1295-500-mcg-ipamorelin-per-strip.html[22m
+[2m2:00:39 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ghk-cu-3-mg-per-strip.html[22m
+[2m2:00:41 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-bpc-157-1-mg-per-strip.html[22m
+[2m2:00:41 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-thymosin-alpha-1-thymosin-alpha-1-500-mcg.html[22m
+[2m2:00:41 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-07.html[22m
+[2m2:00:42 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-08.html[22m
+[2m2:00:43 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-slu-pp-332-250mcg-x-60-tablets.html[22m
+[2m2:00:43 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-slu-pp-332-1mg-x-60-tablets.html[22m
+[2m2:00:44 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-tesofensine-500mcg-capsules-x30.html[22m
+[2m2:00:44 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-mk-677-25mg-x-60-tablets.html[22m
+[2m2:00:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-tesofensine-500mcg-capsules-x100.html[22m
+[2m2:00:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-vip-2mg-bpc-157-500mcg-x-30-tablets.html[22m
+[2m2:00:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-09.html[22m
+[2m2:00:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-nad-1000mg-synthetic.html[22m
+[2m2:00:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-kpv-10mg.html[22m
+[2m2:00:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-kisspeptin-10mg.html[22m
+[2m2:00:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-pnc-28-20mg.html[22m
+[2m2:00:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-thymagen-thymogen-20mg.html[22m
+[2m2:00:49 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/listing-10.html[22m
+[2m2:00:49 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ipamorelin.html[22m
+[2m2:00:50 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-kisspeptin-5mg.html[22m
+[2m2:00:50 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-klow-ghk-cu-50mg-kpv-10mg-bpc-157-10mg-tb500-10mg.html[22m
+[2m2:00:50 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-ll-37-complex-5mg.html[22m
+[2m2:00:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-mgf-igf-1ec-5mg.html[22m
+[2m2:00:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-mots-c.html[22m
+[2m2:00:52 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-mt-ii-melanotan-ii.html[22m
+[2m2:00:52 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-nad-1000mg-biofermented-5ml-vial.html[22m
+[2m2:00:53 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-oxytocin-10mg.html[22m
+[2m2:00:53 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-aod-9604-5mg-copy.html[22m
+[2m2:00:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-peg-mgf-5mg.html[22m
+[2m2:00:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-selank-10mg.html[22m
+[2m2:00:55 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-selank.html[22m
+[2m2:00:55 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/alpha-biomed-labs/2026-03-26T18-00-01-310Z/product-sermorelin-10mg.html[22m
+[2m2:02:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m2:04:32 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m2:05:24 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m2:11:42 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/activepharm/2026-03-26T18-11-42-198Z/listing-01.html[22m
+[2m2:11:58 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdata/vendor-ingestion/raw/activepharm/2026-03-26T18-11-58-211Z/listing-01.html[22m
+[2m2:12:58 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/components/app-shell.tsx, /src/features/landing/landing-page.tsx, /src/features/calculator/calculator-page.tsx, /src/features/home/home-page.tsx, /src/features/peptides/peptides-pages.tsx, /src/features/vendors/vendors-pages.tsx, /src/features/categories/categories-pages.tsx[22m
+[2m2:13:49 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/app/router.tsx[22m
+[2m2:18:13 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/pipelines.ts[22m
+[2m2:25:14 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/pipelines.ts[22m
+[2m2:31:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/pipelines.ts[22m
+[2m2:37:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/pipelines.ts[22m
+[2m2:43:20 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/lib/pipelines.ts[22m

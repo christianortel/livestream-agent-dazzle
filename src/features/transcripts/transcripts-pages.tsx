@@ -121,7 +121,7 @@ export function TranscriptsPage() {
         title="Transcripts"
       />
       <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">
-        <div className="panel sticky top-24 h-fit space-y-4 p-5">
+        <div className="panel space-y-4 p-5 xl:sticky xl:top-24 xl:h-fit">
           <input className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setParams((current) => { current.set("q", event.target.value); return current; })} placeholder="Search transcripts" value={query} />
           <select className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setParams((current) => { if (event.target.value) current.set("source", event.target.value); else current.delete("source"); return current; })} value={source}>
             <option value="">All sources</option>
@@ -192,7 +192,10 @@ export function TranscriptsPage() {
               ) : null}
             </>
           ) : (
-            <EmptyState description="Try a broader search or a different source filter." title="No transcripts matched" />
+            <EmptyState
+              description="Try a broader search, clear a filter, or go back to research to browse creator lanes and transcript-backed reading."
+              title="No transcripts matched"
+            />
           )}
         </div>
       </div>
@@ -210,7 +213,13 @@ export function TranscriptDetailPage() {
     if (item) void recordRecentView("transcript", item.id, item.title, item.slug);
   }, [item]);
 
-  if (!item) return <EmptyState description="This transcript is not available in the current site index." title="Transcript not found" />;
+  if (!item)
+    return (
+      <EmptyState
+        description="This transcript is not available in the current site index. Try the transcript catalog or the research hub for nearby creator material."
+        title="Transcript not found"
+      />
+    );
 
   const source = data.sources.find((entry) => entry.id === item.sourceId);
   const topics = data.topics.filter((entry) => item.topicIds.includes(entry.id));
@@ -250,7 +259,7 @@ export function TranscriptDetailPage() {
               <div className="text-sm text-slate-300">{item.importMeta.sourceSite}</div>
               {importedPackLabel ? (
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-3">
-                  <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-100">Collection context</div>
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-100">Reading-set context</div>
                   <div className="mt-2 text-sm text-white">{importedPackLabel}</div>
                   {importedPackTags.length ? (
                     <div className="mt-2 text-xs uppercase tracking-[0.18em] text-cyan-200">

@@ -1,6 +1,6 @@
 # Public Site Reset Status Ledger
 
-Date updated: 2026-03-24  
+Date updated: 2026-03-26  
 Primary source of truth: [public-site-reset-requirements.md](C:\Users\chris\Peptide-Wiki\docs\public-site-reset-requirements.md)
 
 This document is the execution ledger for the reset plan.  
@@ -23,14 +23,183 @@ It exists so the original review stays preserved while implementation status is 
 - Vendors cleanup and logo pass: `Done`
 - Public purity / COA presentation: `Done`
 - Calculator practical upgrade: `Done`
+- Practical quick-tools rethink: `Done`
 - Research public cleanup: `Done`
+- Final public route audit: `Done`
+- Shared public tile customization pass: `Done`
 - Internal/admin surfaces removed from public-first flow: `Partial`
 - Creator/source expansion planning: `Done`
-- Creator/source ingestion execution: `Partial`
+- Creator/source ingestion execution: `Done`
 - Authenticated vendor ingestion planning: `Done`
 - Authenticated vendor ingestion execution: `Partial`
 - Looksmaxing expansion: `Not started`
 - Traffic-based trending: `Not started`
+
+## Live Execution Tracker
+
+### Done
+
+- Public/internal route split is in place for the confusing operator-first pages
+- Compounds, vendors, calculator, categories, research, and assistant all received their public cleanup passes
+- Vendor purity / COA visibility is on the public vendor and product surfaces
+- OmegAmino now has a real imported product shelf instead of a placeholder vendor profile
+- Alpha Bio Med Labs now has an initial exact public product shelf instead of a source-only placeholder
+- Vendor trust/context pass now includes:
+  - stronger vendor card transparency cues
+  - no-product vendor pages that explain what is public already
+  - source transparency context on vendor detail pages
+  - related-reading visibility on vendor detail pages
+- Vendor shelf breadth improved again:
+  - Alpha Bio Med Labs now has a materially broader exact public shelf mapped across GH-axis, regenerative, metabolic, and specialty products
+  - ActivePharm now has a real generated vendor-import bundle recovered from its gated Zoho store sitemap
+  - current ActivePharm live bundle quality:
+    - 10 mapped products with exact product URLs preserved
+    - 49 unresolved products retained honestly where blends or opaque store slugs prevented a safe peptide mapping
+    - single-product mappings now cover HCG, semaglutide, tirzepatide, KPV, kisspeptin-10, DSIP, ipamorelin, and 5-Amino-1MQ
+- Live vendor-ingestion execution improved again:
+  - Alpha Bio Med Labs now has a real generated vendor-import bundle emitted from a live catalog capture
+  - current Alpha Bio live bundle quality:
+    - 61 mapped products
+    - 26 unresolved products kept honestly instead of being forced into bad mappings
+    - partial Shopify capture recovery is now supported when listing-page rate limits interrupt the run
+- Internal ingestion planning now explicitly tracks:
+  - Alpha Bio Med Labs
+  - OmegAmino
+  - ActivePharm
+- Calculator wording no longer leads with internal-feeling `Saved setups`
+- The public quick-tools layer now points at practical actions instead of weak operator-adjacent shortcuts:
+  - direct reconstitution math
+  - direct insulin / IM draw guides
+  - bloodwork checkpoint reference
+  - side-by-side compound comparison
+- Calculator now includes a public bloodwork checkpoint reference alongside dose math and syringe visuals
+- The first final-audit cleanup pass is in:
+  - compound list copy no longer references internal maintenance behavior
+  - category detail pages now talk about reading sets rather than public collections
+  - vendor pages are less import/QA-heavy in their user-facing copy
+- Public reading surfaces now have a cleaner consistency pass:
+  - article, document, and transcript empty states now point users back toward broader public reading paths
+  - article/document/transcript detail pages now use `reading-set` language instead of `collection` language
+  - the article catalog stat grid now fits its five visible stat cards cleanly
+- First responsive tightening pass is in:
+  - assistant intro tiles no longer jump to a cramped three-column layout on mid-width screens
+  - category visual tiles no longer jump to a cramped four-column layout on mid-width screens
+- Public catalog sidebars now only become sticky on wide layouts, which removes the awkward stacked sticky-filter behavior on smaller screens
+- The public route audit is complete enough to close:
+  - main public routes were checked for internal/operator wording leaks
+  - public reading surfaces received empty-state, wording, and layout consistency fixes
+  - the main catalog/list pages received the highest-signal responsive fixes found during the audit
+- Shared public tiles now have clearer visual separation by content type:
+  - topics, sources, articles, documents, and transcripts no longer read like the same card with swapped text
+  - stat tiles now read more like site-signal panels instead of generic duplicate cards
+  - compounds, vendors, categories, reading surfaces, and home stat lanes now sit in a more intentionally differentiated visual system
+- Responsive polish received another pass on the main public pages:
+  - major public page headings now step down more cleanly on smaller screens
+  - smaller stat and metadata strips no longer force cramped three-column layouts as early
+  - the highest-signal tablet-width pressure points in compounds, vendors, categories, assistant, calculator, and research were reduced
+- Main public route shell checks are now clean locally:
+  - `/`
+  - `/home`
+  - `/peptides`
+  - `/vendors`
+  - `/research`
+  - `/calculator`
+  - `/assistant`
+  - `/categories`
+  - all returned `200` on the local app during the latest smoke pass
+- Creator/source ingestion execution Phase 1 is now materially in place:
+  - explicit pipeline presets and a `creator-phase-1-sweep` exist in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts)
+  - transcript-backed generated bundles now exist for:
+    - More Plates More Dates
+    - Tanner/Tattered
+    - Vigorous Steve
+    - Tclinic USA
+    - The Man Lab
+    - Chase Irons
+    - Peptide Buddy
+  - the generated manifest is clean and no longer carries the temporary smoke-test artifacts
+  - the importer was corrected so seed linking and source-lane matching now work off the real typed seed arrays rather than empty parser output
+- Generated bundle hygiene is now enforced:
+  - empty pipeline runs no longer emit saved bundle files
+  - the generated manifest is rebuilt from the real non-empty bundle set
+  - temporary zero-record retarget/test bundles were pruned from `public/import-presets/generated`
+- Creator/source breadth is broader beyond Phase 1:
+  - a `creator-phase-2-sweep` now exists in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts)
+  - transcript-backed generated bundles now exist for:
+    - Andrew Huberman
+    - Bryan Johnson
+    - Peter Attia
+    - Gary Brecka
+    - Ultimate Human
+    - Greg Doucette
+    - Squat University
+  - current quality split:
+    - materially usable: Andrew Huberman, Bryan Johnson
+    - still thin or target-limited: Peter Attia, Gary Brecka / Ultimate Human, Greg Doucette, Squat University
+- Creator/source breadth expanded again beyond Phase 2:
+  - a `creator-phase-3-sweep` now exists in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts)
+  - transcript-backed generated bundles now exist for:
+    - Nyle Nayga
+    - Jacob Nach
+    - 1st Detachment
+    - Leo Longevity
+    - David Sinclair
+    - Valter Longo
+    - Paul Saladino
+    - Santa Cruz Paleo
+  - current quality split:
+    - materially usable: Nyle Nayga, David Sinclair, Valter Longo, Paul Saladino
+    - still thin or target-limited: Jacob Nach, 1st Detachment, Leo Longevity, Santa Cruz Paleo
+- Thin-lane retargeting was executed after the initial Phase 2/3 sweeps:
+  - public YouTube search retries were run for Peter Attia, Greg Doucette, Ultimate Human, Squat University, Jacob Nach, Leo Longevity, and Santa Cruz Paleo
+  - those retries produced 0 additional usable transcripts across the batch
+  - that closes the generic-search retry path for those lanes; the next real improvement requires stronger direct video/channel targets rather than more broad searches
+- Exact direct-target recovery improved the weakest remaining creator lanes again:
+  - 1st Detachment now has a second usable transcript from a direct Tanner/Tattered episode target
+  - Leo Longevity now has its first usable transcript from a direct `How to Use HCG` target
+  - Santa Cruz Paleo now has its first usable transcript from a direct `Should you use PEPTIDES? Nobody talks about this` target
+  - the real blocker for Leo and Santa was source-lane alias matching, which is now corrected in the pipeline runner
+- Thin Phase 3 lanes were deepened again with exact direct targets:
+  - Jacob Nach now has a second usable transcript from `Top 5 Peptides For Fat Loss`
+  - Leo Longevity now has a second usable transcript from `Bostin Loyd on MK-677, CJC-1295, and the Insulin Debate`
+  - Santa Cruz Paleo now has a second usable transcript from `Are PEPTIDES and TEST worth it for young people?`
+  - 1st Detachment now has two more usable transcripts from exact Tanner/TRT-focused official episodes
+  - a `creator-phase-3-depth-sweep` now exists in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts) so those verified follow-up targets are runnable without guesswork
+
+### Needs Improvement
+
+- Alpha Bio Med Labs now has broader mapped coverage, but it still does not represent the full live shelf
+- ActivePharm now has a real captured/imported exact-URL shelf, but the product metadata remains partial:
+  - the recoverable source is the gated Zoho store sitemap rather than open product detail pages
+  - many store entries are still opaque slugs or multi-active blends, so they remain unresolved on purpose
+  - a deeper normalization pass would need better store access or stronger mapping intelligence for the opaque/private-label items
+- Vendor trust is stronger, but product-level testing/COA coverage still depends on how much real vendor data is imported
+- Creator/content ingestion breadth is still incomplete across the full source list beyond Phase 1
+- Several Phase 2 creator lanes are now live, but some still need better direct targets:
+  - Peter Attia improved after a direct official lab-test video target, but the lane is still too thin to call done
+  - Greg Doucette improved after a direct official build-muscle video target, but the lane is still too thin to call done
+  - Squat University improved after a direct official tendon-focused video target, but the lane is still too thin to call done
+  - Ultimate Human improved after a direct official peptides/Q&A video target, but the lane is still too thin to call done
+- Several Phase 3 creator lanes still need better direct targets:
+  - Jacob Nach now has 2 direct working videos, but the lane is still too thin to call done
+  - Leo Longevity now has 2 direct working videos, but the lane is still too thin to call done
+  - Santa Cruz Paleo now has 2 direct working videos, but the lane is still too thin to call done
+  - 1st Detachment now has 4 usable transcripts, but the lane is still too interview-heavy and narrow to call done
+- Some Phase 1 creator lanes are usable but still thin:
+  - Tanner/Tattered is currently a public interview lane, not a broad channel sweep
+  - Tclinic USA currently relies on a direct usable public video target instead of a broader working channel sweep
+  - Chase Irons currently relies on a captioned interview target rather than a deeper ecosystem pull
+- Visual consistency is stronger now, but a fuller device-by-device polish pass is still needed to catch any remaining awkward density or wrapping on smaller screens
+- A fuller production QA pass is still needed before calling the whole site production-clean:
+  - final device-by-device responsive QA
+  - browser-render route-by-route smoke testing in a deployed environment
+
+### Not Started
+
+- Looksmaxing expansion
+- Pickup / dating-related expansion
+- Traffic-driven trending
+- Final full-site production QA / responsive audit
 
 ## Product Positioning
 
@@ -338,6 +507,7 @@ It exists so the original review stays preserved while implementation status is 
 - Notes:
   - the planning and source registry work are in place
   - the full execution across YouTube, podcasts, creator sites, and transcripts is not done yet
+  - broad search retarget retries were executed for the weakest current creator lanes and did not improve the usable transcript counts, which means the next expansion work needs stronger direct targets rather than more generic retries
 
 ### 50. Keep imported content serving the site and AI, not turning the UI into an ingestion dashboard
 
@@ -359,10 +529,12 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 53. Alpha Bio Med Labs ingestion execution
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
   - public-catalog adapter is implemented in the shared vendor-ingestion subsystem
-  - still awaiting first live capture / normalize / emit run and QA
+  - first live capture / normalize / emit run is now complete
+  - the live Alpha Bio bundle currently emits 61 mapped products and 26 unresolved products
+  - the adapter now recovers partial raw captures when Shopify listing-page rate limits interrupt the run, so useful shelf data is not lost just because the source returns `429`
 
 ## Future Scope
 
@@ -380,8 +552,8 @@ It exists so the original review stays preserved while implementation status is 
 
 ## Recommended Next Priorities
 
-1. Execute real vendor ingestion for `Alpha Bio Med Labs`, `ActivePharm`, and `OmegAmino`
-2. Expand creator transcript/article ingestion across the named bodybuilding and peptide voices
-3. Continue category expansion so every major public topic has strong compound and research coverage
+1. Expand creator transcript/article ingestion using stronger direct targets for the thin lanes rather than more generic public search retries
+2. Continue category expansion so every major public topic has strong compound and research coverage
+3. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for opaque/private-label SKUs and blend-heavy entries
 4. Tighten the remaining internal/public split around direct operator routes if we want stronger hiding than the current de-emphasis
 5. Keep refining theme, branding, and content presentation as the public product hardens

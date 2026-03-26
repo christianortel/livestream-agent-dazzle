@@ -6,6 +6,33 @@ import { db } from "@/lib/db";
 import { copyToClipboard, uid } from "@/lib/utils";
 import type { CalculatorHistoryEntry, SavedVial } from "@/types/models";
 
+const BLOODWORK_CHECKPOINTS = [
+  {
+    label: "Hematocrit / hemoglobin",
+    why: "Useful when you are tracking how hard a protocol is pushing red blood cell markers and blood thickness concerns.",
+  },
+  {
+    label: "AST / ALT",
+    why: "Helpful for liver-stress context, especially when oral compounds, alcohol, or heavy training recovery are part of the picture.",
+  },
+  {
+    label: "Estradiol / prolactin",
+    why: "Common checkpoints when side effects, libido shifts, gyno concerns, or fertility questions come up.",
+  },
+  {
+    label: "Lipids",
+    why: "HDL, LDL, and triglycerides matter when you want a quick read on cardiovascular downside, especially around PED-heavy use.",
+  },
+  {
+    label: "Fasting glucose / insulin",
+    why: "Useful for appetite, body-composition, insulin-sensitivity, and metabolic-regulation questions.",
+  },
+  {
+    label: "TSH / free T3 / free T4",
+    why: "Good to review when fat-loss, thyroid, lethargy, or broader metabolic slowdown questions are in play.",
+  },
+];
+
 function convertToMicrograms(amount: number, unit: "mcg" | "mg" | "iu") {
   if (unit === "mg") return amount * 1000;
   return amount;
@@ -307,7 +334,7 @@ export function CalculatorPanel({
   return (
     <div className="grid gap-6 xl:grid-cols-[1.35fr_0.85fr]">
       <div className="space-y-6">
-        <div className="panel space-y-5 p-6">
+        <div className="panel space-y-5 p-6" id="dose-math">
           <div className="flex items-center gap-3">
             <FlaskConical className="h-5 w-5 text-cyan-300" />
             <div>
@@ -580,7 +607,7 @@ export function CalculatorPanel({
                 <div className="flex flex-wrap gap-2">
                   <Button disabled={!calculation.valid} onClick={() => void onSaveVial()} size="sm" variant="secondary">
                     <Save className="mr-2 h-4 w-4" />
-                    Save setup
+                    Save preset
                   </Button>
                   <Button
                     disabled={!calculation.valid}
@@ -606,32 +633,34 @@ export function CalculatorPanel({
         </div>
 
         <div className="space-y-6">
-          <SyringeGuide
-            amount={calculation.insulinUnits}
-            amountLabel="units"
-            mode="insulin"
-            overCapacity={calculation.drawMl > syringeSize / 100}
-            subtitle={`${syringeSize}U insulin syringe`}
-            title="Insulin draw guide"
-            total={syringeSize}
-            totalLabel="units"
-          />
+          <div className="space-y-6" id="draw-guides">
+            <SyringeGuide
+              amount={calculation.insulinUnits}
+              amountLabel="units"
+              mode="insulin"
+              overCapacity={calculation.drawMl > syringeSize / 100}
+              subtitle={`${syringeSize}U insulin syringe`}
+              title="Insulin draw guide"
+              total={syringeSize}
+              totalLabel="units"
+            />
 
-          <SyringeGuide
-            amount={calculation.drawMl}
-            amountLabel="mL"
-            mode="im"
-            overCapacity={calculation.imOverCapacity}
-            subtitle={`${imSyringeSize} mL IM syringe`}
-            title="IM draw guide"
-            total={imSyringeSize}
-            totalLabel="mL"
-          />
+            <SyringeGuide
+              amount={calculation.drawMl}
+              amountLabel="mL"
+              mode="im"
+              overCapacity={calculation.imOverCapacity}
+              subtitle={`${imSyringeSize} mL IM syringe`}
+              title="IM draw guide"
+              total={imSyringeSize}
+              totalLabel="mL"
+            />
+          </div>
 
           <div className="panel space-y-4 p-5">
             <div>
-              <div className="eyebrow">Saved setups</div>
-              <h3 className="text-lg font-semibold text-white">Recent vial presets</h3>
+              <div className="eyebrow">Reusable presets</div>
+              <h3 className="text-lg font-semibold text-white">Common vial setups</h3>
             </div>
             <div className="space-y-3">
               {savedVials.map((vial) => (
@@ -660,9 +689,29 @@ export function CalculatorPanel({
               ))}
               {!savedVials.length ? (
                 <div className="rounded-2xl border border-dashed border-white/10 p-4 text-sm text-slate-400">
-                  Saved vial setups appear here so you can reopen common reconstitution math quickly.
+                  Save your most-used vial setups here so you can reopen practical reconstitution math quickly.
                 </div>
               ) : null}
+            </div>
+          </div>
+
+          <div className="panel space-y-4 p-5" id="bloodwork-checkpoints">
+            <div>
+              <div className="eyebrow">Bloodwork checkpoints</div>
+              <h3 className="text-lg font-semibold text-white">Common markers worth checking</h3>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-4 text-sm leading-7 text-slate-300">
+              Use this as a quick reference for the markers people commonly bring up around peptides,
+              PEDs, recovery, body composition, and endocrine questions. It is not a lab-interpretation
+              engine, but it gives you a faster checklist before you dive into deeper reading or ask the assistant.
+            </div>
+            <div className="space-y-3">
+              {BLOODWORK_CHECKPOINTS.map((item) => (
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" key={item.label}>
+                  <div className="text-sm font-semibold text-white">{item.label}</div>
+                  <div className="mt-2 text-sm leading-7 text-slate-300">{item.why}</div>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -683,7 +732,7 @@ export function CalculatorPanel({
               ))}
               {!history.length ? (
                 <div className="rounded-2xl border border-dashed border-white/10 p-4 text-sm text-slate-400">
-                  Calculation history appears here after you save or run vial math.
+                  Calculation history appears here after you save or run dose math.
                 </div>
               ) : null}
             </div>

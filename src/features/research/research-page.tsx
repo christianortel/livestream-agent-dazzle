@@ -214,7 +214,7 @@ export function ResearchPage() {
         <div className="eyebrow">Research hub</div>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-4xl space-y-3">
-            <h1 className="text-4xl font-semibold text-white">Research</h1>
+            <h1 className="text-3xl font-semibold text-white sm:text-4xl">Research</h1>
             <p className="text-sm leading-7 text-slate-300">
               Explore studies, creator insights, guides, and AI-assisted research tied to peptides,
               PEDs, bloodwork, recovery, training, and broader performance topics. Start here when

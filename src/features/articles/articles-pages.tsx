@@ -144,7 +144,7 @@ export function ArticlesPage() {
         title="Articles"
       />
       <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">
-        <div className="panel sticky top-24 h-fit space-y-4 p-5">
+        <div className="panel space-y-4 p-5 xl:sticky xl:top-24 xl:h-fit">
           <input className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setParams((current) => { current.set("q", event.target.value); return current; })} placeholder="Search articles" value={query} />
           <select className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white" onChange={(event) => setParams((current) => { if (event.target.value) current.set("source", event.target.value); else current.delete("source"); return current; })} value={source}>
             <option value="">All sources</option>
@@ -170,7 +170,7 @@ export function ArticlesPage() {
           <label className="flex items-center gap-3 text-sm text-slate-300"><input checked={hasDoiOnly} onChange={(event) => setParams((current) => { if (event.target.checked) current.set("doi", "true"); else current.delete("doi"); return current; })} type="checkbox" />Has DOI</label>
         </div>
         <div>
-          <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <div className="panel space-y-2 p-4">
               <div className="eyebrow">Visible results</div>
               <div className="text-2xl font-semibold text-white">{items.length}</div>
@@ -222,7 +222,10 @@ export function ArticlesPage() {
               ) : null}
             </>
           ) : (
-            <EmptyState description="Try a broader search or different filters." title="No articles matched" />
+            <EmptyState
+              description="Try a broader search, clear a filter, or jump back to the research hub to browse studies and creator reading by lane."
+              title="No articles matched"
+            />
           )}
         </div>
       </div>
@@ -240,7 +243,13 @@ export function ArticleDetailPage() {
     if (item) void recordRecentView("article", item.id, item.title, item.slug);
   }, [item]);
 
-  if (!item) return <EmptyState description="This article is not available in the current site index." title="Article not found" />;
+  if (!item)
+    return (
+      <EmptyState
+        description="This article is not available in the current site index. Try the article catalog or the research hub for nearby reading."
+        title="Article not found"
+      />
+    );
 
   const source = data.sources.find((entry) => entry.id === item.sourceId);
   const importAttributes = item.importMeta?.attributes ?? {};
@@ -381,7 +390,7 @@ export function ArticleDetailPage() {
               <div className="text-sm text-slate-300">{item.importMeta.sourceSite}</div>
               {importedPackLabel ? (
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-3">
-                  <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-100">Collection context</div>
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-100">Reading-set context</div>
                   <div className="mt-2 text-sm text-white">{importedPackLabel}</div>
                   {importedPackTags.length ? (
                     <div className="mt-2 text-xs uppercase tracking-[0.18em] text-cyan-200">
