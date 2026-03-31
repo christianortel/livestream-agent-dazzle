@@ -194,13 +194,25 @@ Flags:
 function emitStage(eventName, payload) {
   if (config.dryRun) {
     console.log(`[dry-run] ${eventName}`, JSON.stringify(payload));
-    return;
+    return true;
   }
 
-  execFileSync(DAZZLE_BIN, ["-s", config.stage, "s", "ev", "e", eventName, JSON.stringify(payload)], {
-    stdio: "pipe",
-    encoding: "utf8",
-  });
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      execFileSync(DAZZLE_BIN, ["-s", config.stage, "s", "ev", "e", eventName, JSON.stringify(payload)], {
+        stdio: "pipe",
+        encoding: "utf8",
+      });
+      return true;
+    } catch (error) {
+      if (attempt === 3) {
+        log(`stage emit failed for ${eventName}: ${error instanceof Error ? error.message : error}`);
+        return false;
+      }
+    }
+  }
+
+  return false;
 }
 
 function ensureStageReady() {
@@ -450,9 +462,10 @@ function inferMoodFromText(text) {
   if (
     lowered.includes("sad") ||
     lowered.includes("sorry") ||
-    lowered.includes("bad") ||
     lowered.includes("rough") ||
-    lowered.includes("down")
+    lowered.includes("down") ||
+    lowered.includes("depressed") ||
+    lowered.includes("heartbroken")
   ) {
     return "sad";
   }
