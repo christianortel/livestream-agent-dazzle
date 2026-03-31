@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "messageCount": 2,
+  "lastBitMessageAt": 0,
+  "viewers": {
+    "viewer42": {
+      "displayName": "viewer42",
+      "visits": 2,
+      "lastSeenAt": 1774974292182,
+      "lastMessages": [
+        "roast me",
+        "I am back again"
+      ],
+      "replyCount": 1,
+      "lastReply": "viewer42, respectfully, your request has the energy of a browser with forty-seven toolbars. I support the chaos, but I will be judging it.",
+      "lastReplyAt": 1774974281712
+    }
+  }
+}
