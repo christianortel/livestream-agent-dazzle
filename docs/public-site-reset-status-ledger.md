@@ -50,15 +50,19 @@ It exists so the original review stays preserved while implementation status is 
 - Vendor purity / COA visibility is on the public vendor and product surfaces
 - OmegAmino now has a real imported product shelf instead of a placeholder vendor profile
 - Alpha Bio Med Labs now has an initial exact public product shelf instead of a source-only placeholder
-- Vendor trust/context pass now includes:
-  - stronger vendor card transparency cues
-  - no-product vendor pages that explain what is public already
-  - source transparency context on vendor detail pages
-  - related-reading visibility on vendor detail pages
-  - public vendor freshness surfacing on both the vendors index and vendor detail pages, so mapped-shelf recency is visible instead of implied
-  - shared vendor-card freshness surfacing, so browse cards now show freshness state and capture timing instead of hiding recency until deeper views
-  - home now also surfaces the vendor freshness rollup, so the main vendor-discovery entry point no longer hides shelf-age state behind the dedicated vendors explorer
-  - Alpha Bio Med Labs and ActivePharm now have explicit official logo overrides, so their vendor tiles no longer fall back to broken/missing generic favicon guesses
+  - Vendor trust/context pass now includes:
+    - stronger vendor card transparency cues
+    - no-product vendor pages that explain what is public already
+    - source transparency context on vendor detail pages
+    - related-reading visibility on vendor detail pages
+    - public vendor freshness surfacing on both the vendors index and vendor detail pages, so mapped-shelf recency is visible instead of implied
+    - shared vendor-card freshness surfacing, so browse cards now show freshness state and capture timing instead of hiding recency until deeper views
+    - home now also surfaces the vendor freshness rollup, so the main vendor-discovery entry point no longer hides shelf-age state behind the dedicated vendors explorer
+    - Alpha Bio Med Labs and ActivePharm now have explicit official logo overrides, so their vendor tiles no longer fall back to broken/missing generic favicon guesses
+    - Alpha Bio Med Labs now uses the vendor's proper public SVG wordmark instead of a tiny favicon-sized asset, and ActivePharm / Injectify now use vendor-specific wide-logo tile handling so those brand images render cleanly in square cards
+    - vendor detail pages now distinguish public exact-slug coverage, public testing-page evidence, and gated detail-shell access instead of flattening those into one generic transparency story
+    - Injectify product cards now show testing-backed evidence badges and direct testing-hub actions where public report-page proof exists even though the product detail shell is still register-gated
+    - vendor detail pages now also expose a dedicated testing-backed shelf and sidebar counts for public slugs, testing-backed products, and gated detail routes, so Injectify/ActivePharm evidence is easier to scan without reading prose blocks
 - Vendor shelf breadth improved again:
   - Alpha Bio Med Labs now has a materially broader exact public shelf mapped across GH-axis, regenerative, metabolic, and specialty products
   - ActivePharm now has a real generated vendor-import bundle recovered from its gated Zoho store sitemap
@@ -146,11 +150,16 @@ It exists so the original review stays preserved while implementation status is 
   - article/document/transcript detail pages now use `reading-set` language instead of `collection` language
   - the article catalog stat grid now fits its five visible stat cards cleanly
   - document detail pages now expose `Open original source`, `Open source listing`, and `Open local file` actions when that source context exists, so users can review guides and longer-form references directly while using the assistant
+  - article and transcript detail pages now expose the same companion source-opening pattern, including `Open original source`, `Open source listing` where available, and `Open assistant in new tab` so study/source review is no longer weaker there than on documents
 - Compounds now have a stronger first pass toward PepPedia-style profile depth:
   - first-class compound-guide fields now exist for storage, protocol facts, research indications, reconstitution steps, and pharmacokinetic timing snapshots
   - compound detail pages now render dedicated sections for research indications, protocol/reconstitution guidance, pharmacokinetics, and storage instead of leaving that detail collapsed into generic quick facts
+  - compound detail pages now also expose a top-level guide summary band with storage, cycle, route, reconstitution, PK snapshot, and assistant companion actions instead of hiding that structure lower in the page
+  - compound detail pages now expose top-of-page reading shortcuts for related articles, documents, and transcripts so study and guide review is easier from the compound header itself
   - the first missing-compounds batch from PepPedia's public browse surface is now in the catalog:
     - Survodutide
+    - Retatrutide
+    - ARA-290
     - SS-31
     - LL-37
     - DSIP
@@ -163,10 +172,33 @@ It exists so the original review stays preserved while implementation status is 
     - Cartalax
   - PepPedia naming compatibility is now stronger for flagship existing compounds too:
     - `TB-500` now explicitly resolves the PepPedia `Thymosin Beta-4` naming and guide reference instead of leaving that browse/detail mismatch implicit
+    - `Kisspeptin-10` now explicitly resolves the PepPedia `Kisspeptin` naming and guide reference while keeping the more exact local shelf label
   - flagship existing compounds now also have richer handling/protocol/PK guidance where the new structure is populated:
     - BPC-157
     - TB-500
+    - AOD-9604
+    - hCG
+    - hMG
+    - Enclomiphene
     - Ipamorelin
+    - CJC-1295
+    - GHK-Cu
+    - Oxytocin
+    - Tesofensine
+    - Sermorelin
+    - Melanotan II
+    - PT-141
+    - Thymosin Alpha-1
+    - Epitalon
+    - MK-677
+    - MOTS-C
+    - Cagrilintide
+    - IGF-1 LR3
+    - Follistatin 344
+    - Cardarine
+    - L-Carnitine
+    - Selank
+    - Semax
     - Tesamorelin
     - Semaglutide
     - Tirzepatide
@@ -734,6 +766,7 @@ It exists so the original review stays preserved while implementation status is 
 - Notes:
   - real logos or stronger brand assets are now wired into the vendor system
   - explicit official-logo overrides were added for Alpha Bio Med Labs and ActivePharm after their generic fallback candidates failed to populate consistently
+  - Alpha Bio Med Labs now uses the stronger public SVG logo asset, and the square vendor-tile renderer now has explicit wide-logo handling for ActivePharm and Injectify
 
 ### 31. Improve vendor differentiation
 

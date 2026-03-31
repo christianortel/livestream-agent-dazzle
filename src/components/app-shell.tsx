@@ -71,7 +71,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen overflow-x-hidden">
-      {isLandingRoute ? null : isInternalLikeRoute ? (
+      {isInternalLikeRoute ? (
         <header className="border-b border-white/10 bg-[#07111d]/95 backdrop-blur">
           <div className="container flex flex-wrap items-center justify-between gap-3 !px-4 py-4 sm:!px-6">
             <div className="min-w-0">
@@ -100,7 +100,7 @@ export function AppShell() {
       <main
         className={
           isLandingRoute
-            ? "overflow-x-hidden"
+            ? "overflow-x-hidden pt-4 sm:pt-6"
             : isInternalLikeRoute
               ? "container !px-4 overflow-x-hidden py-6 sm:!px-6"
               : "container !px-4 overflow-x-hidden py-8 sm:!px-6"

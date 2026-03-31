@@ -305,6 +305,14 @@ export function DocumentDetailPage() {
                       Open local file
                     </a>
                   ) : null}
+                  <Link
+                    className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-3 py-2 text-sm text-cyan-100"
+                    rel="noreferrer"
+                    target="_blank"
+                    to="/assistant"
+                  >
+                    Open assistant in new tab
+                  </Link>
                 </div>
               ) : null}
               {importedPackTags.length ? (

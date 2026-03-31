@@ -2,7 +2,6 @@ import { ArrowRight, Bot, Calculator, Search, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BrandLockup } from "@/components/brand-lockup";
 import GlassSurface from "@/components/effects/glass-surface";
 import Lightning from "@/components/effects/lightning";
 import { TextType } from "@/components/effects/text-type";
@@ -115,65 +114,7 @@ export function LandingPage() {
       <div className="absolute bottom-[-10%] left-[22%] h-[24rem] w-[36rem] rounded-full bg-blue-500/8 blur-[160px]" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,7,14,0.03),rgba(4,8,16,0.14)_44%,rgba(2,5,10,0.42))]" />
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-5 pb-10 pt-7 sm:px-8 lg:px-10">
-        <header className="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link className="inline-flex items-center text-white" to="/home">
-            <BrandLockup />
-          </Link>
-
-          <div className="grid w-full max-w-[18rem] grid-cols-3 justify-items-center gap-2 self-center sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-end sm:justify-items-stretch sm:flex-nowrap">
-            <GlassSurface
-              {...landingGlassProps}
-              borderRadius={50}
-              className="landing-glass-inline"
-              height="auto"
-              style={{ width: "fit-content" }}
-              width="fit-content"
-            >
-              <Link
-                aria-label="Calculator"
-                className="landing-header-glass-link inline-flex items-center justify-center px-3 py-2.5 text-white transition hover:text-cyan-100 sm:px-4 sm:py-3"
-                to="/calculator"
-              >
-                <Calculator className="h-5 w-5" />
-              </Link>
-            </GlassSurface>
-
-            <GlassSurface
-              {...landingGlassProps}
-              borderRadius={50}
-              className="landing-glass-inline landing-glass-nav"
-              height="auto"
-              style={{ width: "fit-content" }}
-              width="fit-content"
-            >
-              <Link
-                aria-label="Assistant"
-                className="landing-header-glass-link inline-flex items-center justify-center px-3 py-2.5 text-white transition hover:text-cyan-100 sm:px-4 sm:py-3"
-                to="/assistant"
-              >
-                <Bot className="h-5 w-5" />
-              </Link>
-            </GlassSurface>
-
-            <GlassSurface
-              {...landingGlassProps}
-              borderRadius={50}
-              className="landing-glass-inline landing-glass-nav"
-              height="auto"
-              style={{ width: "fit-content" }}
-              width="fit-content"
-            >
-              <Link
-                className="landing-header-glass-link inline-flex items-center justify-center whitespace-nowrap px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:text-cyan-100 sm:px-5 sm:py-3 sm:text-sm"
-                to="/home"
-              >
-                Enter Site
-              </Link>
-            </GlassSurface>
-          </div>
-        </header>
-
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-5 pb-10 pt-4 sm:px-8 sm:pt-6 lg:px-10">
         <div className="flex flex-1 items-center justify-center py-14">
           <div className="w-full max-w-[18.5rem] text-center sm:max-w-4xl">
             <motion.div
@@ -271,6 +212,53 @@ export function LandingPage() {
               </GlassSurface>
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                <GlassSurface
+                  {...landingGlassProps}
+                  borderRadius={50}
+                  className="landing-glass-inline landing-glass-chip"
+                  height="auto"
+                  style={{ width: "fit-content" }}
+                  width="fit-content"
+                >
+                  <Link
+                    aria-label="Assistant"
+                    className="inline-flex items-center justify-center rounded-full px-3 py-2 text-white transition hover:text-cyan-100"
+                    to="/assistant"
+                  >
+                    <Bot className="h-5 w-5" />
+                  </Link>
+                </GlassSurface>
+                <GlassSurface
+                  {...landingGlassProps}
+                  borderRadius={50}
+                  className="landing-glass-inline landing-glass-chip"
+                  height="auto"
+                  style={{ width: "fit-content" }}
+                  width="fit-content"
+                >
+                  <Link
+                    aria-label="Calculator"
+                    className="inline-flex items-center justify-center rounded-full px-3 py-2 text-white transition hover:text-cyan-100"
+                    to="/calculator"
+                  >
+                    <Calculator className="h-5 w-5" />
+                  </Link>
+                </GlassSurface>
+                <GlassSurface
+                  {...landingGlassProps}
+                  borderRadius={50}
+                  className="landing-glass-inline landing-glass-chip"
+                  height="auto"
+                  style={{ width: "fit-content" }}
+                  width="fit-content"
+                >
+                  <Link
+                    className="inline-flex items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium text-white transition hover:text-cyan-100"
+                    to="/home"
+                  >
+                    Enter site
+                  </Link>
+                </GlassSurface>
                 {[
                   { label: "Search compounds", path: "/peptides" },
                   { label: "Search vendors", path: "/vendors" },

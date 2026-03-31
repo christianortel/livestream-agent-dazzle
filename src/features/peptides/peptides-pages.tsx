@@ -50,6 +50,19 @@ function joinText(values: string[]) {
   return values.filter(Boolean).join(" / ");
 }
 
+function findGuideFactValue(
+  facts: Array<{ label: string; value: string }> | undefined,
+  patterns: string[],
+) {
+  if (!facts?.length) return undefined;
+  const normalizedPatterns = patterns.map((pattern) => pattern.toLowerCase());
+  return (
+    facts.find((fact) =>
+      normalizedPatterns.some((pattern) => fact.label.toLowerCase().includes(pattern)),
+    )?.value ?? facts[0]?.value
+  );
+}
+
 function guideBadgeTone(level: string) {
   if (level.includes("critical") || level.includes("extreme")) return "default";
   if (level.includes("medium") || level.includes("moderate")) return "muted";
@@ -677,6 +690,27 @@ export function PeptideDetailPage() {
     peptipediaEnrichment?.sequence && peptipediaEnrichment.sequence !== item.sequence
       ? peptipediaEnrichment.sequence
       : peptipediaEnrichment?.sequence;
+  const storageSummary = findGuideFactValue(compoundGuide?.storage, ["storage temp", "storage", "handling"]);
+  const cycleSummary =
+    findGuideFactValue(compoundGuide?.protocolFacts, ["typical cycle", "cycle"]) ??
+    primaryDoseOption?.schedule?.duration;
+  const routeSummary =
+    findGuideFactValue(compoundGuide?.protocolFacts, ["route"]) ?? selectedGuide?.administrationMethod.name;
+  const reconstitutionSummary = compoundGuide?.reconstitutionSteps?.length
+    ? `${compoundGuide.reconstitutionSteps.length} step${compoundGuide.reconstitutionSteps.length === 1 ? "" : "s"} attached`
+    : selectedGuide
+      ? "Protocol attached"
+      : undefined;
+  const pharmacokineticsSummary = compoundGuide?.pharmacokinetics
+    ? `${compoundGuide.pharmacokinetics.peak} peak / ${compoundGuide.pharmacokinetics.halfLife} t1/2`
+    : undefined;
+  const guideSummaryCards = [
+    storageSummary ? { label: "Storage", value: storageSummary } : null,
+    cycleSummary ? { label: "Typical cycle", value: cycleSummary } : null,
+    routeSummary ? { label: "Route", value: routeSummary } : null,
+    reconstitutionSummary ? { label: "Reconstitution", value: reconstitutionSummary } : null,
+    pharmacokineticsSummary ? { label: "PK", value: pharmacokineticsSummary } : null,
+  ].filter(Boolean) as Array<{ label: string; value: string }>;
 
   return (
     <div className="space-y-6">
@@ -707,6 +741,84 @@ export function PeptideDetailPage() {
         </div>
         <p className="max-w-5xl text-base leading-8 text-slate-200">{item.summary}</p>
       </section>
+
+      {guideSummaryCards.length ? (
+        <section className="grid gap-6 xl:grid-cols-[1.45fr_0.82fr]">
+          <div className="panel space-y-4 p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="eyebrow">Compound guide</div>
+                <h2 className="mt-2 text-2xl font-semibold text-white">Storage, cycle, route, and handling at a glance</h2>
+              </div>
+              {selectedGuide ? (
+                <Badge variant="muted">{selectedGuide.administrationMethod.name}</Badge>
+              ) : null}
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+              {guideSummaryCards.map((card) => (
+                <div className="rounded-[1.4rem] border border-white/10 bg-white/[0.03] p-4" key={card.label}>
+                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{card.label}</div>
+                  <div className="mt-2 text-sm font-medium leading-6 text-white">{card.value}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="panel space-y-4 p-6">
+            <div className="eyebrow">Companion actions</div>
+            <h2 className="text-2xl font-semibold text-white">Review sources without losing your place</h2>
+            <p className="text-sm leading-7 text-slate-300">
+              Keep the assistant open in a second tab while you review the compound guide, vendor shelf,
+              and linked studies on this page.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link rel="noreferrer" target="_blank" to="/assistant">
+                <Button size="sm" variant="secondary">
+                  Open assistant in new tab
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+              <a href="#protocols">
+                <Button size="sm" variant="ghost">
+                  Jump to protocols
+                </Button>
+              </a>
+              {compoundGuide?.pharmacokinetics ? (
+                <a href="#pharmacokinetics">
+                  <Button size="sm" variant="ghost">
+                    Jump to PK
+                  </Button>
+                </a>
+              ) : null}
+            </div>
+            {(relatedArticles.length || relatedDocuments.length || relatedTranscripts.length) ? (
+              <div className="grid gap-3 sm:grid-cols-3">
+                {relatedArticles.length ? (
+                  <a className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/10" href="#related-articles">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Articles</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{relatedArticles.length}</div>
+                    <div className="mt-1 text-sm text-slate-300">Open related writeups</div>
+                  </a>
+                ) : null}
+                {relatedDocuments.length ? (
+                  <a className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/10" href="#related-documents">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Documents</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{relatedDocuments.length}</div>
+                    <div className="mt-1 text-sm text-slate-300">Open guides and notes</div>
+                  </a>
+                ) : null}
+                {relatedTranscripts.length ? (
+                  <a className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/10" href="#related-transcripts">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Transcripts</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{relatedTranscripts.length}</div>
+                    <div className="mt-1 text-sm text-slate-300">Open creator/source context</div>
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1.58fr_0.84fr]">
         <div className="space-y-6">
@@ -1214,7 +1326,7 @@ export function PeptideDetailPage() {
           ) : null}
 
           {relatedArticles.length ? (
-            <div className="space-y-4">
+            <div className="space-y-4" id="related-articles">
               <h2 className="section-title">Related articles</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {relatedArticles.map((entry) => (
@@ -1225,7 +1337,7 @@ export function PeptideDetailPage() {
           ) : null}
 
           {relatedDocuments.length ? (
-            <div className="space-y-4">
+            <div className="space-y-4" id="related-documents">
               <h2 className="section-title">Related documents</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {relatedDocuments.map((entry) => (
@@ -1236,7 +1348,7 @@ export function PeptideDetailPage() {
           ) : null}
 
           {relatedTranscripts.length ? (
-            <div className="space-y-4">
+            <div className="space-y-4" id="related-transcripts">
               <h2 className="section-title">Related transcripts</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {relatedTranscripts.map((entry) => (

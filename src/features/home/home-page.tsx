@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Bot,
   BookOpenText,
   BrainCircuit,
   Calculator,
@@ -230,11 +231,18 @@ export function HomePage() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                className="inline-flex w-full items-center justify-center rounded-2xl bg-cyan-400 px-5 py-3 text-sm font-medium text-slate-950 shadow-glow sm:w-auto"
+                aria-label="Open assistant"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400 text-slate-950 shadow-glow transition hover:bg-cyan-300"
                 to="/assistant"
               >
-                Ask the assistant
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <Bot className="h-5 w-5" />
+              </Link>
+              <Link
+                aria-label="Open calculator"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition hover:bg-white/10"
+                to="/calculator"
+              >
+                <Calculator className="h-5 w-5" />
               </Link>
               <Link
                 className="inline-flex w-full items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white sm:w-auto"

@@ -238,6 +238,27 @@ export function VendorLogoTile({
       tile: "bg-[#0b0b0b]",
       image: size === "sm" ? "p-2 object-contain" : "p-2.5 object-contain",
     },
+    "alpha-biomed-labs": {
+      tile: "bg-white",
+      image:
+        size === "sm"
+          ? "p-2 object-contain scale-[1.1]"
+          : "p-2.5 object-contain scale-[1.14]",
+    },
+    activepharm: {
+      tile: "bg-white",
+      image:
+        size === "sm"
+          ? "p-1.5 object-contain scale-[1.22]"
+          : "p-2 object-contain scale-[1.28]",
+    },
+    injectify: {
+      tile: "bg-white",
+      image:
+        size === "sm"
+          ? "p-1.5 object-contain scale-[1.18]"
+          : "p-2 object-contain scale-[1.24]",
+    },
     kits4less: {
       image: size === "sm" ? "p-1.5 object-contain scale-[1.28]" : "p-2 object-contain scale-[1.34]",
     },

@@ -264,6 +264,8 @@ export function ArticleDetailPage() {
   const importedPackLabel = item.importMeta?.packLabel;
   const importedPackTags = item.importMeta?.packTags ?? [];
   const isPubmedArticle = item.sourceId === "src-pubmed" || Boolean(pmid);
+  const originalSourceUrl = item.importMeta?.detailUrl ?? item.url;
+  const sourceListingUrl = item.importMeta?.listUrl ?? source?.baseUrl;
   const topics = data.topics.filter((entry) => item.topicIds.includes(entry.id));
   const peptides = data.peptides.filter((entry) => item.relatedPeptideIds.includes(entry.id));
   const citations = data.sourceCitations.filter((citation) => citation.entityId === item.id);
@@ -299,7 +301,6 @@ export function ArticleDetailPage() {
         <div className="eyebrow">{item.sourceSite}</div>
         <h1 className="text-4xl font-semibold text-white">{item.title}</h1>
         <p className="text-sm leading-7 text-slate-300">{item.summary}</p>
-        {item.url ? <a className="text-sm text-cyan-300" href={item.url} rel="noreferrer" target="_blank">Open source URL</a> : null}
       </section>
 
       <div className="grid gap-8 xl:grid-cols-[1.2fr_0.8fr]">
@@ -383,11 +384,16 @@ export function ArticleDetailPage() {
               </div>
             </div>
           ) : null}
-          {source ? <div className="panel p-5"><div className="eyebrow">Source</div><div className="mt-3 text-lg font-semibold text-white">{source.name}</div><div className="mt-2 text-sm text-slate-300">{source.shortDescription}</div></div> : null}
-              {item.importMeta ? (
+          {source || item.importMeta || isPubmedArticle ? (
             <div className="panel space-y-3 p-5">
               <div className="eyebrow">Origin</div>
-              <div className="text-sm text-slate-300">{item.importMeta.sourceSite}</div>
+              {source ? (
+                <div className="space-y-2">
+                  <div className="text-lg font-semibold text-white">{source.name}</div>
+                  <div className="text-sm text-slate-300">{source.shortDescription}</div>
+                </div>
+              ) : null}
+              <div className="text-sm text-slate-300">{item.importMeta?.sourceSite ?? item.sourceSite}</div>
               {importedPackLabel ? (
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-3">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-100">Reading-set context</div>
@@ -399,8 +405,18 @@ export function ArticleDetailPage() {
                   ) : null}
                 </div>
               ) : null}
-              {(doiUrl || pmidUrl || item.importMeta.detailUrl) ? (
+              {(originalSourceUrl || sourceListingUrl || doiUrl || pmidUrl) ? (
                 <div className="flex flex-wrap gap-2">
+                  {originalSourceUrl ? (
+                    <a className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300" href={originalSourceUrl} rel="noreferrer" target="_blank">
+                      Open original source
+                    </a>
+                  ) : null}
+                  {sourceListingUrl && sourceListingUrl !== originalSourceUrl ? (
+                    <a className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300" href={sourceListingUrl} rel="noreferrer" target="_blank">
+                      Open source listing
+                    </a>
+                  ) : null}
                   {pmidUrl ? (
                     <a className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300" href={pmidUrl} rel="noreferrer" target="_blank">
                       Open PMID
@@ -411,14 +427,17 @@ export function ArticleDetailPage() {
                       Open DOI
                     </a>
                   ) : null}
-                  {item.importMeta.detailUrl ? (
-                    <a className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300" href={item.importMeta.detailUrl} rel="noreferrer" target="_blank">
-                      Open original source
-                    </a>
-                  ) : null}
+                  <Link
+                    className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-3 py-2 text-sm text-cyan-100"
+                    rel="noreferrer"
+                    target="_blank"
+                    to="/assistant"
+                  >
+                    Open assistant in new tab
+                  </Link>
                 </div>
               ) : null}
-              {item.importMeta.attributes ? (
+              {item.importMeta?.attributes ? (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {Object.entries(item.importMeta.attributes).map(([label, value]) => (
                     <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3" key={label}>

@@ -91,6 +91,55 @@ function getVendorAdjacentExtras(
   );
 }
 
+function getVendorTestingHubUrl(
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  return vendor.contact.find((item) => /testing/i.test(item.label))?.url;
+}
+
+function getVendorDetailAccessLabel(
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  const gate = vendor.importMeta?.attributes?.detailShellGate;
+  if (gate === "register") return "Register-gated detail shell";
+  if (gate === "provider-access") return "Provider-only detail shell";
+  if (vendor.slug === "activepharm") return "Provider-only detail shell";
+  return "Public detail pages";
+}
+
+function getVendorDetailAccessSummary(
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  const gate = vendor.importMeta?.attributes?.detailShellGate;
+  if (gate === "register") {
+    return "Exact product routes are public, but direct detail fetches currently resolve through the register shell.";
+  }
+  if (gate === "provider-access" || vendor.slug === "activepharm") {
+    return "Public marketing and trust messaging are visible, but deeper product detail still sits behind provider access.";
+  }
+  return "Mapped product detail is publicly reachable from the current vendor surface.";
+}
+
+function productHasTestingHubEvidence(
+  product: ReturnType<typeof useVaultData>["vendorProducts"][number],
+  testingHubUrl?: string,
+) {
+  return Boolean(product.importMeta?.attributes?.publicTestingEvidence && testingHubUrl);
+}
+
+function productDetailRouteIsGated(
+  product: ReturnType<typeof useVaultData>["vendorProducts"][number],
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  return Boolean(
+    product.importMeta?.notes?.toLowerCase().includes("register shell") ||
+      (vendor.slug === "activepharm" &&
+        product.importMeta?.notes?.toLowerCase().includes("provider")) ||
+      vendor.importMeta?.attributes?.detailShellGate === "register" ||
+      vendor.importMeta?.attributes?.detailShellGate === "provider-access",
+  );
+}
+
 export function VendorsPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
@@ -806,11 +855,26 @@ export function VendorDetailPage() {
     .map((item) => item.trim())
     .filter(Boolean)
     .slice(0, 6);
+  const vendorCoverage = getVendorCoverageSummary(data, vendor);
+  const publicExactSlugProducts = Number(
+    vendor.importMeta?.attributes?.publicExactSlugProducts ?? vendorCoverage.exactProducts,
+  );
+  const publicTestingEvidenceCount = vendorProducts.filter((product) =>
+    Boolean(product.importMeta?.attributes?.publicTestingEvidence),
+  ).length;
+  const testingHubUrl = getVendorTestingHubUrl(vendor);
+  const detailAccessLabel = getVendorDetailAccessLabel(vendor);
+  const detailAccessSummary = getVendorDetailAccessSummary(vendor);
   const productImageCount = vendorProducts.filter((product) => Boolean(product.imageUrl)).length;
   const certificateCount = vendorProducts.filter((product) => Boolean(product.certificateUrl)).length;
   const productsWithPurityCount = vendorProducts.filter((product) => hasPurityValue(product.purity)).length;
+  const testingEvidenceProducts = vendorProducts.filter((product) =>
+    productHasTestingHubEvidence(product, testingHubUrl),
+  );
+  const detailGatedProductCount = vendorProducts.filter((product) =>
+    productDetailRouteIsGated(product, vendor),
+  ).length;
   const certificateProducts = vendorProducts.filter((product) => Boolean(product.certificateUrl));
-  const vendorCoverage = getVendorCoverageSummary(data, vendor);
 
   return (
     <div className="space-y-6">
@@ -848,6 +912,12 @@ export function VendorDetailPage() {
               {productImageCount ? <Badge variant="muted">{productImageCount} product images</Badge> : null}
               {certificateCount ? <Badge variant="muted">{certificateCount} COA links</Badge> : null}
               {productsWithPurityCount ? <Badge variant="muted">{productsWithPurityCount} purity listed</Badge> : null}
+              {publicTestingEvidenceCount ? (
+                <Badge variant="muted">{publicTestingEvidenceCount} testing-backed products</Badge>
+              ) : null}
+              {vendor.importMeta?.attributes?.detailShellGate || vendor.slug === "activepharm" ? (
+                <Badge variant="muted">{detailAccessLabel}</Badge>
+              ) : null}
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -855,6 +925,14 @@ export function VendorDetailPage() {
               <a href={vendor.websiteUrl} rel="noreferrer" target="_blank">
                 <Button variant="secondary">
                   Open site
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
+            ) : null}
+            {testingHubUrl ? (
+              <a href={testingHubUrl} rel="noreferrer" target="_blank">
+                <Button variant="ghost">
+                  Open testing hub
                   <ExternalLink className="ml-2 h-4 w-4" />
                 </Button>
               </a>
@@ -885,6 +963,16 @@ export function VendorDetailPage() {
                 <div className="mt-1 text-sm text-slate-400">Products tied to direct current listing pages</div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="eyebrow">Public slugs</div>
+                <div className="mt-3 text-2xl font-semibold text-white">{publicExactSlugProducts}</div>
+                <div className="mt-1 text-sm text-slate-400">Exact product routes publicly exposed from the current vendor surface</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="eyebrow">Testing-backed</div>
+                <div className="mt-3 text-2xl font-semibold text-white">{publicTestingEvidenceCount}</div>
+                <div className="mt-1 text-sm text-slate-400">Mapped products with separate public testing-page evidence</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="eyebrow">Tracked extras</div>
                 <div className="mt-3 text-2xl font-semibold text-white">{importedUnresolvedProducts}</div>
                 <div className="mt-1 text-sm text-slate-400">Additional offerings tracked but not yet safe to show as mapped product cards</div>
@@ -910,6 +998,16 @@ export function VendorDetailPage() {
                 <div className="mt-1 text-sm text-slate-400">Strongest public combination in the current listings</div>
               </div>
             </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
+              <div className="eyebrow">Access model</div>
+              <div className="mt-2 text-base font-semibold text-white">{detailAccessLabel}</div>
+              <div className="mt-2">
+                {detailAccessSummary}
+                {publicTestingEvidenceCount
+                  ? ` ${publicTestingEvidenceCount} mapped products also have a separate public testing-page evidence trail.`
+                  : ""}
+              </div>
+            </div>
             <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm leading-7 text-cyan-50">
               Purity and COA visibility are shown here as public research signals. They help users compare transparency across suppliers, but they are not substitutes for independent testing or medical guidance.
             </div>
@@ -930,10 +1028,12 @@ export function VendorDetailPage() {
                 const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
                 const categoryLabel =
                   peptide && data.categories.find((item) => peptide.categoryIds.includes(item.id))?.name;
-                const adminLabel =
-                  peptide?.doseGuides?.find((guide) => guide.recommended)?.administrationMethod.name ??
-                  peptide?.doseGuides?.[0]?.administrationMethod.name;
-                const hasPurity = hasPurityValue(product.purity);
+                        const adminLabel =
+                          peptide?.doseGuides?.find((guide) => guide.recommended)?.administrationMethod.name ??
+                          peptide?.doseGuides?.[0]?.administrationMethod.name;
+                        const hasPurity = hasPurityValue(product.purity);
+                        const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
+                        const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
 
                 return (
                   <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={product.id}>
@@ -968,6 +1068,12 @@ export function VendorDetailPage() {
                               <Badge variant="muted">{product.importMeta.sourceSite}</Badge>
                             ) : null}
                             {hasPurity ? <Badge variant="muted">{cleanDisplayText(product.purity)}</Badge> : null}
+                            {hasTestingHubEvidence ? (
+                              <Badge variant="muted">Public testing evidence</Badge>
+                            ) : null}
+                            {detailRouteIsGated ? (
+                              <Badge variant="muted">{detailAccessLabel}</Badge>
+                            ) : null}
                           </div>
                         </div>
                         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -989,10 +1095,14 @@ export function VendorDetailPage() {
                           </div>
                           <div className="rounded-2xl border border-white/10 bg-black/20 p-3">
                             <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
-                              Lab document
+                              Testing / lab evidence
                             </div>
                             <div className="mt-2 text-sm font-medium text-white">
-                              {product.certificateUrl ? "Public COA link" : "No public COA"}
+                              {product.certificateUrl
+                                ? "Public COA link"
+                                : hasTestingHubEvidence
+                                  ? "Public testing page"
+                                  : "No public lab link"}
                             </div>
                           </div>
                         </div>
@@ -1008,6 +1118,7 @@ export function VendorDetailPage() {
                           ) : (
                             <Badge variant="muted">No public COA</Badge>
                           )}
+                          {hasTestingHubEvidence ? <Badge variant="muted">Testing page evidence</Badge> : null}
                         </div>
                         <div className="flex flex-wrap gap-2">
                           {peptide ? (
@@ -1030,6 +1141,13 @@ export function VendorDetailPage() {
                               </Button>
                             </a>
                           ) : null}
+                          {hasTestingHubEvidence ? (
+                            <a href={testingHubUrl ?? product.importMeta?.listUrl ?? product.productUrl} rel="noreferrer" target="_blank">
+                              <Button size="sm" variant="ghost">
+                                Open testing evidence
+                              </Button>
+                            </a>
+                          ) : null}
                         </div>
                       </div>
                     </div>
@@ -1038,6 +1156,48 @@ export function VendorDetailPage() {
               })}
             </div>
           </DetailSection>
+
+          {testingEvidenceProducts.length ? (
+            <DetailSection eyebrow="Testing shelf" title="Products with public testing-page evidence">
+              <div className="grid gap-4 md:grid-cols-2">
+                {testingEvidenceProducts.map((product) => {
+                  const peptide = data.peptides.find((item) => item.id === product.peptideId);
+                  const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
+
+                  return (
+                    <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={`testing-${product.id}`}>
+                      <div className="space-y-2">
+                        <div className="text-lg font-semibold text-white">{productLabel}</div>
+                        <div className="flex flex-wrap gap-2">
+                          <Badge variant="muted">Public testing evidence</Badge>
+                          {peptide ? <Badge variant="muted">{peptide.name}</Badge> : null}
+                          {productDetailRouteIsGated(product, vendor) ? (
+                            <Badge variant="muted">{detailAccessLabel}</Badge>
+                          ) : null}
+                        </div>
+                      </div>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        <a href={product.productUrl} rel="noreferrer" target="_blank">
+                          <Button size="sm" variant="secondary">
+                            Open product
+                            <ExternalLink className="ml-2 h-4 w-4" />
+                          </Button>
+                        </a>
+                        <a href={testingHubUrl ?? product.importMeta?.listUrl ?? product.productUrl} rel="noreferrer" target="_blank">
+                          <Button size="sm" variant="ghost">Open testing evidence</Button>
+                        </a>
+                        {product.certificateUrl ? (
+                          <a href={product.certificateUrl} rel="noreferrer" target="_blank">
+                            <Button size="sm" variant="ghost">Open COA</Button>
+                          </a>
+                        ) : null}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </DetailSection>
+          ) : null}
 
           {certificateProducts.length ? (
             <DetailSection eyebrow="Certificate shelf" title="Products with public COA links">
@@ -1101,6 +1261,10 @@ export function VendorDetailPage() {
                 <span className="text-white">{vendorProducts.length}</span>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+                <span>Public exact slugs</span>
+                <span className="text-white">{publicExactSlugProducts}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
                 <span>Product images</span>
                 <span className="text-white">{productImageCount}</span>
               </div>
@@ -1113,8 +1277,16 @@ export function VendorDetailPage() {
                 <span className="text-white">{productsWithPurityCount}</span>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+                <span>Testing-backed</span>
+                <span className="text-white">{testingEvidenceProducts.length}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
                 <span>Support / adjacent</span>
                 <span className="text-white">{adjacentExtras}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+                <span>Gated detail routes</span>
+                <span className="text-white">{detailGatedProductCount}</span>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
                 <span>Exact listings with COA</span>
@@ -1193,6 +1365,18 @@ export function VendorDetailPage() {
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                    Public slugs
+                  </div>
+                  <div className="mt-2 text-2xl font-semibold text-white">{publicExactSlugProducts}</div>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                    Testing-backed
+                  </div>
+                  <div className="mt-2 text-2xl font-semibold text-white">{publicTestingEvidenceCount}</div>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
                     Tracked extras
                   </div>
                   <div className="mt-2 text-2xl font-semibold text-white">
@@ -1224,7 +1408,14 @@ export function VendorDetailPage() {
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Public transparency snapshot</div>
                 <div className="mt-2 text-sm leading-7 text-slate-300">
-                  This vendor currently exposes {productsWithPurityCount} purity figures and {certificateCount} public COA links across {vendorProducts.length} mapped products.
+                  This vendor currently exposes {productsWithPurityCount} purity figures, {certificateCount} public COA links, and {publicTestingEvidenceCount} mapped products with separate public testing-page evidence across {vendorProducts.length} mapped products.
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Detail access model</div>
+                <div className="mt-2 text-sm leading-7 text-slate-300">
+                  {detailAccessSummary}
                 </div>
               </div>
 
