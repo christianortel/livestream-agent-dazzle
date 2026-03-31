@@ -9,7 +9,7 @@ export function AssistantPage() {
   const assistantTileClassName =
     "group relative overflow-hidden rounded-[1.35rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-4 shadow-[0_18px_45px_rgba(2,8,20,0.24)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 overflow-x-hidden">
       <div className="space-y-4">
         <div className="eyebrow">Peptide and performance chat</div>
         <h1 className="text-3xl font-semibold text-white sm:text-4xl">Assistant</h1>

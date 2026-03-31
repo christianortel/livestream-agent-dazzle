@@ -12,6 +12,14 @@ import { formatCitationPageRange } from "@/lib/utils";
 const INITIAL_VISIBLE_DOCUMENTS = 18;
 const LOAD_MORE_DOCUMENTS = 18;
 
+function toFileUrl(localPath: string) {
+  if (/^file:\/\//i.test(localPath)) return localPath;
+  const normalized = localPath.replace(/\\/g, "/");
+  if (/^[A-Za-z]:\//.test(normalized)) return `file:///${encodeURI(normalized)}`;
+  if (normalized.startsWith("/")) return `file://${encodeURI(normalized)}`;
+  return `file:///${encodeURI(normalized)}`;
+}
+
 export function DocumentsPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
@@ -59,7 +67,7 @@ export function DocumentsPage() {
           <div className="text-2xl font-semibold text-white">
             {items.filter((item) => item.importMeta).length}
           </div>
-          <div className="text-sm text-slate-400">Visible documents carrying source details</div>
+          <div className="text-sm text-slate-400">Visible documents with source context</div>
         </div>
         <div className="panel space-y-2 p-4">
           <div className="eyebrow">Linked compounds</div>
@@ -148,6 +156,9 @@ export function DocumentDetailPage() {
   const citations = data.sourceCitations.filter((citation) => citation.entityType === "document" && citation.entityId === item.id);
   const importedPackLabel = item.importMeta?.packLabel;
   const importedPackTags = item.importMeta?.packTags ?? [];
+  const originalSourceUrl = item.importMeta?.detailUrl;
+  const sourceListingUrl = item.importMeta?.listUrl;
+  const localFileUrl = item.localPath ? toFileUrl(item.localPath) : null;
   const filteredCitations = useMemo(() => {
     const query = citationQuery.trim().toLowerCase();
     return citations
@@ -246,14 +257,14 @@ export function DocumentDetailPage() {
           {source ? <div className="panel p-5"><div className="eyebrow">Source</div><div className="mt-3 text-lg font-semibold text-white">{source.name}</div><div className="mt-2 text-sm text-slate-300">{source.shortDescription}</div></div> : null}
           {item.importMeta ? (
             <div className="panel space-y-4 p-5">
-              <div className="eyebrow">Source details</div>
+              <div className="eyebrow">Origin</div>
               <div className="space-y-2 text-sm text-slate-300">
                 <div>
                   Source site: <span className="text-white">{item.importMeta.sourceSite}</span>
                 </div>
                 {importedPackLabel ? (
                   <div>
-                    Focused reading set: <span className="text-white">{importedPackLabel}</span>
+                    Reading lane: <span className="text-white">{importedPackLabel}</span>
                   </div>
                 ) : null}
                 {item.importMeta.bundleLabel ? (
@@ -262,6 +273,40 @@ export function DocumentDetailPage() {
                   </div>
                 ) : null}
               </div>
+              {(originalSourceUrl || sourceListingUrl || localFileUrl) ? (
+                <div className="flex flex-wrap gap-2">
+                  {originalSourceUrl ? (
+                    <a
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300"
+                      href={originalSourceUrl}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      Open original source
+                    </a>
+                  ) : null}
+                  {sourceListingUrl ? (
+                    <a
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300"
+                      href={sourceListingUrl}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      Open source listing
+                    </a>
+                  ) : null}
+                  {localFileUrl ? (
+                    <a
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300"
+                      href={localFileUrl}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      Open local file
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
               {importedPackTags.length ? (
                 <div className="flex flex-wrap gap-2">
                   {importedPackTags.map((tag) => (

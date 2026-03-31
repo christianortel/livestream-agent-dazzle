@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-03-26T18:12:58.088Z",
+  "generatedAt": "2026-03-30T23:31:01.713Z",
   "bundles": [
     {
       "vendor": "activepharm",
       "sourceSite": "theactivepharm.com",
-      "fetchedAt": "2026-03-26T18:12:49.351Z",
+      "fetchedAt": "2026-03-30T23:29:47.631Z",
       "runNotes": [
         "Imported from public marketing pages and the gated Zoho store sitemap."
       ],
@@ -30,8 +30,8 @@
           ],
           "couponCodes": [],
           "featured": false,
-          "createdAt": "2026-03-26T18:12:49.351Z",
-          "updatedAt": "2026-03-26T18:12:49.351Z"
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
         }
       ],
       "vendorProducts": [
@@ -47,15 +47,41 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.349Z",
+            "fetchedAt": "2026-03-30T23:29:47.629Z",
             "detailUrl": "https://store.theactivepharm.com/products/hcg/5975680000000425330",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.349Z",
-          "updatedAt": "2026-03-26T18:12:49.349Z"
+          "createdAt": "2026-03-30T23:29:47.629Z",
+          "updatedAt": "2026-03-30T23:29:47.629Z"
+        },
+        {
+          "id": "product-activepharm-bpc-157-tb-500-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-bpc157-tb500-blend",
+          "slug": "activepharm-bpc-157-tb-500-blend",
+          "name": "Bpc 157 Tb 500 Blend",
+          "productUrl": "https://store.theactivepharm.com/products/bpc-157-tb-500-blend/5975680000000553005",
+          "aliasHints": [
+            "bpc 157 tb 500 blend",
+            "bpc",
+            "157",
+            "500",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "detailUrl": "https://store.theactivepharm.com/products/bpc-157-tb-500-blend/5975680000000553005",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.630Z",
+          "updatedAt": "2026-03-30T23:29:47.630Z"
         },
         {
           "id": "product-activepharm-semaglutide-12-5mg",
@@ -71,15 +97,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.349Z",
+            "fetchedAt": "2026-03-30T23:29:47.630Z",
             "detailUrl": "https://store.theactivepharm.com/products/semaglutide-12-5mg/5975680000000611063",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.349Z",
-          "updatedAt": "2026-03-26T18:12:49.349Z"
+          "createdAt": "2026-03-30T23:29:47.630Z",
+          "updatedAt": "2026-03-30T23:29:47.630Z"
         },
         {
           "id": "product-activepharm-tirzepatide-60mg",
@@ -95,15 +121,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.350Z",
+            "fetchedAt": "2026-03-30T23:29:47.630Z",
             "detailUrl": "https://store.theactivepharm.com/products/tirzepatide-60mg/5975680000000613105",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.350Z",
-          "updatedAt": "2026-03-26T18:12:49.350Z"
+          "createdAt": "2026-03-30T23:29:47.630Z",
+          "updatedAt": "2026-03-30T23:29:47.630Z"
         },
         {
           "id": "product-activepharm-semaglutide-25mg",
@@ -119,15 +145,238 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.350Z",
+            "fetchedAt": "2026-03-30T23:29:47.630Z",
             "detailUrl": "https://store.theactivepharm.com/products/semaglutide-25mg/5975680000000613149",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.350Z",
-          "updatedAt": "2026-03-26T18:12:49.350Z"
+          "createdAt": "2026-03-30T23:29:47.630Z",
+          "updatedAt": "2026-03-30T23:29:47.630Z"
+        },
+        {
+          "id": "product-activepharm-ghk-cu-bpc-157-tb500-epitalon-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-ghkcu-bpc157-tb500-epitalon-blend",
+          "slug": "activepharm-ghk-cu-bpc-157-tb500-epitalon-blend",
+          "name": "Ghk Cu Bpc 157 TB500 Epitalon Blend",
+          "productUrl": "https://store.theactivepharm.com/products/ghk-cu-bpc-157-tb500-epitalon-blend/5975680000000804226",
+          "aliasHints": [
+            "ghk cu bpc 157 tb500 epitalon blend",
+            "ghk",
+            "bpc",
+            "157",
+            "tb500",
+            "epitalon",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "detailUrl": "https://store.theactivepharm.com/products/ghk-cu-bpc-157-tb500-epitalon-blend/5975680000000804226",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.630Z",
+          "updatedAt": "2026-03-30T23:29:47.630Z"
+        },
+        {
+          "id": "product-activepharm-semax-selank-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-semax-selank-blend",
+          "slug": "activepharm-semax-selank-blend",
+          "name": "Semax Selank Blend",
+          "productUrl": "https://store.theactivepharm.com/products/semax-selank-blend/5975680000000804242",
+          "aliasHints": [
+            "semax selank blend",
+            "semax",
+            "selank",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "detailUrl": "https://store.theactivepharm.com/products/semax-selank-blend/5975680000000804242",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.630Z",
+          "updatedAt": "2026-03-30T23:29:47.630Z"
+        },
+        {
+          "id": "product-activepharm-apex-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-apex-blend",
+          "slug": "activepharm-apex-blend",
+          "name": "Apex Blend",
+          "productUrl": "https://store.theactivepharm.com/products/apex-blend/5975680000000813193",
+          "aliasHints": [
+            "apex blend",
+            "apex",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "detailUrl": "https://store.theactivepharm.com/products/apex-blend/5975680000000813193",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.630Z",
+          "updatedAt": "2026-03-30T23:29:47.630Z"
+        },
+        {
+          "id": "product-activepharm-adonix-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-adonix-blend",
+          "slug": "activepharm-adonix-blend",
+          "name": "Adonix Blend",
+          "productUrl": "https://store.theactivepharm.com/products/adonix-blend/5975680000000969684",
+          "aliasHints": [
+            "adonix blend",
+            "adonix",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "detailUrl": "https://store.theactivepharm.com/products/adonix-blend/5975680000000969684",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.630Z",
+          "updatedAt": "2026-03-30T23:29:47.630Z"
+        },
+        {
+          "id": "product-activepharm-samson-delilah-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-samson-delilah-blend",
+          "slug": "activepharm-samson-delilah-blend",
+          "name": "Samson Delilah Blend",
+          "productUrl": "https://store.theactivepharm.com/products/samson-delilah-blend/5975680000000969700",
+          "aliasHints": [
+            "samson delilah blend",
+            "samson",
+            "delilah",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/samson-delilah-blend/5975680000000969700",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-empress-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-empress-blend",
+          "slug": "activepharm-empress-blend",
+          "name": "Empress Blend",
+          "productUrl": "https://store.theactivepharm.com/products/empress-blend/5975680000000969716",
+          "aliasHints": [
+            "empress blend",
+            "empress",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/empress-blend/5975680000000969716",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-inferno-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-inferno-blend",
+          "slug": "activepharm-inferno-blend",
+          "name": "Inferno Blend",
+          "productUrl": "https://store.theactivepharm.com/products/inferno-blend/5975680000000969732",
+          "aliasHints": [
+            "inferno blend",
+            "inferno",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/inferno-blend/5975680000000969732",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-lucid-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-lucid-blend",
+          "slug": "activepharm-lucid-blend",
+          "name": "Lucid Blend",
+          "productUrl": "https://store.theactivepharm.com/products/lucid-blend/5975680000000969748",
+          "aliasHints": [
+            "lucid blend",
+            "lucid",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/lucid-blend/5975680000000969748",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-love-happiness-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-love-happiness-blend",
+          "slug": "activepharm-love-happiness-blend",
+          "name": "Love Happiness Blend",
+          "productUrl": "https://store.theactivepharm.com/products/love-happiness-blend/5975680000000969764",
+          "aliasHints": [
+            "love happiness blend",
+            "love",
+            "happiness",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/love-happiness-blend/5975680000000969764",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
         },
         {
           "id": "product-activepharm-kpv",
@@ -141,15 +390,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.350Z",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
             "detailUrl": "https://store.theactivepharm.com/products/kpv/5975680000001318313",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.350Z",
-          "updatedAt": "2026-03-26T18:12:49.350Z"
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
         },
         {
           "id": "product-activepharm-kisspeptin-10",
@@ -164,15 +413,63 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.350Z",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
             "detailUrl": "https://store.theactivepharm.com/products/kisspeptin-10/5975680000001415338",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.350Z",
-          "updatedAt": "2026-03-26T18:12:49.350Z"
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-sentinel-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-sentinel-blend",
+          "slug": "activepharm-sentinel-blend",
+          "name": "Sentinel Blend",
+          "productUrl": "https://store.theactivepharm.com/products/sentinel-blend/5975680000001565147",
+          "aliasHints": [
+            "sentinel blend",
+            "sentinel",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/sentinel-blend/5975680000001565147",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-atlas-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-atlas-blend",
+          "slug": "activepharm-atlas-blend",
+          "name": "Atlas Blend",
+          "productUrl": "https://store.theactivepharm.com/products/atlas-blend/5975680000001565129",
+          "aliasHints": [
+            "atlas blend",
+            "atlas",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/atlas-blend/5975680000001565129",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
         },
         {
           "id": "product-activepharm-dsip",
@@ -186,15 +483,39 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.350Z",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
             "detailUrl": "https://store.theactivepharm.com/products/dsip/5975680000001565277",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.350Z",
-          "updatedAt": "2026-03-26T18:12:49.350Z"
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-hypnos-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-hypnos-blend",
+          "slug": "activepharm-hypnos-blend",
+          "name": "Hypnos Blend",
+          "productUrl": "https://store.theactivepharm.com/products/hypnos-blend/5975680000001565165",
+          "aliasHints": [
+            "hypnos blend",
+            "hypnos",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/hypnos-blend/5975680000001565165",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
         },
         {
           "id": "product-activepharm-ipamorelin",
@@ -208,15 +529,63 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.350Z",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
             "detailUrl": "https://store.theactivepharm.com/products/ipamorelin/5975680000001995177",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.350Z",
-          "updatedAt": "2026-03-26T18:12:49.350Z"
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-bodhi-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-bodhi-blend",
+          "slug": "activepharm-bodhi-blend",
+          "name": "Bodhi Blend",
+          "productUrl": "https://store.theactivepharm.com/products/bodhi-blend/5975680000002738503",
+          "aliasHints": [
+            "bodhi blend",
+            "bodhi",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/bodhi-blend/5975680000002738503",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-selene-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-selene-blend",
+          "slug": "activepharm-selene-blend",
+          "name": "Selene Blend",
+          "productUrl": "https://store.theactivepharm.com/products/selene-blend/5975680000002745468",
+          "aliasHints": [
+            "selene blend",
+            "selene",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/selene-blend/5975680000002745468",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
         },
         {
           "id": "product-activepharm-tirzepatide-90mg",
@@ -232,15 +601,185 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.350Z",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
             "detailUrl": "https://store.theactivepharm.com/products/tirzepatide-90mg/5975680000002058339",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.350Z",
-          "updatedAt": "2026-03-26T18:12:49.350Z"
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-msc-exosomes",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-msc-exosomes",
+          "slug": "activepharm-msc-exosomes",
+          "name": "Msc Exosomes",
+          "productUrl": "https://store.theactivepharm.com/products/msc-exosomes/5975680000003202972",
+          "aliasHints": [
+            "msc exosomes",
+            "msc",
+            "exosomes"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/msc-exosomes/5975680000003202972",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-muse-exosomes",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-msc-exosomes",
+          "slug": "activepharm-muse-exosomes",
+          "name": "Muse Exosomes",
+          "productUrl": "https://store.theactivepharm.com/products/muse-exosomes/5975680000003202988",
+          "aliasHints": [
+            "muse exosomes",
+            "muse",
+            "exosomes"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/muse-exosomes/5975680000003202988",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-hyperion-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-hyperion-blend",
+          "slug": "activepharm-hyperion-blend",
+          "name": "Hyperion Blend",
+          "productUrl": "https://store.theactivepharm.com/products/hyperion-blend/5975680000003607766",
+          "aliasHints": [
+            "hyperion blend",
+            "hyperion",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/hyperion-blend/5975680000003607766",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-crave-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-crave-blend",
+          "slug": "activepharm-crave-blend",
+          "name": "Crave Blend",
+          "productUrl": "https://store.theactivepharm.com/products/crave-blend/5975680000003755449",
+          "aliasHints": [
+            "crave blend",
+            "crave",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/crave-blend/5975680000003755449",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-exosome-face-cream",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-msc-exosomes",
+          "slug": "activepharm-exosome-face-cream",
+          "name": "Exosome Face Cream",
+          "productUrl": "https://store.theactivepharm.com/products/exosome-face-cream/5975680000003844140",
+          "aliasHints": [
+            "exosome face cream",
+            "exosome",
+            "face",
+            "cream"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/exosome-face-cream/5975680000003844140",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-exosome-face-serum",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-msc-exosomes",
+          "slug": "activepharm-exosome-face-serum",
+          "name": "Exosome Face Serum",
+          "productUrl": "https://store.theactivepharm.com/products/exosome-face-serum/5975680000003844160",
+          "aliasHints": [
+            "exosome face serum",
+            "exosome",
+            "face",
+            "serum"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/exosome-face-serum/5975680000003844160",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-kali-blend",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-activepharm-kali-blend",
+          "slug": "activepharm-kali-blend",
+          "name": "Kali Blend",
+          "productUrl": "https://store.theactivepharm.com/products/kali-blend/5975680000004442357",
+          "aliasHints": [
+            "kali blend",
+            "kali",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/kali-blend/5975680000004442357",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
         },
         {
           "id": "product-activepharm-5-amino-1mq",
@@ -256,15 +795,39 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-26T18:12:49.351Z",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
             "detailUrl": "https://store.theactivepharm.com/products/5-amino-1mq/5975680000004450078",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:12:49.351Z",
-          "updatedAt": "2026-03-26T18:12:49.351Z"
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
+        },
+        {
+          "id": "product-activepharm-b12-methylcobalmine",
+          "vendorId": "vendor-activepharm",
+          "peptideId": "pepti-methylcobalamin",
+          "slug": "activepharm-b12-methylcobalmine",
+          "name": "B12 Methylcobalmine",
+          "productUrl": "https://store.theactivepharm.com/products/b12-methylcobalmine/5975680000004474274",
+          "aliasHints": [
+            "b12 methylcobalmine",
+            "b12",
+            "methylcobalmine"
+          ],
+          "importMeta": {
+            "sourceSite": "theactivepharm.com",
+            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "detailUrl": "https://store.theactivepharm.com/products/b12-methylcobalmine/5975680000004474274",
+            "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:29:47.631Z",
+          "updatedAt": "2026-03-30T23:29:47.631Z"
         }
       ],
       "unresolvedProducts": [
@@ -280,7 +843,7 @@
             "d3e333960e"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.346Z"
+          "capturedAt": "2026-03-30T23:29:47.626Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -294,7 +857,7 @@
             "c2a72071f9"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.347Z"
+          "capturedAt": "2026-03-30T23:29:47.627Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -305,7 +868,7 @@
             "j9ffcc94ce"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.347Z"
+          "capturedAt": "2026-03-30T23:29:47.627Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -319,7 +882,7 @@
             "c589ebb991"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.347Z"
+          "capturedAt": "2026-03-30T23:29:47.627Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -333,7 +896,7 @@
             "c267c7dc92"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.347Z"
+          "capturedAt": "2026-03-30T23:29:47.627Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -347,7 +910,7 @@
             "d31aadee73"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.347Z"
+          "capturedAt": "2026-03-30T23:29:47.627Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -361,7 +924,7 @@
             "e5808ac845"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.627Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -372,7 +935,7 @@
             "h7e93e1b00"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.628Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -386,7 +949,7 @@
             "e413e0a5f5"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.628Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -400,7 +963,7 @@
             "b7b96562e8"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.628Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -414,7 +977,7 @@
             "c23e6ff79e"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.628Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -428,7 +991,7 @@
             "f89b28cdb2"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.628Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -442,7 +1005,7 @@
             "ca83d14e5c"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.628Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -456,7 +1019,7 @@
             "d3e6298583"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.628Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -467,7 +1030,7 @@
             "g68ec5b3a6"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -481,7 +1044,7 @@
             "a0ba7fb9d1"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.348Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -495,7 +1058,7 @@
             "a049cf75c6"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -506,7 +1069,7 @@
             "h755f30eb4"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -517,7 +1080,7 @@
             "j994c53c0a"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -531,7 +1094,7 @@
             "b3df84915a"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -545,7 +1108,7 @@
             "d35491a97d"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -559,7 +1122,7 @@
             "e4bcada5f7"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -573,7 +1136,7 @@
             "e480b01d62"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -584,7 +1147,7 @@
             "g6886285ee"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -598,22 +1161,7 @@
             "d6cf33ff98"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "bpc-157-tb-500-blend",
-          "name": "Bpc 157 Tb 500 Blend",
-          "productUrl": "https://store.theactivepharm.com/products/bpc-157-tb-500-blend/5975680000000553005",
-          "aliasHints": [
-            "bpc 157 tb 500 blend",
-            "bpc",
-            "157",
-            "500",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.349Z"
+          "capturedAt": "2026-03-30T23:29:47.629Z"
         },
         {
           "vendorId": "vendor-activepharm",
@@ -627,309 +1175,14 @@
             "d349a144dd"
           ],
           "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "ghk-cu-bpc-157-tb500-epitalon-blend",
-          "name": "Ghk Cu Bpc 157 TB500 Epitalon Blend",
-          "productUrl": "https://store.theactivepharm.com/products/ghk-cu-bpc-157-tb500-epitalon-blend/5975680000000804226",
-          "aliasHints": [
-            "ghk cu bpc 157 tb500 epitalon blend",
-            "ghk",
-            "bpc",
-            "157",
-            "tb500",
-            "epitalon",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "semax-selank-blend",
-          "name": "Semax Selank Blend",
-          "productUrl": "https://store.theactivepharm.com/products/semax-selank-blend/5975680000000804242",
-          "aliasHints": [
-            "semax selank blend",
-            "semax",
-            "selank",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "apex-blend",
-          "name": "Apex Blend",
-          "productUrl": "https://store.theactivepharm.com/products/apex-blend/5975680000000813193",
-          "aliasHints": [
-            "apex blend",
-            "apex",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "adonix-blend",
-          "name": "Adonix Blend",
-          "productUrl": "https://store.theactivepharm.com/products/adonix-blend/5975680000000969684",
-          "aliasHints": [
-            "adonix blend",
-            "adonix",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "samson-delilah-blend",
-          "name": "Samson Delilah Blend",
-          "productUrl": "https://store.theactivepharm.com/products/samson-delilah-blend/5975680000000969700",
-          "aliasHints": [
-            "samson delilah blend",
-            "samson",
-            "delilah",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "empress-blend",
-          "name": "Empress Blend",
-          "productUrl": "https://store.theactivepharm.com/products/empress-blend/5975680000000969716",
-          "aliasHints": [
-            "empress blend",
-            "empress",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "inferno-blend",
-          "name": "Inferno Blend",
-          "productUrl": "https://store.theactivepharm.com/products/inferno-blend/5975680000000969732",
-          "aliasHints": [
-            "inferno blend",
-            "inferno",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "lucid-blend",
-          "name": "Lucid Blend",
-          "productUrl": "https://store.theactivepharm.com/products/lucid-blend/5975680000000969748",
-          "aliasHints": [
-            "lucid blend",
-            "lucid",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "love-happiness-blend",
-          "name": "Love Happiness Blend",
-          "productUrl": "https://store.theactivepharm.com/products/love-happiness-blend/5975680000000969764",
-          "aliasHints": [
-            "love happiness blend",
-            "love",
-            "happiness",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "sentinel-blend",
-          "name": "Sentinel Blend",
-          "productUrl": "https://store.theactivepharm.com/products/sentinel-blend/5975680000001565147",
-          "aliasHints": [
-            "sentinel blend",
-            "sentinel",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "atlas-blend",
-          "name": "Atlas Blend",
-          "productUrl": "https://store.theactivepharm.com/products/atlas-blend/5975680000001565129",
-          "aliasHints": [
-            "atlas blend",
-            "atlas",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "hypnos-blend",
-          "name": "Hypnos Blend",
-          "productUrl": "https://store.theactivepharm.com/products/hypnos-blend/5975680000001565165",
-          "aliasHints": [
-            "hypnos blend",
-            "hypnos",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "bodhi-blend",
-          "name": "Bodhi Blend",
-          "productUrl": "https://store.theactivepharm.com/products/bodhi-blend/5975680000002738503",
-          "aliasHints": [
-            "bodhi blend",
-            "bodhi",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "selene-blend",
-          "name": "Selene Blend",
-          "productUrl": "https://store.theactivepharm.com/products/selene-blend/5975680000002745468",
-          "aliasHints": [
-            "selene blend",
-            "selene",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "msc-exosomes",
-          "name": "Msc Exosomes",
-          "productUrl": "https://store.theactivepharm.com/products/msc-exosomes/5975680000003202972",
-          "aliasHints": [
-            "msc exosomes",
-            "msc",
-            "exosomes"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "muse-exosomes",
-          "name": "Muse Exosomes",
-          "productUrl": "https://store.theactivepharm.com/products/muse-exosomes/5975680000003202988",
-          "aliasHints": [
-            "muse exosomes",
-            "muse",
-            "exosomes"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "hyperion-blend",
-          "name": "Hyperion Blend",
-          "productUrl": "https://store.theactivepharm.com/products/hyperion-blend/5975680000003607766",
-          "aliasHints": [
-            "hyperion blend",
-            "hyperion",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "crave-blend",
-          "name": "Crave Blend",
-          "productUrl": "https://store.theactivepharm.com/products/crave-blend/5975680000003755449",
-          "aliasHints": [
-            "crave blend",
-            "crave",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.350Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "exosome-face-cream",
-          "name": "Exosome Face Cream",
-          "productUrl": "https://store.theactivepharm.com/products/exosome-face-cream/5975680000003844140",
-          "aliasHints": [
-            "exosome face cream",
-            "exosome",
-            "face",
-            "cream"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.351Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "exosome-face-serum",
-          "name": "Exosome Face Serum",
-          "productUrl": "https://store.theactivepharm.com/products/exosome-face-serum/5975680000003844160",
-          "aliasHints": [
-            "exosome face serum",
-            "exosome",
-            "face",
-            "serum"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.351Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "kali-blend",
-          "name": "Kali Blend",
-          "productUrl": "https://store.theactivepharm.com/products/kali-blend/5975680000004442357",
-          "aliasHints": [
-            "kali blend",
-            "kali",
-            "blend"
-          ],
-          "notes": "Multiple actives or blend naming detected. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.351Z"
-        },
-        {
-          "vendorId": "vendor-activepharm",
-          "slug": "b12-methylcobalmine",
-          "name": "B12 Methylcobalmine",
-          "productUrl": "https://store.theactivepharm.com/products/b12-methylcobalmine/5975680000004474274",
-          "aliasHints": [
-            "b12 methylcobalmine",
-            "b12",
-            "methylcobalmine"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-26T18:12:49.351Z"
+          "capturedAt": "2026-03-30T23:29:47.630Z"
         }
       ]
     },
     {
       "vendor": "alpha-biomed-labs",
       "sourceSite": "alphabiomedlabs.com",
-      "fetchedAt": "2026-03-26T18:04:23.126Z",
+      "fetchedAt": "2026-03-30T23:23:11.955Z",
       "runNotes": [
         "Imported from public catalog pages.",
         "Manifest was reconstructed from raw HTML files after an incomplete capture run."
@@ -956,15 +1209,15 @@
           ],
           "couponCodes": [],
           "featured": false,
-          "createdAt": "2026-03-26T18:04:23.127Z",
-          "updatedAt": "2026-03-26T18:04:23.127Z"
+          "createdAt": "2026-03-30T23:23:11.955Z",
+          "updatedAt": "2026-03-30T23:23:11.955Z"
         }
       ],
       "vendorProducts": [
         {
           "id": "product-alpha-biomed-labs-2x-blend-cjc-1295-no-dac-5mg-ipamorelin-5mg",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-ipamorelin",
+          "peptideId": "pepti-cjc1295-ipamorelin-blend",
           "slug": "alpha-biomed-labs-2x-blend-cjc-1295-no-dac-5mg-ipamorelin-5mg",
           "name": "2X Blend CJC-1295 No DAC (5mg) / Ipamorelin (5mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/2x-blend-cjc-1295-no-dac-5mg-ipamorelin-5mg",
@@ -984,7 +1237,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.843Z",
+            "fetchedAt": "2026-03-30T23:23:11.704Z",
             "detailUrl": "https://alphabiomedlabs.com/products/2x-blend-cjc-1295-no-dac-5mg-ipamorelin-5mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -994,13 +1247,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.843Z",
-          "updatedAt": "2026-03-26T18:04:22.843Z"
+          "createdAt": "2026-03-30T23:23:11.704Z",
+          "updatedAt": "2026-03-30T23:23:11.704Z"
         },
         {
           "id": "product-alpha-biomed-labs-2x-blend-tesamorelin-10mg-ipamorelin-2mg",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-tesamorelin",
+          "peptideId": "pepti-tesamorelin-ipamorelin-blend",
           "slug": "alpha-biomed-labs-2x-blend-tesamorelin-10mg-ipamorelin-2mg",
           "name": "2X Blend Tesamorelin (10mg) / Ipamorelin (2mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/2x-blend-tesamorelin-10mg-ipamorelin-2mg",
@@ -1019,7 +1272,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.846Z",
+            "fetchedAt": "2026-03-30T23:23:11.707Z",
             "detailUrl": "https://alphabiomedlabs.com/products/2x-blend-tesamorelin-10mg-ipamorelin-2mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1029,13 +1282,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.846Z",
-          "updatedAt": "2026-03-26T18:04:22.846Z"
+          "createdAt": "2026-03-30T23:23:11.707Z",
+          "updatedAt": "2026-03-30T23:23:11.707Z"
         },
         {
           "id": "product-alpha-biomed-labs-2x-blend-tesamorelin-10mg-ipamorelin-5mg",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-tesamorelin",
+          "peptideId": "pepti-tesamorelin-ipamorelin-blend",
           "slug": "alpha-biomed-labs-2x-blend-tesamorelin-10mg-ipamorelin-5mg",
           "name": "2X Blend Tesamorelin (10mg) / Ipamorelin (5mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/2x-blend-tesamorelin-10mg-ipamorelin-5mg",
@@ -1054,7 +1307,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.850Z",
+            "fetchedAt": "2026-03-30T23:23:11.710Z",
             "detailUrl": "https://alphabiomedlabs.com/products/2x-blend-tesamorelin-10mg-ipamorelin-5mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1064,13 +1317,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.850Z",
-          "updatedAt": "2026-03-26T18:04:22.850Z"
+          "createdAt": "2026-03-30T23:23:11.710Z",
+          "updatedAt": "2026-03-30T23:23:11.710Z"
         },
         {
           "id": "product-alpha-biomed-labs-3x-blend-tesamorelin-mgf-ipa",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-tesamorelin",
+          "peptideId": "pepti-tesamorelin-mgf-ipamorelin-blend",
           "slug": "alpha-biomed-labs-3x-blend-tesamorelin-mgf-ipa",
           "name": "3X Blend Tesamorelin (5mg) / MGF (500mcg) / Ipamorelin (2.5mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/3x-blend-tesamorelin-mgf-ipa",
@@ -1090,7 +1343,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.854Z",
+            "fetchedAt": "2026-03-30T23:23:11.713Z",
             "detailUrl": "https://alphabiomedlabs.com/products/3x-blend-tesamorelin-mgf-ipa",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1100,13 +1353,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.854Z",
-          "updatedAt": "2026-03-26T18:04:22.854Z"
+          "createdAt": "2026-03-30T23:23:11.713Z",
+          "updatedAt": "2026-03-30T23:23:11.713Z"
         },
         {
           "id": "product-alpha-biomed-labs-4x-blend-g2-tesamorelin-mgf-ipa",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-tesamorelin",
+          "peptideId": "pepti-ghrp2-tesamorelin-mgf-ipamorelin-blend",
           "slug": "alpha-biomed-labs-4x-blend-g2-tesamorelin-mgf-ipa",
           "name": "4X Blend GHRP-2 (5mg) / Tesamorelin (5mg) / MGF (500mcg) / Ipamorelin - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/4x-blend-g2-tesamorelin-mgf-ipa",
@@ -1127,7 +1380,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.857Z",
+            "fetchedAt": "2026-03-30T23:23:11.716Z",
             "detailUrl": "https://alphabiomedlabs.com/products/4x-blend-g2-tesamorelin-mgf-ipa",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1137,8 +1390,107 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.857Z",
-          "updatedAt": "2026-03-26T18:04:22.857Z"
+          "createdAt": "2026-03-30T23:23:11.716Z",
+          "updatedAt": "2026-03-30T23:23:11.716Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-5-amino-1mq-50mg-x-60-tablets",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-5-amino-1mq",
+          "slug": "alpha-biomed-labs-5-amino-1mq-50mg-x-60-tablets",
+          "name": "5-Amino-1mq (50mg) x 60 Tablets - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/5-amino-1mq-50mg-x-60-tablets",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-5A1-25x60.webp?v=1750263608",
+          "price": "200.0",
+          "weight": "50mg",
+          "aliasHints": [
+            "5 amino 1mq 50mg x 60 tablets alpha biomed",
+            "amino",
+            "1mq",
+            "50mg",
+            "tablets",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.719Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/5-amino-1mq-50mg-x-60-tablets",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.719Z",
+          "updatedAt": "2026-03-30T23:23:11.719Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-a-klotho-mab-10mcg-x2-vials-presale",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-a-klotho-mab",
+          "slug": "alpha-biomed-labs-a-klotho-mab-10mcg-x2-vials-presale",
+          "name": "a-Klotho MAB (10mcg) x 2 Vials - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/a-klotho-mab-10mcg-x2-vials-presale",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-a-KlothoMAB_10mcg-x2.webp?v=1764202033",
+          "price": "599.0",
+          "weight": "10mcg",
+          "aliasHints": [
+            "a klotho mab 10mcg x 2 vials alpha biomed",
+            "klotho",
+            "mab",
+            "10mcg",
+            "vials",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.722Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/a-klotho-mab-10mcg-x2-vials-presale",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.722Z",
+          "updatedAt": "2026-03-30T23:23:11.722Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-aod-9604-5mg-copy",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-pe-22-28",
+          "slug": "alpha-biomed-labs-aod-9604-5mg-copy",
+          "name": "PE-22-28 (10mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/aod-9604-5mg-copy",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-PE2228-10.webp?v=1759256708",
+          "price": "41.0",
+          "weight": "10mg",
+          "aliasHints": [
+            "pe 22 28 10mg alpha biomed",
+            "10mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.725Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/aod-9604-5mg-copy",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.725Z",
+          "updatedAt": "2026-03-30T23:23:11.725Z"
         },
         {
           "id": "product-alpha-biomed-labs-aod-9604",
@@ -1160,7 +1512,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.871Z",
+            "fetchedAt": "2026-03-30T23:23:11.729Z",
             "detailUrl": "https://alphabiomedlabs.com/products/aod-9604",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1170,8 +1522,111 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.871Z",
-          "updatedAt": "2026-03-26T18:04:22.871Z"
+          "createdAt": "2026-03-30T23:23:11.729Z",
+          "updatedAt": "2026-03-30T23:23:11.729Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-ara-290-14mg",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-ara-290",
+          "slug": "alpha-biomed-labs-ara-290-14mg",
+          "name": "ARA-290 (14mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/ara-290-14mg",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-ARA-14.webp?v=1763673625",
+          "price": "62.0",
+          "weight": "14mg",
+          "aliasHints": [
+            "ara 290 14mg alpha biomed",
+            "ara",
+            "290",
+            "14mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.732Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/ara-290-14mg",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.732Z",
+          "updatedAt": "2026-03-30T23:23:11.732Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-atx-304-100mg-x-60-tablets",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-atx-304",
+          "slug": "alpha-biomed-labs-atx-304-100mg-x-60-tablets",
+          "name": "ATX-304 (100mg) x 60 Tablets - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/atx-304-100mg-x-60-tablets",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-ATX-304-100x60.webp?v=1769024937",
+          "price": "275.0",
+          "weight": "100mg",
+          "aliasHints": [
+            "atx 304 100mg x 60 tablets alpha biomed",
+            "atx",
+            "304",
+            "100mg",
+            "tablets",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.735Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/atx-304-100mg-x-60-tablets",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.735Z",
+          "updatedAt": "2026-03-30T23:23:11.735Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-bdnf-brain-derived-neurotrophic-factor-10mg",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-bdnf",
+          "slug": "alpha-biomed-labs-bdnf-brain-derived-neurotrophic-factor-10mg",
+          "name": "BDNF (Brain-Derived Neurotrophic Factor) (10mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/bdnf-brain-derived-neurotrophic-factor-10mg",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-P21-BDNF-10.webp?v=1762823831",
+          "price": "100.0",
+          "weight": "10mg",
+          "aliasHints": [
+            "bdnf brain derived neurotrophic factor 10mg alpha biomed",
+            "bdnf",
+            "brain",
+            "derived",
+            "neurotrophic",
+            "factor",
+            "10mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.738Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/bdnf-brain-derived-neurotrophic-factor-10mg",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.738Z",
+          "updatedAt": "2026-03-30T23:23:11.738Z"
         },
         {
           "id": "product-alpha-biomed-labs-bpc-157-1-mg-per-strip",
@@ -1194,7 +1649,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.884Z",
+            "fetchedAt": "2026-03-30T23:23:11.741Z",
             "detailUrl": "https://alphabiomedlabs.com/products/bpc-157-1-mg-per-strip",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1204,8 +1659,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.884Z",
-          "updatedAt": "2026-03-26T18:04:22.884Z"
+          "createdAt": "2026-03-30T23:23:11.741Z",
+          "updatedAt": "2026-03-30T23:23:11.741Z"
         },
         {
           "id": "product-alpha-biomed-labs-bpc-157-10mg-acetylated",
@@ -1228,7 +1683,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.887Z",
+            "fetchedAt": "2026-03-30T23:23:11.744Z",
             "detailUrl": "https://alphabiomedlabs.com/products/bpc-157-10mg-acetylated",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1238,8 +1693,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.887Z",
-          "updatedAt": "2026-03-26T18:04:22.887Z"
+          "createdAt": "2026-03-30T23:23:11.744Z",
+          "updatedAt": "2026-03-30T23:23:11.744Z"
         },
         {
           "id": "product-alpha-biomed-labs-bpc-157-10mg",
@@ -1261,7 +1716,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.890Z",
+            "fetchedAt": "2026-03-30T23:23:11.747Z",
             "detailUrl": "https://alphabiomedlabs.com/products/bpc-157-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1271,8 +1726,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.890Z",
-          "updatedAt": "2026-03-26T18:04:22.890Z"
+          "createdAt": "2026-03-30T23:23:11.747Z",
+          "updatedAt": "2026-03-30T23:23:11.747Z"
         },
         {
           "id": "product-alpha-biomed-labs-bpc-157-20mg",
@@ -1294,7 +1749,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.894Z",
+            "fetchedAt": "2026-03-30T23:23:11.750Z",
             "detailUrl": "https://alphabiomedlabs.com/products/bpc-157-20mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1304,8 +1759,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.894Z",
-          "updatedAt": "2026-03-26T18:04:22.894Z"
+          "createdAt": "2026-03-30T23:23:11.750Z",
+          "updatedAt": "2026-03-30T23:23:11.750Z"
         },
         {
           "id": "product-alpha-biomed-labs-bpc-157-500mcg-x-30-tablets",
@@ -1328,7 +1783,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.897Z",
+            "fetchedAt": "2026-03-30T23:23:11.753Z",
             "detailUrl": "https://alphabiomedlabs.com/products/bpc-157-500mcg-x-30-tablets",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1338,8 +1793,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.897Z",
-          "updatedAt": "2026-03-26T18:04:22.897Z"
+          "createdAt": "2026-03-30T23:23:11.753Z",
+          "updatedAt": "2026-03-30T23:23:11.753Z"
         },
         {
           "id": "product-alpha-biomed-labs-bpc157",
@@ -1361,7 +1816,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.904Z",
+            "fetchedAt": "2026-03-30T23:23:11.758Z",
             "detailUrl": "https://alphabiomedlabs.com/products/bpc157",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1371,13 +1826,77 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.904Z",
-          "updatedAt": "2026-03-26T18:04:22.904Z"
+          "createdAt": "2026-03-30T23:23:11.758Z",
+          "updatedAt": "2026-03-30T23:23:11.758Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-cardiogen-25mg",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-cardiogen",
+          "slug": "alpha-biomed-labs-cardiogen-25mg",
+          "name": "Cardiogen (25mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/cardiogen-25mg",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-CARDIO-25.webp?v=1758838655",
+          "price": "55.0",
+          "weight": "25mg",
+          "aliasHints": [
+            "cardiogen 25mg alpha biomed",
+            "cardiogen",
+            "25mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.761Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/cardiogen-25mg",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.761Z",
+          "updatedAt": "2026-03-30T23:23:11.761Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-cartalax-25mg",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-cartalax",
+          "slug": "alpha-biomed-labs-cartalax-25mg",
+          "name": "Cartalax (25mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/cartalax-25mg",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-Cartalax-25mg.webp?v=1750419914",
+          "price": "60.0",
+          "weight": "25mg",
+          "aliasHints": [
+            "cartalax 25mg alpha biomed",
+            "cartalax",
+            "25mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.763Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/cartalax-25mg",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.763Z",
+          "updatedAt": "2026-03-30T23:23:11.763Z"
         },
         {
           "id": "product-alpha-biomed-labs-cjc-1295-ipamorelin-500-mcg-cjc-1295-500-mcg-ipamorelin-per-strip",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-ipamorelin",
+          "peptideId": "pepti-cjc1295-ipamorelin-blend",
           "slug": "alpha-biomed-labs-cjc-1295-ipamorelin-500-mcg-cjc-1295-500-mcg-ipamorelin-per-strip",
           "name": "CJC-1295 / Ipamorelin (500 mcg CJC-1295 + 500 mcg Ipamorelin per strip - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/cjc-1295-ipamorelin-500-mcg-cjc-1295-500-mcg-ipamorelin-per-strip",
@@ -1398,7 +1917,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.912Z",
+            "fetchedAt": "2026-03-30T23:23:11.766Z",
             "detailUrl": "https://alphabiomedlabs.com/products/cjc-1295-ipamorelin-500-mcg-cjc-1295-500-mcg-ipamorelin-per-strip",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1408,8 +1927,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.912Z",
-          "updatedAt": "2026-03-26T18:04:22.912Z"
+          "createdAt": "2026-03-30T23:23:11.766Z",
+          "updatedAt": "2026-03-30T23:23:11.766Z"
         },
         {
           "id": "product-alpha-biomed-labs-cjc-1295-no-dac-10mg",
@@ -1432,7 +1951,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.916Z",
+            "fetchedAt": "2026-03-30T23:23:11.769Z",
             "detailUrl": "https://alphabiomedlabs.com/products/cjc-1295-no-dac-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1442,8 +1961,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.916Z",
-          "updatedAt": "2026-03-26T18:04:22.916Z"
+          "createdAt": "2026-03-30T23:23:11.769Z",
+          "updatedAt": "2026-03-30T23:23:11.769Z"
         },
         {
           "id": "product-alpha-biomed-labs-cjc-1295-with-dac-10mg",
@@ -1467,7 +1986,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.919Z",
+            "fetchedAt": "2026-03-30T23:23:11.771Z",
             "detailUrl": "https://alphabiomedlabs.com/products/cjc-1295-with-dac-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1477,8 +1996,145 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.919Z",
-          "updatedAt": "2026-03-26T18:04:22.919Z"
+          "createdAt": "2026-03-30T23:23:11.771Z",
+          "updatedAt": "2026-03-30T23:23:11.771Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-cu-glow-anti-aging-serum-30ml",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-cu-glow-serum",
+          "slug": "alpha-biomed-labs-cu-glow-anti-aging-serum-30ml",
+          "name": "Cu GLOW Anti-Aging Serum (30mL) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/cu-glow-anti-aging-serum-30ml",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Cu_GLOW_Anti-Aging_Serum_30ml_by_Alpha_BioMed.webp?v=1761911266",
+          "price": "125.0",
+          "weight": "30mL",
+          "aliasHints": [
+            "cu glow anti aging serum 30ml alpha biomed",
+            "glow",
+            "anti",
+            "aging",
+            "serum",
+            "30ml",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.774Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/cu-glow-anti-aging-serum-30ml",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.774Z",
+          "updatedAt": "2026-03-30T23:23:11.774Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-cu-glow-eye-rescue-balm-15ml",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-cu-glow-eye-balm",
+          "slug": "alpha-biomed-labs-cu-glow-eye-rescue-balm-15ml",
+          "name": "Cu GLOW Eye Rescue Balm (15mL) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/cu-glow-eye-rescue-balm-15ml",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Cu_GLOW_Eye_Rescue_Balm_by_Alpha_BioMed.webp?v=1761910099",
+          "price": "135.0",
+          "weight": "15mL",
+          "aliasHints": [
+            "cu glow eye rescue balm 15ml alpha biomed",
+            "glow",
+            "eye",
+            "rescue",
+            "balm",
+            "15ml",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.777Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/cu-glow-eye-rescue-balm-15ml",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.777Z",
+          "updatedAt": "2026-03-30T23:23:11.777Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-cu-glow-moisturizing-face-cream-50ml",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-cu-glow-face-cream",
+          "slug": "alpha-biomed-labs-cu-glow-moisturizing-face-cream-50ml",
+          "name": "Cu GLOW Moisturizing Face Cream (50mL) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/cu-glow-moisturizing-face-cream-50ml",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Cu_GLOW_Moisturizing_Face_Cream_50ml_by_Alpha_BioMed.webp?v=1761910809",
+          "price": "130.0",
+          "weight": "50mL",
+          "aliasHints": [
+            "cu glow moisturizing face cream 50ml alpha biomed",
+            "glow",
+            "moisturizing",
+            "face",
+            "cream",
+            "50ml",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.780Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/cu-glow-moisturizing-face-cream-50ml",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.780Z",
+          "updatedAt": "2026-03-30T23:23:11.780Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-curcumin-600mg",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-curcumin",
+          "slug": "alpha-biomed-labs-curcumin-600mg",
+          "name": "Curcumin (600mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/curcumin-600mg",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-CURCUMIN-600.webp?v=1758839464",
+          "price": "135.0",
+          "weight": "600mg",
+          "aliasHints": [
+            "curcumin 600mg alpha biomed",
+            "curcumin",
+            "600mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.783Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/curcumin-600mg",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.783Z",
+          "updatedAt": "2026-03-30T23:23:11.783Z"
         },
         {
           "id": "product-alpha-biomed-labs-dihexa-10mg-x-30-tablets",
@@ -1500,7 +2156,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.937Z",
+            "fetchedAt": "2026-03-30T23:23:11.787Z",
             "detailUrl": "https://alphabiomedlabs.com/products/dihexa-10mg-x-30-tablets",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1510,8 +2166,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.937Z",
-          "updatedAt": "2026-03-26T18:04:22.937Z"
+          "createdAt": "2026-03-30T23:23:11.787Z",
+          "updatedAt": "2026-03-30T23:23:11.787Z"
         },
         {
           "id": "product-alpha-biomed-labs-dihexa-30mg-x-30-tablets",
@@ -1533,7 +2189,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.941Z",
+            "fetchedAt": "2026-03-30T23:23:11.792Z",
             "detailUrl": "https://alphabiomedlabs.com/products/dihexa-30mg-x-30-tablets",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1543,13 +2199,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.941Z",
-          "updatedAt": "2026-03-26T18:04:22.941Z"
+          "createdAt": "2026-03-30T23:23:11.792Z",
+          "updatedAt": "2026-03-30T23:23:11.792Z"
         },
         {
           "id": "product-alpha-biomed-labs-dihexa-tesofensine-bpc-157-10-0-25-0-125mg-x-60-tablets",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pepti-tesofensine",
+          "peptideId": "pepti-dihexa-tesofensine-bpc157-blend",
           "slug": "alpha-biomed-labs-dihexa-tesofensine-bpc-157-10-0-25-0-125mg-x-60-tablets",
           "name": "Brain Blend - Dihexa (10mg) / Tesofensine (250mcg) / BPC-157 (125mcg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/dihexa-tesofensine-bpc-157-10-0-25-0-125mg-x-60-tablets",
@@ -1572,7 +2228,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.946Z",
+            "fetchedAt": "2026-03-30T23:23:11.795Z",
             "detailUrl": "https://alphabiomedlabs.com/products/dihexa-tesofensine-bpc-157-10-0-25-0-125mg-x-60-tablets",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1582,8 +2238,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.946Z",
-          "updatedAt": "2026-03-26T18:04:22.946Z"
+          "createdAt": "2026-03-30T23:23:11.795Z",
+          "updatedAt": "2026-03-30T23:23:11.795Z"
         },
         {
           "id": "product-alpha-biomed-labs-dsip-10mg",
@@ -1604,7 +2260,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.948Z",
+            "fetchedAt": "2026-03-30T23:23:11.797Z",
             "detailUrl": "https://alphabiomedlabs.com/products/dsip-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1614,8 +2270,40 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.948Z",
-          "updatedAt": "2026-03-26T18:04:22.948Z"
+          "createdAt": "2026-03-30T23:23:11.797Z",
+          "updatedAt": "2026-03-30T23:23:11.797Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-dual-regulator",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-dual-regulator-dia-39-c20",
+          "slug": "alpha-biomed-labs-dual-regulator",
+          "name": "Dual Regulator (DIA-39-C20) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/dual-regulator",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Dual-Regulator_10mg.webp?v=1770656186",
+          "price": "100.0",
+          "aliasHints": [
+            "dual regulator dia 39 c20 alpha biomed",
+            "dual",
+            "regulator",
+            "dia",
+            "c20",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.800Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/dual-regulator",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.800Z",
+          "updatedAt": "2026-03-30T23:23:11.800Z"
         },
         {
           "id": "product-alpha-biomed-labs-epithalon-10mg",
@@ -1636,7 +2324,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.954Z",
+            "fetchedAt": "2026-03-30T23:23:11.803Z",
             "detailUrl": "https://alphabiomedlabs.com/products/epithalon-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1646,8 +2334,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.954Z",
-          "updatedAt": "2026-03-26T18:04:22.954Z"
+          "createdAt": "2026-03-30T23:23:11.803Z",
+          "updatedAt": "2026-03-30T23:23:11.803Z"
         },
         {
           "id": "product-alpha-biomed-labs-epithalon",
@@ -1668,7 +2356,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.957Z",
+            "fetchedAt": "2026-03-30T23:23:11.805Z",
             "detailUrl": "https://alphabiomedlabs.com/products/epithalon",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1678,8 +2366,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.957Z",
-          "updatedAt": "2026-03-26T18:04:22.957Z"
+          "createdAt": "2026-03-30T23:23:11.805Z",
+          "updatedAt": "2026-03-30T23:23:11.805Z"
         },
         {
           "id": "product-alpha-biomed-labs-follistatin-344-95",
@@ -1701,7 +2389,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.961Z",
+            "fetchedAt": "2026-03-30T23:23:11.808Z",
             "detailUrl": "https://alphabiomedlabs.com/products/follistatin-344-95",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1711,8 +2399,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.961Z",
-          "updatedAt": "2026-03-26T18:04:22.961Z"
+          "createdAt": "2026-03-30T23:23:11.808Z",
+          "updatedAt": "2026-03-30T23:23:11.808Z"
         },
         {
           "id": "product-alpha-biomed-labs-follistatin-flgr242-5mg-x2-vials",
@@ -1735,7 +2423,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.964Z",
+            "fetchedAt": "2026-03-30T23:23:11.811Z",
             "detailUrl": "https://alphabiomedlabs.com/products/follistatin-flgr242-5mg-x2-vials",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1745,8 +2433,171 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.964Z",
-          "updatedAt": "2026-03-26T18:04:22.964Z"
+          "createdAt": "2026-03-30T23:23:11.811Z",
+          "updatedAt": "2026-03-30T23:23:11.811Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-foxo4dri-15mg",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-foxo4-dri",
+          "slug": "alpha-biomed-labs-foxo4dri-15mg",
+          "name": "FOXO4-DRI (15mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/foxo4dri-15mg",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-FOX04DRI-15_bc4d9f62-3d9a-4d68-93a8-7b58a2662407.webp?v=1758309963",
+          "price": "250.0",
+          "weight": "15mg",
+          "aliasHints": [
+            "foxo4 dri 15mg alpha biomed",
+            "foxo4",
+            "dri",
+            "15mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.813Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/foxo4dri-15mg",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.813Z",
+          "updatedAt": "2026-03-30T23:23:11.813Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-ghk-cu-100mg-6ml",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-ghk-cu",
+          "slug": "alpha-biomed-labs-ghk-cu-100mg-6ml",
+          "name": "GHK-Cu (100mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/ghk-cu-100mg-6ml",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-GHKCU-100-6ML.webp?v=1759250848",
+          "price": "52.0",
+          "weight": "100mg",
+          "aliasHints": [
+            "ghk cu 100mg alpha biomed",
+            "ghk",
+            "100mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.816Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/ghk-cu-100mg-6ml",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.816Z",
+          "updatedAt": "2026-03-30T23:23:11.816Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-ghk-cu-3-mg-per-strip",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-ghk-cu",
+          "slug": "alpha-biomed-labs-ghk-cu-3-mg-per-strip",
+          "name": "GHK-Cu (3mg per strip) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/ghk-cu-3-mg-per-strip",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Front_GHK-CU_v2_1.png?v=1768348442",
+          "price": "170.0",
+          "weight": "3mg",
+          "aliasHints": [
+            "ghk cu 3mg per strip alpha biomed",
+            "ghk",
+            "3mg",
+            "per",
+            "strip",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.820Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/ghk-cu-3-mg-per-strip",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.820Z",
+          "updatedAt": "2026-03-30T23:23:11.820Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-ghk-cu-75mg-6ml-vial",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-ghk-cu",
+          "slug": "alpha-biomed-labs-ghk-cu-75mg-6ml-vial",
+          "name": "GHK-Cu (75mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/ghk-cu-75mg-6ml-vial",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-GHKCU-75-6ML.webp?v=1759251886",
+          "price": "45.0",
+          "weight": "75mg",
+          "aliasHints": [
+            "ghk cu 75mg alpha biomed",
+            "ghk",
+            "75mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.823Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/ghk-cu-75mg-6ml-vial",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.823Z",
+          "updatedAt": "2026-03-30T23:23:11.823Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-ghk-cu",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-ghk-cu",
+          "slug": "alpha-biomed-labs-ghk-cu",
+          "name": "GHK-Cu (50mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/ghk-cu",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-GHKCU-50.webp?v=1759251128",
+          "price": "40.0",
+          "weight": "50mg",
+          "aliasHints": [
+            "ghk cu 50mg alpha biomed",
+            "ghk",
+            "50mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.825Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/ghk-cu",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.825Z",
+          "updatedAt": "2026-03-30T23:23:11.825Z"
         },
         {
           "id": "product-alpha-biomed-labs-ghrp-2-10mg",
@@ -1767,7 +2618,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.983Z",
+            "fetchedAt": "2026-03-30T23:23:11.828Z",
             "detailUrl": "https://alphabiomedlabs.com/products/ghrp-2-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1777,8 +2628,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.983Z",
-          "updatedAt": "2026-03-26T18:04:22.983Z"
+          "createdAt": "2026-03-30T23:23:11.828Z",
+          "updatedAt": "2026-03-30T23:23:11.828Z"
         },
         {
           "id": "product-alpha-biomed-labs-ghrp-2",
@@ -1799,7 +2650,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.986Z",
+            "fetchedAt": "2026-03-30T23:23:11.830Z",
             "detailUrl": "https://alphabiomedlabs.com/products/ghrp-2",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1809,8 +2660,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.986Z",
-          "updatedAt": "2026-03-26T18:04:22.986Z"
+          "createdAt": "2026-03-30T23:23:11.830Z",
+          "updatedAt": "2026-03-30T23:23:11.830Z"
         },
         {
           "id": "product-alpha-biomed-labs-ghrp-6",
@@ -1831,7 +2682,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.989Z",
+            "fetchedAt": "2026-03-30T23:23:11.833Z",
             "detailUrl": "https://alphabiomedlabs.com/products/ghrp-6",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1841,13 +2692,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.989Z",
-          "updatedAt": "2026-03-26T18:04:22.989Z"
+          "createdAt": "2026-03-30T23:23:11.833Z",
+          "updatedAt": "2026-03-30T23:23:11.833Z"
         },
         {
           "id": "product-alpha-biomed-labs-glow-ghk-cu-30mg-bpc-157-10mg-tb500-10mg",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-bpc157",
+          "peptideId": "pepti-ghkcu-bpc157-tb500-blend",
           "slug": "alpha-biomed-labs-glow-ghk-cu-30mg-bpc-157-10mg-tb500-10mg",
           "name": "GLOW 50 - GHK-Cu (30mg) / BPC-157 (10mg) / TB500 (10mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/glow-ghk-cu-30mg-bpc-157-10mg-tb500-10mg",
@@ -1868,7 +2719,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.992Z",
+            "fetchedAt": "2026-03-30T23:23:11.835Z",
             "detailUrl": "https://alphabiomedlabs.com/products/glow-ghk-cu-30mg-bpc-157-10mg-tb500-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1878,13 +2729,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.992Z",
-          "updatedAt": "2026-03-26T18:04:22.992Z"
+          "createdAt": "2026-03-30T23:23:11.835Z",
+          "updatedAt": "2026-03-30T23:23:11.835Z"
         },
         {
           "id": "product-alpha-biomed-labs-glow-ghk-cu-50mg-bpc-157-10mg-tb500-10mg-1",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-bpc157",
+          "peptideId": "pepti-ghkcu-bpc157-tb500-blend",
           "slug": "alpha-biomed-labs-glow-ghk-cu-50mg-bpc-157-10mg-tb500-10mg-1",
           "name": "GLOW 70 - GHK-Cu (50mg) / BPC-157 (10mg) / TB500 (10mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/glow-ghk-cu-50mg-bpc-157-10mg-tb500-10mg-1",
@@ -1905,7 +2756,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.995Z",
+            "fetchedAt": "2026-03-30T23:23:11.838Z",
             "detailUrl": "https://alphabiomedlabs.com/products/glow-ghk-cu-50mg-bpc-157-10mg-tb500-10mg-1",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1915,8 +2766,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.995Z",
-          "updatedAt": "2026-03-26T18:04:22.995Z"
+          "createdAt": "2026-03-30T23:23:11.838Z",
+          "updatedAt": "2026-03-30T23:23:11.838Z"
         },
         {
           "id": "product-alpha-biomed-labs-gonadorelin-10mg",
@@ -1937,7 +2788,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:22.998Z",
+            "fetchedAt": "2026-03-30T23:23:11.840Z",
             "detailUrl": "https://alphabiomedlabs.com/products/gonadorelin-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1947,8 +2798,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:22.998Z",
-          "updatedAt": "2026-03-26T18:04:22.998Z"
+          "createdAt": "2026-03-30T23:23:11.840Z",
+          "updatedAt": "2026-03-30T23:23:11.840Z"
         },
         {
           "id": "product-alpha-biomed-labs-gonadorelin-5mg",
@@ -1969,7 +2820,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.002Z",
+            "fetchedAt": "2026-03-30T23:23:11.844Z",
             "detailUrl": "https://alphabiomedlabs.com/products/gonadorelin-5mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -1979,8 +2830,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.002Z",
-          "updatedAt": "2026-03-26T18:04:23.002Z"
+          "createdAt": "2026-03-30T23:23:11.844Z",
+          "updatedAt": "2026-03-30T23:23:11.844Z"
         },
         {
           "id": "product-alpha-biomed-labs-hexarelin",
@@ -2001,7 +2852,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.004Z",
+            "fetchedAt": "2026-03-30T23:23:11.847Z",
             "detailUrl": "https://alphabiomedlabs.com/products/hexarelin",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2011,8 +2862,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.004Z",
-          "updatedAt": "2026-03-26T18:04:23.004Z"
+          "createdAt": "2026-03-30T23:23:11.847Z",
+          "updatedAt": "2026-03-30T23:23:11.847Z"
         },
         {
           "id": "product-alpha-biomed-labs-igf-1lr3",
@@ -2034,7 +2885,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.007Z",
+            "fetchedAt": "2026-03-30T23:23:11.849Z",
             "detailUrl": "https://alphabiomedlabs.com/products/igf-1lr3",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2044,8 +2895,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.007Z",
-          "updatedAt": "2026-03-26T18:04:23.007Z"
+          "createdAt": "2026-03-30T23:23:11.849Z",
+          "updatedAt": "2026-03-30T23:23:11.849Z"
         },
         {
           "id": "product-alpha-biomed-labs-ipamorelin",
@@ -2066,7 +2917,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.010Z",
+            "fetchedAt": "2026-03-30T23:23:11.852Z",
             "detailUrl": "https://alphabiomedlabs.com/products/ipamorelin",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2076,8 +2927,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.010Z",
-          "updatedAt": "2026-03-26T18:04:23.010Z"
+          "createdAt": "2026-03-30T23:23:11.852Z",
+          "updatedAt": "2026-03-30T23:23:11.852Z"
         },
         {
           "id": "product-alpha-biomed-labs-kisspeptin-10mg",
@@ -2098,7 +2949,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.014Z",
+            "fetchedAt": "2026-03-30T23:23:11.855Z",
             "detailUrl": "https://alphabiomedlabs.com/products/kisspeptin-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2108,8 +2959,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.014Z",
-          "updatedAt": "2026-03-26T18:04:23.014Z"
+          "createdAt": "2026-03-30T23:23:11.855Z",
+          "updatedAt": "2026-03-30T23:23:11.855Z"
         },
         {
           "id": "product-alpha-biomed-labs-kisspeptin-5mg",
@@ -2130,7 +2981,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.016Z",
+            "fetchedAt": "2026-03-30T23:23:11.858Z",
             "detailUrl": "https://alphabiomedlabs.com/products/kisspeptin-5mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2140,13 +2991,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.016Z",
-          "updatedAt": "2026-03-26T18:04:23.016Z"
+          "createdAt": "2026-03-30T23:23:11.858Z",
+          "updatedAt": "2026-03-30T23:23:11.858Z"
         },
         {
           "id": "product-alpha-biomed-labs-klow-ghk-cu-50mg-kpv-10mg-bpc-157-10mg-tb500-10mg",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-bpc157",
+          "peptideId": "pepti-ghkcu-kpv-bpc157-tb500-blend",
           "slug": "alpha-biomed-labs-klow-ghk-cu-50mg-kpv-10mg-bpc-157-10mg-tb500-10mg",
           "name": "KLOW 80 - GHK-Cu (50mg) / KPV (10mg) / BPC-157 (10mg) / TB500 (10mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/klow-ghk-cu-50mg-kpv-10mg-bpc-157-10mg-tb500-10mg",
@@ -2168,7 +3019,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.019Z",
+            "fetchedAt": "2026-03-30T23:23:11.861Z",
             "detailUrl": "https://alphabiomedlabs.com/products/klow-ghk-cu-50mg-kpv-10mg-bpc-157-10mg-tb500-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2178,8 +3029,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.019Z",
-          "updatedAt": "2026-03-26T18:04:23.019Z"
+          "createdAt": "2026-03-30T23:23:11.861Z",
+          "updatedAt": "2026-03-30T23:23:11.861Z"
         },
         {
           "id": "product-alpha-biomed-labs-kpv-10mg",
@@ -2200,7 +3051,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.023Z",
+            "fetchedAt": "2026-03-30T23:23:11.863Z",
             "detailUrl": "https://alphabiomedlabs.com/products/kpv-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2210,8 +3061,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.023Z",
-          "updatedAt": "2026-03-26T18:04:23.023Z"
+          "createdAt": "2026-03-30T23:23:11.863Z",
+          "updatedAt": "2026-03-30T23:23:11.863Z"
         },
         {
           "id": "product-alpha-biomed-labs-ll-37-10mg",
@@ -2231,7 +3082,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.026Z",
+            "fetchedAt": "2026-03-30T23:23:11.866Z",
             "detailUrl": "https://alphabiomedlabs.com/products/ll-37-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2241,8 +3092,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.026Z",
-          "updatedAt": "2026-03-26T18:04:23.026Z"
+          "createdAt": "2026-03-30T23:23:11.866Z",
+          "updatedAt": "2026-03-30T23:23:11.866Z"
         },
         {
           "id": "product-alpha-biomed-labs-ll-37-complex-5mg",
@@ -2263,7 +3114,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.030Z",
+            "fetchedAt": "2026-03-30T23:23:11.869Z",
             "detailUrl": "https://alphabiomedlabs.com/products/ll-37-complex-5mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2273,8 +3124,44 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.030Z",
-          "updatedAt": "2026-03-26T18:04:23.030Z"
+          "createdAt": "2026-03-30T23:23:11.869Z",
+          "updatedAt": "2026-03-30T23:23:11.869Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-methblue-25mg-methylliberine-50mg-x-60-tablets",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-methylene-blue-methylliberine-blend",
+          "slug": "alpha-biomed-labs-methblue-25mg-methylliberine-50mg-x-60-tablets",
+          "name": "Methylene Blue (25mg) / Methylliberine (50mg) x 60 Tablets - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/methblue-25mg-methylliberine-50mg-x-60-tablets",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-MB-ML-25-50X60_79ea4b93-78ba-4b64-9419-57c38723a5f4.webp?v=1773345538",
+          "price": "125.0",
+          "weight": "25mg",
+          "aliasHints": [
+            "methylene blue 25mg methylliberine 50mg x 60 tablets alpha biomed",
+            "methylene",
+            "blue",
+            "25mg",
+            "methylliberine",
+            "50mg",
+            "tablets",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.873Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/methblue-25mg-methylliberine-50mg-x-60-tablets",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.873Z",
+          "updatedAt": "2026-03-30T23:23:11.873Z"
         },
         {
           "id": "product-alpha-biomed-labs-mgf-igf-1ec-5mg",
@@ -2297,7 +3184,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.038Z",
+            "fetchedAt": "2026-03-30T23:23:11.875Z",
             "detailUrl": "https://alphabiomedlabs.com/products/mgf-igf-1ec-5mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2307,8 +3194,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.038Z",
-          "updatedAt": "2026-03-26T18:04:23.038Z"
+          "createdAt": "2026-03-30T23:23:11.875Z",
+          "updatedAt": "2026-03-30T23:23:11.875Z"
         },
         {
           "id": "product-alpha-biomed-labs-mk-677-25mg-x-60-tablets",
@@ -2330,7 +3217,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.041Z",
+            "fetchedAt": "2026-03-30T23:23:11.878Z",
             "detailUrl": "https://alphabiomedlabs.com/products/mk-677-25mg-x-60-tablets",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2340,8 +3227,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.041Z",
-          "updatedAt": "2026-03-26T18:04:23.041Z"
+          "createdAt": "2026-03-30T23:23:11.878Z",
+          "updatedAt": "2026-03-30T23:23:11.878Z"
         },
         {
           "id": "product-alpha-biomed-labs-mots-c",
@@ -2362,7 +3249,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.044Z",
+            "fetchedAt": "2026-03-30T23:23:11.880Z",
             "detailUrl": "https://alphabiomedlabs.com/products/mots-c",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2372,8 +3259,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.044Z",
-          "updatedAt": "2026-03-26T18:04:23.044Z"
+          "createdAt": "2026-03-30T23:23:11.880Z",
+          "updatedAt": "2026-03-30T23:23:11.880Z"
         },
         {
           "id": "product-alpha-biomed-labs-mt-ii-melanotan-ii",
@@ -2394,7 +3281,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.047Z",
+            "fetchedAt": "2026-03-30T23:23:11.883Z",
             "detailUrl": "https://alphabiomedlabs.com/products/mt-ii-melanotan-ii",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2404,8 +3291,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.047Z",
-          "updatedAt": "2026-03-26T18:04:23.047Z"
+          "createdAt": "2026-03-30T23:23:11.883Z",
+          "updatedAt": "2026-03-30T23:23:11.883Z"
         },
         {
           "id": "product-alpha-biomed-labs-nad-1000mg-biofermented-5ml-vial",
@@ -2427,7 +3314,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.049Z",
+            "fetchedAt": "2026-03-30T23:23:11.886Z",
             "detailUrl": "https://alphabiomedlabs.com/products/nad-1000mg-biofermented-5ml-vial",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2437,8 +3324,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.049Z",
-          "updatedAt": "2026-03-26T18:04:23.049Z"
+          "createdAt": "2026-03-30T23:23:11.886Z",
+          "updatedAt": "2026-03-30T23:23:11.886Z"
         },
         {
           "id": "product-alpha-biomed-labs-nad-1000mg-synthetic",
@@ -2460,7 +3347,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.052Z",
+            "fetchedAt": "2026-03-30T23:23:11.889Z",
             "detailUrl": "https://alphabiomedlabs.com/products/nad-1000mg-synthetic",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2470,8 +3357,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.052Z",
-          "updatedAt": "2026-03-26T18:04:23.052Z"
+          "createdAt": "2026-03-30T23:23:11.889Z",
+          "updatedAt": "2026-03-30T23:23:11.889Z"
         },
         {
           "id": "product-alpha-biomed-labs-oxytocin-10mg",
@@ -2492,7 +3379,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.056Z",
+            "fetchedAt": "2026-03-30T23:23:11.891Z",
             "detailUrl": "https://alphabiomedlabs.com/products/oxytocin-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2502,8 +3389,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.056Z",
-          "updatedAt": "2026-03-26T18:04:23.056Z"
+          "createdAt": "2026-03-30T23:23:11.891Z",
+          "updatedAt": "2026-03-30T23:23:11.891Z"
         },
         {
           "id": "product-alpha-biomed-labs-peg-mgf-5mg",
@@ -2525,7 +3412,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.060Z",
+            "fetchedAt": "2026-03-30T23:23:11.894Z",
             "detailUrl": "https://alphabiomedlabs.com/products/peg-mgf-5mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2535,8 +3422,40 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.060Z",
-          "updatedAt": "2026-03-26T18:04:23.060Z"
+          "createdAt": "2026-03-30T23:23:11.894Z",
+          "updatedAt": "2026-03-30T23:23:11.894Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-pnc-28-20mg",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-pnc-28",
+          "slug": "alpha-biomed-labs-pnc-28-20mg",
+          "name": "PNC-28 (20mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/pnc-28-20mg",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-PNC-20.webp?v=1758253981",
+          "price": "175.0",
+          "weight": "20mg",
+          "aliasHints": [
+            "pnc 28 20mg alpha biomed",
+            "pnc",
+            "20mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.898Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/pnc-28-20mg",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.898Z",
+          "updatedAt": "2026-03-30T23:23:11.898Z"
         },
         {
           "id": "product-alpha-biomed-labs-pt-141-10mg",
@@ -2557,7 +3476,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.067Z",
+            "fetchedAt": "2026-03-30T23:23:11.901Z",
             "detailUrl": "https://alphabiomedlabs.com/products/pt-141-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2567,13 +3486,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.067Z",
-          "updatedAt": "2026-03-26T18:04:23.067Z"
+          "createdAt": "2026-03-30T23:23:11.901Z",
+          "updatedAt": "2026-03-30T23:23:11.901Z"
         },
         {
           "id": "product-alpha-biomed-labs-pt-141-pt-141-2-mg-oxytocin-25-mcg-aminophenpyrrole-20-mg",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pepti-oxytocin",
+          "peptideId": "pepti-pt141-oxytocin-aminophenpyrrole-blend",
           "slug": "alpha-biomed-labs-pt-141-pt-141-2-mg-oxytocin-25-mcg-aminophenpyrrole-20-mg",
           "name": "PT-141+ (PT-141 2 mg + Oxytocin 25 mcg + Aminophenpyrrole 20 mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/pt-141-pt-141-2-mg-oxytocin-25-mcg-aminophenpyrrole-20-mg",
@@ -2591,7 +3510,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.071Z",
+            "fetchedAt": "2026-03-30T23:23:11.904Z",
             "detailUrl": "https://alphabiomedlabs.com/products/pt-141-pt-141-2-mg-oxytocin-25-mcg-aminophenpyrrole-20-mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2601,8 +3520,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.071Z",
-          "updatedAt": "2026-03-26T18:04:23.071Z"
+          "createdAt": "2026-03-30T23:23:11.904Z",
+          "updatedAt": "2026-03-30T23:23:11.904Z"
         },
         {
           "id": "product-alpha-biomed-labs-selank-10mg",
@@ -2623,7 +3542,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.074Z",
+            "fetchedAt": "2026-03-30T23:23:11.906Z",
             "detailUrl": "https://alphabiomedlabs.com/products/selank-10mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2633,8 +3552,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.074Z",
-          "updatedAt": "2026-03-26T18:04:23.074Z"
+          "createdAt": "2026-03-30T23:23:11.906Z",
+          "updatedAt": "2026-03-30T23:23:11.906Z"
         },
         {
           "id": "product-alpha-biomed-labs-selank",
@@ -2655,7 +3574,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.077Z",
+            "fetchedAt": "2026-03-30T23:23:11.909Z",
             "detailUrl": "https://alphabiomedlabs.com/products/selank",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2665,8 +3584,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.077Z",
-          "updatedAt": "2026-03-26T18:04:23.077Z"
+          "createdAt": "2026-03-30T23:23:11.909Z",
+          "updatedAt": "2026-03-30T23:23:11.909Z"
         },
         {
           "id": "product-alpha-biomed-labs-semax",
@@ -2687,7 +3606,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.080Z",
+            "fetchedAt": "2026-03-30T23:23:11.912Z",
             "detailUrl": "https://alphabiomedlabs.com/products/semax",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2697,13 +3616,179 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.080Z",
-          "updatedAt": "2026-03-26T18:04:23.080Z"
+          "createdAt": "2026-03-30T23:23:11.912Z",
+          "updatedAt": "2026-03-30T23:23:11.912Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-sermorelin-10mg",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pep-sermorelin",
+          "slug": "alpha-biomed-labs-sermorelin-10mg",
+          "name": "Sermorelin (10mg) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/sermorelin-10mg",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-SERM-10.webp?v=1759257318",
+          "price": "65.0",
+          "weight": "10mg",
+          "aliasHints": [
+            "sermorelin 10mg alpha biomed",
+            "sermorelin",
+            "10mg",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.915Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/sermorelin-10mg",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.915Z",
+          "updatedAt": "2026-03-30T23:23:11.915Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-single-regulator-sia-31-c18",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-single-regulator-sia-31-c18",
+          "slug": "alpha-biomed-labs-single-regulator-sia-31-c18",
+          "name": "Single Regulator (SIA-31-C18) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/single-regulator-sia-31-c18",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Single-Regulator_2mg.webp?v=1770507010",
+          "price": "60.0",
+          "aliasHints": [
+            "single regulator sia 31 c18 alpha biomed",
+            "single",
+            "regulator",
+            "sia",
+            "c18",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.918Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/single-regulator-sia-31-c18",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.918Z",
+          "updatedAt": "2026-03-30T23:23:11.918Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-slu-pp-332-1mg-x-60-tablets",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-slu-pp-332",
+          "slug": "alpha-biomed-labs-slu-pp-332-1mg-x-60-tablets",
+          "name": "SLU-PP-332 (1mg) x 60 Tablets - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/slu-pp-332-1mg-x-60-tablets",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-SLU-1x60_5561a72e-f281-48e9-ad8a-36efda8a9f51.webp?v=1759263338",
+          "price": "225.0",
+          "weight": "1mg",
+          "aliasHints": [
+            "slu pp 332 1mg x 60 tablets alpha biomed",
+            "slu",
+            "332",
+            "1mg",
+            "tablets",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.920Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/slu-pp-332-1mg-x-60-tablets",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.920Z",
+          "updatedAt": "2026-03-30T23:23:11.920Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-slu-pp-332-200mg-x-60-tablets",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-slu-pp-332",
+          "slug": "alpha-biomed-labs-slu-pp-332-200mg-x-60-tablets",
+          "name": "SLU-PP 332 (200mg) x 60 Tablets - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/slu-pp-332-200mg-x-60-tablets",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-SLU-200x60..webp?v=1771547545",
+          "price": "650.0",
+          "weight": "200mg",
+          "aliasHints": [
+            "slu pp 332 200mg x 60 tablets alpha biomed",
+            "slu",
+            "332",
+            "200mg",
+            "tablets",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.924Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/slu-pp-332-200mg-x-60-tablets",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.924Z",
+          "updatedAt": "2026-03-30T23:23:11.924Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-slu-pp-332-250mcg-x-60-tablets",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-slu-pp-332",
+          "slug": "alpha-biomed-labs-slu-pp-332-250mcg-x-60-tablets",
+          "name": "SLU-PP-332 (250mcg) x 60 Tablets - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/slu-pp-332-250mcg-x-60-tablets",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-SLU-250x60_8947f483-191d-4ddc-a1f5-94912144732b.webp?v=1759263387",
+          "price": "65.0",
+          "weight": "250mcg",
+          "aliasHints": [
+            "slu pp 332 250mcg x 60 tablets alpha biomed",
+            "slu",
+            "332",
+            "250mcg",
+            "tablets",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.927Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/slu-pp-332-250mcg-x-60-tablets",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.927Z",
+          "updatedAt": "2026-03-30T23:23:11.927Z"
         },
         {
           "id": "product-alpha-biomed-labs-tesofensine-250mcg-dihexa-10mg-x-60-tablets",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pepti-tesofensine",
+          "peptideId": "pepti-tesofensine-dihexa-blend",
           "slug": "alpha-biomed-labs-tesofensine-250mcg-dihexa-10mg-x-60-tablets",
           "name": "Tesofensine (250mcg) / Dihexa (10mg) x 60 Tablets - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/tesofensine-250mcg-dihexa-10mg-x-60-tablets",
@@ -2722,7 +3807,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.100Z",
+            "fetchedAt": "2026-03-30T23:23:11.931Z",
             "detailUrl": "https://alphabiomedlabs.com/products/tesofensine-250mcg-dihexa-10mg-x-60-tablets",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2732,8 +3817,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.100Z",
-          "updatedAt": "2026-03-26T18:04:23.100Z"
+          "createdAt": "2026-03-30T23:23:11.931Z",
+          "updatedAt": "2026-03-30T23:23:11.931Z"
         },
         {
           "id": "product-alpha-biomed-labs-tesofensine-500mcg-capsules-x100",
@@ -2756,7 +3841,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.102Z",
+            "fetchedAt": "2026-03-30T23:23:11.933Z",
             "detailUrl": "https://alphabiomedlabs.com/products/tesofensine-500mcg-capsules-x100",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2766,8 +3851,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.102Z",
-          "updatedAt": "2026-03-26T18:04:23.102Z"
+          "createdAt": "2026-03-30T23:23:11.933Z",
+          "updatedAt": "2026-03-30T23:23:11.933Z"
         },
         {
           "id": "product-alpha-biomed-labs-tesofensine-500mcg-capsules-x30",
@@ -2789,7 +3874,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.105Z",
+            "fetchedAt": "2026-03-30T23:23:11.936Z",
             "detailUrl": "https://alphabiomedlabs.com/products/tesofensine-500mcg-capsules-x30",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2799,8 +3884,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.105Z",
-          "updatedAt": "2026-03-26T18:04:23.105Z"
+          "createdAt": "2026-03-30T23:23:11.936Z",
+          "updatedAt": "2026-03-30T23:23:11.936Z"
         },
         {
           "id": "product-alpha-biomed-labs-thymagen-thymogen-20mg",
@@ -2822,7 +3907,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.108Z",
+            "fetchedAt": "2026-03-30T23:23:11.938Z",
             "detailUrl": "https://alphabiomedlabs.com/products/thymagen-thymogen-20mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2832,8 +3917,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.108Z",
-          "updatedAt": "2026-03-26T18:04:23.108Z"
+          "createdAt": "2026-03-30T23:23:11.938Z",
+          "updatedAt": "2026-03-30T23:23:11.938Z"
         },
         {
           "id": "product-alpha-biomed-labs-thymalin-20mg",
@@ -2854,7 +3939,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.111Z",
+            "fetchedAt": "2026-03-30T23:23:11.941Z",
             "detailUrl": "https://alphabiomedlabs.com/products/thymalin-20mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2864,13 +3949,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.111Z",
-          "updatedAt": "2026-03-26T18:04:23.111Z"
+          "createdAt": "2026-03-30T23:23:11.941Z",
+          "updatedAt": "2026-03-30T23:23:11.941Z"
         },
         {
           "id": "product-alpha-biomed-labs-thymosin-alpha-1-ta1-complex-thymulin-10mg-6-4mg",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pepti-thymosin-alpha-1",
+          "peptideId": "pepti-thymosin-alpha1-thymulin-complex",
           "slug": "alpha-biomed-labs-thymosin-alpha-1-ta1-complex-thymulin-10mg-6-4mg",
           "name": "Thymosin Alpha 1 (TA1) Complex Thymulin (10mg/6.4mg) - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/thymosin-alpha-1-ta1-complex-thymulin-10mg-6-4mg",
@@ -2890,7 +3975,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.114Z",
+            "fetchedAt": "2026-03-30T23:23:11.943Z",
             "detailUrl": "https://alphabiomedlabs.com/products/thymosin-alpha-1-ta1-complex-thymulin-10mg-6-4mg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2900,8 +3985,8 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.114Z",
-          "updatedAt": "2026-03-26T18:04:23.114Z"
+          "createdAt": "2026-03-30T23:23:11.943Z",
+          "updatedAt": "2026-03-30T23:23:11.943Z"
         },
         {
           "id": "product-alpha-biomed-labs-thymosin-alpha-1-thymosin-alpha-1-500-mcg",
@@ -2923,7 +4008,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.116Z",
+            "fetchedAt": "2026-03-30T23:23:11.946Z",
             "detailUrl": "https://alphabiomedlabs.com/products/thymosin-alpha-1-thymosin-alpha-1-500-mcg",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2933,13 +4018,45 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.116Z",
-          "updatedAt": "2026-03-26T18:04:23.116Z"
+          "createdAt": "2026-03-30T23:23:11.946Z",
+          "updatedAt": "2026-03-30T23:23:11.946Z"
+        },
+        {
+          "id": "product-alpha-biomed-labs-triple-regulator",
+          "vendorId": "vendor-alpha-biomed-labs",
+          "peptideId": "pepti-triple-regulator-tia-39-c20",
+          "slug": "alpha-biomed-labs-triple-regulator",
+          "name": "Triple Regulator (TIA-39-C20) - Alpha BioMed",
+          "productUrl": "https://alphabiomedlabs.com/products/triple-regulator",
+          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Triple-Regulator_12mg_8b84bd9f-ad2e-4735-b1cd-ed29210f5103.webp?v=1770656424",
+          "price": "150.0",
+          "aliasHints": [
+            "triple regulator tia 39 c20 alpha biomed",
+            "triple",
+            "regulator",
+            "tia",
+            "c20",
+            "alpha",
+            "biomed"
+          ],
+          "importMeta": {
+            "sourceSite": "alphabiomedlabs.com",
+            "fetchedAt": "2026-03-30T23:23:11.948Z",
+            "detailUrl": "https://alphabiomedlabs.com/products/triple-regulator",
+            "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-03-30T23:23:11.948Z",
+          "updatedAt": "2026-03-30T23:23:11.948Z"
         },
         {
           "id": "product-alpha-biomed-labs-vip-2mg-bpc-157-500mcg-x-30-tablets",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-bpc157",
+          "peptideId": "pepti-vip-bpc157-blend",
           "slug": "alpha-biomed-labs-vip-2mg-bpc-157-500mcg-x-30-tablets",
           "name": "VIP (2mg) / BPC-157 (500mcg) x 30 Tablets - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/vip-2mg-bpc-157-500mcg-x-30-tablets",
@@ -2959,7 +4076,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.121Z",
+            "fetchedAt": "2026-03-30T23:23:11.951Z",
             "detailUrl": "https://alphabiomedlabs.com/products/vip-2mg-bpc-157-500mcg-x-30-tablets",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -2969,13 +4086,13 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.121Z",
-          "updatedAt": "2026-03-26T18:04:23.121Z"
+          "createdAt": "2026-03-30T23:23:11.951Z",
+          "updatedAt": "2026-03-30T23:23:11.951Z"
         },
         {
           "id": "product-alpha-biomed-labs-weight-loss-blend-slu-pp-332-250mcg-5-amino-1mq-25mg-bpc-157-125mcg-x-90-tablets-copy",
           "vendorId": "vendor-alpha-biomed-labs",
-          "peptideId": "pep-bpc157",
+          "peptideId": "pepti-slupp332-5amino1mq-bpc157-blend",
           "slug": "alpha-biomed-labs-weight-loss-blend-slu-pp-332-250mcg-5-amino-1mq-25mg-bpc-157-125mcg-x-90-tablets-copy",
           "name": "Weight Loss Blend - SLU-PP-332 (500mcg) / 5-Amino-1mq (50mg) / BPC-157 - Alpha BioMed",
           "productUrl": "https://alphabiomedlabs.com/products/weight-loss-blend-slu-pp-332-250mcg-5-amino-1mq-25mg-bpc-157-125mcg-x-90-tablets-copy",
@@ -3000,7 +4117,7 @@
           ],
           "importMeta": {
             "sourceSite": "alphabiomedlabs.com",
-            "fetchedAt": "2026-03-26T18:04:23.126Z",
+            "fetchedAt": "2026-03-30T23:23:11.955Z",
             "detailUrl": "https://alphabiomedlabs.com/products/weight-loss-blend-slu-pp-332-250mcg-5-amino-1mq-25mg-bpc-157-125mcg-x-90-tablets-copy",
             "notes": "Imported from public Alpha Bio Med Labs catalog capture.",
             "fieldOrigins": {
@@ -3010,515 +4127,11 @@
               "weight": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-26T18:04:23.126Z",
-          "updatedAt": "2026-03-26T18:04:23.126Z"
+          "createdAt": "2026-03-30T23:23:11.955Z",
+          "updatedAt": "2026-03-30T23:23:11.955Z"
         }
       ],
-      "unresolvedProducts": [
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "5-amino-1mq-50mg-x-60-tablets",
-          "name": "5-Amino-1mq (50mg) x 60 Tablets - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/5-amino-1mq-50mg-x-60-tablets",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-5A1-25x60.webp?v=1750263608",
-          "price": "200.0",
-          "weight": "50mg",
-          "aliasHints": [
-            "5 amino 1mq 50mg x 60 tablets alpha biomed",
-            "amino",
-            "1mq",
-            "50mg",
-            "tablets",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.860Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "a-klotho-mab-10mcg-x2-vials-presale",
-          "name": "a-Klotho MAB (10mcg) x 2 Vials - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/a-klotho-mab-10mcg-x2-vials-presale",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-a-KlothoMAB_10mcg-x2.webp?v=1764202033",
-          "price": "599.0",
-          "weight": "10mcg",
-          "aliasHints": [
-            "a klotho mab 10mcg x 2 vials alpha biomed",
-            "klotho",
-            "mab",
-            "10mcg",
-            "vials",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.864Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "aod-9604-5mg-copy",
-          "name": "PE-22-28 (10mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/aod-9604-5mg-copy",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-PE2228-10.webp?v=1759256708",
-          "price": "41.0",
-          "weight": "10mg",
-          "aliasHints": [
-            "pe 22 28 10mg alpha biomed",
-            "10mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.867Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "ara-290-14mg",
-          "name": "ARA-290 (14mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/ara-290-14mg",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-ARA-14.webp?v=1763673625",
-          "price": "62.0",
-          "weight": "14mg",
-          "aliasHints": [
-            "ara 290 14mg alpha biomed",
-            "ara",
-            "290",
-            "14mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.874Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "atx-304-100mg-x-60-tablets",
-          "name": "ATX-304 (100mg) x 60 Tablets - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/atx-304-100mg-x-60-tablets",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-ATX-304-100x60.webp?v=1769024937",
-          "price": "275.0",
-          "weight": "100mg",
-          "aliasHints": [
-            "atx 304 100mg x 60 tablets alpha biomed",
-            "atx",
-            "304",
-            "100mg",
-            "tablets",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.878Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "bdnf-brain-derived-neurotrophic-factor-10mg",
-          "name": "BDNF (Brain-Derived Neurotrophic Factor) (10mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/bdnf-brain-derived-neurotrophic-factor-10mg",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-P21-BDNF-10.webp?v=1762823831",
-          "price": "100.0",
-          "weight": "10mg",
-          "aliasHints": [
-            "bdnf brain derived neurotrophic factor 10mg alpha biomed",
-            "bdnf",
-            "brain",
-            "derived",
-            "neurotrophic",
-            "factor",
-            "10mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.881Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "cardiogen-25mg",
-          "name": "Cardiogen (25mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/cardiogen-25mg",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-CARDIO-25.webp?v=1758838655",
-          "price": "55.0",
-          "weight": "25mg",
-          "aliasHints": [
-            "cardiogen 25mg alpha biomed",
-            "cardiogen",
-            "25mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.907Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "cartalax-25mg",
-          "name": "Cartalax (25mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/cartalax-25mg",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-Cartalax-25mg.webp?v=1750419914",
-          "price": "60.0",
-          "weight": "25mg",
-          "aliasHints": [
-            "cartalax 25mg alpha biomed",
-            "cartalax",
-            "25mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.909Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "cu-glow-anti-aging-serum-30ml",
-          "name": "Cu GLOW Anti-Aging Serum (30mL) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/cu-glow-anti-aging-serum-30ml",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Cu_GLOW_Anti-Aging_Serum_30ml_by_Alpha_BioMed.webp?v=1761911266",
-          "price": "125.0",
-          "weight": "30mL",
-          "aliasHints": [
-            "cu glow anti aging serum 30ml alpha biomed",
-            "glow",
-            "anti",
-            "aging",
-            "serum",
-            "30ml",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.922Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "cu-glow-eye-rescue-balm-15ml",
-          "name": "Cu GLOW Eye Rescue Balm (15mL) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/cu-glow-eye-rescue-balm-15ml",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Cu_GLOW_Eye_Rescue_Balm_by_Alpha_BioMed.webp?v=1761910099",
-          "price": "135.0",
-          "weight": "15mL",
-          "aliasHints": [
-            "cu glow eye rescue balm 15ml alpha biomed",
-            "glow",
-            "eye",
-            "rescue",
-            "balm",
-            "15ml",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.925Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "cu-glow-moisturizing-face-cream-50ml",
-          "name": "Cu GLOW Moisturizing Face Cream (50mL) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/cu-glow-moisturizing-face-cream-50ml",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Cu_GLOW_Moisturizing_Face_Cream_50ml_by_Alpha_BioMed.webp?v=1761910809",
-          "price": "130.0",
-          "weight": "50mL",
-          "aliasHints": [
-            "cu glow moisturizing face cream 50ml alpha biomed",
-            "glow",
-            "moisturizing",
-            "face",
-            "cream",
-            "50ml",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.929Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "curcumin-600mg",
-          "name": "Curcumin (600mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/curcumin-600mg",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-CURCUMIN-600.webp?v=1758839464",
-          "price": "135.0",
-          "weight": "600mg",
-          "aliasHints": [
-            "curcumin 600mg alpha biomed",
-            "curcumin",
-            "600mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.932Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "dual-regulator",
-          "name": "Dual Regulator (DIA-39-C20) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/dual-regulator",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Dual-Regulator_10mg.webp?v=1770656186",
-          "price": "100.0",
-          "aliasHints": [
-            "dual regulator dia 39 c20 alpha biomed",
-            "dual",
-            "regulator",
-            "dia",
-            "c20",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.951Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "foxo4dri-15mg",
-          "name": "FOXO4-DRI (15mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/foxo4dri-15mg",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-FOX04DRI-15_bc4d9f62-3d9a-4d68-93a8-7b58a2662407.webp?v=1758309963",
-          "price": "250.0",
-          "weight": "15mg",
-          "aliasHints": [
-            "foxo4 dri 15mg alpha biomed",
-            "foxo4",
-            "dri",
-            "15mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.967Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "ghk-cu-100mg-6ml",
-          "name": "GHK-Cu (100mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/ghk-cu-100mg-6ml",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-GHKCU-100-6ML.webp?v=1759250848",
-          "price": "52.0",
-          "weight": "100mg",
-          "aliasHints": [
-            "ghk cu 100mg alpha biomed",
-            "ghk",
-            "100mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.970Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "ghk-cu-3-mg-per-strip",
-          "name": "GHK-Cu (3mg per strip) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/ghk-cu-3-mg-per-strip",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Front_GHK-CU_v2_1.png?v=1768348442",
-          "price": "170.0",
-          "weight": "3mg",
-          "aliasHints": [
-            "ghk cu 3mg per strip alpha biomed",
-            "ghk",
-            "3mg",
-            "per",
-            "strip",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.975Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "ghk-cu-75mg-6ml-vial",
-          "name": "GHK-Cu (75mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/ghk-cu-75mg-6ml-vial",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-GHKCU-75-6ML.webp?v=1759251886",
-          "price": "45.0",
-          "weight": "75mg",
-          "aliasHints": [
-            "ghk cu 75mg alpha biomed",
-            "ghk",
-            "75mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.978Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "ghk-cu",
-          "name": "GHK-Cu (50mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/ghk-cu",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-GHKCU-50.webp?v=1759251128",
-          "price": "40.0",
-          "weight": "50mg",
-          "aliasHints": [
-            "ghk cu 50mg alpha biomed",
-            "ghk",
-            "50mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:22.981Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "methblue-25mg-methylliberine-50mg-x-60-tablets",
-          "name": "Methylene Blue (25mg) / Methylliberine (50mg) x 60 Tablets - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/methblue-25mg-methylliberine-50mg-x-60-tablets",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-MB-ML-25-50X60_79ea4b93-78ba-4b64-9419-57c38723a5f4.webp?v=1773345538",
-          "price": "125.0",
-          "weight": "25mg",
-          "aliasHints": [
-            "methylene blue 25mg methylliberine 50mg x 60 tablets alpha biomed",
-            "methylene",
-            "blue",
-            "25mg",
-            "methylliberine",
-            "50mg",
-            "tablets",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:23.035Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "pnc-28-20mg",
-          "name": "PNC-28 (20mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/pnc-28-20mg",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-PNC-20.webp?v=1758253981",
-          "price": "175.0",
-          "weight": "20mg",
-          "aliasHints": [
-            "pnc 28 20mg alpha biomed",
-            "pnc",
-            "20mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:23.065Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "sermorelin-10mg",
-          "name": "Sermorelin (10mg) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/sermorelin-10mg",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-SERM-10.webp?v=1759257318",
-          "price": "65.0",
-          "weight": "10mg",
-          "aliasHints": [
-            "sermorelin 10mg alpha biomed",
-            "sermorelin",
-            "10mg",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:23.083Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "single-regulator-sia-31-c18",
-          "name": "Single Regulator (SIA-31-C18) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/single-regulator-sia-31-c18",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Single-Regulator_2mg.webp?v=1770507010",
-          "price": "60.0",
-          "aliasHints": [
-            "single regulator sia 31 c18 alpha biomed",
-            "single",
-            "regulator",
-            "sia",
-            "c18",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:23.086Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "slu-pp-332-1mg-x-60-tablets",
-          "name": "SLU-PP-332 (1mg) x 60 Tablets - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/slu-pp-332-1mg-x-60-tablets",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-SLU-1x60_5561a72e-f281-48e9-ad8a-36efda8a9f51.webp?v=1759263338",
-          "price": "225.0",
-          "weight": "1mg",
-          "aliasHints": [
-            "slu pp 332 1mg x 60 tablets alpha biomed",
-            "slu",
-            "332",
-            "1mg",
-            "tablets",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:23.088Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "slu-pp-332-200mg-x-60-tablets",
-          "name": "SLU-PP 332 (200mg) x 60 Tablets - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/slu-pp-332-200mg-x-60-tablets",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-SLU-200x60..webp?v=1771547545",
-          "price": "650.0",
-          "weight": "200mg",
-          "aliasHints": [
-            "slu pp 332 200mg x 60 tablets alpha biomed",
-            "slu",
-            "332",
-            "200mg",
-            "tablets",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:23.091Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "slu-pp-332-250mcg-x-60-tablets",
-          "name": "SLU-PP-332 (250mcg) x 60 Tablets - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/slu-pp-332-250mcg-x-60-tablets",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/ABM-SC-SLU-250x60_8947f483-191d-4ddc-a1f5-94912144732b.webp?v=1759263387",
-          "price": "65.0",
-          "weight": "250mcg",
-          "aliasHints": [
-            "slu pp 332 250mcg x 60 tablets alpha biomed",
-            "slu",
-            "332",
-            "250mcg",
-            "tablets",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:23.097Z"
-        },
-        {
-          "vendorId": "vendor-alpha-biomed-labs",
-          "slug": "triple-regulator",
-          "name": "Triple Regulator (TIA-39-C20) - Alpha BioMed",
-          "productUrl": "https://alphabiomedlabs.com/products/triple-regulator",
-          "imageUrl": "https://alphabiomedlabs.com/cdn/shop/files/Triple-Regulator_12mg_8b84bd9f-ad2e-4735-b1cd-ed29210f5103.webp?v=1770656424",
-          "price": "150.0",
-          "aliasHints": [
-            "triple regulator tia 39 c20 alpha biomed",
-            "triple",
-            "regulator",
-            "tia",
-            "c20",
-            "alpha",
-            "biomed"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-26T18:04:23.118Z"
-        }
-      ]
+      "unresolvedProducts": []
     },
     {
       "vendor": "omegamino",

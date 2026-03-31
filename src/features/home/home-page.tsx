@@ -11,7 +11,6 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { GlobalSearch } from "@/components/global-search";
 import {
@@ -28,9 +27,14 @@ import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/stat-card";
 import { branding } from "@/data/branding";
 import {
+  getCreatorRefreshCadenceRollup,
+  getCreatorRefreshPriorityPreview,
   getFeaturedCollections,
+  getFreshCreatorHighlights,
   getPeptidePresentation,
+  getTrendingPeptides,
   getVendorCoverageSummary,
+  getVendorFreshnessRollup,
 } from "@/lib/catalog";
 import { useVaultData } from "@/hooks/use-vault-data";
 
@@ -44,56 +48,72 @@ export function HomePage() {
       featured.peptides.map((peptide) => ({
         peptide,
         preview: getPeptidePresentation(data, peptide),
-      })),
+      })).slice(0, 3),
     [data, featured.peptides],
   );
 
-  const trendingPeptides = useMemo(
-    () =>
-      [...data.peptides]
-        .sort((left, right) => {
-          const leftCoverage = getPeptidePresentation(data, left).coverage;
-          const rightCoverage = getPeptidePresentation(data, right).coverage;
-          const exactDelta =
-            Number(rightCoverage.hasExactVendorCoverage) -
-            Number(leftCoverage.hasExactVendorCoverage);
-          if (exactDelta !== 0) return exactDelta;
-          const completenessDelta =
-            rightCoverage.completenessScore - leftCoverage.completenessScore;
-          if (completenessDelta !== 0) return completenessDelta;
-          return (right.vendorIds?.length ?? 0) - (left.vendorIds?.length ?? 0);
-        })
-        .slice(0, 6),
-    [data],
-  );
+  const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 6), [data]);
 
   const featuredCategories = useMemo(
-    () =>
-      data.categories
-        .filter((item) => item.featured)
-        .slice(0, 4)
-        .map((category) => ({
-          category,
-          count:
-            data.peptides.filter((item) => item.categoryIds.includes(category.id)).length +
-            data.articles.filter((item) => item.categoryIds.includes(category.id)).length +
-            data.documents.filter((item) => item.categoryIds.includes(category.id)).length,
-          imageUrls: data.peptides
-            .filter((item) => item.categoryIds.includes(category.id))
-            .slice(0, 3)
-            .map((peptide) => getPeptidePresentation(data, peptide).displayImageUrl)
-            .filter(Boolean) as string[],
-        })),
+    () => {
+      const prioritizedCategoryIds = ["cat-performance", "cat-endocrine", "cat-bloodwork", "cat-metabolic"];
+      const orderedCategories = [
+        ...prioritizedCategoryIds
+          .map((id) => data.categories.find((item) => item.id === id))
+          .filter((item): item is (typeof data.categories)[number] => Boolean(item)),
+        ...data.categories.filter(
+          (item) => item.featured && !prioritizedCategoryIds.includes(item.id),
+        ),
+      ].slice(0, 4);
+
+      return orderedCategories.map((category) => ({
+        category,
+        count:
+          data.peptides.filter((item) => item.categoryIds.includes(category.id)).length +
+          data.articles.filter((item) => item.categoryIds.includes(category.id)).length +
+          data.documents.filter((item) => item.categoryIds.includes(category.id)).length,
+        imageUrls: data.peptides
+          .filter((item) => item.categoryIds.includes(category.id))
+          .slice(0, 3)
+          .map((peptide) => getPeptidePresentation(data, peptide).displayImageUrl)
+          .filter(Boolean) as string[],
+      }));
+    },
     [data.articles, data.categories, data.documents, data.peptides],
   );
 
-  const researchHighlights = useMemo(
-    () =>
-      [...data.articles, ...data.documents, ...data.transcripts]
-        .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
-        .slice(0, 6),
+  const freshCreatorHighlights = useMemo(
+    () => getFreshCreatorHighlights(data, 3),
     [data.articles, data.documents, data.transcripts],
   );
+  const creatorFreshnessRollup = useMemo(
+    () => getCreatorRefreshCadenceRollup(data),
+    [data.sources, data.articles, data.documents, data.transcripts],
+  );
+  const creatorRefreshPriorityPreview = useMemo(
+    () => getCreatorRefreshPriorityPreview(data, 3),
+    [data.sources, data.articles, data.documents, data.transcripts],
+  );
+  const vendorFreshnessRollup = useMemo(() => getVendorFreshnessRollup(data), [data]);
+
+  const featuredTopics = useMemo(() => {
+      const prioritizedTopicIds = [
+        "topic-bloodwork",
+        "topic-endocrine",
+        "topic-fertility",
+        "topic-recovery",
+        "topic-gh-axis",
+        "topic-anabolic-signaling",
+        "topic-metabolic",
+        "topic-ped-education",
+      ];
+    return [
+      ...prioritizedTopicIds
+        .map((id) => featured.topics.find((topic) => topic.id === id))
+        .filter((item): item is (typeof featured.topics)[number] => Boolean(item)),
+      ...featured.topics.filter((topic) => !prioritizedTopicIds.includes(topic.id)),
+    ].slice(0, 8);
+  }, [featured.topics]);
 
   const publicStats = [
     {
@@ -114,7 +134,7 @@ export function HomePage() {
     {
       label: "Categories",
       value: data.categories.length,
-      hint: "Recovery, endocrine, metabolic, performance, and more",
+      hint: "Recovery, endocrine, bloodwork, appearance, metabolic, performance, and more",
     },
   ];
 
@@ -136,12 +156,6 @@ export function HomePage() {
       description: "Documents and practical reference material when you want deeper reading beyond headlines.",
       to: "/research?view=guides",
       icon: Compass,
-    },
-    {
-      title: "AI research",
-      description: "Ask questions across peptides, PEDs, bloodwork, recovery, training, and performance themes.",
-      to: "/assistant",
-      icon: BrainCircuit,
     },
   ];
 
@@ -176,31 +190,29 @@ export function HomePage() {
     "group relative overflow-hidden border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] shadow-[0_18px_45px_rgba(2,8,20,0.24)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
 
   return (
-    <div className="space-y-10">
-      <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-mesh p-6 shadow-panel lg:p-8 xl:p-10">
-        <div className="absolute left-[-5%] top-[-10%] h-56 w-56 rounded-full bg-cyan-400/15 blur-3xl" />
-        <div className="absolute bottom-[-12%] right-[-4%] h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
+    <div className="space-y-10 overflow-x-hidden">
+      <section className="relative z-10 isolate -mx-4 w-auto min-w-0 overflow-hidden rounded-none border-y border-white/10 bg-[linear-gradient(180deg,rgba(29,37,71,0.96),rgba(10,14,26,0.96))] p-4 shadow-none sm:mx-0 sm:w-full sm:rounded-[2rem] sm:border sm:bg-mesh sm:p-6 sm:shadow-panel lg:p-8 xl:p-10">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 bg-[linear-gradient(180deg,rgba(29,37,71,0.98),rgba(18,24,45,0.92)_55%,rgba(18,24,45,0)_100%)] sm:hidden" />
+        <div className="absolute left-[-5%] top-[-10%] hidden h-56 w-56 rounded-full bg-cyan-400/15 blur-3xl sm:block" />
+        <div className="absolute bottom-[-12%] right-[-4%] hidden h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl sm:block" />
 
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1.4fr)_380px]">
-          <div className="space-y-6 xl:space-y-7">
+        <div className="relative z-10 grid gap-8 xl:grid-cols-[minmax(0,1.4fr)_380px]">
+          <div className="min-w-0 space-y-6 xl:space-y-7">
             <div className="eyebrow">Public peptide, PED, and performance knowledge site</div>
-            <motion.h1
-              animate={{ opacity: 1, y: 0 }}
-              className="max-w-4xl text-balance text-4xl font-semibold leading-[0.94] tracking-tight text-white md:text-5xl xl:text-[4.6rem]"
-              initial={{ opacity: 0, y: 14 }}
-              transition={{ duration: 0.5 }}
+            <h1
+              className="max-w-[18rem] text-[clamp(2.12rem,8.2vw,4.6rem)] font-semibold leading-[0.94] tracking-tight text-white sm:max-w-full sm:text-5xl xl:max-w-4xl xl:text-[4.6rem]"
             >
               {branding.heroTitle}
-            </motion.h1>
-            <p className="max-w-3xl text-base leading-8 text-slate-200/95">
+            </h1>
+            <p className="max-w-[18rem] text-base leading-8 text-slate-200/95 sm:max-w-full xl:max-w-3xl">
               {branding.heroDescription}
             </p>
 
-            <div className="flex flex-wrap gap-2">
-              {["Peptides", "PED education", "Bloodwork", "Body composition", "Research-backed answers"].map(
+              <div className="flex flex-wrap gap-2">
+              {["Peptides", "PED education", "Bloodwork", "Appearance", "Research-backed answers"].map(
                 (item) => (
                   <div
-                    className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-200"
+                    className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-slate-200"
                     key={item}
                   >
                     {item}
@@ -218,20 +230,20 @@ export function HomePage() {
 
             <div className="flex flex-wrap gap-3">
               <Link
-                className="inline-flex items-center rounded-2xl bg-cyan-400 px-5 py-3 text-sm font-medium text-slate-950 shadow-glow"
+                className="inline-flex w-full items-center justify-center rounded-2xl bg-cyan-400 px-5 py-3 text-sm font-medium text-slate-950 shadow-glow sm:w-auto"
                 to="/assistant"
               >
                 Ask the assistant
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
               <Link
-                className="inline-flex items-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white"
+                className="inline-flex w-full items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white sm:w-auto"
                 to="/peptides"
               >
                 Browse compounds
               </Link>
               <Link
-                className="inline-flex items-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white"
+                className="inline-flex w-full items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-white sm:w-auto"
                 to="/research"
               >
                 Explore research
@@ -240,8 +252,12 @@ export function HomePage() {
 
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
-                <span className="font-medium text-white">Trending compounds:</span>
-                {trendingPeptides.map((item) => (
+                <span className="font-medium text-white">
+                  {trendingPeptideFeed.mode === "activity"
+                    ? "Trending now:"
+                    : "Popular starter compounds:"}
+                </span>
+                {trendingPeptideFeed.items.map((item) => (
                   <Link
                     className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-cyan-100 transition hover:bg-cyan-400/20"
                     key={item.id}
@@ -251,6 +267,11 @@ export function HomePage() {
                   </Link>
                 ))}
               </div>
+              <p className="text-xs text-slate-400">
+                {trendingPeptideFeed.mode === "activity"
+                  ? `Driven by recent local browsing activity across ${trendingPeptideFeed.activePeptideCount} compounds and related pages.`
+                  : "Falls back to stronger coverage and vendor depth until local activity builds up."}
+              </p>
               <div className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
                 <span className="font-medium text-white">Popular categories:</span>
                 {featuredCategories.map(({ category }) => (
@@ -266,10 +287,10 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="hidden min-w-0 space-y-4 xl:block">
             <Card className={`${homeTileClassName} space-y-4 p-5`}>
               <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-              <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
+              <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
               <div className="eyebrow">Start here</div>
               <h2 className="text-xl font-semibold text-white">Use the site by outcome, not by tool</h2>
               <div className="space-y-3 text-sm leading-7 text-slate-300">
@@ -281,7 +302,7 @@ export function HomePage() {
 
             <Card className={`${homeTileClassName} space-y-4 p-5`}>
               <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-              <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
+              <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
               <div className="eyebrow">Practical shortcuts</div>
               <p className="text-sm leading-7 text-slate-300">
                 Start with the tools that answer the most common practical questions first: how much
@@ -356,7 +377,7 @@ export function HomePage() {
               return (
                 <Card className={`${homeTileClassName} space-y-4 p-5`} key={item.title}>
                   <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-                  <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
+                  <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="eyebrow">{item.title}</div>
@@ -380,7 +401,7 @@ export function HomePage() {
         <div className="space-y-4">
           <Card className={`${homeTileClassName} space-y-4 p-5`}>
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-            <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
+            <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
             <div className="flex items-center gap-3">
               <div className="rounded-[1.15rem] border border-cyan-400/20 bg-cyan-400/10 p-3 text-cyan-200">
                 <BrainCircuit className="h-5 w-5" />
@@ -408,15 +429,15 @@ export function HomePage() {
 
           <Card className={`${homeTileClassName} space-y-4 p-5`}>
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-            <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
-            <div className="eyebrow">Popular themes</div>
-            <h2 className="text-2xl font-semibold text-white">Follow the bigger conversations</h2>
-            <div className="grid gap-4">
-              {featured.topics.slice(0, 3).map((topic) => (
-                <TopicCard key={topic.id} topic={topic} />
-              ))}
-            </div>
-          </Card>
+              <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
+              <div className="eyebrow">Popular themes</div>
+              <h2 className="text-2xl font-semibold text-white">Follow the bigger conversations</h2>
+              <div className="grid gap-4">
+                {featuredTopics.map((topic) => (
+                  <TopicCard key={topic.id} topic={topic} />
+                ))}
+              </div>
+            </Card>
         </div>
       </section>
 
@@ -449,7 +470,7 @@ export function HomePage() {
             </Link>
           </div>
           <div className="grid gap-4">
-            {featured.vendors.slice(0, 4).map((item) => (
+            {featured.vendors.slice(0, 2).map((item) => (
               <VendorCard
                 key={item.id}
                 summary={getVendorCoverageSummary(data, item)}
@@ -457,21 +478,66 @@ export function HomePage() {
               />
             ))}
           </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-[1.2rem] border border-emerald-400/20 bg-emerald-400/10 p-4">
+              <div className="eyebrow text-emerald-100">Recently refreshed</div>
+              <div className="mt-2 text-2xl font-semibold text-white">{vendorFreshnessRollup.recent}</div>
+              <div className="mt-2 text-sm text-slate-300">Vendor shelves refreshed recently enough to count as current coverage.</div>
+            </div>
+            <div className="rounded-[1.2rem] border border-amber-400/20 bg-amber-400/10 p-4">
+              <div className="eyebrow text-amber-100">Aging coverage</div>
+              <div className="mt-2 text-2xl font-semibold text-white">{vendorFreshnessRollup.aging}</div>
+              <div className="mt-2 text-sm text-slate-300">Mapped shelves that are still usable but no longer freshly recaptured.</div>
+            </div>
+            <div className="rounded-[1.2rem] border border-rose-400/20 bg-rose-400/10 p-4">
+              <div className="eyebrow text-rose-100">Refresh recommended</div>
+              <div className="mt-2 text-2xl font-semibold text-white">{vendorFreshnessRollup.stale}</div>
+              <div className="mt-2 text-sm text-slate-300">
+                Vendor lanes drifting far enough behind that a fresh shelf capture is recommended across {vendorFreshnessRollup.tracked} public shelves.
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <div className="eyebrow">Current reading</div>
-            <h2 className="section-title">Latest research highlights</h2>
+            <div className="eyebrow">Current creator reading</div>
+            <h2 className="section-title">Fresh creator-backed highlights</h2>
           </div>
-          <Link className="text-sm text-cyan-300" to="/research">
-            Browse all research
+          <Link className="text-sm text-cyan-300" to="/research?view=creator-insights">
+            Creator insights
           </Link>
         </div>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <div className="rounded-[1.35rem] border border-rose-400/20 bg-rose-400/10 p-4">
+            <div className="eyebrow text-rose-100">Overdue now</div>
+            <div className="mt-2 text-2xl font-semibold text-white">{creatorFreshnessRollup.overdue}</div>
+            <div className="mt-2 text-sm text-slate-300">Creator lanes that need another pass first.</div>
+          </div>
+          <div className="rounded-[1.35rem] border border-amber-400/20 bg-amber-400/10 p-4">
+            <div className="eyebrow text-amber-100">Due soon</div>
+            <div className="mt-2 text-2xl font-semibold text-white">{creatorFreshnessRollup.dueSoon}</div>
+            <div className="mt-2 text-sm text-slate-300">Lanes nearing the end of their current review window.</div>
+          </div>
+          <div className="rounded-[1.35rem] border border-emerald-400/20 bg-emerald-400/10 p-4">
+            <div className="eyebrow text-emerald-100">Healthy now</div>
+            <div className="mt-2 text-2xl font-semibold text-white">{creatorFreshnessRollup.healthy}</div>
+            <div className="mt-2 text-sm text-slate-300">
+              Lanes still inside cadence across {creatorFreshnessRollup.tracked} tracked sources.
+            </div>
+          </div>
+          <div className="rounded-[1.35rem] border border-cyan-400/20 bg-cyan-400/10 p-4">
+            <div className="eyebrow text-cyan-100">Thin import depth</div>
+            <div className="mt-2 text-2xl font-semibold text-white">{creatorFreshnessRollup.thinImportDepth}</div>
+            <div className="mt-2 text-sm text-slate-300">
+              Lanes where linked reading is strong but imported transcript/article depth is still thin.
+            </div>
+          </div>
+        </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {researchHighlights.map((item) => {
+          {freshCreatorHighlights.map((item) => {
             if ("bodyText" in item) {
               return <ArticleCard article={item} key={item.id} />;
             }
@@ -481,12 +547,28 @@ export function HomePage() {
             return <TranscriptCard key={item.id} transcript={item} />;
           })}
         </div>
+        {creatorRefreshPriorityPreview.length ? (
+          <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
+            <div className="eyebrow">Top refresh targets</div>
+            <div className="mt-3 grid gap-3 md:grid-cols-3">
+              {creatorRefreshPriorityPreview.map((item) => (
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4" key={item.sourceId}>
+                  <div className="text-sm font-semibold text-white">{item.sourceName}</div>
+                  <div className="mt-2 text-xs uppercase tracking-[0.16em] text-cyan-100">{item.reason}</div>
+                  <div className="mt-2 text-sm text-slate-300">
+                    {item.importedRecords} imported • {item.linkedRecords} linked
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </section>
 
       <section className="grid gap-4 xl:grid-cols-3">
         <Card className={`${homeTileClassName} space-y-3 p-5`}>
           <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-          <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
+          <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
           <div className="flex items-center gap-2 text-white">
             <Calculator className="h-4 w-4 text-cyan-300" />
             <h3 className="text-lg font-semibold">Dose math and practical tools</h3>
@@ -502,7 +584,7 @@ export function HomePage() {
 
         <Card className={`${homeTileClassName} space-y-3 p-5`}>
           <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-          <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
+          <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
           <div className="flex items-center gap-2 text-white">
             <FlaskConical className="h-4 w-4 text-cyan-300" />
             <h3 className="text-lg font-semibold">Compound-first learning</h3>
@@ -518,7 +600,7 @@ export function HomePage() {
 
         <Card className={`${homeTileClassName} space-y-3 p-5`}>
           <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-          <div className="absolute right-[-20%] top-[-18%] h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
+          <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
           <div className="flex items-center gap-2 text-white">
             <Store className="h-4 w-4 text-cyan-300" />
             <h3 className="text-lg font-semibold">Vendor and product context</h3>

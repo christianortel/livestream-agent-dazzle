@@ -1,0 +1,39 @@
+[bridge] open-face bridge ready
+[bridge] stage=signal-desk provider=mock model=mock kick=christosterone mode=daemon stdinTTY=false
+
+open-face agent bridge
+
+Input format:
+  viewer42: can you build a neon landing page?
+
+Commands:
+  /help
+  /quit
+  /reset
+  /say <text>
+  /mood <idle|thinking|talking|sleeping|excited|angry|sad>
+  /status <label> | <detail>
+  /chat <user> | <message>
+
+Flags:
+  --stage <name>
+  --model <name>
+  --provider <openai|mock>
+  --kick-channel <slug>
+  --no-kick-read
+  --interactive
+  --daemon
+  --dry-run
+  --once "<user>: <message>"
+
+[bridge] connecting to Kick chat for christosterone
+Connecting to Live Stream...
+Connected To Live Stream: ID:102942416
+Connected To Chat Room: ID:100165032
+Connected To Channel: ID:100453946
+WebSocket connected.
+[bridge] kick reader connected: christosterone
+[bridge] kick chat message: ChristianOrtel: hi
+[bridge] agent reply sent for ChristianOrtel
+[bridge] kick chat message: ChristianOrtel: how are you
+[bridge] agent reply sent for ChristianOrtel

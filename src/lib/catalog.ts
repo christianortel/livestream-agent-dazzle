@@ -83,6 +83,20 @@ export interface VendorCoverageSummary {
   exactProductsWithPurity: number;
 }
 
+export interface VendorFreshnessSummary {
+  anchor?: string;
+  daysOld: number;
+  status: "recent" | "aging" | "stale" | "unknown";
+  label: "Recently refreshed" | "Aging coverage" | "Refresh recommended" | "Capture unknown";
+}
+
+export interface VendorFreshnessRollup {
+  tracked: number;
+  recent: number;
+  aging: number;
+  stale: number;
+}
+
 export interface QualityReportEntry {
   id: string;
   slug: string;
@@ -134,6 +148,51 @@ export interface SourceImportSummary {
   packTags: string[];
 }
 
+export interface SourceFreshnessSummary {
+  linkedRecords: number;
+  importedRecords: number;
+  latestUpdatedAt?: string;
+  latestImportedAt?: string;
+}
+
+export interface CreatorRefreshCadenceSummary {
+  cadenceDays: number;
+  lastAnchor?: string;
+  nextReviewAt?: string;
+  daysUntilDue: number;
+  dueStatus: "overdue" | "due-soon" | "healthy" | "unscheduled";
+  queueScore: number;
+}
+
+export interface CreatorRefreshCadenceRollup {
+  tracked: number;
+  overdue: number;
+  dueSoon: number;
+  healthy: number;
+  thinImportDepth: number;
+}
+
+export interface CreatorRefreshPriorityPreviewEntry {
+  sourceId: string;
+  sourceName: string;
+  reason: "Refresh overdue" | "Refresh due soon" | "Thin import depth" | "Healthy cadence";
+  nextReviewAt?: string;
+  linkedRecords: number;
+  importedRecords: number;
+}
+
+export interface CreatorRefreshActionSummary {
+  label:
+    | "Run transcript seed pass"
+    | "Run direct-target transcript follow-up"
+    | "Run site/archive import pass"
+    | "Run mixed clinic follow-up"
+    | "Run maintenance refresh sweep"
+    | "Hold current lane";
+  detail: string;
+  urgency: "high" | "medium" | "low";
+}
+
 export interface ImportedPackSummary {
   id: string;
   label: string;
@@ -168,6 +227,69 @@ export interface EntityPackContext {
   packTags: string[];
   href?: string;
 }
+
+export interface TrendingPeptideFeed {
+  mode: "activity" | "fallback";
+  items: PeptideCompound[];
+  activePeptideCount: number;
+  recentViewCount: number;
+}
+
+export interface TrendingPeptideDiagnosticEntry {
+  peptide: PeptideCompound;
+  score: number;
+  count: number;
+  drivers: Array<{
+    entityType: VaultEntityType;
+    title: string;
+    viewedAt: string;
+  }>;
+}
+
+export interface TrendingPeptideReadinessSummary {
+  mode: "activity" | "fallback";
+  activePeptideCount: number;
+  recentViewCount: number;
+  activePeptideTarget: number;
+  recentViewTarget: number;
+  activePeptideGap: number;
+  recentViewGap: number;
+  readinessState: "activity-ready" | "near-ready" | "fallback-heavy";
+  recommendedAction:
+    | "Keep collecting mixed browsing signals"
+    | "Add more compound/detail touches"
+    | "Add more related-page touches"
+    | "No extra readiness work needed";
+}
+
+export type CreatorContentRecord = Article | Document | Transcript;
+
+export const PUBLIC_CREATOR_SOURCE_IDS = [
+  "src-mpmd",
+  "src-vigorous-steve",
+  "src-chase-irons",
+  "src-greg-doucette",
+  "src-tclinic-usa",
+  "src-the-man-lab",
+  "src-first-detachment",
+  "src-peptide-buddy",
+  "src-tanner-tattered",
+  "src-jacob-nach",
+  "src-nyle-nayga",
+  "src-huberman",
+  "src-peter-attia",
+  "src-bryan-johnson",
+  "src-david-sinclair",
+  "src-valter-longo",
+  "src-gary-brecka",
+  "src-ultimate-human",
+  "src-leo-longevity",
+  "src-paul-saladino",
+  "src-santa-cruz-paleo",
+  "src-squat-university",
+] as const;
+
+const publicCreatorSourceIdSet = new Set<string>(PUBLIC_CREATOR_SOURCE_IDS);
 
 const protocolNotApplicableSlugs = new Set(["acetic-acid", "bacteriostatic-water"]);
 
@@ -311,6 +433,277 @@ export function getPeptidePresentation(
     categoryName,
     coverage,
   };
+}
+
+function getPeptideTrendingFallbackScore(input: CatalogInput, peptide: PeptideCompound) {
+  const coverage = getPeptidePresentation(input, peptide).coverage;
+  return (
+    Number(coverage.hasExactVendorCoverage) * 100 +
+    coverage.completenessScore * 10 +
+    (peptide.vendorIds?.length ?? 0)
+  );
+}
+
+function getRecentViewWeight(viewedAt: string, now = Date.now()) {
+  const viewedTimestamp = Date.parse(viewedAt);
+  if (Number.isNaN(viewedTimestamp)) return 1;
+  const ageInHours = Math.max(0, (now - viewedTimestamp) / 3_600_000);
+  if (ageInHours <= 12) return 8;
+  if (ageInHours <= 24) return 6;
+  if (ageInHours <= 72) return 4;
+  if (ageInHours <= 168) return 2;
+  return 1;
+}
+
+function addTrendingPeptideActivity(
+  activityByPeptide: Map<string, { score: number; count: number }>,
+  peptideIds: Iterable<string>,
+  weight: number,
+  peptideMap: Map<string, PeptideCompound>,
+) {
+  for (const peptideId of peptideIds) {
+    if (!peptideMap.has(peptideId)) continue;
+    const current = activityByPeptide.get(peptideId) ?? { score: 0, count: 0 };
+    activityByPeptide.set(peptideId, {
+      score: current.score + weight,
+      count: current.count + 1,
+    });
+  }
+}
+
+function buildTrendingPeptideActivity(input: CatalogInput) {
+  const peptideMap = new Map(input.peptides.map((peptide) => [peptide.id, peptide]));
+  const categoryMap = new Map(input.categories.map((category) => [category.id, category]));
+  const topicMap = new Map(input.topics.map((topic) => [topic.id, topic]));
+  const vendorMap = new Map(input.vendors.map((vendor) => [vendor.id, vendor]));
+  const articleMap = new Map(input.articles.map((article) => [article.id, article]));
+  const documentMap = new Map(input.documents.map((document) => [document.id, document]));
+  const transcriptMap = new Map(input.transcripts.map((transcript) => [transcript.id, transcript]));
+  const activityByPeptide = new Map<string, { score: number; count: number }>();
+  const driverMap = new Map<string, Array<{ entityType: VaultEntityType; title: string; viewedAt: string }>>();
+  let supportingViewCount = 0;
+
+  const addDrivers = (
+    peptideIds: Iterable<string>,
+    view: Pick<RecentView, "entityType" | "title" | "viewedAt">,
+  ) => {
+    for (const peptideId of peptideIds) {
+      if (!peptideMap.has(peptideId)) continue;
+      const current = driverMap.get(peptideId) ?? [];
+      current.push({
+        entityType: view.entityType,
+        title: view.title,
+        viewedAt: view.viewedAt,
+      });
+      driverMap.set(peptideId, current);
+    }
+  };
+
+  input.recentViews.forEach((view) => {
+    const baseWeight = getRecentViewWeight(view.viewedAt);
+
+    if (view.entityType === "peptide") {
+      if (!peptideMap.has(view.entityId)) return;
+      addTrendingPeptideActivity(activityByPeptide, [view.entityId], baseWeight, peptideMap);
+      addDrivers([view.entityId], view);
+      supportingViewCount += 1;
+      return;
+    }
+
+    if (view.entityType === "topic") {
+      const topic = topicMap.get(view.entityId);
+      if (!topic) return;
+      addTrendingPeptideActivity(activityByPeptide, topic.relatedPeptideIds, Math.max(1, Math.round(baseWeight * 0.7)), peptideMap);
+      addDrivers(topic.relatedPeptideIds, view);
+      supportingViewCount += 1;
+      return;
+    }
+
+    if (view.entityType === "category") {
+      const category = categoryMap.get(view.entityId);
+      if (!category) return;
+      const peptideIds = input.peptides
+        .filter((peptide) => peptide.categoryIds.includes(category.id))
+        .map((peptide) => peptide.id);
+      addTrendingPeptideActivity(activityByPeptide, peptideIds, Math.max(1, Math.round(baseWeight * 0.55)), peptideMap);
+      addDrivers(peptideIds, view);
+      supportingViewCount += 1;
+      return;
+    }
+
+    if (view.entityType === "vendor") {
+      const vendor = vendorMap.get(view.entityId);
+      if (!vendor) return;
+      const peptideIds = [
+        ...new Set(
+          input.vendorProducts
+            .filter((product) => product.vendorId === vendor.id)
+            .map((product) => product.peptideId)
+            .filter((peptideId): peptideId is string => Boolean(peptideId)),
+        ),
+      ];
+      addTrendingPeptideActivity(activityByPeptide, peptideIds, Math.max(1, Math.round(baseWeight * 0.5)), peptideMap);
+      addDrivers(peptideIds, view);
+      supportingViewCount += 1;
+      return;
+    }
+
+    if (view.entityType === "article") {
+      const article = articleMap.get(view.entityId);
+      if (!article) return;
+      addTrendingPeptideActivity(activityByPeptide, article.relatedPeptideIds, Math.max(1, Math.round(baseWeight * 0.45)), peptideMap);
+      addDrivers(article.relatedPeptideIds, view);
+      supportingViewCount += 1;
+      return;
+    }
+
+    if (view.entityType === "document") {
+      const document = documentMap.get(view.entityId);
+      if (!document) return;
+      const peptideIds = (document.relatedEntityIds ?? []).filter((entityId) => peptideMap.has(entityId));
+      addTrendingPeptideActivity(activityByPeptide, peptideIds, Math.max(1, Math.round(baseWeight * 0.4)), peptideMap);
+      addDrivers(peptideIds, view);
+      supportingViewCount += 1;
+      return;
+    }
+
+    if (view.entityType === "transcript") {
+      const transcript = transcriptMap.get(view.entityId);
+      if (!transcript) return;
+      addTrendingPeptideActivity(activityByPeptide, transcript.relatedPeptideIds, Math.max(1, Math.round(baseWeight * 0.4)), peptideMap);
+      addDrivers(transcript.relatedPeptideIds, view);
+      supportingViewCount += 1;
+    }
+  });
+
+  return { peptideMap, activityByPeptide, driverMap, supportingViewCount };
+}
+
+export function getTrendingPeptides(input: CatalogInput, limit = 6): TrendingPeptideFeed {
+  const { activityByPeptide, supportingViewCount } = buildTrendingPeptideActivity(input);
+
+  const mode: TrendingPeptideFeed["mode"] =
+    activityByPeptide.size >= 2 || supportingViewCount >= 3
+      ? "activity"
+      : "fallback";
+
+  const items = [...input.peptides]
+    .sort((left, right) => {
+      const leftActivity = activityByPeptide.get(left.id) ?? { score: 0, count: 0 };
+      const rightActivity = activityByPeptide.get(right.id) ?? { score: 0, count: 0 };
+
+      if (mode === "activity") {
+        if (rightActivity.score !== leftActivity.score) {
+          return rightActivity.score - leftActivity.score;
+        }
+        if (rightActivity.count !== leftActivity.count) {
+          return rightActivity.count - leftActivity.count;
+        }
+      }
+
+      const fallbackDelta =
+        getPeptideTrendingFallbackScore(input, right) - getPeptideTrendingFallbackScore(input, left);
+      if (fallbackDelta !== 0) return fallbackDelta;
+      return left.name.localeCompare(right.name);
+    })
+    .slice(0, limit);
+
+  return {
+    mode,
+    items,
+    activePeptideCount: activityByPeptide.size,
+    recentViewCount: supportingViewCount,
+  };
+}
+
+export function getTrendingPeptideDiagnostics(input: CatalogInput, limit = 6): TrendingPeptideDiagnosticEntry[] {
+  const { peptideMap, activityByPeptide, driverMap } = buildTrendingPeptideActivity(input);
+
+  return [...activityByPeptide.entries()]
+    .map(([peptideId, activity]) => {
+      const peptide = peptideMap.get(peptideId);
+      if (!peptide) return null;
+      const drivers = (driverMap.get(peptideId) ?? [])
+        .sort((left, right) => right.viewedAt.localeCompare(left.viewedAt))
+        .slice(0, 4);
+      return {
+        peptide,
+        score: activity.score,
+        count: activity.count,
+        drivers,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    .sort((left, right) => right.score - left.score || right.count - left.count || left.peptide.name.localeCompare(right.peptide.name))
+    .slice(0, limit);
+}
+
+export function getTrendingPeptideReadinessSummary(
+  input: CatalogInput,
+): TrendingPeptideReadinessSummary {
+  const { activityByPeptide, supportingViewCount } = buildTrendingPeptideActivity(input);
+  const activePeptideTarget = 2;
+  const recentViewTarget = 3;
+  const activePeptideCount = activityByPeptide.size;
+  const recentViewCount = supportingViewCount;
+  const activePeptideGap = Math.max(0, activePeptideTarget - activePeptideCount);
+  const recentViewGap = Math.max(0, recentViewTarget - recentViewCount);
+  const mode: TrendingPeptideReadinessSummary["mode"] =
+    activePeptideCount >= activePeptideTarget || recentViewCount >= recentViewTarget
+      ? "activity"
+      : "fallback";
+
+  const readinessState: TrendingPeptideReadinessSummary["readinessState"] =
+    mode === "activity"
+      ? "activity-ready"
+      : activePeptideCount >= 1 || recentViewCount >= 2
+        ? "near-ready"
+        : "fallback-heavy";
+
+  let recommendedAction: TrendingPeptideReadinessSummary["recommendedAction"];
+  if (mode === "activity") {
+    recommendedAction = "No extra readiness work needed";
+  } else if (activePeptideGap > 0 && recentViewGap > 0) {
+    recommendedAction = "Keep collecting mixed browsing signals";
+  } else if (activePeptideGap > 0) {
+    recommendedAction = "Add more compound/detail touches";
+  } else {
+    recommendedAction = "Add more related-page touches";
+  }
+
+  return {
+    mode,
+    activePeptideCount,
+    recentViewCount,
+    activePeptideTarget,
+    recentViewTarget,
+    activePeptideGap,
+    recentViewGap,
+    readinessState,
+    recommendedAction,
+  };
+}
+
+export function isPublicCreatorSourceId(sourceId: string) {
+  return publicCreatorSourceIdSet.has(sourceId);
+}
+
+export function getFreshCreatorHighlights(
+  input: Pick<CatalogInput, "articles" | "documents" | "transcripts">,
+  limit = 6,
+): CreatorContentRecord[] {
+  return [...input.articles, ...input.documents, ...input.transcripts]
+    .filter((item) => isPublicCreatorSourceId(item.sourceId))
+    .sort((left, right) => {
+      const importedDelta = Number(Boolean(right.importMeta?.bundleId)) - Number(Boolean(left.importMeta?.bundleId));
+      if (importedDelta !== 0) return importedDelta;
+      const updatedDelta = right.updatedAt.localeCompare(left.updatedAt);
+      if (updatedDelta !== 0) return updatedDelta;
+      const rightPublishedAt = "publishedAt" in right ? (right.publishedAt ?? "") : "";
+      const leftPublishedAt = "publishedAt" in left ? (left.publishedAt ?? "") : "";
+      return rightPublishedAt.localeCompare(leftPublishedAt);
+    })
+    .slice(0, limit);
 }
 
 export function getSourceMix(input: CatalogInput): SourceMixItem[] {
@@ -470,6 +863,62 @@ export function getVendorCoverageSummary(
         getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl) === "exact" &&
         hasPurityValue(product.purity),
     ).length,
+  };
+}
+
+const VENDOR_FRESH_RECENT_DAYS = 14;
+const VENDOR_FRESH_STALE_DAYS = 45;
+
+function parseVendorFreshnessDate(value?: string) {
+  if (!value) return undefined;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  return parsed;
+}
+
+export function formatVendorFreshnessDate(value?: string) {
+  const parsed = parseVendorFreshnessDate(value);
+  if (!parsed) return "No capture recorded";
+  return parsed.toLocaleDateString();
+}
+
+export function getVendorFreshnessSummary(
+  vendor: Pick<Vendor, "updatedAt" | "importMeta">,
+): VendorFreshnessSummary {
+  const anchor = vendor.importMeta?.fetchedAt ?? vendor.updatedAt;
+  const parsed = parseVendorFreshnessDate(anchor);
+  if (!parsed) {
+    return {
+      anchor,
+      daysOld: Number.POSITIVE_INFINITY,
+      status: "unknown",
+      label: "Capture unknown",
+    };
+  }
+
+  const daysOld = Math.max(0, Math.floor((Date.now() - parsed.getTime()) / (1000 * 60 * 60 * 24)));
+  if (daysOld <= VENDOR_FRESH_RECENT_DAYS) {
+    return { anchor, daysOld, status: "recent", label: "Recently refreshed" };
+  }
+  if (daysOld <= VENDOR_FRESH_STALE_DAYS) {
+    return { anchor, daysOld, status: "aging", label: "Aging coverage" };
+  }
+  return { anchor, daysOld, status: "stale", label: "Refresh recommended" };
+}
+
+export function getVendorFreshnessRollup(
+  input: Pick<CatalogInput, "vendors" | "vendorProducts">,
+): VendorFreshnessRollup {
+  const publicVendorIds = new Set(input.vendorProducts.map((product) => product.vendorId));
+  const summaries = input.vendors
+    .filter((vendor) => publicVendorIds.has(vendor.id))
+    .map((vendor) => getVendorFreshnessSummary(vendor));
+
+  return {
+    tracked: summaries.length,
+    recent: summaries.filter((item) => item.status === "recent").length,
+    aging: summaries.filter((item) => item.status === "aging").length,
+    stale: summaries.filter((item) => item.status === "stale").length,
   };
 }
 
@@ -892,6 +1341,252 @@ export function getSourceImportSummary(
   if (!cachedBySource) sourceImportSummaryCache.set(input, nextCache);
 
   return summary;
+}
+
+export function getSourceFreshnessSummary(
+  input: Pick<CatalogInput, "articles" | "documents" | "transcripts">,
+  sourceId: string,
+): SourceFreshnessSummary {
+  const linkedRecords = [
+    ...input.articles.filter((entry) => entry.sourceId === sourceId),
+    ...input.documents.filter((entry) => entry.sourceId === sourceId),
+    ...input.transcripts.filter((entry) => entry.sourceId === sourceId),
+  ];
+
+  const importedRecords = linkedRecords.filter((entry) => entry.importMeta?.bundleId).length;
+  const latestUpdatedAt = [...linkedRecords]
+    .map((entry) => entry.updatedAt)
+    .filter(Boolean)
+    .sort((left, right) => right.localeCompare(left))[0];
+  const latestImportedAt = [...linkedRecords]
+    .map((entry) => entry.importMeta?.fetchedAt)
+    .filter((value): value is string => Boolean(value))
+    .sort((left, right) => right.localeCompare(left))[0];
+
+  return {
+    linkedRecords: linkedRecords.length,
+    importedRecords,
+    latestUpdatedAt,
+    latestImportedAt,
+  };
+}
+
+function parseIsoDate(value?: string) {
+  if (!value) return undefined;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  return parsed;
+}
+
+function formatIsoDate(date: Date) {
+  return date.toISOString();
+}
+
+export function getCreatorRefreshCadenceSummary(
+  input: Pick<CatalogInput, "sources" | "articles" | "documents" | "transcripts">,
+  sourceId: string,
+): CreatorRefreshCadenceSummary {
+  const source = input.sources.find((item) => item.id === sourceId);
+  const freshness = getSourceFreshnessSummary(input, sourceId);
+  const lastAnchor =
+    freshness.latestImportedAt ??
+    freshness.latestUpdatedAt ??
+    source?.updatedAt ??
+    source?.createdAt;
+  const parsedAnchor = parseIsoDate(lastAnchor);
+
+  let cadenceDays = source?.featured ? 21 : 35;
+  if (freshness.importedRecords === 0) cadenceDays = Math.min(cadenceDays, 21);
+  if (freshness.linkedRecords >= 8) cadenceDays = Math.max(14, cadenceDays - 7);
+  if (source?.type === "youtube-channel") cadenceDays = Math.min(cadenceDays, 28);
+
+  if (!parsedAnchor) {
+    return {
+      cadenceDays,
+      lastAnchor,
+      nextReviewAt: undefined,
+      daysUntilDue: Number.NEGATIVE_INFINITY,
+      dueStatus: "unscheduled",
+      queueScore: 9999,
+    };
+  }
+
+  const nextReview = new Date(parsedAnchor.getTime() + cadenceDays * 24 * 60 * 60 * 1000);
+  const daysUntilDue = Math.floor((nextReview.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  const dueStatus =
+    daysUntilDue <= 0 ? "overdue" : daysUntilDue <= 7 ? "due-soon" : "healthy";
+  const queueScore =
+    (dueStatus === "overdue" ? 5000 : dueStatus === "due-soon" ? 2500 : 0) +
+    Math.max(0, 90 - daysUntilDue) +
+    freshness.linkedRecords +
+    freshness.importedRecords * 2;
+
+  return {
+    cadenceDays,
+    lastAnchor,
+    nextReviewAt: formatIsoDate(nextReview),
+    daysUntilDue,
+    dueStatus,
+    queueScore,
+  };
+}
+
+export function getCreatorRefreshCadenceRollup(
+  input: Pick<CatalogInput, "sources" | "articles" | "documents" | "transcripts">,
+): CreatorRefreshCadenceRollup {
+  const creatorSourceIds = PUBLIC_CREATOR_SOURCE_IDS.filter((sourceId) =>
+    input.sources.some((source) => source.id === sourceId),
+  );
+  const cadenceRows = creatorSourceIds.map((sourceId) => getCreatorRefreshCadenceSummary(input, sourceId));
+  const thinImportDepth = creatorSourceIds.filter((sourceId) => {
+    const freshness = getSourceFreshnessSummary(input, sourceId);
+    return freshness.linkedRecords >= 4 && freshness.importedRecords <= 1;
+  }).length;
+
+  return {
+    tracked: cadenceRows.length,
+    overdue: cadenceRows.filter((row) => row.dueStatus === "overdue").length,
+    dueSoon: cadenceRows.filter((row) => row.dueStatus === "due-soon").length,
+    healthy: cadenceRows.filter((row) => row.dueStatus === "healthy").length,
+    thinImportDepth,
+  };
+}
+
+export function getCreatorRefreshPriorityPreview(
+  input: Pick<CatalogInput, "sources" | "articles" | "documents" | "transcripts">,
+  limit = 3,
+): CreatorRefreshPriorityPreviewEntry[] {
+  return PUBLIC_CREATOR_SOURCE_IDS
+    .map((sourceId) => {
+      const source = input.sources.find((item) => item.id === sourceId);
+      if (!source) return null;
+      const freshness = getSourceFreshnessSummary(input, sourceId);
+      const cadence = getCreatorRefreshCadenceSummary(input, sourceId);
+      const thinImportDepth = freshness.linkedRecords >= 4 && freshness.importedRecords <= 1;
+      const reason: CreatorRefreshPriorityPreviewEntry["reason"] =
+        cadence.dueStatus === "overdue"
+          ? "Refresh overdue"
+          : cadence.dueStatus === "due-soon"
+            ? "Refresh due soon"
+            : thinImportDepth
+              ? "Thin import depth"
+              : "Healthy cadence";
+
+      const priorityScore =
+        cadence.queueScore +
+        (thinImportDepth ? 1500 : 0) +
+        freshness.linkedRecords * 5 -
+        freshness.importedRecords * 10;
+
+      return {
+        sourceId,
+        sourceName: source.name,
+        reason,
+        nextReviewAt: cadence.nextReviewAt,
+        linkedRecords: freshness.linkedRecords,
+        importedRecords: freshness.importedRecords,
+        priorityScore,
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    .sort((left, right) => {
+      if (right.priorityScore !== left.priorityScore) return right.priorityScore - left.priorityScore;
+      return left.sourceName.localeCompare(right.sourceName);
+    })
+    .slice(0, limit)
+    .map(({ priorityScore: _priorityScore, ...item }) => item);
+}
+
+export function getCreatorRefreshActionSummary(
+  input: Pick<CatalogInput, "sources" | "articles" | "documents" | "transcripts">,
+  sourceId: string,
+): CreatorRefreshActionSummary {
+  const source = input.sources.find((item) => item.id === sourceId);
+  const freshness = getSourceFreshnessSummary(input, sourceId);
+  const cadence = getCreatorRefreshCadenceSummary(input, sourceId);
+  const thinImportDepth = freshness.linkedRecords >= 4 && freshness.importedRecords <= 1;
+
+  if (!source) {
+    return {
+      label: "Run maintenance refresh sweep",
+      detail: "Source metadata is missing from the current catalog, so use a conservative manual refresh pass.",
+      urgency: "medium",
+    };
+  }
+
+  if (source.type === "youtube-channel") {
+    if (freshness.importedRecords === 0) {
+      return {
+        label: "Run transcript seed pass",
+        detail: "This creator lane still lacks imported transcript depth, so the safest next move is a first transcript capture pass.",
+        urgency: "high",
+      };
+    }
+    if (thinImportDepth) {
+      return {
+        label: "Run direct-target transcript follow-up",
+        detail: "Linked reading already exists here, but imported depth is still thin. Use exact video targets instead of broad search retries.",
+        urgency: cadence.dueStatus === "healthy" ? "medium" : "high",
+      };
+    }
+    if (cadence.dueStatus !== "healthy") {
+      return {
+        label: "Run maintenance refresh sweep",
+        detail: "Transcript depth is materially in place, so the next move is a cadence refresh sweep rather than another rescue pass.",
+        urgency: cadence.dueStatus === "overdue" ? "high" : "medium",
+      };
+    }
+    return {
+      label: "Hold current lane",
+      detail: "Transcript depth and cadence are both healthy enough to leave this lane alone until the next review window.",
+      urgency: "low",
+    };
+  }
+
+  if (source.type === "clinic") {
+    if (freshness.importedRecords <= 1) {
+      return {
+        label: "Run mixed clinic follow-up",
+        detail: "Clinic-backed lanes usually need a mix of direct transcripts and public site material rather than a transcript-only pass.",
+        urgency: cadence.dueStatus === "healthy" ? "medium" : "high",
+      };
+    }
+    if (cadence.dueStatus !== "healthy") {
+      return {
+        label: "Run maintenance refresh sweep",
+        detail: "The lane is already live enough to treat as maintenance, so refresh it on cadence instead of rebuilding it from scratch.",
+        urgency: cadence.dueStatus === "overdue" ? "high" : "medium",
+      };
+    }
+    return {
+      label: "Hold current lane",
+      detail: "Clinic lane is adequately represented for now, so keep it on the normal review cadence.",
+      urgency: "low",
+    };
+  }
+
+  if (source.type === "website" || source.type === "article-library") {
+    if (freshness.importedRecords === 0 || thinImportDepth) {
+      return {
+        label: "Run site/archive import pass",
+        detail: "This lane benefits more from another site or article-archive sweep than from isolated transcript targeting.",
+        urgency: cadence.dueStatus === "healthy" ? "medium" : "high",
+      };
+    }
+    if (cadence.dueStatus !== "healthy") {
+      return {
+        label: "Run maintenance refresh sweep",
+        detail: "Imported site coverage already exists, so the next move is a maintenance refresh pass across the archive.",
+        urgency: cadence.dueStatus === "overdue" ? "high" : "medium",
+      };
+    }
+  }
+
+  return {
+    label: "Hold current lane",
+    detail: "Coverage is strong enough that this lane can stay on the current operator cadence without another immediate pass.",
+    urgency: "low",
+  };
 }
 
 export function getImportedPackSummaries(

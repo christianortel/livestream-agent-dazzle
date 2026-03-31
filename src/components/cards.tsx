@@ -3,7 +3,14 @@ import { ArrowUpRight, Database, FileText, FlaskConical, Layers3, PackageCheck, 
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import type { PeptidePresentation, VendorCoverageSummary } from "@/lib/catalog";
+import {
+  formatVendorFreshnessDate,
+  getVendorFreshnessSummary,
+} from "@/lib/catalog";
+import type {
+  PeptidePresentation,
+  VendorCoverageSummary,
+} from "@/lib/catalog";
 import {
   cleanDisplayText,
   cn,
@@ -419,6 +426,23 @@ export function VendorCard({
   vendor: Vendor;
   summary?: VendorCoverageSummary;
 }) {
+  const freshness = getVendorFreshnessSummary(vendor);
+  const freshnessValue =
+    freshness.status === "recent"
+      ? "Fresh"
+      : freshness.status === "aging"
+        ? "Aging"
+        : freshness.status === "stale"
+          ? "Stale"
+          : "Unknown";
+  const freshnessTone =
+    freshness.status === "recent"
+      ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
+      : freshness.status === "aging"
+        ? "border-amber-400/20 bg-amber-400/10 text-amber-100"
+        : freshness.status === "stale"
+          ? "border-rose-400/20 bg-rose-400/10 text-rose-100"
+          : "border-white/10 bg-white/[0.03] text-slate-400";
   const values = Object.values(vendor.ratings).filter(
     (value): value is number => typeof value === "number",
   );
@@ -426,6 +450,9 @@ export function VendorCard({
     ? (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1)
     : "N/A";
   const hasMappedProducts = Boolean(summary?.totalProducts);
+  const adjacentExtras =
+    Number(vendor.importMeta?.attributes?.importedSupportProducts ?? 0) +
+    Number(vendor.importMeta?.attributes?.importedExosomeProducts ?? 0);
   const transparencyLabel = hasMappedProducts
     ? summary?.exactProductsWithCoa
       ? "Strong transparency"
@@ -445,6 +472,7 @@ export function VendorCard({
     transparencyLabel,
     ...(hasMappedProducts && summary?.productsWithCoa ? [`${summary.productsWithCoa} COAs`] : []),
     ...(hasMappedProducts && summary?.productsWithPurity ? [`${summary.productsWithPurity} purity`] : []),
+    ...(adjacentExtras ? [`${adjacentExtras} support extras`] : []),
     ...(!hasMappedProducts && vendor.sourceId ? ["Import QA pending"] : []),
     ...vendor.couponCodes.slice(0, 1),
   ];
@@ -452,12 +480,12 @@ export function VendorCard({
     ? [
         { label: "Mapped", value: String(summary?.totalProducts ?? 0) },
         { label: "COA", value: String(summary?.productsWithCoa ?? 0) },
-        { label: "Purity", value: String(summary?.productsWithPurity ?? 0) },
+        { label: "Freshness", value: freshnessValue },
       ]
     : [
         { label: "Profile", value: vendor.sourceId ? "Tracked" : "Basic" },
         { label: "Site", value: vendor.websiteUrl ? "Public" : "None" },
-        { label: "Trust", value: transparencyLabel },
+        { label: "Freshness", value: freshnessValue },
       ];
 
   return (
@@ -495,6 +523,12 @@ export function VendorCard({
             ))}
           </div>
         ) : null}
+        <div className={cn("rounded-2xl border px-3 py-2 text-[11px] uppercase tracking-[0.16em]", freshnessTone)}>
+          <div>{freshness.label}</div>
+          <div className="mt-1 text-sm font-medium normal-case tracking-normal text-white">
+            {formatVendorFreshnessDate(freshness.anchor)}
+          </div>
+        </div>
         <div className="border-t border-white/10 pt-4 text-xs uppercase tracking-[0.18em] text-slate-500">
           {footer}
         </div>

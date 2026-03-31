@@ -1393,6 +1393,47 @@ function isBundlePayloadEmpty(payload) {
   return totalRecordCount(buildRecordCounts(payload)) === 0;
 }
 
+function inferManifestMetadataFromPayload(payload) {
+  const records = [
+    ...(payload.articles ?? []),
+    ...(payload.documents ?? []),
+    ...(payload.transcripts ?? []),
+    ...(payload.notes ?? []),
+  ];
+  const firstRecord = records[0];
+  const sourceId = typeof firstRecord?.sourceId === "string" ? firstRecord.sourceId : undefined;
+
+  if ((payload.transcripts?.length ?? 0) > 0) {
+    return {
+      adapter: "youtube-transcripts",
+      sourceId,
+    };
+  }
+
+  if ((payload.articles?.length ?? 0) > 0) {
+    const firstArticle = payload.articles?.[0];
+    const listUrl = firstArticle?.importMeta?.listUrl ?? "";
+    const articleUrl = firstArticle?.url ?? "";
+    if (listUrl.includes("/wp-json/")) {
+      return {
+        adapter: "wordpress",
+        sourceId,
+      };
+    }
+    if (sourceId === "src-pubmed" || articleUrl.includes("pubmed.ncbi.nlm.nih.gov")) {
+      return {
+        adapter: "pubmed",
+        sourceId,
+      };
+    }
+  }
+
+  return {
+    adapter: "workspace-files",
+    sourceId,
+  };
+}
+
 async function readManifestEntries() {
   try {
     const raw = await fs.readFile(MANIFEST_PATH, "utf8");
@@ -1437,6 +1478,7 @@ export async function pruneGeneratedBundles({ pruneEmpty = true } = {}) {
 
     const id = fileName.replace(/\.json$/i, "");
     const existingEntry = manifestById.get(id);
+    const inferredMetadata = inferManifestMetadataFromPayload(payload);
     const recordCounts = buildRecordCounts(payload);
     const isEmpty = totalRecordCount(recordCounts) === 0;
 
@@ -1449,8 +1491,11 @@ export async function pruneGeneratedBundles({ pruneEmpty = true } = {}) {
     keptEntries.push({
       id,
       label: existingEntry?.label ?? id,
-      adapter: existingEntry?.adapter ?? "workspace-files",
-      sourceId: existingEntry?.sourceId ?? undefined,
+      adapter:
+        existingEntry?.adapter && existingEntry.adapter !== "workspace-files"
+          ? existingEntry.adapter
+          : inferredMetadata.adapter,
+      sourceId: existingEntry?.sourceId ?? inferredMetadata.sourceId,
       query: existingEntry?.query ?? undefined,
       createdAt:
         existingEntry?.createdAt ??
@@ -1512,6 +1557,7 @@ export async function writeBundle({ label, adapter, query, sourceId, payload }) 
   const filtered = existingEntries.filter((entry) => entry.id !== fileId);
   filtered.unshift(nextEntry);
   await writeManifestEntries(filtered);
+  await pruneGeneratedBundles({ pruneEmpty: true });
 
   return { outputPath, manifestEntry: nextEntry };
 }

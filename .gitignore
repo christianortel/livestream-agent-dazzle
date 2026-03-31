@@ -31,3 +31,4 @@ dev-server-live.log
 
 # TypeScript build info
 *.tsbuildinfo
+.vercel

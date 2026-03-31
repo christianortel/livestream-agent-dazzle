@@ -14,7 +14,7 @@ export function CommandPalette() {
   const setCommandPaletteOpen = useUiStore((state) => state.setCommandPaletteOpen);
   const navigate = useNavigate();
   const hasQuery = deferredQuery.trim().length > 0;
-  const hiddenPrefixes = ["/sources", "/notes", "/saved", "/packs", "/quality", "/internal"];
+  const hiddenPrefixes = ["/sources", "/notes", "/saved", "/favorites", "/packs", "/quality", "/internal"];
 
   const quickLinks = [
     { label: "Open Home", href: "/" },
@@ -31,13 +31,13 @@ export function CommandPalette() {
     return quickLinks
       .filter((item) => item.label.toLowerCase().includes(normalizedQuery))
       .map<SearchResult>((item) => ({
-        id: `route-${item.href}`,
+        id: `page-${item.href}`,
         entityType: "workspace",
         title: item.label.replace("Open ", ""),
         subtitle: "site shortcut",
         href: item.href,
         matchText: item.label,
-        tags: ["workspace"],
+        tags: ["page"],
         packLabel: undefined,
         packTags: [],
         score: 0,

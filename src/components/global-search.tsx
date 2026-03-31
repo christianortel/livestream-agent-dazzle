@@ -46,7 +46,7 @@ export function GlobalSearch({
   showResults = true,
   data,
 }: GlobalSearchProps) {
-  const hiddenPrefixes = ["/sources", "/notes", "/saved", "/packs", "/quality", "/internal"];
+  const hiddenPrefixes = ["/sources", "/notes", "/saved", "/favorites", "/packs", "/quality", "/internal"];
   const deferredQuery = useDeferredValue(query);
   const hasQuery = deferredQuery.trim().length > 0;
   const searchIndex = useMemo(() => {
@@ -57,12 +57,12 @@ export function GlobalSearch({
     if (!hasQuery) return [];
     const normalizedQuery = deferredQuery.trim().toLowerCase();
     const routeShortcuts: SearchResult[] = [
-      { id: "workspace-home", entityType: "workspace" as const, title: "Home", subtitle: "site page", href: "/", matchText: "home trending compounds categories vendors assistant", tags: ["home"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-compounds", entityType: "workspace" as const, title: "Compounds", subtitle: "site page", href: "/peptides", matchText: "compounds peptides directory mechanisms categories", tags: ["compounds"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-research", entityType: "workspace" as const, title: "Research", subtitle: "site page", href: "/research", matchText: "research studies creator insights guides ai research", tags: ["research"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-vendors", entityType: "workspace" as const, title: "Vendors", subtitle: "site page", href: "/vendors", matchText: "vendors supplier products peptides coa quality", tags: ["vendors"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-calculator", entityType: "workspace" as const, title: "Calculator", subtitle: "site page", href: "/calculator", matchText: "calculator vial draw reconstitution dosage", tags: ["calculator"], packLabel: undefined, packTags: [] as string[], score: 0 },
-      { id: "workspace-assistant", entityType: "workspace" as const, title: "Assistant", subtitle: "site page", href: "/assistant", matchText: "assistant chat peptides peds bloodwork training", tags: ["assistant"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "page-home", entityType: "workspace" as const, title: "Home", subtitle: "site page", href: "/", matchText: "home trending compounds categories vendors assistant", tags: ["page", "home"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "page-compounds", entityType: "workspace" as const, title: "Compounds", subtitle: "site page", href: "/peptides", matchText: "compounds peptides directory mechanisms categories", tags: ["page", "compounds"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "page-research", entityType: "workspace" as const, title: "Research", subtitle: "site page", href: "/research", matchText: "research studies creator insights guides ai research", tags: ["page", "research"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "page-vendors", entityType: "workspace" as const, title: "Vendors", subtitle: "site page", href: "/vendors", matchText: "vendors supplier products peptides coa quality", tags: ["page", "vendors"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "page-calculator", entityType: "workspace" as const, title: "Calculator", subtitle: "site page", href: "/calculator", matchText: "calculator vial draw reconstitution dosage", tags: ["page", "calculator"], packLabel: undefined, packTags: [] as string[], score: 0 },
+      { id: "page-assistant", entityType: "workspace" as const, title: "Assistant", subtitle: "site page", href: "/assistant", matchText: "assistant chat peptides peds bloodwork training", tags: ["page", "assistant"], packLabel: undefined, packTags: [] as string[], score: 0 },
     ].filter((item) => `${item.title} ${item.matchText}`.toLowerCase().includes(normalizedQuery));
 
     return [...routeShortcuts, ...runSearch(searchIndex, deferredQuery)]

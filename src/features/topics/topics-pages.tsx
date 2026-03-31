@@ -13,18 +13,85 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
-import { getLinkedContentCounts, getPackCoverageForRecords, getSourceImportSummary } from "@/lib/catalog";
+import {
+  getLinkedContentCounts,
+  getPeptidePresentation,
+  getSourceImportSummary,
+  getTrendingPeptides,
+} from "@/lib/catalog";
 
 export function TopicsPage() {
   const data = useVaultData();
+  const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 3), [data]);
+  const trendingPeptideCards = useMemo(
+    () =>
+      trendingPeptideFeed.items.map((peptide) => ({
+        peptide,
+        preview: getPeptidePresentation(data, peptide),
+      })),
+    [data, trendingPeptideFeed.items],
+  );
+  const orderedTopics = useMemo(
+    () =>
+      [...data.topics].sort((left, right) => {
+        const getPriorityScore = (topicId: string) => {
+          if (topicId === "topic-appearance") return 14;
+          if (topicId === "topic-sexual-health") return 13;
+          if (topicId === "topic-cognition") return 12;
+          if (topicId === "topic-bloodwork") return 11;
+          if (topicId === "topic-endocrine") return 10;
+          if (topicId === "topic-fertility") return 9;
+          if (topicId === "topic-recovery") return 8;
+          if (topicId === "topic-gh-axis") return 7;
+          if (topicId === "topic-anabolic-signaling") return 6;
+          if (topicId === "topic-metabolic") return 5;
+          if (topicId === "topic-insulin") return 4;
+          if (topicId === "topic-diet-phase") return 3;
+          if (topicId === "topic-ped-education") return 2;
+          if (topicId === "topic-immune-support" || topicId === "topic-gut-inflammation") return 1;
+          return 0;
+        };
+        const priorityDelta = getPriorityScore(right.id) - getPriorityScore(left.id);
+        if (priorityDelta !== 0) return priorityDelta;
+        const featuredDelta = Number(right.featured) - Number(left.featured);
+        if (featuredDelta !== 0) return featuredDelta;
+        return left.name.localeCompare(right.name);
+      }),
+    [data.topics],
+  );
   return (
     <div className="space-y-6">
       <div>
         <div className="eyebrow">Knowledge clusters</div>
         <h1 className="text-4xl font-semibold text-white">Topics</h1>
       </div>
+      {trendingPeptideCards.length ? (
+        <section className="panel space-y-4 p-5">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="eyebrow">
+                {trendingPeptideFeed.mode === "activity" ? "Trending now" : "Popular starter compounds"}
+              </div>
+              <h2 className="text-xl font-semibold text-white">Compounds shaping current topic browsing</h2>
+            </div>
+            <Link className="text-sm text-cyan-300" to="/peptides">
+              Browse compounds
+            </Link>
+          </div>
+          <p className="text-sm leading-7 text-slate-300">
+            {trendingPeptideFeed.mode === "activity"
+              ? "This lane follows recent local browsing across compounds and related pages, so the topics hub reflects what people are actually checking next."
+              : "When local activity is still thin, the topics hub falls back to stronger starter-compound coverage so the discovery lane is still useful."}
+          </p>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {trendingPeptideCards.map(({ peptide, preview }) => (
+              <PeptideCard key={`topic-trending-${peptide.id}`} peptide={peptide} preview={preview} />
+            ))}
+          </div>
+        </section>
+      ) : null}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {data.topics.map((topic) => (
+        {orderedTopics.map((topic) => (
           <TopicCard key={topic.id} topic={topic} />
         ))}
       </div>
@@ -66,9 +133,6 @@ export function TopicDetailPage() {
     if (record.sourceId) sourceIds.add(record.sourceId);
   }
   const sources = data.sources.filter((source) => sourceIds.has(source.id));
-  const importedRecords = [...articles, ...documents, ...transcripts].filter((item) => item.importMeta);
-  const packCoverage = getPackCoverageForRecords(data, importedRecords);
-  const primaryPack = packCoverage[0];
   const sourceImportSummaries = useMemo(
     () =>
       new Map(
@@ -98,6 +162,14 @@ export function TopicDetailPage() {
       sources.filter((source) => !creatorSources.some((item) => item.id === source.id)),
     [creatorSources, sources],
   );
+  const creatorReadingCount = creatorSources.reduce((sum, source) => {
+    const counts = getLinkedContentCounts(data, source.id);
+    return sum + counts.articles + counts.documents + counts.transcripts;
+  }, 0);
+  const creatorCitationCount = creatorSources.reduce(
+    (sum, source) => sum + (sourceImportSummaries.get(source.id)?.citationChunks ?? 0),
+    0,
+  );
 
   return (
     <div className="space-y-6">
@@ -113,56 +185,61 @@ export function TopicDetailPage() {
             <Link className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white" to="/assistant">
               Ask assistant
             </Link>
-            {primaryPack ? (
-              <Link className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100" to={`/articles?pack=${primaryPack.id}&topic=${topic.id}`}>
-                Open focused reading
-              </Link>
-            ) : null}
+            <Link className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-100" to="/research">
+              Open research
+            </Link>
           </div>
         </div>
       </section>
-      {packCoverage.length ? (
-        <section className="panel space-y-4 p-6">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <div className="eyebrow">Focused research</div>
-              <h2 className="text-lg font-semibold text-white">Relevant research collections</h2>
+      <section className="panel space-y-4 p-6">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">Topic snapshot</div>
+            <h2 className="text-lg font-semibold text-white">Public coverage already connected to this theme</h2>
+          </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="text-2xl font-semibold text-white">{peptides.length}</div>
+            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">Related compounds</div>
+            <div className="mt-2 text-sm leading-6 text-slate-300">Compounds already linked directly to this topic.</div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="text-2xl font-semibold text-white">{articles.length + documents.length + transcripts.length}</div>
+            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">Reading items</div>
+            <div className="mt-2 text-sm leading-6 text-slate-300">Studies, documents, and creator coverage attached to the theme.</div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="text-2xl font-semibold text-white">{creatorSources.length}</div>
+            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">Creator lanes</div>
+            <div className="mt-2 text-sm leading-6 text-slate-300">Public voices already discussing this topic directly.</div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <div className="text-2xl font-semibold text-white">{creatorCitationCount}</div>
+            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">Citation chunks</div>
+            <div className="mt-2 text-sm leading-6 text-slate-300">Imported passages that can help the site and assistant answer from this topic.</div>
+          </div>
+        </div>
+        {(creatorReadingCount || referenceSources.length) ? (
+          <div className="grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="text-sm font-semibold text-white">Creator depth</div>
+              <div className="mt-2 text-sm leading-7 text-slate-300">
+                {creatorReadingCount} linked creator-side records are already available here, which keeps this topic page
+                public-facing instead of forcing users into hidden library-style navigation.
+              </div>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="text-sm font-semibold text-white">Reference context</div>
+              <div className="mt-2 text-sm leading-7 text-slate-300">
+                {referenceSources.length
+                  ? referenceSources.map((source) => source.name).join(", ")
+                  : "This topic is currently driven more by creator and linked reading coverage than by separate reference sources."}
+              </div>
             </div>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {packCoverage.slice(0, 6).map((pack) => (
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" key={pack.id}>
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="text-sm font-semibold text-white">{pack.label}</div>
-                    <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                      {pack.recordCount} records / {pack.citationCount} citations
-                    </div>
-                  </div>
-                  <div className="text-sm text-cyan-300">Focused set</div>
-                </div>
-                {pack.tags.length ? (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {pack.tags.slice(0, 3).map((tag) => (
-                      <div className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-slate-300" key={tag}>
-                        {tag}
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-                <div className="mt-3 flex flex-wrap gap-3">
-                  <Link className="text-sm text-cyan-300" to="/assistant">
-                    Ask assistant
-                  </Link>
-                  <Link className="text-sm text-cyan-300" to={`/articles?pack=${pack.id}&topic=${topic.id}`}>
-                    Focused articles
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
+        ) : null}
+      </section>
       {creatorSources.length ? (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-4">
@@ -238,7 +315,7 @@ export function TopicDetailPage() {
           </div>
           <div className="space-y-3 text-sm leading-7 text-slate-300">
             <p>Use topic pages to move from a question to compounds, supporting reading, and the main public voices discussing that area.</p>
-            <p>When focused reading exists, you can open it directly without turning the public page into a collection-management flow.</p>
+            <p>The public route should stay simple: compounds, reading, creator coverage, and assistant synthesis without dragging users into admin-only tooling.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link to="/assistant">

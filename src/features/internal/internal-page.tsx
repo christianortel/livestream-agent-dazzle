@@ -9,6 +9,18 @@ const internalSections = [
     description: "Track concrete operator plans for login-gated and public vendor ingestion targets such as OmegAmino and Alpha Bio Med Labs.",
   },
   {
+    title: "Freshness review",
+    href: "/internal/freshness",
+    eyebrow: "Content ops",
+    description: "Review which creator lanes are freshest, which are stale, and where the next source-refresh pass should land.",
+  },
+  {
+    title: "Activity review",
+    href: "/internal/activity",
+    eyebrow: "Local trends",
+    description: "Inspect the local recent-view mix and the exact compounds the shared trend helper is currently elevating on public pages.",
+  },
+  {
     title: "Sources",
     href: "/internal/sources",
     eyebrow: "Provenance",
@@ -31,6 +43,12 @@ const internalSections = [
     href: "/internal/saved",
     eyebrow: "Personal workflow",
     description: "Open the local coordination layer for recent items, favorites, and pack-mapped personal workflow.",
+  },
+  {
+    title: "Favorites",
+    href: "/internal/favorites",
+    eyebrow: "Shortlist",
+    description: "Review the saved shortlist for compounds, vendors, and reading without surfacing that workflow in the public navigation.",
   },
   {
     title: "Notes",

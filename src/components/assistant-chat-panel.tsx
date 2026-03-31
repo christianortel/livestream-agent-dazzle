@@ -264,15 +264,15 @@ export function AssistantChatPanel({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 overflow-x-hidden">
       <div className="panel overflow-hidden">
         <div className="border-b border-white/10 px-6 py-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-start gap-3">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-200">
                 <Bot className="h-5 w-5" />
               </div>
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <div className="text-lg font-semibold text-white">Peptide and Performance Assistant</div>
                 <div className="text-sm text-slate-400">
                   Ask about peptides, PEDs, bloodwork, recovery, training, vendors, and related research.
@@ -364,7 +364,7 @@ export function AssistantChatPanel({
                   <div className="eyebrow">Refine retrieval</div>
                   <h3 className="text-lg font-semibold text-white">Use tighter retrieval controls only when needed</h3>
                   <p className="mt-2 text-sm leading-7 text-slate-300">
-                    The default mode searches broadly across the site. Only open these controls when you want one source group, one focused reading set, or stricter answer behavior.
+                    The default mode searches broadly across the site. Only open these controls when you want one source group, one narrower reading lane, or stricter answer behavior.
                   </p>
                 </div>
 
@@ -400,13 +400,13 @@ export function AssistantChatPanel({
                 </div>
 
                 <div className="space-y-2 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Focused reading set</div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Reading lane focus</div>
                   <select
                     className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
                     onChange={(event) => setActivePackId(event.target.value)}
                     value={activePackId}
                   >
-                    <option value="">All reading sets</option>
+                    <option value="">All reading lanes</option>
                     {packOptions.map((pack) => (
                       <option key={pack.id} value={pack.id}>
                         {pack.label}
@@ -414,7 +414,7 @@ export function AssistantChatPanel({
                     ))}
                   </select>
                   <div className="text-sm text-slate-400">
-                    Use a single reading set when you want retrieval constrained to one focused content slice.
+                    Use a single reading lane when you want retrieval constrained to one focused content slice.
                   </div>
                 </div>
 
@@ -602,8 +602,8 @@ export function AssistantChatPanel({
                 </button>
               ))}
             </div>
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <div className="text-xs text-slate-500">
+            <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0 text-xs text-slate-500">
                 Default mode searches broadly across the site.
               </div>
               <button
@@ -619,7 +619,7 @@ export function AssistantChatPanel({
                 {showAdvancedControls ? "Hide retrieval controls" : "Need tighter retrieval controls?"}
               </button>
             </div>
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <Input
                 disabled={isSubmitting}
                 onChange={(event) => setQuery(event.target.value)}
@@ -636,8 +636,8 @@ export function AssistantChatPanel({
                 <Send className="h-4 w-4" />
               </Button>
             </div>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-              <div className="inline-flex items-center gap-2">
+            <div className="mt-3 flex flex-col gap-3 text-xs text-slate-400 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <div className="inline-flex min-w-0 items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-cyan-300" />
                 Research-grounded guidance only, not medical advice.
               </div>

@@ -79,9 +79,21 @@ function titleFromSlug(slug) {
 
 function matchedPeptideIds(title, aliasMap) {
   const normalizedTitle = title.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  const matchedAliases = Object.entries(aliasMap)
+    .filter(([alias]) => normalizedTitle.includes(alias))
+    .sort((left, right) => right[0].length - left[0].length);
+  const keptAliases = [];
+
+  for (const [alias, peptideId] of matchedAliases) {
+    const coveredByLongerAlias = keptAliases.some(
+      (candidate) => candidate.peptideId !== peptideId && candidate.alias.includes(alias),
+    );
+    if (coveredByLongerAlias) continue;
+    keptAliases.push({ alias, peptideId });
+  }
+
   const matched = new Set();
-  for (const [alias, peptideId] of Object.entries(aliasMap)) {
-    if (!normalizedTitle.includes(alias)) continue;
+  for (const { peptideId } of keptAliases) {
     matched.add(peptideId);
   }
   return [...matched];
@@ -241,7 +253,7 @@ export async function normalize(args) {
     const aliasHints = aliasHintsFromTitle(title);
     const matchedIds = matchedPeptideIds(title, aliasMap);
     const looksLikeBlend = /\bblend\b/i.test(title) || matchedIds.length > 1;
-    const peptideId = looksLikeBlend ? undefined : resolvePeptideId(title, aliasMap);
+    const peptideId = matchedIds.length === 1 ? matchedIds[0] : undefined;
     const gatedMetadataNote =
       "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.";
 

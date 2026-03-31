@@ -79,6 +79,16 @@ const InternalIngestionPage = lazy(() =>
     default: module.InternalIngestionPage,
   })),
 );
+const InternalFreshnessPage = lazy(() =>
+  import("@/features/internal/internal-freshness-page").then((module) => ({
+    default: module.InternalFreshnessPage,
+  })),
+);
+const InternalActivityPage = lazy(() =>
+  import("@/features/internal/internal-activity-page").then((module) => ({
+    default: module.InternalActivityPage,
+  })),
+);
 const FavoritesPage = lazy(() =>
   import("@/features/favorites/favorites-page").then((module) => ({ default: module.FavoritesPage })),
 );
@@ -159,9 +169,12 @@ export function RouterProvider() {
         { path: "assistant", element: withSuspense(<AssistantPage />) },
         { path: "internal", element: withSuspense(<InternalPage />) },
         { path: "internal/ingestion", element: withSuspense(<InternalIngestionPage />) },
+        { path: "internal/freshness", element: withSuspense(<InternalFreshnessPage />) },
+        { path: "internal/activity", element: withSuspense(<InternalActivityPage />) },
         { path: "saved", element: <LegacyInternalRedirect from="saved" to="/internal/saved" /> },
         { path: "internal/saved", element: withSuspense(<SavedPage />) },
-        { path: "favorites", element: withSuspense(<FavoritesPage />) },
+        { path: "favorites", element: <LegacyInternalRedirect from="favorites" to="/internal/favorites" /> },
+        { path: "internal/favorites", element: withSuspense(<FavoritesPage />) },
         { path: "notes", element: <LegacyInternalRedirect from="notes" to="/internal/notes" /> },
         { path: "internal/notes", element: withSuspense(<NotesPage />) },
         { path: "quality", element: <LegacyInternalRedirect from="quality" to="/internal/quality" /> },

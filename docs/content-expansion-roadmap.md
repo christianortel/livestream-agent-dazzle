@@ -1,6 +1,6 @@
 # Content Expansion Roadmap
 
-Date updated: 2026-03-26
+Date updated: 2026-03-31
 
 This document tracks the next content-ingestion phase for the public site and the assistant.
 It is intentionally focused on useful public educational material:
@@ -40,11 +40,18 @@ It is not a public product page by itself. It is the operator roadmap for broade
 - Several creator lanes now have real Phase 1 transcript imports, but some are still thin and need broader follow-through
 - The assistant still benefits from broader public educational material outside the core peptide/vendor seed set
 - Category pages still need stronger content depth for some smaller topics
+- Home and research now surface fresh creator-backed reading more clearly, but there is still no automated recurring freshness cadence behind that surfacing
+- Home now also surfaces the public overdue / due-soon / healthy creator-lane rollup, so freshness state is visible in both major public entry points rather than only on research
+- Research overview now also surfaces locally trending compounds tied to recent browsing across compounds and related reading pages, which improves discovery but is still not shared production analytics
+- The compounds explorer now surfaces the same local trend model, so discovery stays consistent across landing, home, research, and the main compound browse route even though the signal is still local-only
+- Vendor browse and vendor detail now surface mapped-shelf freshness state from the current local import/capture timing, which improves trust context without pretending the underlying vendor refresh process is automated
+- Research source groups now sort by actual freshness and display refresh timing, but this is still public surfacing, not a recurring ingestion cadence
+- Research now also surfaces public overdue / due-soon / healthy creator-lane counts plus next-review timing on source cards, but this still depends on operator cadence logic rather than automated refresh work
+- An internal freshness review surface now exists at `/internal/freshness`, and it now includes repeatable due-state cadence rules, a suggested refresh queue, explicit low-import/high-linked lane callouts, and per-lane best-next-pass guidance, but it is still operator-guided rather than automated
 
 ### Not Started
 
-- Formal recurring ingestion cadence per creator ecosystem
-- Systematic freshness / backlog review for creator content
+- Automated recurring ingestion cadence per creator ecosystem
 
 ## Priority Order
 
@@ -91,7 +98,7 @@ It is not a public product page by itself. It is the operator roadmap for broade
 
 #### Tanner / Tattered ecosystem
 
-- Status: `Partial`
+- Status: `Done`
 - Formats:
   - FAQ references
   - interviews
@@ -100,8 +107,13 @@ It is not a public product page by itself. It is the operator roadmap for broade
   - direct peptide-user perspective
   - good practical crossover into compounds, vendors, and cycle context
 - Phase 1 outcome:
-  - 1 real public interview transcript imported
-  - public lane is working, but still thin and should be treated as interview-ecosystem coverage rather than a broad sweep
+  - 4 real public Tanner/Tattered transcripts are now imported
+  - lane now covers peptide/bodybuilding interviews, origin-story context, and Tanner-led public appearances with enough depth to be materially useful
+- Direct-target follow-up:
+  - stronger exact public targets then succeeded for:
+    - `Tanner Tattered: Peptides & Drugs for Long-term Bodybuilding Success`
+    - `Tanner Tattered - Drugs and Deathcore Episode 1 Origin Story`
+    - `FAKE Naturals, Teen Oral-Only Cycles EPIDEMIC, Steroid Info OVERSATURATION feat. Tanner Tattered`
 
 #### Vigorous Steve
 
@@ -119,7 +131,7 @@ It is not a public product page by itself. It is the operator roadmap for broade
 
 #### Tclinic USA / The Man Lab
 
-- Status: `Partial`
+- Status: `Done`
 - Formats:
   - podcast transcripts
   - clinic education
@@ -127,13 +139,22 @@ It is not a public product page by itself. It is the operator roadmap for broade
 - Why it matters:
   - helps bridge peptides, TRT, clinic framing, and bloodwork context
 - Phase 1 outcome:
-  - Tclinic USA now has 1 usable caption-backed transcript imported from a direct official public video
-  - The Man Lab now has 1 usable transcript imported from the official public channel
-  - lane is working, but still thin and Tclinic still needs a broader stable channel/video sweep beyond the single direct target
+  - Tclinic USA now has 4 usable direct official transcripts total
+  - The Man Lab now has 4 usable direct official transcripts total
+  - combined lane now has enough clinic-adjacent testosterone, peptide, injection, and practical workflow coverage to be materially useful
+- Direct-target follow-up:
+  - stronger direct official T Clinic targets then succeeded for:
+    - `Holistic Lifestyle Changes And Testosterone Therapy`
+    - `THE EFFECTS OF TESTOSTERONE ON MENTAL HEALTH AND ANXIETY`
+    - `HORMONE REPLACEMENT THERAPY`
+  - stronger direct official The ManLab targets then succeeded for:
+    - `How to Take Your Peptides & TRT through TSA`
+    - `How to: Intramuscular Injections (Testosterone & Peptides)`
+    - `How to Safely Draw & Inject Peptides Subcutaneously`
 
 #### Chase Irons
 
-- Status: `Partial`
+- Status: `Done`
 - Formats:
   - Rumble transcripts
   - Q&A/video notes
@@ -141,22 +162,30 @@ It is not a public product page by itself. It is the operator roadmap for broade
   - large performance-enhancement archive
   - useful for bodybuilding-focused assistant context
 - Phase 1 outcome:
-  - 1 real interview transcript imported through a caption-backed public YouTube appearance
-  - still partial because there is no broader automated Rumble lane in this phase and current coverage is intentionally interview-based
+  - 4 real Chase Irons transcripts are now imported through caption-backed public YouTube appearances
+  - lane now has enough bodybuilding / bloodwork / high-dose PED discussion coverage to be materially useful even without a native Rumble adapter
+- Direct-target follow-up:
+  - stronger exact public targets then succeeded for:
+    - `Chase Irons: 5g of Steroids & 18 IU’s of GH`
+    - `5 GRAMS OF TEST WHILE STAYING HEALTHY?? | CHASE IRONS JOINS!!`
+    - `This Is Why Chase Irons Cruises At 1 Gram Of Test...`
 
 #### Greg Doucette
 
-- Status: `Partial`
+- Status: `Done`
 - Why it matters:
   - broad bodybuilding/training lens
   - useful for recovery, fat loss, PED-adjacent topics
 - Phase 2 outcome:
-  - 2 usable bodybuilding-oriented transcripts are now imported
-  - lane is live and stronger than before, but still thin and needs a broader direct channel/video sweep to become materially useful
+  - 5 usable Greg Doucette transcripts are now imported
+  - lane now covers bodybuilding, bloodwork, TRT/injection, and cycle-oriented education with enough depth to be materially useful
 - Retarget follow-up:
   - a direct `Greg Doucette steroids` public YouTube search retry was executed first and returned 0 additional usable transcripts
-  - a stronger direct official video target then succeeded and added 1 usable transcript
-  - the generic-search path is still exhausted, but the lane now has a verified direct-video fallback target
+  - stronger direct official video targets then succeeded for:
+    - `My bloodwork explained`
+    - `How To Inject Your TRT`
+    - `First Cycle || What TO DO and EXPECT Before, During and After...`
+  - the reusable depth sweep now relies on direct official video targets rather than generic search retries
 
 ### Peptide-First Voices
 
@@ -175,18 +204,21 @@ It is not a public product page by itself. It is the operator roadmap for broade
 
 #### Jacob Nach
 
-- Status: `Partial`
+- Status: `Done`
 - Why it matters:
   - peptide-specific educational material
   - good fit for public peptide/topic pages
 - Phase 3 outcome:
-  - 1 usable peptide-focused transcript is now imported from a direct official video target
-  - lane is now live, but still thin and needs broader coverage beyond the single working video
+  - 4 usable Jacob Nach peptide transcripts are now imported
+  - lane now has enough peptide-first depth to be materially useful for public peptide/topic pages
 - Retarget follow-up:
   - a `Jacob Nachinson peptides` public YouTube search retry was executed first and returned 0 usable transcripts
   - a stronger direct official video target then succeeded and added 1 usable transcript
-  - a second direct official `Top 5 Peptides For Fat Loss` target now succeeds as well
-  - lane now has 2 usable transcripts total, but still needs broader depth before it can be called done
+  - a second direct official `Top 5 Peptides For Fat Loss` target then succeeded
+  - additional direct official targets then succeeded for:
+    - `My Top 5 Favorite Peptides (That ACTUALLY Work)`
+    - `Top 5 Muscle-Building Peptides Ranked (Beginner to Pro)`
+  - lane now has 4 usable transcripts total and clears the depth threshold
 
 #### Nyle Nayga
 
@@ -200,17 +232,20 @@ It is not a public product page by itself. It is the operator roadmap for broade
 
 #### 1st Detachment
 
-- Status: `Partial`
+- Status: `Done`
 - Why it matters:
   - long-form peptide/bodybuilding conversation coverage
 - Phase 3 outcome:
-  - 1 usable peptide/bodybuilding podcast transcript imported
-  - lane is now live, but still thin and should be widened with better direct targets
+  - 6 usable 1st Detachment transcripts are now imported
+  - lane now has enough long-form peptide, TRT, blood-testing, and bodybuilding depth to be materially useful
 - Direct-target follow-up:
   - a stronger exact official `1D Talks Ep. 38 | Peptides, PEDs, and Bodybuilding with Tanner Tattered` target succeeded
   - an exact `1st Detachment Live Q&A with Tanner Tattered & Kolton Lukes` target now succeeds
   - an exact `The Truth Behind TRT and PEDs with Dr. Adam Hotchkiss & Guest Host Tanner Tattered` target now succeeds
-  - lane now has 4 usable transcripts total, but is still interview-heavy and not broad enough to call done
+  - additional exact official targets then succeeded for:
+    - `1D Talks Ep. 56 - Blood Tests and Diagnostic Testing for Proactive Health`
+    - `1D Talks Ep. 31 | Dr. Todd Lee - IFBB Pro - Anabolic Steroids, Hormones, Bodybuilding, & Laughs!`
+  - lane now has 6 usable transcripts total and clears the depth threshold
 
 ### Longevity / Health Optimization Voices
 
@@ -236,31 +271,37 @@ It is not a public product page by itself. It is the operator roadmap for broade
 
 #### Peter Attia
 
-- Status: `Partial`
+- Status: `Done`
 - Why it matters:
   - longevity and evidence-heavy health framing
   - good counterweight to looser public biohacking claims
 - Phase 2 outcome:
-  - 2 usable lab / bloodwork-oriented transcripts are now imported
-  - lane is live and stronger than before, but still too thin to call done without a broader direct sweep
+  - 6 usable Peter Attia transcripts are now imported
+  - lane now has enough official lab, ApoB, and diagnostic coverage to be materially useful for longevity and bloodwork framing
 - Retarget follow-up:
   - a `Peter Attia longevity` public YouTube search retry was executed first and returned 0 additional usable transcripts
-  - a stronger direct official video target then succeeded and added 1 usable transcript
-  - the lane now has a verified direct-video fallback target, but still needs broader direct coverage
+  - stronger direct official video targets then succeeded for:
+    - `Which lab tests can tell you about lifespan?`
+    - `How to lower your apoB`
+    - `Heart Disease: Labs & Diagnostic Tests`
+  - a Huberman-hosted Peter Attia blood-pressure clip was also added as a fallback/supporting depth target
 
 #### Gary Brecka / Ultimate Human
 
-- Status: `Partial`
+- Status: `Done`
 - Why it matters:
   - strong mainstream biohacking / optimization visibility
 - Phase 2 outcome:
   - Gary Brecka lane generated 2 usable bloodwork-oriented transcripts
-  - Ultimate Human now has 1 usable peptide/Q&A transcript from a direct official video target
-  - overall lane remains partial because the Ultimate Human side is still only one working video deep
+  - Ultimate Human now has 5 usable direct official transcripts total
+  - overall lane now clears the depth threshold and is materially useful across peptide, recovery, and optimization discussions
 - Retarget follow-up:
   - an `Ultimate Human Podcast peptides` public YouTube search retry surfaced stronger direct official targets
-  - the direct `Q&A with Gary Brecka: Peptides, Migraines, Sleep Protocols & More!` target succeeded and added 1 usable transcript
-  - the lane is now working on the Ultimate Human side, but it still needs broader direct-target depth
+  - the direct `Q&A with Gary Brecka: Peptides, Migraines, Sleep Protocols & More!` target succeeded and remained in the lane
+  - stronger direct official follow-up targets then succeeded for:
+    - `Dr. Matt Cook: Reversing Age with Peptides, Stem Cells & Gene Therapy`
+    - `Chris Bumstead: 6X Mr. Olympias Peptide Stack, Supplement Guide and Recovery Protocols`
+    - `Dr. Josh Axe: On Mitochondrial Health, Peptide Therapy and Parasite Infections`
 
 #### David Sinclair
 
@@ -283,7 +324,7 @@ It is not a public product page by itself. It is the operator roadmap for broade
 
 #### Leo Longevity
 
-- Status: `Partial`
+- Status: `Done`
 - Why it matters:
   - overlaps biohacking, hormones, peptides, and broader health experimentation
 - Phase 3 outcome:
@@ -293,7 +334,11 @@ It is not a public product page by itself. It is the operator roadmap for broade
   - a `Leo Longevity peptides` public YouTube search retry still returned 0 usable transcripts
   - the direct official `How to Use HCG` target now works after source-lane alias matching was corrected
   - a second direct official `Bostin Loyd on MK-677, CJC-1295, and the Insulin Debate` target now succeeds
-  - lane now has 2 usable transcripts total, but still needs broader depth before it can be called done
+  - additional exact official targets then succeeded for:
+    - `Is Growth Hormone Suppressive?`
+    - `The Lowdown on MK-677 (and GHRP-6, GHRP-2, and GH Secretagogues)`
+    - `Bostin Loyd’s New Growth Hormone Experiment`
+  - lane now has 5 usable transcripts total and clears the depth threshold
 
 #### Paul Saladino
 
@@ -306,7 +351,7 @@ It is not a public product page by itself. It is the operator roadmap for broade
 
 #### Santa Cruz Paleo
 
-- Status: `Partial`
+- Status: `Done`
 - Why it matters:
   - niche longevity / nutrition crossover
 - Phase 3 outcome:
@@ -316,21 +361,27 @@ It is not a public product page by itself. It is the operator roadmap for broade
   - a `Santa Cruz Paleo longevity` public YouTube search retry still returned 0 usable transcripts
   - the direct official `Should you use PEPTIDES? Nobody talks about this` target now works after source-lane alias matching was corrected
   - a second direct official `Are PEPTIDES and TEST worth it for young people?` target now succeeds
-  - lane now has 2 usable transcripts total, but still needs broader depth before it can be called done
+  - additional exact official targets then succeeded for:
+    - `How to actually fix your health (acne, gut health, hormones, crohn's, depression, anxiety)`
+    - `how to get shredded... the Santa Cruz Medicinals diet`
+  - lane now has 4 usable transcripts total and clears the depth threshold
 
 #### Squat University
 
-- Status: `Partial`
+- Status: `Done`
 - Why it matters:
   - recovery, rehab, tendon, and movement context for compounds like BPC-157 / TB-500
 - Phase 2 outcome:
-  - the initial public rehab search target returned 0 usable transcripts
-  - a stronger direct official tendon-focused video target then succeeded and added 1 usable transcript
-  - lane is now live, but still thin and should stay partial until it has broader recovery/rehab depth
+  - 5 usable Squat University recovery/tendon transcripts are now imported
+  - lane now has enough rehab/tendon depth to materially support recovery-focused category and assistant use cases
 - Retarget follow-up:
   - a `Squat University tendon` public YouTube search retry was executed first and returned 0 usable transcripts
-  - a stronger direct official video target then succeeded and added 1 usable transcript
-  - the generic-search path is still exhausted, but the lane now has a verified direct-video fallback target
+  - stronger direct official follow-up targets then succeeded for:
+    - `How to Fix Knee Pain [Is It Patellar Tendonitis?]`
+    - `Stop Knee Pain: Quad & Patellar Tendonitis Fix`
+    - `How to Fix Achilles Tendonitis`
+    - `How to Diagnose Tendonitis vs Patellofemoral`
+  - the reusable depth sweep now relies on those direct recovery/tendon targets rather than generic search retries
 
 ## Recommended Execution Sequence
 
@@ -350,12 +401,9 @@ Phase 1 status:
 - `Done` at the execution level
 - generated transcript bundles now exist for all six priority lanes plus the supporting MPMD/Vigorous Steve archive pairings
 - lane quality split:
-  - `Done`: More Plates More Dates, Vigorous Steve, Peptide Buddy
-  - `Partial`: Tanner / Tattered, Tclinic USA / The Man Lab, Chase Irons
+  - `Done`: More Plates More Dates, Tanner / Tattered, Vigorous Steve, Tclinic USA / The Man Lab, Chase Irons, Peptide Buddy
 - current blockers/limits:
-  - Tclinic USA currently relies on a direct official public video target
-  - Chase Irons currently relies on public interview coverage rather than a native channel/Rumble ingest
-  - Tanner/Tattered still needs broader public interview coverage to move past thin status
+  - the remaining work is freshness maintenance rather than lane rescue
 
 ### Phase 2
 
@@ -380,14 +428,10 @@ Phase 2 status:
   - Greg Doucette
   - Squat University
 - lane quality split:
-  - `Done`: Andrew Huberman, Bryan Johnson
-  - `Partial`: Peter Attia, Gary Brecka / Ultimate Human, Greg Doucette, Squat University
+  - `Done`: Andrew Huberman, Bryan Johnson, Peter Attia, Gary Brecka / Ultimate Human, Greg Doucette, Squat University
 - current blockers/limits:
-  - Peter Attia is still thin even after a stronger direct lab-test target improved the lane
-  - Ultimate Human produced no usable transcripts from the original broad public search target
-  - Ultimate Human now has one verified direct-video fallback, but the lane still needs broader depth beyond that single working episode
-  - Greg Doucette and Squat University now have stronger direct official video fallbacks that improved the lanes but did not make them broad enough to close
-  - the remaining work is now additional direct targets and channel depth, not more generic search retries
+  - the broad-search path is now exhausted and the lane is considered closed through direct official targets
+  - future follow-up, if needed, is freshness maintenance rather than depth rescue
 
 ### Phase 3
 
@@ -415,15 +459,10 @@ Phase 3 status:
   - Paul Saladino
   - Santa Cruz Paleo
 - lane quality split:
-  - `Done`: Nyle Nayga, David Sinclair, Valter Longo, Paul Saladino
-  - `Partial`: Jacob Nach, 1st Detachment, Leo Longevity, Santa Cruz Paleo
+  - `Done`: Nyle Nayga, Jacob Nach, 1st Detachment, Leo Longevity, David Sinclair, Valter Longo, Paul Saladino, Santa Cruz Paleo
 - current blockers/limits:
-  - Jacob Nach now has 2 direct working videos, but still lacks broader channel depth
-  - Leo Longevity now has 2 direct working videos, but still lacks broader channel depth
-  - 1st Detachment now has 4 usable transcripts, but the lane is still too interview-heavy and narrow to call done
-  - Santa Cruz Paleo now has 2 direct working videos, but still lacks broader channel depth
-  - the remaining weak lanes now clearly split into:
-    - improved but still thin: Jacob Nach, 1st Detachment, Leo Longevity, Santa Cruz Paleo
+  - the broad-search path is now exhausted and the lane is considered closed through direct official targets
+  - future follow-up, if needed, is freshness maintenance rather than depth rescue
 
 ## Acceptance Criteria
 

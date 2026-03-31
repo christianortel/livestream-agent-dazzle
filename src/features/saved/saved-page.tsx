@@ -95,7 +95,7 @@ export function SavedPage() {
       </section>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Link className="panel space-y-3 p-5 transition hover:bg-white/[0.05]" to="/favorites">
+        <Link className="panel space-y-3 p-5 transition hover:bg-white/[0.05]" to="/internal/favorites">
           <div className="flex items-center justify-between gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-200">
               <Star className="h-5 w-5" />
@@ -167,7 +167,7 @@ export function SavedPage() {
               <div className="eyebrow">Favorites</div>
               <h2 className="text-xl font-semibold text-white">Pinned items</h2>
             </div>
-            <Link className="text-sm text-cyan-300" to="/favorites">
+            <Link className="text-sm text-cyan-300" to="/internal/favorites">
               Open favorites
             </Link>
           </div>

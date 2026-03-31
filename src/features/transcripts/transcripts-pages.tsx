@@ -154,7 +154,7 @@ export function TranscriptsPage() {
             <div className="panel space-y-2 p-4">
               <div className="eyebrow">With source context</div>
               <div className="text-2xl font-semibold text-white">{visibleStats.sourced}</div>
-              <div className="text-sm text-slate-400">Visible transcripts carrying source details</div>
+                <div className="text-sm text-slate-400">Visible transcripts with source context</div>
             </div>
             <div className="panel space-y-2 p-4">
               <div className="eyebrow">Linked compounds</div>
@@ -255,7 +255,7 @@ export function TranscriptDetailPage() {
           {source ? <div className="panel p-5"><div className="eyebrow">Source</div><div className="mt-3 text-lg font-semibold text-white">{source.name}</div><div className="mt-2 text-sm text-slate-300">{source.shortDescription}</div></div> : null}
           {item.importMeta ? (
             <div className="panel space-y-3 p-5">
-              <div className="eyebrow">Source details</div>
+              <div className="eyebrow">Origin</div>
               <div className="text-sm text-slate-300">{item.importMeta.sourceSite}</div>
               {importedPackLabel ? (
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-3">
@@ -280,7 +280,7 @@ export function TranscriptDetailPage() {
               ) : null}
               {item.importMeta.detailUrl ? (
                 <a className="text-sm text-cyan-300" href={item.importMeta.detailUrl} rel="noreferrer" target="_blank">
-                  Open source detail
+                  Open original source
                 </a>
               ) : null}
             </div>

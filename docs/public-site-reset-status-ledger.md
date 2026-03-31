@@ -1,6 +1,6 @@
 # Public Site Reset Status Ledger
 
-Date updated: 2026-03-26  
+Date updated: 2026-03-31 10:04 -04:00  
 Primary source of truth: [public-site-reset-requirements.md](C:\Users\chris\Peptide-Wiki\docs\public-site-reset-requirements.md)
 
 This document is the execution ledger for the reset plan.  
@@ -19,7 +19,7 @@ It exists so the original review stays preserved while implementation status is 
 - Home page reset: `Done`
 - Public assistant simplification: `Done`
 - Compounds cleanup: `Done`
-- Categories visual cleanup: `Partial`
+- Categories visual cleanup: `Done`
 - Vendors cleanup and logo pass: `Done`
 - Public purity / COA presentation: `Done`
 - Calculator practical upgrade: `Done`
@@ -27,19 +27,25 @@ It exists so the original review stays preserved while implementation status is 
 - Research public cleanup: `Done`
 - Final public route audit: `Done`
 - Shared public tile customization pass: `Done`
-- Internal/admin surfaces removed from public-first flow: `Partial`
+- Internal/admin surfaces removed from public-first flow: `Done`
 - Creator/source expansion planning: `Done`
 - Creator/source ingestion execution: `Done`
 - Authenticated vendor ingestion planning: `Done`
 - Authenticated vendor ingestion execution: `Partial`
-- Looksmaxing expansion: `Not started`
-- Traffic-based trending: `Not started`
+- Final production/browser QA: `Done`
+- Final full-site production QA / responsive audit: `Done`
+- Looksmaxing expansion: `Partial`
+- Traffic-based trending: `Partial`
 
 ## Live Execution Tracker
 
 ### Done
 
 - Public/internal route split is in place for the confusing operator-first pages
+- Landing and in-site header consistency is materially improved:
+  - the landing shell and in-site shell now share the same brand lockup component instead of formatting the top-left identity differently
+  - the landing assistant CTA now uses a robot icon button sized in line with the calculator shortcut instead of an oversized text pill
+  - the sticky header behavior is unified across breakpoints, and the top-right nav now has a stable desktop pill set plus less fragile mobile dropdown behavior
 - Compounds, vendors, calculator, categories, research, and assistant all received their public cleanup passes
 - Vendor purity / COA visibility is on the public vendor and product surfaces
 - OmegAmino now has a real imported product shelf instead of a placeholder vendor profile
@@ -49,29 +55,87 @@ It exists so the original review stays preserved while implementation status is 
   - no-product vendor pages that explain what is public already
   - source transparency context on vendor detail pages
   - related-reading visibility on vendor detail pages
+  - public vendor freshness surfacing on both the vendors index and vendor detail pages, so mapped-shelf recency is visible instead of implied
+  - shared vendor-card freshness surfacing, so browse cards now show freshness state and capture timing instead of hiding recency until deeper views
+  - home now also surfaces the vendor freshness rollup, so the main vendor-discovery entry point no longer hides shelf-age state behind the dedicated vendors explorer
+  - Alpha Bio Med Labs and ActivePharm now have explicit official logo overrides, so their vendor tiles no longer fall back to broken/missing generic favicon guesses
 - Vendor shelf breadth improved again:
   - Alpha Bio Med Labs now has a materially broader exact public shelf mapped across GH-axis, regenerative, metabolic, and specialty products
   - ActivePharm now has a real generated vendor-import bundle recovered from its gated Zoho store sitemap
+  - Injectify now has a real public-source vendor profile with:
+    - official logo and contact details
+    - a public testing page
+    - an initial exact-URL shelf seeded from publicly exposed product slugs
+    - honest register-gated handling on detail shells instead of fake full-product parsing
   - current ActivePharm live bundle quality:
-    - 10 mapped products with exact product URLs preserved
-    - 49 unresolved products retained honestly where blends or opaque store slugs prevented a safe peptide mapping
-    - single-product mappings now cover HCG, semaglutide, tirzepatide, KPV, kisspeptin-10, DSIP, ipamorelin, and 5-Amino-1MQ
+    - 33 mapped products with exact product URLs preserved
+    - 26 unresolved products retained honestly where opaque hash-like store slugs or private-label naming still prevent a safe mapping
+    - mapped shelf now covers HCG, semaglutide, tirzepatide, KPV, kisspeptin-10, DSIP, ipamorelin, 5-Amino-1MQ, B12 methylcobalamin, MSC / Muse exosomes, exosome face products, exact multi-active blends, and recovered branded proprietary blend entities
+  - adjacent support coverage is now materially visible in vendor browsing:
+    - vendor cards now surface support/exosome extras when a supplier carries them
+    - the vendor explorer now shows a support-items summary instead of treating those extras as invisible metadata
+    - vendor detail pages now break out support / adjacent counts alongside peptide-shelf transparency
 - Live vendor-ingestion execution improved again:
   - Alpha Bio Med Labs now has a real generated vendor-import bundle emitted from a live catalog capture
   - current Alpha Bio live bundle quality:
-    - 61 mapped products
-    - 26 unresolved products kept honestly instead of being forced into bad mappings
+    - 87 mapped products
+    - 0 unresolved products in the current emitted bundle
+    - safe exact mappings now include Sermorelin, Cardiogen, PEG-MGF, BDNF, PNC-28, Curcumin, Methylene Blue, Oxytocin, VIP, Dihexa, Tesofensine, SLU-PP-332, a-Klotho MAB, ATX-304, the Cu GLOW topical line, and multiple exact GH-axis / repair blend entities
+    - the previously unresolved Single / Dual / Triple Regulator listings are now represented honestly as named opaque specialty-regulator entities instead of being left unmapped
     - partial Shopify capture recovery is now supported when listing-page rate limits interrupt the run
+    - overlap handling was tightened so `PEG-MGF` no longer gets misclassified as a blend just because it also contains the generic `MGF` alias
 - Internal ingestion planning now explicitly tracks:
   - Alpha Bio Med Labs
   - OmegAmino
   - ActivePharm
+  - Injectify public-surface recovery
+  - the internal ingestion page now shows current emitted shelf state and next operator moves for those vendors, including the exact ActivePharm blocker shape:
+    - 33 mapped products
+    - 26 unresolved auth-gated opaque store entries
+    - exact URLs recovered, but metadata still blocked by the Zoho sign-in wall
+  - the ActivePharm lane is now inspectable at a finer level on the operator page:
+    - unresolved entries are broken down by blend-heavy, exosome-focused, support/adjacent, opaque auth-gated, and readable unresolved buckets
+    - readable unresolved sample names are surfaced directly so the blocker is inspectable without opening raw generated payloads
+    - exact opaque auth-gated sample URLs are now surfaced too, so the remaining blocker can be inspected at the record level instead of only through aggregate counts
+    - the operator page now also spells out the safest next pass for each unresolved bucket, so the remaining ActivePharm partial is decisionable instead of just visible
+  - the operator page now also shows a live vendor refresh-priority section for Alpha Bio, OmegAmino, and ActivePharm using mapped-product count, unresolved pressure, and shelf freshness instead of relying only on static prose
+  - Injectify is now tracked as a real public-source vendor lane rather than an unmodeled idea:
+    - public homepage, testing page, official logo, and support email are wired into the vendor/source map
+    - the exact-URL shelf now also includes the previously missing public slugs once explicit compound entities were added for:
+      - IGF-1 DES
+      - GHRP-6
+      - Kisspeptin-10
+    - direct product routes currently resolve through the register shell, so Injectify remains partial at the deep-metadata level even though shelf existence is now public and tracked
 - Calculator wording no longer leads with internal-feeling `Saved setups`
 - The public quick-tools layer now points at practical actions instead of weak operator-adjacent shortcuts:
   - direct reconstitution math
   - direct insulin / IM draw guides
   - bloodwork checkpoint reference
   - side-by-side compound comparison
+- Traffic-based trending is now partially implemented:
+  - home and landing now rank compounds from recent local activity across peptide pages, topic pages, category pages, vendor pages, and linked reading when that activity exists
+  - the shared trend helper falls back to stronger starter-compound coverage when there is not enough recent activity yet
+  - the UI now states clearly when a trend list is driven by recent local browsing versus fallback coverage
+  - research overview now also surfaces the same local trend model, so compound discovery is no longer isolated to home and landing
+  - the compounds explorer now surfaces the same trend model too, so public discovery stays consistent across landing, home, research, and the main browse surface
+  - the topics and categories explorers now surface the same local trend model as well, so compound discovery does not disappear when users browse by theme or outcome
+  - the vendors explorer now surfaces the same local trend model on the general browse state, so vendor discovery no longer drops the shared compound-signal lane
+  - `/internal/activity` now exposes the exact local recent-view mix, the compounds the shared trend helper is currently elevating, and the top supporting driver pages behind those compounds, so the local model is explainable instead of purely inferred from public UI
+  - `/internal/activity` now also exposes readiness state, threshold gaps, and the safest next move before local activity can clearly stand on its own, so the trend model is actionable rather than just inspectable
+- Bodybuilder-facing topic depth improved again:
+  - `Anabolic Signaling, Myostatin & IGF` now exists as a first-class public topic instead of being split awkwardly between GH-axis, training, and generic pharmacology
+  - that lane now pulls together IGF-1 LR3, Follistatin 344, MK-677, and the existing mechanism/training reading already in the dataset
+  - home and topic browse now surface the signaling lane more intentionally so high-interest hypertrophy-pathway education is easier to find
+- Recovery-adjacent topic depth improved again:
+  - `Gut, Inflammation & GI Repair` now exists as a first-class public topic instead of leaving gut-repair discussion buried inside generic recovery/pharmacology
+  - that lane now pulls together BPC-157, VIP, Curcumin, and the existing rehab/repair reading already in the dataset
+  - topic browse now surfaces a cleaner public lane for GI-support and inflammation-oriented peptide education
+- Public topic surfacing is stronger again for the core educational lanes that already existed in the data:
+  - home now surfaces bloodwork, endocrine, fertility, recovery, GH-axis, anabolic signaling, metabolic, and PED education as the visible flagship topic map
+  - the topics index now prioritizes bloodwork, endocrine, fertility, recovery, and insulin more intentionally instead of leaving those foundational lanes buried under newer specialty topics
+- Public category surfacing is stronger again for the main bodybuilder-facing lanes:
+  - home category cards now prioritize training output, endocrine, bloodwork, and metabolic regulation instead of leaning too hard on secondary lanes
+  - the category explorer descriptions now call out gut/inflammation crossover and diet-phase friction more explicitly where those lanes already exist
 - Calculator now includes a public bloodwork checkpoint reference alongside dose math and syringe visuals
 - The first final-audit cleanup pass is in:
   - compound list copy no longer references internal maintenance behavior
@@ -81,14 +145,40 @@ It exists so the original review stays preserved while implementation status is 
   - article, document, and transcript empty states now point users back toward broader public reading paths
   - article/document/transcript detail pages now use `reading-set` language instead of `collection` language
   - the article catalog stat grid now fits its five visible stat cards cleanly
+  - document detail pages now expose `Open original source`, `Open source listing`, and `Open local file` actions when that source context exists, so users can review guides and longer-form references directly while using the assistant
+- Compounds now have a stronger first pass toward PepPedia-style profile depth:
+  - first-class compound-guide fields now exist for storage, protocol facts, research indications, reconstitution steps, and pharmacokinetic timing snapshots
+  - compound detail pages now render dedicated sections for research indications, protocol/reconstitution guidance, pharmacokinetics, and storage instead of leaving that detail collapsed into generic quick facts
+  - the first missing-compounds batch from PepPedia's public browse surface is now in the catalog:
+    - Survodutide
+    - SS-31
+    - LL-37
+    - DSIP
+    - NA-Semax Amidate
+    - Adipotide
+    - Pinealon
+    - Melanotan I
+    - Cagrilintide
+    - Cerebrolysin
+    - Cartalax
+  - PepPedia naming compatibility is now stronger for flagship existing compounds too:
+    - `TB-500` now explicitly resolves the PepPedia `Thymosin Beta-4` naming and guide reference instead of leaving that browse/detail mismatch implicit
+  - flagship existing compounds now also have richer handling/protocol/PK guidance where the new structure is populated:
+    - BPC-157
+    - TB-500
+    - Ipamorelin
+    - Tesamorelin
+    - Semaglutide
+    - Tirzepatide
 - First responsive tightening pass is in:
   - assistant intro tiles no longer jump to a cramped three-column layout on mid-width screens
   - category visual tiles no longer jump to a cramped four-column layout on mid-width screens
 - Public catalog sidebars now only become sticky on wide layouts, which removes the awkward stacked sticky-filter behavior on smaller screens
 - The public route audit is complete enough to close:
-  - main public routes were checked for internal/operator wording leaks
-  - public reading surfaces received empty-state, wording, and layout consistency fixes
-  - the main catalog/list pages received the highest-signal responsive fixes found during the audit
+- main public routes were checked for internal/operator wording leaks
+- public reading surfaces received empty-state, wording, and layout consistency fixes
+- the main catalog/list pages received the highest-signal responsive fixes found during the audit
+- landing and in-site header branding now share one lockup component, the landing assistant CTA now uses a robot icon button sized consistently with the calculator shortcut, and the sticky/mobile header behavior is unified instead of drifting between route shells
 - Shared public tiles now have clearer visual separation by content type:
   - topics, sources, articles, documents, and transcripts no longer read like the same card with swapped text
   - stat tiles now read more like site-signal panels instead of generic duplicate cards
@@ -97,6 +187,15 @@ It exists so the original review stays preserved while implementation status is 
   - major public page headings now step down more cleanly on smaller screens
   - smaller stat and metadata strips no longer force cramped three-column layouts as early
   - the highest-signal tablet-width pressure points in compounds, vendors, categories, assistant, calculator, and research were reduced
+- Browser/device QA moved forward again with real preview captures:
+  - fresh mobile screenshots were taken against the local preview build for `/`, `/home`, `/research`, and `/assistant`
+  - shared shell pressure was reduced again by tightening mobile container padding, top-nav density, assistant panel stacking, and landing/home hero layout rules
+  - route-level overflow checks on the preview build are now clean for `/home` and `/research`, which confirms the remaining QA work is more about full manual browser/device polish than unresolved systemic overflow
+  - a follow-up mobile screenshot pass across `/peptides`, `/vendors`, `/calculator`, and `/categories` did not reveal any new high-signal layout breakage on the main public catalog routes
+- Local browser/device QA is now materially complete:
+  - fresh desktop and mobile preview captures exist across `/`, `/home`, `/peptides`, `/vendors`, `/research`, `/calculator`, `/assistant`, and `/categories`
+  - the home hero render path was hardened by removing the motion-wrapped `h1`, which eliminated the highest-signal desktop render risk found during the preview pass
+  - remaining QA work is now the final production/browser matrix rather than unresolved local layout breakage
 - Main public route shell checks are now clean locally:
   - `/`
   - `/home`
@@ -123,6 +222,7 @@ It exists so the original review stays preserved while implementation status is 
   - empty pipeline runs no longer emit saved bundle files
   - the generated manifest is rebuilt from the real non-empty bundle set
   - temporary zero-record retarget/test bundles were pruned from `public/import-presets/generated`
+  - manifest rebuilds now recover adapter/source-lane metadata from bundle payloads when a concurrent write drops an entry out of the manifest
 - Creator/source breadth is broader beyond Phase 1:
   - a `creator-phase-2-sweep` now exists in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts)
   - transcript-backed generated bundles now exist for:
@@ -134,8 +234,21 @@ It exists so the original review stays preserved while implementation status is 
     - Greg Doucette
     - Squat University
   - current quality split:
-    - materially usable: Andrew Huberman, Bryan Johnson
-    - still thin or target-limited: Peter Attia, Gary Brecka / Ultimate Human, Greg Doucette, Squat University
+    - materially usable: Andrew Huberman, Bryan Johnson, Peter Attia, Gary Brecka / Ultimate Human, Greg Doucette, Squat University
+- Phase 1 creator depth cleanup is now complete:
+  - a `creator-phase-1-depth-sweep` now exists in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts)
+  - Tanner / Tattered now has 4 usable public transcripts total
+  - Tclinic USA now has 4 usable direct official transcripts total
+  - The Man Lab now has 4 usable direct official transcripts total
+  - Chase Irons now has 4 usable public transcripts total
+  - the previously thin Phase 1 interview/clinic lanes now clear a materially useful depth threshold
+- Phase 2 creator depth cleanup is now complete:
+  - a `creator-phase-2-depth-sweep` now exists in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts)
+  - Ultimate Human now has 5 usable direct official transcripts total
+  - Greg Doucette now has 5 usable transcripts total across build-muscle, bloodwork, TRT, and cycle education
+  - Squat University now has 5 usable recovery/tendon transcripts total
+  - Peter Attia now has 6 usable lab, ApoB, diagnostics, and blood-pressure transcripts total
+  - the four previously thin Phase 2 lanes now clear their depth thresholds and can be treated as done
 - Creator/source breadth expanded again beyond Phase 2:
   - a `creator-phase-3-sweep` now exists in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts)
   - transcript-backed generated bundles now exist for:
@@ -148,8 +261,7 @@ It exists so the original review stays preserved while implementation status is 
     - Paul Saladino
     - Santa Cruz Paleo
   - current quality split:
-    - materially usable: Nyle Nayga, David Sinclair, Valter Longo, Paul Saladino
-    - still thin or target-limited: Jacob Nach, 1st Detachment, Leo Longevity, Santa Cruz Paleo
+    - materially usable: Nyle Nayga, Jacob Nach, 1st Detachment, Leo Longevity, David Sinclair, Valter Longo, Paul Saladino, Santa Cruz Paleo
 - Thin-lane retargeting was executed after the initial Phase 2/3 sweeps:
   - public YouTube search retries were run for Peter Attia, Greg Doucette, Ultimate Human, Squat University, Jacob Nach, Leo Longevity, and Santa Cruz Paleo
   - those retries produced 0 additional usable transcripts across the batch
@@ -165,41 +277,215 @@ It exists so the original review stays preserved while implementation status is 
   - Santa Cruz Paleo now has a second usable transcript from `Are PEPTIDES and TEST worth it for young people?`
   - 1st Detachment now has two more usable transcripts from exact Tanner/TRT-focused official episodes
   - a `creator-phase-3-depth-sweep` now exists in [src/lib/pipelines.ts](C:\Users\chris\Peptide-Wiki\src\lib\pipelines.ts) so those verified follow-up targets are runnable without guesswork
+- Phase 3 creator depth cleanup is now complete:
+  - Jacob Nach now has 4 usable direct official transcripts total
+  - Leo Longevity now has 5 usable direct official transcripts total
+  - Santa Cruz Paleo now has 4 usable direct official transcripts total
+  - 1st Detachment now has 6 usable direct official transcripts total
+  - the previously thin Phase 3 lanes now clear a materially useful depth threshold
+- Category detail pages now have a stronger public shape:
+  - the last pack-based category section was removed from the public flow
+  - category detail now shows a public research map instead of reading-set/operator framing
+  - top vendor options in a lane now show as real branded vendor cards rather than only badge rows
+  - the strongest next actions are now compounds, research, assistant, and nearby categories
+- Topic detail pages now stay public-facing:
+  - collection/focused-set wording was removed from the public topic route
+  - topic detail now uses a public topic snapshot and research coverage view instead of collection language
+- ActivePharm public transparency is stronger even where normalization remains partial:
+  - generated unresolved-shelf counts now flow into the seeded vendor metadata
+  - vendor detail pages now show tracked extras alongside mapped product counts
+  - named tracked extras are now separated from opaque slug-only entries so the public page does not imply that every unresolved store record is equally understandable
+  - public transparency notes now explain how many unresolved entries are blend-heavy, exosome-focused, support-oriented, or opaque/private-label
+  - representative unresolved product names are surfaced as badges instead of being hidden entirely
+- Category breadth/content depth improved again:
+  - the category index now surfaces reading-rich lanes where public education depth is already stronger than raw shelf size
+  - thinner but well-covered categories can now be discovered through creator/source-backed reading strength rather than only compound count
+- Category breadth expanded again with new public lanes:
+  - `Cognition & Nootropics` now exists as a first-class category instead of leaving Semax/Selank buried inside broader immune/longevity coverage
+  - `Thyroid & Diet Phase` now exists as a first-class category instead of leaving thyroid and dieting-fatigue reading buried inside general metabolic coverage
+  - `Sleep, Stress & Recovery Rhythm` now exists as a first-class category instead of leaving sleep-quality, calming-nootropic, and GH-secretagogue rhythm material buried inside recovery/longevity coverage
+  - existing compounds and reading tied to those themes now resolve into those category pages without inventing new placeholder data
+  - endocrine/fertility/libido browse visibility is now stronger:
+    - the category explorer now treats endocrine, fertility, and sexual health as their own spotlight lane instead of burying them under generic hormone support
+    - home browse now prioritizes `Endocrine & Fertility` ahead of sleep/metabolic fallback ordering
+    - the category explorer copy now explicitly includes endocrine support, fertility, libido, and neuroendocrine context in the public browse framing
+  - `Bloodwork & Marker Review` now exists as a first-class category instead of leaving lab interpretation buried inside endocrine and PED education
+  - the bloodwork lane is backed by existing real compounds and reading:
+    - `Tesamorelin`
+    - `hCG`
+    - `Enclomiphene`
+    - bloodwork framework article
+    - bloodwork notes document
+    - endocrine handbook document
+    - bloodwork deep-dive transcript
+  - category browse now treats bloodwork / marker troubleshooting as its own spotlight lane
+  - home browse now prioritizes the bloodwork lane ahead of generic fallback categories
+  - the old performance lane is now a broader bodybuilder-facing training lane:
+    - `Performance & Conditioning` now reads as `Training Output & Hypertrophy`
+    - the lane now explicitly pulls together IGF-1 LR3, Follistatin 344, MK-677, Cardarine, and L-Carnitine
+    - existing mechanism/training reading now resolves there more clearly through the mechanism article, pharmacology foundations document, and training/performance transcripts
+    - home browse now prioritizes the upgraded training-output lane instead of leaving it as a buried secondary category
+  - the longevity lane is now surfaced more clearly as a first-class browse destination:
+    - `Longevity, Immune & Bioregulators` is now a featured category instead of a thin non-featured edge lane
+    - the public longevity topic now reads as `Longevity & Bioregulators` rather than a generic longevity stub
+    - the lane now ties together Epitalon, Thymalin, Thymosin Alpha-1, Cardiogen, a-Klotho MAB, and Metformin with the existing longevity and insulin-sensitivity reading already in the dataset
+    - home browse now prioritizes the longevity lane alongside recovery, endocrine, and bloodwork instead of leaving it behind secondary featured ordering
+  - metabolic topic coverage is now materially stronger:
+    - the flagship `Metabolic Regulation` category now has a matching umbrella topic instead of relying only on narrower insulin-sensitivity and thyroid subtopics
+    - `Metabolic Control & Appetite` now ties together Semaglutide, Tirzepatide, Metformin, AOD-9604, and Tesofensine with the existing GLP-1, glucose-management, dieting-fatigue, and fat-loss bottleneck reading already in the dataset
+    - home topic browse and the topics index now surface metabolic coverage more intentionally instead of leaving one of the biggest public body-composition lanes implied rather than explicit
+  - PED topic coverage is now materially stronger:
+    - the flagship `PED Education` category now has a matching umbrella topic instead of relying only on bloodwork, endocrine, and generic pharmacology fragments
+    - `PED Risk, Protocols & Harm Reduction` now ties together hCG, Enclomiphene, Cardarine, and IGF-1 LR3 with the existing bloodwork framework, fertility-preservation, community-context, and endocrine troubleshooting reading already in the dataset
+    - home topic browse and the topics index now surface PED education as its own public learning lane instead of leaving it buried inside adjacent subtopics
+  - immune topic coverage is now materially stronger:
+    - the flagship `Longevity, Immune & Bioregulators` category now has a matching immune-support umbrella topic instead of relying only on the broader longevity lane
+    - `Immune Support & Resilience` now ties together Thymosin Alpha-1, Thymalin, Cardiogen, the Thymosin Alpha-1 / Thymulin Complex, and a-Klotho MAB with the existing longevity/inflammation reading already in the dataset
+    - home topic browse and the topics index now surface immune-support coverage more intentionally instead of leaving the immune half of that category implied rather than explicit
+  - diet-phase topic coverage is now materially stronger:
+    - cutting and contest-prep style public flows now have their own umbrella topic instead of living only as overlap between metabolic, thyroid, and training lanes
+    - `Diet Phase & Cutting` now ties together AOD-9604, Semaglutide, Tirzepatide, Tesofensine, Cardarine, and L-Carnitine with the existing GLP-1, dieting-fatigue, cutting-framework, and conditioning reading already in the dataset
+    - home topic browse and the topics index now surface dieting/cutting as an explicit public learning lane instead of leaving it implied across multiple adjacent categories
+  - cognition topic coverage is now materially more complete:
+    - the missing `topic-cognition` mapping has been fixed with a real public topic instead of leaving multiple cognition-linked compounds silently underlinked
+    - `Cognition, Focus & Memory` now ties together Dihexa, BDNF, Semax, Selank, and Methylene Blue with the existing cognition and pharmacology reading already in the dataset
+    - home topic browse and the topics index now surface cognition more intentionally instead of leaving the lane buried behind generic alphabetical ordering
+  - cognition depth is now cleaner across the broader topic versus the narrower peptide-nootropics lane:
+    - Semax, Selank, and their main article/document/transcript records now resolve into `Cognition, Focus & Memory` as well as the narrower nootropics lane
+    - `topic-nootropics` now reads more honestly as `Peptide Nootropics` instead of competing with the broader cognition topic for the same public meaning
+  - GH-axis topic depth is now materially stronger:
+    - the flagship `Growth Hormone Axis` category now has a matching first-class public topic instead of relying only on category browse plus scattered recovery/training links
+    - `GH Axis & Secretagogues` now ties together Ipamorelin, CJC-1295, Sermorelin, Tesamorelin, MK-677, and IGF-1 LR3 with the existing mechanism/training reading already in the dataset
+    - home topic browse and the topics index now surface GH-axis coverage more intentionally instead of leaving one of the core site lanes without its own topic cluster
+  - endocrine topic depth is now materially stronger:
+    - the flagship `Endocrine & Fertility` category now has a matching umbrella topic instead of relying only on fertility, estrogen, and sexual-health subtopics
+    - `Endocrine Axis & Recovery` now ties together hCG, hMG, Enclomiphene, fertility planning, estrogen-context reading, and endocrine troubleshooting records already in the dataset
+    - home topic browse now surfaces endocrine coverage more intentionally instead of leaving one of the core hormone lanes without a top-level topic cluster
+- Creator freshness is now surfaced more clearly on the public product:
+  - home now prioritizes fresh creator-backed highlights instead of mixing them into a generic recent-reading strip
+  - research overview now surfaces fresh creator-backed highlights as its main current-reading lane
+  - the public freshness surfacing now follows the same creator-source set on landing, home, and research rather than drifting between pages
+  - creator source groups in research now sort by actual freshness instead of a static list order
+  - public source cards now show whether a lane was recently refreshed via imported content or only updated through older linked records
+  - research now also surfaces a creator freshness snapshot with overdue, due-soon, and healthy lane counts
+  - public creator source cards now show cadence state and next-review timing instead of only past refresh dates
+  - home and landing now also surface the same overdue / due-soon / healthy creator-lane rollup instead of leaving freshness state visible only in research
+- Creator freshness management is now materially better on the operator side:
+  - `/internal/freshness` now exists as a real review surface
+  - stale creator lanes and recently refreshed lanes are now visible in one place
+  - operator review can now prioritize refresh work using actual last-import and last-update timing instead of static docs alone
+  - the same internal surface now applies repeatable cadence windows, due states, and a suggested next-refresh queue so creator refresh work stops depending on memory alone
+  - the queue now also surfaces lanes where linked reading is already strong but imported depth is still thin, so refresh work is not prioritized by age alone
+- Topic and browse depth expanded again for the sleep/stress lane:
+  - a real `Sleep, Stress & Recovery Rhythm` topic now exists and ties together Ipamorelin, CJC-1295, Epitalon, Selank, and MK-677
+  - existing longevity, calm/focus, and sleep-regularity article/document/transcript records now resolve into that topic and category lane
+  - home and category browse now surface the new sleep/stress lane as part of the visible public browse flow
+- Pickup / dating expansion is now partially started through a legitimate public lane:
+  - a real `Sexual Health & Libido` topic now exists instead of leaving the idea as a vague future note
+  - the topic ties together PT-141, Oxytocin, hCG, and Enclomiphene with existing fertility and mechanism reading
+  - home and topic browsing now surface that lane as a visible endocrine/neuroendocrine conversation, not as gimmick product copy
+  - the lane now has broader endocrine depth:
+    - HMG now sits inside the same topic cluster
+    - estrogen-context reading and endocrine-handbook material are attached to the lane
+    - endocrine troubleshooting transcripts now resolve into the same topic instead of leaving it as a single PT-141 branch
+- Looksmaxing / appearance expansion is now started honestly:
+  - the old `Cosmetic & Tanning` lane is now surfaced publicly as `Appearance, Skin & Tanning`
+  - home now intentionally pulls that lane into the visible category browse mix instead of leaving it buried behind the generic featured-category list
+  - the appearance lane is now featured in the category system instead of living as a buried non-featured edge case
+  - category browse copy now explicitly treats appearance, skin, and tanning as part of the public research map
+  - a real `Appearance & Aesthetics` topic now exists and links the existing appearance compounds into the topic system instead of leaving them only as a category edge case
+  - home and the topics index now prioritize the appearance topic so the lane is actually discoverable in the public browse flow
+  - the appearance lane now has attached mechanism/pharmacology reading context through the existing article, document, and transcript records already tied to Melanotan II and PT-141
+  - the appearance topic now also pulls in the existing GHK-Cu recovery crossover reading, so the lane is not limited to melanocortin-only context
+- Public reading surfaces were hardened again:
+  - article, document, and transcript detail pages now use `Origin` / `source context` wording instead of `Source details`
+  - public reading links now say `Open original source` instead of sounding like an internal provenance panel
+- Remaining public/internal wording leakage was reduced again:
+  - category and topic pages no longer mention operator, pack, collection-style, or admin-style routing in user-facing explanation copy
+  - assistant advanced retrieval now uses `reading lane` wording instead of `focused reading set`
+  - document detail origin panels now use `Reading lane`
+  - public search and command-palette shortcuts now identify pages as pages rather than `workspace` items in their internal shortcut metadata
+  - the latest public-route wording scan returned `0` visible hits for `/internal/`, `Focused reading set`, `collection-style navigation`, `internal collection tooling`, `internal operator surfaces`, `packs or admin-style tooling`, `Source details`, `Open source detail`, and `provenance sources`
+- Internal/public route hardening improved again:
+  - `/favorites` now redirects into `/internal/favorites` instead of behaving like a first-class public route
+  - saved-workflow links now point to `/internal/favorites`
+  - the internal hub now exposes Favorites alongside Saved, Notes, Quality, Sources, and Collections
+  - public search and command-palette hidden-route filters now also exclude `/favorites`
+  - route-aware `robots` handling now marks `/internal/*` and the legacy operator-style aliases as `noindex,nofollow` so internal surfaces are less likely to leak into public search indexing
+  - internal and legacy operator-style routes now render with a dedicated operator header instead of inheriting the public navigation/footer shell
+  - the shell split now makes the internal/public boundary visibly clearer even before any future auth gating
+  - internal/operator routes are now also blocked outright on public hosts and only remain available on local/private hosts
+- Home route density was reduced again after the stricter production-preview QA pass:
+  - featured compounds trimmed to 3
+  - featured vendors trimmed to 2
+  - latest research highlights trimmed to 3
+  - featured categories trimmed to 3
+  - the secondary topic lane trimmed to 1
+  - the dedicated `AI research` lane card was removed because the assistant already has its own larger section on the page
+  - `html`, `body`, and `#root` now explicitly clamp horizontal overflow
+- Local `/home` preview hardening improved again:
+  - the home hero now uses a lighter mobile-specific shell instead of relying on the full desktop mesh stack
+  - mobile body ambient overlays are disabled to avoid smaller-screen compositing pressure
+  - the secondary home hero rail is now hidden below `xl`, which reduces mobile density and removes the biggest stacked-rail pressure point
+  - the latest fresh-preview mobile `/home` viewport capture no longer shows the earlier content-blocking top-left overlay across the hero copy
+- The final local mobile seam issue is closed:
+  - the first public `/home` and `/research` sections now establish their own stacking context above the shell layer
+  - fresh settled production-preview mobile captures for `/home` and `/research` are clean and no longer show the earlier top-left black block beneath the header seam
+  - local browser/device QA can now be treated as closed; the remaining QA work is the deployed browser/device matrix only
+- Production routing and live-route verification improved materially:
+  - Vercel now has an explicit SPA rewrite fallback in [vercel.json](C:\Users\chris\Peptide-Wiki\vercel.json)
+  - the rewrite fix was deployed to production and re-aliased to [peptipedia.xyz](https://peptipedia.xyz)
+  - live deep-link checks are now clean for:
+    - `/`
+    - `/home`
+    - `/peptides`
+    - `/vendors`
+    - `/research`
+    - `/calculator`
+    - `/assistant`
+    - `/categories`
+  - hydrated robots meta was verified live:
+    - `/home` -> `index,follow`
+    - `/internal` -> `noindex,nofollow`
+  - fresh production mobile captures for `/home` and `/research` are clean after the deploy
+  - fresh production mobile captures are also clean for:
+    - `/peptides`
+    - `/vendors`
+    - `/calculator`
+    - `/categories`
+  - the broader deployed browser matrix is now clean enough to close this item:
+    - fresh Edge mobile captures were taken on the live site for `/home`, `/peptides`, `/vendors`, `/research`, `/calculator`, `/assistant`, `/categories`, and the updated `/topics` route
+    - fresh Chrome desktop captures were taken on the live site for `/home`, `/peptides`, `/vendors`, `/research`, `/calculator`, `/assistant`, and `/categories`
+    - the latest production deploy was pushed live before the final spot-checks so the verified output matches the current codebase
 
 ### Needs Improvement
 
-- Alpha Bio Med Labs now has broader mapped coverage, but it still does not represent the full live shelf
+- Alpha Bio Med Labs current captured shelf is now fully normalized, but freshness still depends on rerunning live catalog capture when the public store changes
 - ActivePharm now has a real captured/imported exact-URL shelf, but the product metadata remains partial:
   - the recoverable source is the gated Zoho store sitemap rather than open product detail pages
-  - many store entries are still opaque slugs or multi-active blends, so they remain unresolved on purpose
-  - a deeper normalization pass would need better store access or stronger mapping intelligence for the opaque/private-label items
+  - named support items, exact blend entities, and branded proprietary blend entities now map cleanly, which materially reduces the unresolved shelf
+  - many remaining store entries are still opaque hash-like slugs or private-label entries that resolve to the auth-gated store shell with no safe public identity, so they remain unresolved on purpose
+  - the public vendor page now represents those unresolved offerings honestly, but the underlying normalization work is still incomplete
+  - a deeper normalization pass would need better store access or stronger mapping intelligence for the remaining opaque/private-label items
 - Vendor trust is stronger, but product-level testing/COA coverage still depends on how much real vendor data is imported
-- Creator/content ingestion breadth is still incomplete across the full source list beyond Phase 1
-- Several Phase 2 creator lanes are now live, but some still need better direct targets:
-  - Peter Attia improved after a direct official lab-test video target, but the lane is still too thin to call done
-  - Greg Doucette improved after a direct official build-muscle video target, but the lane is still too thin to call done
-  - Squat University improved after a direct official tendon-focused video target, but the lane is still too thin to call done
-  - Ultimate Human improved after a direct official peptides/Q&A video target, but the lane is still too thin to call done
-- Several Phase 3 creator lanes still need better direct targets:
-  - Jacob Nach now has 2 direct working videos, but the lane is still too thin to call done
-  - Leo Longevity now has 2 direct working videos, but the lane is still too thin to call done
-  - Santa Cruz Paleo now has 2 direct working videos, but the lane is still too thin to call done
-  - 1st Detachment now has 4 usable transcripts, but the lane is still too interview-heavy and narrow to call done
-- Some Phase 1 creator lanes are usable but still thin:
-  - Tanner/Tattered is currently a public interview lane, not a broad channel sweep
-  - Tclinic USA currently relies on a direct usable public video target instead of a broader working channel sweep
-  - Chase Irons currently relies on a captioned interview target rather than a deeper ecosystem pull
-- Visual consistency is stronger now, but a fuller device-by-device polish pass is still needed to catch any remaining awkward density or wrapping on smaller screens
-- A fuller production QA pass is still needed before calling the whole site production-clean:
-  - final device-by-device responsive QA
-  - browser-render route-by-route smoke testing in a deployed environment
+- Creator/content ingestion breadth is stronger across the named creator list, but freshness and non-YouTube breadth are still incomplete
+- Creator freshness process is materially stronger, but it is still operator-guided rather than fully automated:
+  - public freshness surfacing exists
+  - public creator-source cards now also call out lanes where linked reading is strong but imported depth is still thin, so public users can see real coverage gaps instead of only cadence timing
+  - the public freshness rollups on landing, home, and research now also show how many creator lanes have thin import depth, so the main entry points no longer hide that gap behind cadence-only counts
+  - landing, home, and research now also surface the top creator refresh targets by name and reason, so the public freshness layer is actionable instead of only aggregate counts
+  - internal review tooling exists
+  - cadence windows and next-refresh queueing now exist
+  - `/internal/freshness` now also surfaces a per-lane best-next-pass recommendation plus an action-matrix summary, so the operator queue is decisionable by safest next move instead of just age and due state
+  - a true background recurring scheduler still does not exist
+- Visual consistency is stronger now, but final release-hardening polish can still improve further as new content is added
+- Looksmaxing expansion is only partially started:
+  - the first public appearance lane is now surfaced more clearly
+  - broader appearance, skin, hair, and facial-aesthetics depth still needs real category/topic/reading expansion
 
 ### Not Started
 
-- Looksmaxing expansion
-- Pickup / dating-related expansion
-- Traffic-driven trending
-- Final full-site production QA / responsive audit
+- Traffic-driven trending beyond local activity analytics
 
 ## Product Positioning
 
@@ -254,12 +540,16 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 9. Hide Notes / Saved / Quality / Packs / Sources from public-first discovery
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
   - removed from public nav and main public discovery emphasis
+  - `/favorites` now redirects into `/internal/favorites`, so favorites no longer sits outside the internal route family
   - topic, category, home, search, and research flows no longer push users into packs, sources, notes, or other operator surfaces
-  - internal routes still exist directly and are grouped behind internal/operator surfaces
-  - a harder admin/public split is still pending if we want full access control or stronger hiding
+  - the latest public-route wording scan returned `0` visible public hits for the main internal-route leak phrases
+  - route-aware `robots` metadata now keeps `/internal/*` and the old operator-style aliases out of the public index posture
+  - internal routes now use their own operator-shell header instead of the public navigation/footer shell
+  - internal/operator routes are now blocked on public hosts and stay available only on local/private hosts
+  - internal routes still exist directly for operator use, but they are no longer part of the public production surface
 
 ### 10. Keep internal tools available for operator use
 
@@ -294,7 +584,8 @@ It exists so the original review stays preserved while implementation status is 
 - Status: `Partial`
 - Notes:
   - trending remains visible
-  - traffic-driven behavior is not implemented yet
+  - local traffic-driven behavior now powers the home and landing compound trend lanes
+  - global/shared analytics are still future work
 
 ## Research
 
@@ -330,6 +621,7 @@ It exists so the original review stays preserved while implementation status is 
 - Status: `Partial`
 - Notes:
   - public emphasis was removed and research/topic/category flows now treat sources as background provenance rather than the main destination
+  - article, document, and transcript detail pages now use public-facing origin/context wording instead of operator-style source-detail language
   - the route still exists for internal/provenance use
 
 ## Assistant
@@ -360,10 +652,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 25. Finish compound card/detail consistency
 
-- Status: `Needs refinement`
+- Status: `Partial`
 - Notes:
   - public mess was reduced significantly
-  - further polish is still possible across detail layout and comparison flow
+  - compound detail pages now have stronger dedicated sections for indications, protocol/reconstitution guidance, PK timing, and storage
+  - further polish is still possible across detail layout, comparison flow, and broader data population
 
 ## Categories
 
@@ -378,18 +671,59 @@ It exists so the original review stays preserved while implementation status is 
 - Status: `Done`
 - Notes:
   - category pages now use compound visuals, public-facing assistant/research entry points, creator coverage, and focused-research language instead of raw pack terminology
+  - the remaining pack-based detail section was removed and replaced with a public research-map section and a stronger vendor-shelf section
 
 ### 28. Expand categories if needed
 
 - Status: `Partial`
 - Notes:
-  - the structure is better, but category breadth has not been fully expanded yet
+  - the structure is better, and the category index now surfaces reading-rich lanes where research depth is ahead of shelf breadth
+  - additional public lanes are now in place:
+      - `Cognition & Nootropics`
+      - `Thyroid & Diet Phase`
+      - `Sleep, Stress & Recovery Rhythm`
+      - `Bloodwork & Marker Review`
+      - `Training Output & Hypertrophy`
+      - `Longevity, Immune & Bioregulators`
+  - the flagship metabolic lane now has a matching umbrella topic:
+      - `Metabolic Control & Appetite`
+  - the flagship PED lane now has a matching umbrella topic:
+      - `PED Risk, Protocols & Harm Reduction`
+  - the flagship immune lane now has a matching umbrella topic:
+      - `Immune Support & Resilience`
+  - the flagship gut / GI-support lane now has a matching umbrella topic:
+      - `Gut, Inflammation & GI Repair`
+  - the flagship dieting/cutting lane now has a matching umbrella topic:
+      - `Diet Phase & Cutting`
+  - the flagship anabolic / hypertrophy-signaling lane now has a matching umbrella topic:
+      - `Anabolic Signaling, Myostatin & IGF`
+  - the existing performance lane has also been widened into a clearer `Training Output & Hypertrophy` lane
+  - endocrine/fertility/libido now has stronger browse visibility through its own spotlight lane and home prioritization
+  - category breadth still has room to expand further
 
 ### 29. Expand peptide coverage inside categories
 
 - Status: `Partial`
 - Notes:
   - some category-to-compound coverage improved
+  - Semax and Selank now map into a dedicated cognition/nootropics category lane
+  - AOD-9604 now maps into a dedicated thyroid/diet-phase category lane
+  - Ipamorelin, CJC-1295, Epitalon, Selank, and MK-677 now resolve into a dedicated sleep/stress category-topic lane
+  - Ipamorelin, CJC-1295, Sermorelin, Tesamorelin, MK-677, and IGF-1 LR3 now also resolve into a dedicated GH-axis topic instead of relying only on category browse plus scattered recovery/training links
+  - IGF-1 LR3, Follistatin 344, and MK-677 now also resolve into a dedicated anabolic-signaling topic instead of being split awkwardly between GH-axis, training, and generic pharmacology
+  - BPC-157, VIP, Curcumin, and gut/repair blend entities now also resolve into a dedicated gut/inflammation topic instead of staying buried inside generic recovery/pharmacology
+  - the first missing-compounds batch from PepPedia's public browse surface is now in the catalog:
+    - Survodutide
+    - SS-31
+    - LL-37
+    - DSIP
+    - NA-Semax Amidate
+    - Adipotide
+    - Pinealon
+    - Melanotan I
+    - Cagrilintide
+  - linked public reading for those themes now resolves into the same category lanes
+  - IGF-1 LR3, Follistatin 344, MK-677, Cardarine, and L-Carnitine now resolve more clearly into the upgraded training-output category/topic lane
   - this still needs broader data work
 
 ## Vendors
@@ -399,6 +733,7 @@ It exists so the original review stays preserved while implementation status is 
 - Status: `Done`
 - Notes:
   - real logos or stronger brand assets are now wired into the vendor system
+  - explicit official-logo overrides were added for Alpha Bio Med Labs and ActivePharm after their generic fallback candidates failed to populate consistently
 
 ### 31. Improve vendor differentiation
 
@@ -414,10 +749,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 33. Consider non-peptide supplies / adjacent products
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - documented as a requirement and direction
-  - not built into a meaningful browsing layer yet
+  - adjacent support and exosome extras are now visible in vendor browsing instead of being buried only in import metadata
+  - vendor cards, vendor explorer stats, and vendor detail transparency panels now surface those tracked extras directly
+  - the vendor explorer now has a dedicated public support / adjacent supplier spotlight and a support-only filter, so those extras are browseable instead of living only as passive metadata
 
 ### 34. Add OmegAmino ingestion plan
 
@@ -508,6 +844,8 @@ It exists so the original review stays preserved while implementation status is 
   - the planning and source registry work are in place
   - the full execution across YouTube, podcasts, creator sites, and transcripts is not done yet
   - broad search retarget retries were executed for the weakest current creator lanes and did not improve the usable transcript counts, which means the next expansion work needs stronger direct targets rather than more generic retries
+  - home and research now surface fresh creator-backed reading more clearly, but the underlying freshness process is still not a recurring ingestion cadence
+  - an internal freshness review surface now exists, so backlog triage can use actual last-import and last-update timing
 
 ### 50. Keep imported content serving the site and AI, not turning the UI into an ingestion dashboard
 
@@ -533,27 +871,65 @@ It exists so the original review stays preserved while implementation status is 
 - Notes:
   - public-catalog adapter is implemented in the shared vendor-ingestion subsystem
   - first live capture / normalize / emit run is now complete
-  - the live Alpha Bio bundle currently emits 61 mapped products and 26 unresolved products
+  - the live Alpha Bio bundle currently emits 87 mapped products and 0 unresolved products
+  - safe exact mappings now include Sermorelin, Cardiogen, PEG-MGF, BDNF, PNC-28, Curcumin, Methylene Blue, Oxytocin, VIP, Dihexa, Tesofensine, SLU-PP-332, a-Klotho MAB, ATX-304, the Cu GLOW topical line, and multiple exact GH-axis / repair blend entities
+  - multi-active and blend-heavy listings now map when the exact blend/complex entity is known, and the named Single / Dual / Triple Regulator listings now resolve as honest opaque specialty-regulator entities
+  - alias-overlap handling was fixed so PEG-MGF is no longer treated as a false blend because of the generic `MGF` alias
   - the adapter now recovers partial raw captures when Shopify listing-page rate limits interrupt the run, so useful shelf data is not lost just because the source returns `429`
+
+### 53a. Injectify public-source vendor execution
+
+- Status: `Partial`
+- Notes:
+  - public homepage, public testing page, exact product slugs, official logo, and support email are now wired into the site as a real source/vendor lane
+  - the exact-URL shelf is now mapped for the currently known public Injectify slugs, including the previously missing IGF-1 DES, GHRP-6, and Kisspeptin coverage
+  - many direct product routes currently resolve through the register shell, so deeper metadata remains partial until stronger access or a better public surface exists
 
 ## Future Scope
 
 ### 54. Looksmaxing expansion
 
-- Status: `Not started`
+  - Status: `Partial`
+  - Notes:
+    - the first public appearance slice is now live as `Appearance, Skin & Tanning`
+    - home and category browse now surface that lane intentionally
+    - the lane is now featured in the category system instead of staying buried in the taxonomy
+    - a first browsable appearance topic now exists for GHK-Cu, Melanotan II, and PT-141
+    - home and the topics index now prioritize that appearance topic in the public browse flow
+    - the lane now has first-pass attached reading context through the existing mechanism/pharmacology article, document, and transcript
+    - the lane now has a second crossover reading branch through existing GHK-Cu recovery material
+    - this lane is intentionally deferred to the end while the remaining non-appearance backlog is closed
+    - broader looksmaxing depth is still not built out yet
 
 ### 55. Pickup / dating-related expansion
 
-- Status: `Not started`
+- Status: `Partial`
+- Notes:
+  - reframed into a legitimate educational lane rather than a vague `pickup` feature
+  - `Sexual Health & Libido` now exists as a public topic tied to PT-141, Oxytocin, hCG, HMG, Enclomiphene, and existing fertility/mechanism reading
+  - the lane now also pulls in estrogen-context reading, endocrine handbook material, and endocrine troubleshooting transcript coverage
+  - broader relationship / social-performance expansion is still not built and should remain secondary
 
 ### 56. Traffic-driven trending
 
-- Status: `Not started`
+- Status: `Partial`
+- Notes:
+  - home and landing now use recent local activity across peptide pages, topic pages, category pages, vendor pages, and linked reading as the first trend signal
+  - when local activity is too thin, trending falls back to stronger starter-compound coverage rather than showing empty or unstable results
+  - the same local trend model is now surfaced across landing, home, research, compounds, topics, categories, and vendors
+  - this is still local-device traffic only, not shared production analytics
+
+### 57. Final full-site production QA / responsive audit
+
+- Status: `Done`
+- Notes:
+  - final live route checks returned `200` across the main public routes
+  - settled live mobile and desktop screenshot sets were captured and spot-checked
+  - final results are recorded in [final-production-qa-report.md](C:\Users\chris\Peptide-Wiki\docs\final-production-qa-report.md)
 
 ## Recommended Next Priorities
 
-1. Expand creator transcript/article ingestion using stronger direct targets for the thin lanes rather than more generic public search retries
-2. Continue category expansion so every major public topic has strong compound and research coverage
-3. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for opaque/private-label SKUs and blend-heavy entries
-4. Tighten the remaining internal/public split around direct operator routes if we want stronger hiding than the current de-emphasis
-5. Keep refining theme, branding, and content presentation as the public product hardens
+1. Continue category expansion so every major public topic has strong compound and research coverage beyond the new bloodwork lane
+2. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for the remaining opaque/private-label SKUs
+3. Keep broadening creator/content freshness and non-YouTube depth so research and assistant context stay strong as public coverage expands
+4. Decide whether the remaining opaque ActivePharm proprietary/store records should stay unresolved until better source data exists

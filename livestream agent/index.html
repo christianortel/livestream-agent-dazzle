@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Full-screen reactive Dazzle avatar for chat-driven live agent streams."
+    />
+    <title>Open Face</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <main class="stage-shell">
+      <section class="face-stage" id="face-stage" data-mood="sleeping">
+        <div class="face-backdrop"></div>
+        <div class="face-halo"></div>
+
+        <div class="status-pill">
+          <span class="status-kicker">Expression</span>
+          <strong id="expression-label">sleeping</strong>
+          <span class="status-note" id="note-chip">Listening for chaos</span>
+        </div>
+
+        <div class="activity-card" id="activity-card">
+          <span class="activity-kicker">Latest chat</span>
+          <strong class="activity-user" id="activity-user">system</strong>
+          <p class="activity-text" id="activity-text">Kick is live. Drop a message and wake the bot up.</p>
+        </div>
+
+        <div class="thinking-orbs" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="sleep-drift" aria-hidden="true">
+          <span>z</span>
+          <span>z</span>
+          <span>z</span>
+        </div>
+
+        <div class="face" aria-hidden="true">
+          <div class="brow-row">
+            <span class="brow brow-left"></span>
+            <span class="brow brow-right"></span>
+          </div>
+          <div class="eyes">
+            <span class="eye eye-left">
+              <span class="eye-line"></span>
+              <span class="pupil"></span>
+            </span>
+            <span class="eye eye-right">
+              <span class="eye-line"></span>
+              <span class="pupil"></span>
+            </span>
+          </div>
+          <div class="mouth-wrap">
+            <span class="mouth"></span>
+          </div>
+        </div>
+
+        <section class="speech-panel">
+          <div class="speech-header">
+            <span class="speech-label" id="speech-speaker">agent</span>
+            <span class="mode-chip" id="chat-chip">Manual</span>
+          </div>
+          <p class="speech-text" id="speech-text">
+            Chat is too quiet. Drop a message and wake me up before I start judging the wallpaper.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+  </html>

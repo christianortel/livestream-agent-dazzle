@@ -386,7 +386,7 @@ export function ArticleDetailPage() {
           {source ? <div className="panel p-5"><div className="eyebrow">Source</div><div className="mt-3 text-lg font-semibold text-white">{source.name}</div><div className="mt-2 text-sm text-slate-300">{source.shortDescription}</div></div> : null}
               {item.importMeta ? (
             <div className="panel space-y-3 p-5">
-              <div className="eyebrow">Source details</div>
+              <div className="eyebrow">Origin</div>
               <div className="text-sm text-slate-300">{item.importMeta.sourceSite}</div>
               {importedPackLabel ? (
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-3">
@@ -413,7 +413,7 @@ export function ArticleDetailPage() {
                   ) : null}
                   {item.importMeta.detailUrl ? (
                     <a className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300" href={item.importMeta.detailUrl} rel="noreferrer" target="_blank">
-                      Open source detail
+                      Open original source
                     </a>
                   ) : null}
                 </div>

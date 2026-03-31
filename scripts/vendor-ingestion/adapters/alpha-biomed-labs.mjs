@@ -33,6 +33,28 @@ const SOURCE_SITE = "alphabiomedlabs.com";
 const VENDOR_ID = "vendor-alpha-biomed-labs";
 const START_URLS = ["https://alphabiomedlabs.com/collections/all-peptides"];
 
+function matchedPeptideIds(title, aliasMap) {
+  const normalizedTitle = title.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  const matchedAliases = Object.entries(aliasMap)
+    .filter(([alias]) => normalizedTitle.includes(alias))
+    .sort((left, right) => right[0].length - left[0].length);
+  const keptAliases = [];
+
+  for (const [alias, peptideId] of matchedAliases) {
+    const coveredByLongerAlias = keptAliases.some(
+      (candidate) => candidate.peptideId !== peptideId && candidate.alias.includes(alias),
+    );
+    if (coveredByLongerAlias) continue;
+    keptAliases.push({ alias, peptideId });
+  }
+
+  const matched = new Set();
+  for (const { peptideId } of keptAliases) {
+    matched.add(peptideId);
+  }
+  return [...matched];
+}
+
 function productSlugFromUrl(url) {
   try {
     const parsed = new URL(url);
@@ -194,7 +216,17 @@ export async function normalize(args) {
     const stockStatus = stockFromHtml(rawHtml);
     const certificateUrl = certificateUrlFromHtml(rawHtml, page.url);
     const aliasHints = aliasHintsFromTitle(title);
-    const peptideId = resolvePeptideId(title, aliasMap);
+    const matchedIds = matchedPeptideIds(title, aliasMap);
+    const resolvedPeptideId = resolvePeptideId(title, aliasMap);
+    const looksLikeBlend =
+      /\b(?:blend|stack)\b/i.test(title) ||
+      matchedIds.length > 1 ||
+      (title.includes("/") && matchedIds.length >= 1);
+    const isExactBlendEntity =
+      Boolean(resolvedPeptideId) &&
+      /^pepti-/.test(resolvedPeptideId) &&
+      /(blend|complex)/.test(resolvedPeptideId);
+    const peptideId = looksLikeBlend && !isExactBlendEntity ? undefined : resolvedPeptideId;
 
     if (!peptideId) {
       unresolvedProducts.push({
@@ -208,7 +240,9 @@ export async function normalize(args) {
         weight,
         stockStatus,
         aliasHints,
-        notes: "No safe peptide mapping found in the manual alias table.",
+        notes: looksLikeBlend
+          ? "Multiple actives or blend naming detected. Kept unresolved on purpose instead of forcing a single-peptide mapping."
+          : "No safe peptide mapping found in the manual alias table.",
         capturedAt: new Date().toISOString(),
       });
       continue;

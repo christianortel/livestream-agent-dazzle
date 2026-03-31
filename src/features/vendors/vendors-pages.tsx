@@ -9,7 +9,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
-import { getPeptidePresentation, getVendorCoverageSummary } from "@/lib/catalog";
+import {
+  formatVendorFreshnessDate,
+  getPeptidePresentation,
+  getTrendingPeptides,
+  getVendorCoverageSummary,
+  getVendorFreshnessRollup,
+  getVendorFreshnessSummary,
+} from "@/lib/catalog";
 import {
   cleanDisplayText,
   cleanVendorProductName,
@@ -75,6 +82,15 @@ function getVendorSource(
   return data.sources.find((item) => item.id === vendor.sourceId);
 }
 
+function getVendorAdjacentExtras(
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  return (
+    Number(vendor.importMeta?.attributes?.importedSupportProducts ?? 0) +
+    Number(vendor.importMeta?.attributes?.importedExosomeProducts ?? 0)
+  );
+}
+
 export function VendorsPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
@@ -82,6 +98,7 @@ export function VendorsPage() {
   const query = params.get("q") ?? "";
   const category = params.get("category") ?? "";
   const featured = params.get("featured") === "true";
+  const adjacentOnly = params.get("adjacent") === "true";
   const audit = params.get("audit") ?? "";
 
   const coverage = useMemo(() => {
@@ -111,6 +128,12 @@ export function VendorsPage() {
       productsUsingFallbackLinks: data.vendorProducts.filter((product) =>
         isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl),
       ).length,
+      adjacentExtras: publicVendors.reduce(
+        (sum, vendor) => sum + getVendorAdjacentExtras(vendor),
+        0,
+      ),
+      vendorsWithAdjacentExtras: publicVendors.filter((vendor) => getVendorAdjacentExtras(vendor) > 0)
+        .length,
       mappedPeptides: mappedPeptideIds.size,
       fullyPopulatedVendors: publicVendors.filter((vendor) => {
         const vendorProducts = data.vendorProducts.filter((product) => product.vendorId === vendor.id);
@@ -145,6 +168,7 @@ export function VendorsPage() {
           const hasFallbackProducts = vendorProducts.some((product) =>
             isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl),
           );
+          const hasAdjacentExtras = getVendorAdjacentExtras(vendor) > 0;
           const isFullyPopulated =
             hasContact && vendorProducts.length > 0 && hasProductImages && hasCoa;
           const matchesQuery =
@@ -164,7 +188,13 @@ export function VendorsPage() {
             (audit === "fallback-product-links" && hasFallbackProducts) ||
             (audit === "fully-populated" && isFullyPopulated);
 
-          return matchesQuery && matchesCategory && (!featured || vendor.featured) && matchesAudit;
+          return (
+            matchesQuery &&
+            matchesCategory &&
+            (!featured || vendor.featured) &&
+            (!adjacentOnly || hasAdjacentExtras) &&
+            matchesAudit
+          );
         })
         .sort((left, right) => {
           const leftSummary = getVendorCoverageSummary(data, left);
@@ -189,21 +219,29 @@ export function VendorsPage() {
 
           return right.peptideCount - left.peptideCount;
         }),
-    [audit, category, data, featured, query],
+    [adjacentOnly, audit, category, data, featured, query],
   );
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_VENDORS);
-  }, [audit, category, featured, query, vendors.length]);
+  }, [adjacentOnly, audit, category, featured, query, vendors.length]);
 
   const visibleVendors = useMemo(() => vendors.slice(0, visibleCount), [vendors, visibleCount]);
   const hasMoreVendors = visibleVendors.length < vendors.length;
+  const adjacentVendorSpotlight = useMemo(
+    () => vendors.filter((vendor) => getVendorAdjacentExtras(vendor) > 0).slice(0, 4),
+    [vendors],
+  );
+  const vendorFreshnessRollup = useMemo(() => getVendorFreshnessRollup(data), [data]);
+  const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 4), [data]);
+  const showTrendingPeptideFeed = !query && !category && !featured && !adjacentOnly && !audit;
 
   const categories = [...new Set(data.vendors.flatMap((vendor) => vendor.categories))].sort();
   const featuredCategories = categories.slice(0, 6);
   const activeFilterBadges = [
     category || null,
     featured ? "Featured only" : null,
+    adjacentOnly ? "Support / adjacent only" : null,
   ].filter(Boolean) as string[];
 
   return (
@@ -214,9 +252,9 @@ export function VendorsPage() {
             <div className="eyebrow">Vendor explorer</div>
             <h1 className="text-3xl font-semibold text-white sm:text-4xl">Vendors</h1>
             <p className="text-sm leading-7 text-slate-300">
-              Compare suppliers by product coverage, public ratings, COA availability, and
-              compound support. The goal here is to make vendor research easier without forcing you
-              to open ten sites side by side.
+              Compare suppliers by product coverage, public ratings, COA availability, compound
+              support, and adjacent support items. The goal here is to make vendor research easier
+              without forcing you to open ten sites side by side.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -253,7 +291,7 @@ export function VendorsPage() {
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
         <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
           <div className="eyebrow">Vendors</div>
           <div className="mt-3 text-2xl font-semibold text-white">{coverage.vendorsWithProducts}</div>
@@ -285,15 +323,133 @@ export function VendorsPage() {
           </div>
           <div className="mt-1 text-sm text-slate-400">Compounds already tied to vendor listings</div>
         </div>
+        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
+          <div className="eyebrow">Support items</div>
+          <div className="mt-3 text-2xl font-semibold text-white">{coverage.adjacentExtras}</div>
+          <div className="mt-1 text-sm text-slate-400">
+            {coverage.vendorsWithAdjacentExtras} suppliers carry tracked support or exosome extras
+          </div>
+        </div>
       </section>
+
+      <section className="panel space-y-4 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-3xl space-y-2">
+            <div className="eyebrow">Vendor freshness</div>
+            <h2 className="text-2xl font-semibold text-white">How current the mapped shelves are</h2>
+            <p className="text-sm leading-7 text-slate-300">
+              Public vendor coverage is stronger now, but shelf depth still changes over time. This keeps recent captures, aging shelves, and stale vendors visible instead of leaving freshness implied.
+            </p>
+          </div>
+          <Link className="text-sm text-cyan-300" to="/research">
+            Open research
+          </Link>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
+            <div className="eyebrow text-emerald-100">Recently refreshed</div>
+            <div className="mt-2 text-2xl font-semibold text-white">{vendorFreshnessRollup.recent}</div>
+            <div className="mt-2 text-sm text-slate-300">Vendor shelves refreshed recently enough to count as current coverage.</div>
+          </div>
+          <div className="rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4">
+            <div className="eyebrow text-amber-100">Aging coverage</div>
+            <div className="mt-2 text-2xl font-semibold text-white">{vendorFreshnessRollup.aging}</div>
+            <div className="mt-2 text-sm text-slate-300">Mapped shelves that are still usable but no longer freshly recaptured.</div>
+          </div>
+          <div className="rounded-2xl border border-rose-400/20 bg-rose-400/10 p-4">
+            <div className="eyebrow text-rose-100">Refresh recommended</div>
+            <div className="mt-2 text-2xl font-semibold text-white">{vendorFreshnessRollup.stale}</div>
+            <div className="mt-2 text-sm text-slate-300">Tracked vendors drifting far enough behind that a fresh shelf capture is recommended across {vendorFreshnessRollup.tracked} public shelves.</div>
+          </div>
+        </div>
+      </section>
+
+      {adjacentVendorSpotlight.length ? (
+        <section className="panel space-y-5 p-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="max-w-3xl space-y-2">
+              <div className="eyebrow">Support and adjacent suppliers</div>
+              <h2 className="text-2xl font-semibold text-white">Recovery, support, and exosome-adjacent coverage</h2>
+              <p className="text-sm leading-7 text-slate-300">
+                Some vendors carry adjacent items beyond the main peptide shelf. This spotlight
+                keeps those suppliers easy to find without forcing the extras into the primary
+                compound catalog.
+              </p>
+            </div>
+            {!adjacentOnly ? (
+              <Button
+                onClick={() =>
+                  setParams((current) => {
+                    current.set("adjacent", "true");
+                    return current;
+                  })
+                }
+                variant="secondary"
+              >
+                Show support-only vendors
+              </Button>
+            ) : (
+              <Button
+                onClick={() =>
+                  setParams((current) => {
+                    current.delete("adjacent");
+                    return current;
+                  })
+                }
+                variant="ghost"
+              >
+                Clear support filter
+              </Button>
+            )}
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {adjacentVendorSpotlight.map((vendor) => (
+              <VendorCard
+                key={`adjacent-${vendor.id}`}
+                summary={hasPublicVendorCoverage(data, vendor.id) ? getVendorCoverageSummary(data, vendor) : undefined}
+                vendor={vendor}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {showTrendingPeptideFeed ? (
+        <section className="panel space-y-4 p-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="max-w-3xl space-y-2">
+              <div className="eyebrow">Current demand signals</div>
+              <h2 className="text-2xl font-semibold text-white">Compounds shaping current vendor browsing</h2>
+              <p className="text-sm leading-7 text-slate-300">
+                {trendingPeptideFeed.mode === "activity"
+                  ? `Based on recent local browsing across ${trendingPeptideFeed.activePeptideCount} compounds and related vendor, topic, category, and research pages.`
+                  : "Built from stronger starter-compound coverage until there is enough recent local browsing activity to rank live vendor-facing trends."}
+              </p>
+            </div>
+            <Link className="text-sm text-cyan-300" to="/peptides">
+              Browse compounds
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {trendingPeptideFeed.items.map((peptide) => (
+              <PeptideCard
+                key={`vendors-trend-${peptide.id}`}
+                peptide={peptide}
+                preview={getPeptidePresentation(data, peptide)}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[0.82fr_2fr]">
         <div className="panel space-y-4 p-5 xl:sticky xl:top-24 xl:h-fit">
           <div>
             <div className="eyebrow">Filter vendors</div>
-          <div className="mt-2 text-sm leading-7 text-slate-300">
+            <div className="mt-2 text-sm leading-7 text-slate-300">
               Narrow by vendor name, category, or featured status. This page stays focused on
-              supplier comparison, product shelves, purity visibility, and public COA access.
+              supplier comparison, product shelves, purity visibility, public COA access, and
+              support-item visibility where vendors carry adjacent products.
             </div>
           </div>
           <input
@@ -339,6 +495,20 @@ export function VendorsPage() {
               type="checkbox"
             />
             Featured only
+          </label>
+          <label className="flex items-center gap-3 text-sm text-slate-300">
+            <input
+              checked={adjacentOnly}
+              onChange={(event) =>
+                setParams((current) => {
+                  if (event.target.checked) current.set("adjacent", "true");
+                  else current.delete("adjacent");
+                  return current;
+                })
+              }
+              type="checkbox"
+            />
+            Support / adjacent only
           </label>
           <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300">
             <div className="mb-2 flex items-center gap-2 text-white">
@@ -442,6 +612,15 @@ export function VendorDetailPage() {
     Boolean(vendorSource) ||
     Boolean(sourceBackedPeptides.length) ||
     Boolean(relatedReadingCount);
+  const vendorFreshness = getVendorFreshnessSummary(vendor);
+  const vendorFreshnessTone =
+    vendorFreshness.status === "recent"
+      ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
+      : vendorFreshness.status === "aging"
+        ? "border-amber-400/20 bg-amber-400/10 text-amber-100"
+        : vendorFreshness.status === "stale"
+          ? "border-rose-400/20 bg-rose-400/10 text-rose-100"
+          : "border-white/10 bg-white/[0.03] text-slate-300";
 
   if (!vendorProducts.length) {
     return (
@@ -581,6 +760,19 @@ export function VendorDetailPage() {
                       {vendorSource ? cleanDisplayText(vendorSource.evidenceStyle) : "Commercial"}
                     </div>
                   </div>
+                  <div className={`rounded-2xl border p-4 ${vendorFreshnessTone}`}>
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Shelf freshness</div>
+                    <div className="mt-2 text-sm font-medium text-white">{vendorFreshness.label}</div>
+                    <div className="mt-2 text-sm">
+                      Last capture {formatVendorFreshnessDate(vendorFreshness.anchor)}
+                    </div>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Days since refresh</div>
+                    <div className="mt-2 text-sm font-medium text-white">
+                      {Number.isFinite(vendorFreshness.daysOld) ? `${vendorFreshness.daysOld} days` : "Unknown"}
+                    </div>
+                  </div>
                 </div>
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm leading-7 text-cyan-50">
                   Some vendor pages go live before every product, COA, and purity field is mapped. That keeps the supplier visible while the catalog fills in.
@@ -596,6 +788,24 @@ export function VendorDetailPage() {
   const vendorPeptides = data.peptides.filter((item) =>
     vendorProducts.some((product) => product.peptideId === item.id),
   );
+  const importedMappedProducts = Number(vendor.importMeta?.attributes?.importedMappedProducts ?? vendorProducts.length);
+  const importedUnresolvedProducts = Number(vendor.importMeta?.attributes?.importedUnresolvedProducts ?? 0);
+  const importedBlendProducts = Number(vendor.importMeta?.attributes?.importedBlendProducts ?? 0);
+  const importedExosomeProducts = Number(vendor.importMeta?.attributes?.importedExosomeProducts ?? 0);
+  const importedSupportProducts = Number(vendor.importMeta?.attributes?.importedSupportProducts ?? 0);
+  const importedOpaqueProducts = Number(vendor.importMeta?.attributes?.importedOpaqueProducts ?? 0);
+  const adjacentExtras = getVendorAdjacentExtras(vendor);
+  const opaqueEntriesLabel =
+    vendor.slug === "activepharm" ? "auth-gated opaque store entries" : "opaque store entries";
+  const importedReadableUnresolvedProducts = Number(
+    vendor.importMeta?.attributes?.importedReadableUnresolvedProducts ??
+      Math.max(importedUnresolvedProducts - importedOpaqueProducts, 0),
+  );
+  const importedUnresolvedSamples = (vendor.importMeta?.attributes?.importedUnresolvedSamples ?? "")
+    .split("|")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .slice(0, 6);
   const productImageCount = vendorProducts.filter((product) => Boolean(product.imageUrl)).length;
   const certificateCount = vendorProducts.filter((product) => Boolean(product.certificateUrl)).length;
   const productsWithPurityCount = vendorProducts.filter((product) => hasPurityValue(product.purity)).length;
@@ -628,6 +838,13 @@ export function VendorDetailPage() {
                   Coupon: {code}
                 </Badge>
               ))}
+              {importedUnresolvedProducts ? (
+                <Badge variant="muted">
+                  {importedReadableUnresolvedProducts} named extras
+                  {importedOpaqueProducts ? ` + ${importedOpaqueProducts} opaque entries` : ""}
+                </Badge>
+              ) : null}
+              {adjacentExtras ? <Badge variant="muted">{adjacentExtras} support / adjacent</Badge> : null}
               {productImageCount ? <Badge variant="muted">{productImageCount} product images</Badge> : null}
               {certificateCount ? <Badge variant="muted">{certificateCount} COA links</Badge> : null}
               {productsWithPurityCount ? <Badge variant="muted">{productsWithPurityCount} purity listed</Badge> : null}
@@ -661,11 +878,16 @@ export function VendorDetailPage() {
           </div>
 
           <DetailSection eyebrow="Transparency" title="Purity and COA visibility">
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="eyebrow">Exact listings</div>
                 <div className="mt-3 text-2xl font-semibold text-white">{vendorCoverage.exactProducts}</div>
                 <div className="mt-1 text-sm text-slate-400">Products tied to direct current listing pages</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="eyebrow">Tracked extras</div>
+                <div className="mt-3 text-2xl font-semibold text-white">{importedUnresolvedProducts}</div>
+                <div className="mt-1 text-sm text-slate-400">Additional offerings tracked but not yet safe to show as mapped product cards</div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="eyebrow">Purity listed</div>
@@ -678,6 +900,11 @@ export function VendorDetailPage() {
                 <div className="mt-1 text-sm text-slate-400">Products with a public certificate or lab document link</div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="eyebrow">Support / adjacent</div>
+                <div className="mt-3 text-2xl font-semibold text-white">{adjacentExtras}</div>
+                <div className="mt-1 text-sm text-slate-400">Named support or exosome extras tracked alongside the peptide shelf</div>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="eyebrow">Exact + COA</div>
                 <div className="mt-3 text-2xl font-semibold text-white">{vendorCoverage.exactProductsWithCoa}</div>
                 <div className="mt-1 text-sm text-slate-400">Strongest public combination in the current listings</div>
@@ -686,6 +913,14 @@ export function VendorDetailPage() {
             <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm leading-7 text-cyan-50">
               Purity and COA visibility are shown here as public research signals. They help users compare transparency across suppliers, but they are not substitutes for independent testing or medical guidance.
             </div>
+            {importedUnresolvedProducts ? (
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
+                This vendor currently has {importedMappedProducts} mapped product cards,{" "}
+                {importedReadableUnresolvedProducts} named tracked extras, and {importedOpaqueProducts}{" "}
+                {opaqueEntriesLabel} that stay outside the public shelf because they are blend-heavy,
+                adjacent/support-oriented, auth-gated, or still too unclear for a safe peptide mapping.
+              </div>
+            ) : null}
           </DetailSection>
 
           <DetailSection eyebrow="Product shelf" title={`${vendorProducts.length} mapped products`}>
@@ -878,6 +1113,10 @@ export function VendorDetailPage() {
                 <span className="text-white">{productsWithPurityCount}</span>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+                <span>Support / adjacent</span>
+                <span className="text-white">{adjacentExtras}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
                 <span>Exact listings with COA</span>
                 <span className="text-white">{vendorCoverage.exactProductsWithCoa}</span>
               </div>
@@ -918,6 +1157,19 @@ export function VendorDetailPage() {
                     {vendorSource ? cleanDisplayText(vendorSource.evidenceStyle) : "Commercial"}
                   </div>
                 </div>
+                <div className={`rounded-2xl border p-4 ${vendorFreshnessTone}`}>
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Shelf freshness</div>
+                  <div className="mt-2 text-sm font-medium text-white">{vendorFreshness.label}</div>
+                  <div className="mt-2 text-sm">
+                    Last capture {formatVendorFreshnessDate(vendorFreshness.anchor)}
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Days since refresh</div>
+                  <div className="mt-2 text-sm font-medium text-white">
+                    {Number.isFinite(vendorFreshness.daysOld) ? `${vendorFreshness.daysOld} days` : "Unknown"}
+                  </div>
+                </div>
               </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Related reading</div>
@@ -939,6 +1191,14 @@ export function VendorDetailPage() {
                   </div>
                   <div className="mt-2 text-2xl font-semibold text-white">{vendorCoverage.exactProducts}</div>
                 </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                    Tracked extras
+                  </div>
+                  <div className="mt-2 text-2xl font-semibold text-white">
+                    {importedReadableUnresolvedProducts}
+                  </div>
+                </div>
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-200">
                     Purity listed
@@ -951,6 +1211,14 @@ export function VendorDetailPage() {
                   </div>
                   <div className="mt-2 text-2xl font-semibold text-white">{certificateCount}</div>
                 </div>
+                {importedOpaqueProducts ? (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                      Opaque entries
+                    </div>
+                    <div className="mt-2 text-2xl font-semibold text-white">{importedOpaqueProducts}</div>
+                  </div>
+                ) : null}
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
@@ -959,6 +1227,31 @@ export function VendorDetailPage() {
                   This vendor currently exposes {productsWithPurityCount} purity figures and {certificateCount} public COA links across {vendorProducts.length} mapped products.
                 </div>
               </div>
+
+              {importedUnresolvedProducts ? (
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Normalization status</div>
+                  <div className="mt-2 text-sm leading-7 text-slate-300">
+                    {importedBlendProducts} blend-heavy listings, {importedExosomeProducts} exosome-focused entries,{" "}
+                    {importedSupportProducts} support or adjacent items, and {importedOpaqueProducts}{" "}
+                    {vendor.slug === "activepharm"
+                      ? "auth-gated opaque store records"
+                      : "opaque/private-label listings"}{" "}
+                    are still tracked separately while safe product normalization catches up. The readable extras are
+                    surfaced here first; the opaque slug-only entries stay counted but de-emphasized until they can be
+                    identified safely.
+                  </div>
+                  {importedUnresolvedSamples.length ? (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {importedUnresolvedSamples.map((sample) => (
+                        <Badge key={sample} variant="muted">
+                          {sample}
+                        </Badge>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </DetailSection>
 

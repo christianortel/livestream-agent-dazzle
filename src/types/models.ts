@@ -204,6 +204,41 @@ export interface PeptideDoseGuide {
   dosageOptions: PeptideDoseOption[];
 }
 
+export interface PeptideResearchIndication {
+  label: string;
+  status: string;
+  note?: string;
+}
+
+export interface PeptideReconstitutionStep {
+  id: string;
+  title: string;
+  detail: string;
+}
+
+export interface PeptidePharmacokineticPoint {
+  hour: number;
+  relativeLevel: number;
+}
+
+export interface PeptidePharmacokineticProfile {
+  peak: string;
+  halfLife: string;
+  clearance: string;
+  window: string;
+  points: PeptidePharmacokineticPoint[];
+  referenceLabel?: string;
+  referenceUrl?: string;
+}
+
+export interface PeptideCompoundGuide {
+  storage: QuickFact[];
+  protocolFacts: QuickFact[];
+  researchIndications?: PeptideResearchIndication[];
+  reconstitutionSteps?: PeptideReconstitutionStep[];
+  pharmacokinetics?: PeptidePharmacokineticProfile;
+}
+
 export interface PeptideCompound {
   id: string;
   slug: string;
@@ -225,6 +260,7 @@ export interface PeptideCompound {
   peptipediaEnrichment?: PeptipediaEnrichmentRecord;
   potentialResearchFields?: string[];
   doseGuides?: PeptideDoseGuide[];
+  compoundGuide?: PeptideCompoundGuide;
   vendorIds?: string[];
   medicalDisclaimer?: string;
   importMeta?: ImportMeta;

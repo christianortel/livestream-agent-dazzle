@@ -5,7 +5,9 @@ import {
   Clock3,
   ExternalLink,
   FlaskConical,
+  PackageCheck,
   ShieldCheck,
+  Syringe,
 } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArticleCard, DocumentCard, PeptideCard, TranscriptCard, VendorLogoTile } from "@/components/cards";
@@ -19,6 +21,7 @@ import { recordRecentView } from "@/lib/actions";
 import {
   getPeptideCoverageSnapshot,
   getPeptidePresentation,
+  getTrendingPeptides,
   isChemistryReady,
   isPeptideFullyReady,
   isProtocolReady,
@@ -26,12 +29,19 @@ import {
 import {
   cleanDisplayText,
   cleanVendorProductName,
+  cn,
   getVendorProductSourceTier,
   hasPurityValue,
   isFallbackVendorProduct,
   isLegacyVendorProduct,
 } from "@/lib/utils";
-import type { PeptideDoseGuide, PeptideSideEffect } from "@/types/models";
+import type {
+  PeptideCompoundGuide,
+  PeptideDoseGuide,
+  PeptidePharmacokineticProfile,
+  PeptideResearchIndication,
+  PeptideSideEffect,
+} from "@/types/models";
 
 const INITIAL_VISIBLE_PEPTIDES = 24;
 const LOAD_MORE_PEPTIDES = 24;
@@ -62,6 +72,112 @@ function uniqueGuideMethods(guides: PeptideDoseGuide[]) {
 
 function isChemistryFieldApplicable(item: { chemicalProfile?: { notes?: string } }, fieldValue?: string) {
   return Boolean(fieldValue || !item.chemicalProfile?.notes);
+}
+
+function indicationTone(status: string) {
+  const normalized = status.toLowerCase();
+  if (normalized.includes("most") || normalized.includes("primary") || normalized.includes("core")) {
+    return "border-emerald-400/20 bg-emerald-400/10 text-emerald-100";
+  }
+  if (normalized.includes("high") || normalized.includes("effective")) {
+    return "border-cyan-400/20 bg-cyan-400/10 text-cyan-100";
+  }
+  if (normalized.includes("support") || normalized.includes("moderate") || normalized.includes("common")) {
+    return "border-amber-400/20 bg-amber-400/10 text-amber-100";
+  }
+  return "border-white/10 bg-white/[0.03] text-slate-300";
+}
+
+function buildPkCurvePath(profile: PeptidePharmacokineticProfile) {
+  const width = 560;
+  const height = 220;
+  const paddingX = 18;
+  const paddingY = 16;
+  const maxHour = Math.max(...profile.points.map((point) => point.hour), 1);
+
+  return profile.points
+    .map((point, index) => {
+      const x = paddingX + (point.hour / maxHour) * (width - paddingX * 2);
+      const y =
+        height -
+        paddingY -
+        (Math.max(Math.min(point.relativeLevel, 100), 0) / 100) * (height - paddingY * 2);
+      return `${index === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    })
+    .join(" ");
+}
+
+function PharmacokineticsCard({
+  guide,
+}: {
+  guide: NonNullable<PeptideCompoundGuide["pharmacokinetics"]>;
+}) {
+  const path = buildPkCurvePath(guide);
+  const lastHour = Math.max(...guide.points.map((point) => point.hour), 1);
+  const endLabel = guide.window === "30d" ? "30d" : `${Math.round(lastHour)}h`;
+
+  return (
+    <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5">
+      <div className="grid gap-3 sm:grid-cols-4">
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+          <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Peak</div>
+          <div className="mt-2 text-lg font-semibold text-white">{guide.peak}</div>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+          <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Half-life</div>
+          <div className="mt-2 text-lg font-semibold text-white">{guide.halfLife}</div>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+          <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Cleared</div>
+          <div className="mt-2 text-lg font-semibold text-white">{guide.clearance}</div>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+          <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Window</div>
+          <div className="mt-2 text-lg font-semibold text-white">{guide.window}</div>
+        </div>
+      </div>
+      <div className="mt-5 overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-950/50 p-4">
+        <svg className="h-auto w-full" viewBox="0 0 560 220">
+          {[25, 50, 75].map((level) => {
+            const y = 220 - 16 - (level / 100) * (220 - 32);
+            return (
+              <line
+                key={level}
+                x1="18"
+                x2="542"
+                y1={y}
+                y2={y}
+                stroke="rgba(255,255,255,0.08)"
+                strokeDasharray="6 8"
+              />
+            );
+          })}
+          <path d={path} fill="none" stroke="rgb(34 211 238)" strokeWidth="4" strokeLinecap="round" />
+          {guide.points.map((point) => {
+            const x = 18 + (point.hour / lastHour) * (560 - 36);
+            const y = 220 - 16 - (Math.max(Math.min(point.relativeLevel, 100), 0) / 100) * (220 - 32);
+            return <circle key={`${point.hour}-${point.relativeLevel}`} cx={x} cy={y} r="4.5" fill="white" />;
+          })}
+        </svg>
+        <div className="mt-3 flex items-center justify-between text-xs uppercase tracking-[0.18em] text-slate-500">
+          <span>Dose</span>
+          <span>{Math.round(lastHour / 2)}h</span>
+          <span>{endLabel}</span>
+        </div>
+      </div>
+      {(guide.referenceLabel || guide.referenceUrl) ? (
+        <div className="mt-3 text-xs text-slate-400">
+          {guide.referenceUrl ? (
+            <a className="text-cyan-300 hover:text-cyan-200" href={guide.referenceUrl} rel="noreferrer" target="_blank">
+              {guide.referenceLabel ?? "Open timing reference"}
+            </a>
+          ) : (
+            <span>{guide.referenceLabel}</span>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 export function PeptidesPage() {
@@ -183,6 +299,8 @@ export function PeptidesPage() {
       compoundsWithStudyLinks,
     };
   }, [data]);
+  const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 4), [data]);
+  const showTrendingLane = !query && !category && !vendor && !favoritesOnly && !audit;
   const activeFilterBadges = [
     category ? data.categories.find((item) => item.id === category)?.name : null,
     vendor ? data.vendors.find((item) => item.id === vendor)?.name : null,
@@ -265,6 +383,38 @@ export function PeptidesPage() {
           <div className="mt-1 text-sm text-slate-400">Compounds already tied to research records</div>
         </div>
       </section>
+
+      {showTrendingLane ? (
+        <section className="panel space-y-4 p-5">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <div className="eyebrow">Trending compounds</div>
+              <h2 className="section-title">
+                {trendingPeptideFeed.mode === "activity"
+                  ? "Moving fastest in recent browsing"
+                  : "Popular starter compounds"}
+              </h2>
+            </div>
+            <Link className="text-sm text-cyan-300" to="/research">
+              Open research hub
+            </Link>
+          </div>
+          <p className="text-sm leading-7 text-slate-300">
+            {trendingPeptideFeed.mode === "activity"
+              ? `Based on recent local browsing across ${trendingPeptideFeed.activePeptideCount} compounds and related pages.`
+              : "Built from the strongest starter-compound coverage until there is enough recent local activity to rank live trends."}
+          </p>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {trendingPeptideFeed.items.map((item) => (
+              <PeptideCard
+                key={item.id}
+                peptide={item}
+                preview={getPeptidePresentation(data, item)}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[0.84fr_2fr]">
         <div className="panel space-y-4 p-5 xl:sticky xl:top-24 xl:h-fit">
@@ -519,6 +669,7 @@ export function PeptideDetailPage() {
   const primaryDoseOption =
     selectedGuide?.dosageOptions.find((option) => option.isDefault) ?? selectedGuide?.dosageOptions[0];
   const guideMethods = uniqueGuideMethods(item.doseGuides ?? []);
+  const compoundGuide = item.compoundGuide;
   const fieldOrigins = item.importMeta?.fieldOrigins ?? {};
   const peptipediaEnrichment = item.peptipediaEnrichment;
   const enrichmentDescriptors = Object.entries(peptipediaEnrichment?.descriptors ?? {});
@@ -775,6 +926,67 @@ export function PeptideDetailPage() {
                     </Badge>
                   ))}
                 </div>
+              </div>
+            </DetailSection>
+          ) : null}
+
+          {compoundGuide?.researchIndications?.length ? (
+            <DetailSection eyebrow="Research indications" title="Where it shows up most">
+              <div className="grid gap-4 md:grid-cols-2" id="indications">
+                {compoundGuide.researchIndications.map((indication: PeptideResearchIndication) => (
+                  <div
+                    className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4"
+                    key={indication.label}
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="font-semibold text-white">{indication.label}</div>
+                      <div className={cn("rounded-full border px-3 py-1 text-xs uppercase tracking-[0.18em]", indicationTone(indication.status))}>
+                        {indication.status}
+                      </div>
+                    </div>
+                    {indication.note ? (
+                      <div className="mt-3 text-sm leading-6 text-slate-300">{indication.note}</div>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </DetailSection>
+          ) : null}
+
+          {(compoundGuide?.protocolFacts?.length || compoundGuide?.reconstitutionSteps?.length) ? (
+            <DetailSection eyebrow="Protocol snapshot" title="Cycle, timing, and reconstitution">
+              <div className="space-y-5" id="protocols">
+                {compoundGuide?.protocolFacts?.length ? (
+                  <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+                    {compoundGuide.protocolFacts.map((fact) => (
+                      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" key={fact.label}>
+                        <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{fact.label}</div>
+                        <div className="mt-2 text-sm font-medium text-white">{fact.value}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                {compoundGuide?.reconstitutionSteps?.length ? (
+                  <div className="grid gap-4 md:grid-cols-3">
+                    {compoundGuide.reconstitutionSteps.map((step) => (
+                      <div className="rounded-[1.5rem] border border-white/10 bg-slate-950/45 p-4" key={step.id}>
+                        <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                          <Syringe className="h-4 w-4 text-cyan-300" />
+                          {step.title}
+                        </div>
+                        <div className="mt-3 text-sm leading-6 text-slate-300">{step.detail}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </DetailSection>
+          ) : null}
+
+          {compoundGuide?.pharmacokinetics ? (
+            <DetailSection eyebrow="Pharmacokinetics" title="Exposure snapshot">
+              <div className="space-y-4" id="pharmacokinetics">
+                <PharmacokineticsCard guide={compoundGuide.pharmacokinetics} />
               </div>
             </DetailSection>
           ) : null}
@@ -1092,6 +1304,22 @@ export function PeptideDetailPage() {
             ))}
           </DetailSection>
 
+          {compoundGuide?.storage?.length ? (
+            <DetailSection eyebrow="Storage" title="Handling & storage">
+              <div className="space-y-3">
+                {compoundGuide.storage.map((fact) => (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" key={fact.label}>
+                    <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-500">
+                      <PackageCheck className="h-3.5 w-3.5" />
+                      {fact.label}
+                    </div>
+                    <div className="mt-2 text-sm text-white">{fact.value}</div>
+                  </div>
+                ))}
+              </div>
+            </DetailSection>
+          ) : null}
+
           {selectedGuide ? (
             <DetailSection eyebrow="Guide" title="Peptide information guide">
               <div className="space-y-5">
@@ -1243,15 +1471,20 @@ export function PeptideDetailPage() {
 
           <DetailSection eyebrow="Navigate" title="Compound sections">
             <div className="space-y-2">
-              {[
-                ["Overview", "#overview"],
-                ["Chemical info", "#chemical-info"],
-                ...(peptipediaEnrichment ? [["Sequence metadata", "#sequence-metadata"] as const] : []),
-                ["Mechanism", "#mechanism"],
-                ["Research", "#research"],
-                ["Product", "#product"],
-                ["Related", "#related"],
-              ].map(([label, href]) => (
+                {[
+                  ["Overview", "#overview"],
+                  ["Chemical info", "#chemical-info"],
+                  ...(peptipediaEnrichment ? [["Sequence metadata", "#sequence-metadata"] as const] : []),
+                  ["Mechanism", "#mechanism"],
+                  ["Research", "#research"],
+                  ...(compoundGuide?.researchIndications?.length ? [["Indications", "#indications"] as const] : []),
+                  ...(compoundGuide?.protocolFacts?.length || compoundGuide?.reconstitutionSteps?.length
+                    ? [["Protocols", "#protocols"] as const]
+                    : []),
+                  ...(compoundGuide?.pharmacokinetics ? [["PK", "#pharmacokinetics"] as const] : []),
+                  ["Product", "#product"],
+                  ["Related", "#related"],
+                ].map(([label, href]) => (
                 <a
                   className="block rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white"
                   href={href}

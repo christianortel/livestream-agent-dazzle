@@ -1,4 +1,4 @@
-import { Activity, ArrowRight, BrainCircuit, BookOpenText, Images, Sparkles } from "lucide-react";
+import { Activity, ArrowRight, BrainCircuit, Images, Sparkles } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -8,6 +8,7 @@ import {
   PeptideCard,
   TopicCard,
   TranscriptCard,
+  VendorLogoTile,
 } from "@/components/cards";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EmptyState } from "@/components/empty-state";
@@ -18,9 +19,9 @@ import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
 import {
   getLinkedContentCounts,
-  getPackCoverageForRecords,
   getPeptidePresentation,
   getSourceImportSummary,
+  getTrendingPeptides,
 } from "@/lib/catalog";
 
 function getCategoryRecordCount(
@@ -147,6 +148,15 @@ function getAdjacentPeptidePresentations(
 
 export function CategoriesPage() {
   const data = useVaultData();
+  const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 3), [data]);
+  const trendingPeptideCards = useMemo(
+    () =>
+      trendingPeptideFeed.items.map((peptide) => ({
+        peptide,
+        preview: getPeptidePresentation(data, peptide),
+      })),
+    [data, trendingPeptideFeed.items],
+  );
 
   const categorySummaries = useMemo(
     () => sortCategorySummaries(data.categories.map((category) => getCategorySummary(data, category))),
@@ -160,6 +170,14 @@ export function CategoriesPage() {
   const specialtyCategories = categorySummaries
     .filter((item) => item.peptides.length < 6)
     .slice(0, 4);
+  const readingRichCategories = categorySummaries
+    .filter(
+      (item) =>
+        item.readingCount >= 4 &&
+        (item.readingCount >= item.peptides.length || item.sourceCount >= 3),
+    )
+    .filter((item) => !topCategories.some((top) => top.category.id === item.category.id))
+    .slice(0, 4);
   const totalReadingCount = categorySummaries.reduce((sum, item) => sum + item.readingCount, 0);
   const totalVisualCategories = categorySummaries.filter((item) => item.imageUrls.length > 0).length;
 
@@ -167,24 +185,36 @@ export function CategoriesPage() {
     const assigned = new Set<string>();
     const definitions = [
       {
-        title: "Performance, growth, and hormone support",
+        title: "Performance, growth, training output, and hormone support",
         description:
-          "The most bodybuilder-relevant lanes: GH, anabolic education, endocrine support, and performance compounds.",
+          "The most bodybuilder-relevant lanes: GH, anabolic education, training-output reading, and performance compounds.",
         terms: [
           "growth-hormone-axis",
           "ped-education",
-          "endocrine-fertility",
           "anabolic",
           "hormonal",
           "performance-conditioning",
         ],
       },
       {
+        title: "Endocrine, fertility, and sexual health",
+        description:
+          "HPG-axis, fertility support, estrogen-context, neuroendocrine signaling, and libido-adjacent category lanes.",
+        terms: ["endocrine-fertility", "fertility", "endocrine", "sexual", "libido"],
+      },
+      {
+        title: "Bloodwork, markers, and troubleshooting",
+        description:
+          "Lab interpretation, endocrine markers, CBC/CMP review, and trend-based troubleshooting instead of single-marker panic.",
+        terms: ["bloodwork-marker-review", "bloodwork", "marker-review", "labs"],
+      },
+      {
         title: "Recovery, tissue repair, and longevity",
         description:
-          "Regeneration, anti-inflammatory research, long-horizon resilience, and tissue-remodeling categories.",
+          "Regeneration, sleep and stress support, gut/inflammation crossover, long-horizon resilience, and tissue-remodeling categories.",
         terms: [
           "recovery-healing",
+          "sleep-stress-recovery-rhythm",
           "anti-inflammatory",
           "regeneration",
           "tissue-remodeling",
@@ -195,13 +225,14 @@ export function CategoriesPage() {
         ],
       },
       {
-        title: "Metabolic, appearance, and specialty research",
+        title: "Metabolic, diet-phase, appearance, and specialty research",
         description:
-          "Weight-loss, looks-focused, cognition, and specialty compound categories that round out the site.",
+          "Weight-loss, appetite control, thyroid/diet-phase friction, appearance-focused lanes, cognition, and specialty compound categories that round out the site.",
         terms: [
           "metabolic-regulation",
           "metabolic",
           "cosmetic-tanning",
+          "thyroid-diet-phase",
           "cognition",
           "nootropic",
           "neuropeptide",
@@ -259,13 +290,15 @@ export function CategoriesPage() {
         <div className="eyebrow">Category explorer</div>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-4xl space-y-3">
-            <h1 className="text-3xl font-semibold text-white sm:text-4xl">Browse by outcome, system, or use case</h1>
-            <p className="text-sm leading-7 text-slate-300">
-              Categories help users start with the goal they care about: growth hormone support,
-              recovery, longevity, metabolic control, cognition, cosmetic applications, and broader
-              bodybuilding research themes.
-            </p>
-          </div>
+              <h1 className="text-3xl font-semibold text-white sm:text-4xl">Browse by outcome, system, or use case</h1>
+              <p className="text-sm leading-7 text-slate-300">
+                Categories help users start with the goal they care about: growth hormone support,
+                recovery, sleep and stress control, endocrine and fertility support, bloodwork and
+                marker review, libido and neuroendocrine context, training output, hypertrophy,
+                longevity, metabolic control, cognition, appearance, skin, tanning, and broader
+                bodybuilding research themes.
+              </p>
+            </div>
           <div className="flex flex-wrap gap-3">
             <Link to="/peptides">
               <Button variant="secondary">Browse compounds</Button>
@@ -299,6 +332,32 @@ export function CategoriesPage() {
           </Card>
         </div>
       </section>
+
+      {trendingPeptideCards.length ? (
+        <section className="panel space-y-4 p-5">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <div className="eyebrow">
+                {trendingPeptideFeed.mode === "activity" ? "Trending now" : "Popular starter compounds"}
+              </div>
+              <h2 className="text-xl font-semibold text-white">Compounds shaping current category browsing</h2>
+            </div>
+            <Link className="text-sm text-cyan-300" to="/peptides">
+              Browse compounds
+            </Link>
+          </div>
+          <p className="text-sm leading-7 text-slate-300">
+            {trendingPeptideFeed.mode === "activity"
+              ? "This lane follows recent local browsing across compounds and related pages, so the category explorer reflects what people are actively moving toward."
+              : "When local activity is still thin, the category explorer falls back to stronger starter-compound coverage instead of leaving discovery blank."}
+          </p>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {trendingPeptideCards.map(({ peptide, preview }) => (
+              <PeptideCard key={`category-trending-${peptide.id}`} peptide={peptide} preview={preview} />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-4">
@@ -363,11 +422,11 @@ export function CategoriesPage() {
                 <h3 className="text-lg font-semibold">Why categories matter</h3>
               </div>
               <div className="space-y-3 text-sm leading-7 text-slate-300">
-                <p>Categories let users start from the outcome they want instead of memorizing every compound name.</p>
-                <p>Each category pulls together compounds, reading, topic clusters, vendors, and creator coverage in one lane.</p>
-                <p>The goal is to make it easy to move from “I care about recovery, thyroid, libido, or longevity” to the right next pages.</p>
-              </div>
-            </Card>
+                  <p>Categories let users start from the outcome they want instead of memorizing every compound name.</p>
+                  <p>Each category pulls together compounds, reading, topic clusters, vendors, and creator coverage in one lane.</p>
+                  <p>The goal is to make it easy to move from “I care about recovery, bloodwork, endocrine health, fertility, libido, training output, thyroid, or longevity” to the right next pages.</p>
+                </div>
+              </Card>
 
             <Card className="space-y-4 p-5">
               <div>
@@ -453,6 +512,74 @@ export function CategoriesPage() {
         </section>
       ) : null}
 
+      {readingRichCategories.length ? (
+        <section className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+          <Card className="space-y-4 p-5">
+            <div>
+              <div className="eyebrow">Reading-rich lanes</div>
+              <h2 className="text-lg font-semibold text-white">Categories with stronger education depth already in place</h2>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              {readingRichCategories.map(({ category, recordCount, imageUrls, topPeptideNames }) => (
+                <CategoryCard
+                  category={category}
+                  count={recordCount}
+                  highlights={topPeptideNames}
+                  imageUrls={imageUrls}
+                  key={category.id}
+                />
+              ))}
+            </div>
+          </Card>
+
+          <Card className="space-y-4 p-5">
+            <div className="flex items-center gap-2 text-white">
+              <BrainCircuit className="h-4 w-4 text-cyan-300" />
+              <div>
+                <div className="eyebrow">Why this matters</div>
+                <h3 className="text-lg font-semibold">Some lanes are deeper in reading than in shelf size</h3>
+              </div>
+            </div>
+            <div className="space-y-3 text-sm leading-7 text-slate-300">
+              <p>
+                Some categories still have a smaller direct compound shelf, but they already have
+                useful study, guide, transcript, and creator coverage behind them.
+              </p>
+              <p>
+                Surfacing those lanes makes the public site feel less like a flat catalog and more
+                like a research map that reflects where the educational depth is already strongest.
+              </p>
+            </div>
+            <div className="space-y-3">
+              {readingRichCategories.map((item) => (
+                <Link
+                  className="block rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.06]"
+                  key={`${item.category.id}-reading-rich`}
+                  to={`/categories/${item.category.slug}`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="text-sm font-semibold text-white">{item.category.name}</div>
+                      <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
+                        {item.readingCount} reading items • {item.sourceCount} sources
+                      </div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-slate-500" />
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {item.topPeptideNames.slice(0, 3).map((name) => (
+                      <Badge key={`${item.category.id}-${name}`} variant="muted">
+                        {name}
+                      </Badge>
+                    ))}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </Card>
+        </section>
+      ) : null}
+
       <section className="space-y-4">
         <div>
           <div className="eyebrow">All categories</div>
@@ -518,9 +645,6 @@ export function CategoryDetailPage() {
         Number(right.category.featured) - Number(left.category.featured),
     )
     .slice(0, 4);
-  const importedRecords = [...articles, ...documents, ...transcripts].filter((item) => item.importMeta);
-  const packCoverage = getPackCoverageForRecords(data, importedRecords);
-  const primaryPack = packCoverage[0];
   const sourceIds = new Set<string>();
   for (const peptide of peptides) {
     for (const sourceId of peptide.sourceIds) sourceIds.add(sourceId);
@@ -586,6 +710,15 @@ export function CategoryDetailPage() {
     .filter((value, index, array) => array.indexOf(value) === index)
     .slice(0, 8);
   const thinCoverage = peptides.length < 6;
+  const creatorReadingCount = creatorSources.reduce((sum, source) => {
+    const counts = getLinkedContentCounts(data, source.id);
+    return sum + counts.articles + counts.documents + counts.transcripts;
+  }, 0);
+  const creatorCitationCount = creatorSources.reduce(
+    (sum, source) => sum + (sourceImportSummaries.get(source.id)?.citationChunks ?? 0),
+    0,
+  );
+  const topVendorOptions = linkedVendors.slice(0, 4);
 
   return (
     <div className="space-y-8">
@@ -942,6 +1075,119 @@ export function CategoryDetailPage() {
         </Card>
       </section>
 
+      <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+        <Card className="space-y-5 p-5">
+          <div className="flex items-center gap-2 text-white">
+            <Sparkles className="h-4 w-4 text-cyan-300" />
+            <div>
+              <div className="eyebrow">Public research map</div>
+              <h2 className="text-lg font-semibold">What is already strong in this lane</h2>
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="text-2xl font-semibold text-white">{creatorSources.length}</div>
+              <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">Creator lanes</div>
+              <div className="mt-2 text-sm leading-6 text-slate-300">
+                Public educator and expert sources currently touching this category.
+              </div>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="text-2xl font-semibold text-white">{creatorReadingCount}</div>
+              <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">Creator-linked records</div>
+              <div className="mt-2 text-sm leading-6 text-slate-300">
+                Transcript, article, and document coverage already available through linked creator lanes.
+              </div>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="text-2xl font-semibold text-white">{creatorCitationCount}</div>
+              <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">Citation chunks</div>
+              <div className="mt-2 text-sm leading-6 text-slate-300">
+                Imported passage-level evidence currently available to public reading and assistant answers.
+              </div>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div className="text-2xl font-semibold text-white">{referenceSources.length}</div>
+              <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">Reference sources</div>
+              <div className="mt-2 text-sm leading-6 text-slate-300">
+                Studies, libraries, and reference sources that help anchor this category beyond creator coverage.
+              </div>
+            </div>
+          </div>
+          {referenceSources.length ? (
+            <div className="space-y-3">
+              <div className="eyebrow">Reference context</div>
+              <div className="flex flex-wrap gap-2">
+                {referenceSources.slice(0, 8).map((source) => (
+                  <Badge key={source.id} variant="muted">
+                    {source.name}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </Card>
+
+        <Card className="space-y-5 p-5">
+          <div className="flex items-center gap-2 text-white">
+            <Images className="h-4 w-4 text-cyan-300" />
+            <div>
+              <div className="eyebrow">Best next routes</div>
+              <h2 className="text-lg font-semibold">Keep moving through the lane</h2>
+            </div>
+          </div>
+          <div className="space-y-3 text-sm leading-7 text-slate-300">
+            <p>
+              The goal of a category page is to do more than name a lane. It should give users a
+              direct path into compounds, public reading, creator context, and vendor options
+              without forcing them into admin-only workflows.
+            </p>
+            <p>
+              If this lane still feels thin, the next move should be deeper compound mapping or
+              better reading depth, not sending public users into hidden maintenance tools.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200 transition hover:bg-white/[0.06]"
+              to={`/peptides?category=${category.id}`}
+            >
+              <div className="font-semibold text-white">Browse compounds</div>
+              <div className="mt-1 leading-6 text-slate-300">
+                Open the full compound shelf tied to this category.
+              </div>
+            </Link>
+            <Link
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200 transition hover:bg-white/[0.06]"
+              to="/research"
+            >
+              <div className="font-semibold text-white">Open research hub</div>
+              <div className="mt-1 leading-6 text-slate-300">
+                Browse the broader research surface if you want more reading than this page shows.
+              </div>
+            </Link>
+            <Link
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200 transition hover:bg-white/[0.06]"
+              to="/assistant"
+            >
+              <div className="font-semibold text-white">Ask the assistant</div>
+              <div className="mt-1 leading-6 text-slate-300">
+                Get synthesis across the compounds, vendors, and creator material already linked here.
+              </div>
+            </Link>
+            <Link
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-200 transition hover:bg-white/[0.06]"
+              to="/categories"
+            >
+              <div className="font-semibold text-white">Compare nearby lanes</div>
+              <div className="mt-1 leading-6 text-slate-300">
+                Jump to adjacent categories if you want a broader system or outcome view.
+              </div>
+            </Link>
+          </div>
+        </Card>
+      </section>
+
       {relatedReading.length ? (
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-4">
@@ -963,44 +1209,49 @@ export function CategoryDetailPage() {
         </section>
       ) : null}
 
-      {packCoverage.length ? (
+      {topVendorOptions.length ? (
         <section className="space-y-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-between gap-4">
             <div>
-              <div className="eyebrow">Focused research</div>
-              <h2 className="section-title">Reading sets connected to this category</h2>
+              <div className="eyebrow">Vendor shelf</div>
+              <h2 className="section-title">Top vendor options already mapped to this lane</h2>
             </div>
+            <Link className="text-sm text-cyan-300" to="/vendors">
+              Browse all vendors
+            </Link>
           </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {packCoverage.slice(0, 6).map((pack) => (
-              <Card className="space-y-4 p-5" key={pack.id}>
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="text-sm font-semibold text-white">{pack.label}</div>
-                    <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                      {pack.recordCount} records / {pack.citationCount} citations
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {topVendorOptions.map((vendor) => (
+              <Link key={vendor.id} to={`/vendors/${vendor.slug}`}>
+                <Card className="space-y-4 p-5 transition hover:bg-white/[0.06]">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-3">
+                      <VendorLogoTile size="sm" vendor={vendor} />
+                      <div>
+                        <div className="text-sm font-semibold text-white">{vendor.name}</div>
+                        <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
+                          {vendorProductCountByVendorId.get(vendor.id) ?? 0} linked products
+                        </div>
+                      </div>
                     </div>
+                    <ArrowRight className="h-4 w-4 text-slate-500" />
                   </div>
-                  <BookOpenText className="h-4 w-4 text-cyan-300" />
-                </div>
-                {pack.tags.length ? (
+                  <p className="text-sm leading-7 text-slate-300">{vendor.shortDescription}</p>
                   <div className="flex flex-wrap gap-2">
-                    {pack.tags.slice(0, 3).map((tag) => (
+                    {vendor.categories.slice(0, 3).map((tag) => (
                       <Badge key={tag} variant="muted">
                         {tag}
                       </Badge>
                     ))}
                   </div>
-                ) : null}
-                <div className="flex flex-wrap gap-3">
-                  <Link className="text-sm text-cyan-300" to="/assistant">
-                    Ask assistant
-                  </Link>
-                  <Link className="text-sm text-cyan-300" to={`/articles?category=${category.id}`}>
-                    Related articles
-                  </Link>
-                </div>
-              </Card>
+                  <div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Why it belongs here</div>
+                    <div className="mt-1 text-sm leading-6 text-slate-300">
+                      This vendor already has mapped public products connected to the compounds in this category.
+                    </div>
+                  </div>
+                </Card>
+              </Link>
             ))}
           </div>
         </section>

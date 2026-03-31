@@ -1,0 +1,28 @@
+[bridge] open-face bridge ready
+[bridge] stage=signal-desk provider=mock model=mock kick=off mode=interactive stdinTTY=false
+
+open-face agent bridge
+
+Input format:
+  viewer42: can you build a neon landing page?
+
+Commands:
+  /help
+  /quit
+  /reset
+  /say <text>
+  /mood <idle|thinking|talking|sleeping|excited|angry|sad>
+  /status <label> | <detail>
+  /chat <user> | <message>
+
+Flags:
+  --stage <name>
+  --model <name>
+  --provider <openai|mock>
+  --kick-channel <slug>
+  --no-kick-read
+  --interactive
+  --daemon
+  --dry-run
+  --once "<user>: <message>"
+

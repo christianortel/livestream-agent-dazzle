@@ -1,11 +1,21 @@
 import { BookOpenText, BrainCircuit, FileStack, Mic2, SearchCheck, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useMemo } from "react";
-import { ArticleCard, DocumentCard, TopicCard, TranscriptCard } from "@/components/cards";
+import { ArticleCard, DocumentCard, PeptideCard, TopicCard, TranscriptCard } from "@/components/cards";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useVaultData } from "@/hooks/use-vault-data";
-import { getLinkedContentCounts, getSourceImportSummary } from "@/lib/catalog";
+import {
+  getCreatorRefreshCadenceRollup,
+  getCreatorRefreshPriorityPreview,
+  getCreatorRefreshCadenceSummary,
+  getFreshCreatorHighlights,
+  getSourceFreshnessSummary,
+  getTrendingPeptides,
+  getLinkedContentCounts,
+  getSourceImportSummary,
+  isPublicCreatorSourceId,
+} from "@/lib/catalog";
 
 type ResearchView = "overview" | "studies" | "creator-insights" | "guides" | "ai-research";
 
@@ -53,6 +63,13 @@ const viewConfig: Array<{
   },
 ];
 
+function formatShortDate(value?: string) {
+  if (!value) return "Awaiting schedule";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "Awaiting schedule";
+  return parsed.toLocaleDateString();
+}
+
 export function ResearchPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
@@ -74,15 +91,36 @@ export function ResearchPage() {
     [data.articles],
   );
   const creatorArticles = useMemo(
-    () => data.articles.filter((item) => item.sourceId !== "src-pubmed").slice(0, 6),
+    () =>
+      data.articles
+        .filter((item) => isPublicCreatorSourceId(item.sourceId))
+        .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
+        .slice(0, 6),
     [data.articles],
   );
-  const creatorTranscripts = useMemo(() => data.transcripts.slice(0, 6), [data.transcripts]);
+  const creatorTranscripts = useMemo(
+    () =>
+      data.transcripts
+        .filter((item) => isPublicCreatorSourceId(item.sourceId))
+        .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
+        .slice(0, 6),
+    [data.transcripts],
+  );
   const guides = useMemo(() => data.documents.slice(0, 6), [data.documents]);
   const featuredTopics = data.topics.filter((item) => item.featured).slice(0, 4);
-  const recentHighlights = [...data.articles, ...data.documents, ...data.transcripts]
-    .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt))
-    .slice(0, 6);
+  const freshCreatorHighlights = useMemo(
+    () => getFreshCreatorHighlights(data, 6),
+    [data.articles, data.documents, data.transcripts],
+  );
+  const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 4), [data]);
+  const creatorFreshnessRollup = useMemo(
+    () => getCreatorRefreshCadenceRollup(data),
+    [data.sources, data.articles, data.documents, data.transcripts],
+  );
+  const creatorRefreshPriorityPreview = useMemo(
+    () => getCreatorRefreshPriorityPreview(data, 3),
+    [data.sources, data.articles, data.documents, data.transcripts],
+  );
 
   const stats = [
     {
@@ -146,19 +184,33 @@ export function ResearchPage() {
       description,
       items: sourceIds
         .map((sourceId) => {
-          const source = sourceMap.get(sourceId);
-          if (!source) return null;
-          const counts = getLinkedContentCounts(data, sourceId);
-          const importSummary = getSourceImportSummary(data, sourceId);
-          const linkedRecords = counts.articles + counts.documents + counts.transcripts;
-          return {
-            source,
-            counts,
-            importSummary,
-            linkedRecords,
-          };
-        })
-        .filter((item): item is NonNullable<typeof item> => Boolean(item)),
+            const source = sourceMap.get(sourceId);
+            if (!source) return null;
+            const counts = getLinkedContentCounts(data, sourceId);
+            const importSummary = getSourceImportSummary(data, sourceId);
+            const freshness = getSourceFreshnessSummary(data, sourceId);
+            const cadence = getCreatorRefreshCadenceSummary(data, sourceId);
+            return {
+              source,
+              counts,
+              importSummary,
+              freshness,
+              cadence,
+            };
+          })
+        .filter((item): item is NonNullable<typeof item> => Boolean(item))
+        .sort((left, right) => {
+          if (right.cadence.queueScore !== left.cadence.queueScore) {
+            return right.cadence.queueScore - left.cadence.queueScore;
+          }
+          const rightFresh = right.freshness.latestImportedAt ?? right.freshness.latestUpdatedAt ?? "";
+          const leftFresh = left.freshness.latestImportedAt ?? left.freshness.latestUpdatedAt ?? "";
+          if (rightFresh !== leftFresh) return rightFresh.localeCompare(leftFresh);
+          if (right.freshness.importedRecords !== left.freshness.importedRecords) {
+            return right.freshness.importedRecords - left.freshness.importedRecords;
+          }
+          return right.freshness.linkedRecords - left.freshness.linkedRecords;
+        }),
     });
 
     return [
@@ -209,11 +261,11 @@ export function ResearchPage() {
     "group relative overflow-hidden rounded-[1.35rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] shadow-[0_18px_45px_rgba(2,8,20,0.24)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
 
   return (
-    <div className="space-y-8">
-      <section className="panel space-y-5 p-6">
+    <div className="space-y-8 overflow-x-hidden">
+      <section className="panel relative z-10 isolate -mx-4 rounded-none border-x-0 border-t-0 space-y-5 overflow-hidden p-5 shadow-none sm:mx-0 sm:rounded-3xl sm:border sm:p-6 sm:shadow-panel">
         <div className="eyebrow">Research hub</div>
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-4xl space-y-3">
+          <div className="min-w-0 max-w-4xl space-y-3">
             <h1 className="text-3xl font-semibold text-white sm:text-4xl">Research</h1>
             <p className="text-sm leading-7 text-slate-300">
               Explore studies, creator insights, guides, and AI-assisted research tied to peptides,
@@ -222,7 +274,7 @@ export function ResearchPage() {
               helping you decide what to open next.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full flex-wrap gap-3 sm:w-auto">
             <Link to="/assistant">
               <Button variant="secondary">Ask assistant</Button>
             </Link>
@@ -337,15 +389,15 @@ export function ResearchPage() {
             <div className="panel space-y-4 p-5">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="eyebrow">Current reading</div>
-                  <h2 className="text-2xl font-semibold text-white">Latest research highlights</h2>
+                  <div className="eyebrow">Current creator reading</div>
+                  <h2 className="text-2xl font-semibold text-white">Fresh creator-backed highlights</h2>
                 </div>
-                <Link className="text-sm text-cyan-300" to="/assistant">
-                  AI research
+                <Link className="text-sm text-cyan-300" to="/research?view=creator-insights">
+                  Creator insights
                 </Link>
               </div>
               <div className="space-y-3">
-                {recentHighlights.map((item) => {
+                {freshCreatorHighlights.map((item) => {
                   if ("bodyText" in item) return <ArticleCard article={item} key={item.id} />;
                   if ("extractedText" in item) return <DocumentCard document={item} key={item.id} />;
                   return <TranscriptCard key={item.id} transcript={item} />;
@@ -373,12 +425,85 @@ export function ResearchPage() {
 
               <section className="panel space-y-4 p-5">
                 <div>
+                  <div className="eyebrow">Creator freshness snapshot</div>
+                  <h2 className="text-2xl font-semibold text-white">What is fresh vs what needs another pass</h2>
+                </div>
+                <p className="text-sm leading-7 text-slate-300">
+                  Creator lanes now carry real refresh timing and review windows, so the public research view can show which ecosystems were refreshed recently and which ones are drifting stale.
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  <div className="rounded-2xl border border-rose-400/20 bg-rose-400/10 p-4">
+                    <div className="eyebrow text-rose-100">Overdue now</div>
+                    <div className="mt-1 text-2xl font-semibold text-white">{creatorFreshnessRollup.overdue}</div>
+                    <div className="mt-2 text-sm text-slate-300">Creator lanes that should be refreshed first.</div>
+                  </div>
+                  <div className="rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4">
+                    <div className="eyebrow text-amber-100">Due soon</div>
+                    <div className="mt-1 text-2xl font-semibold text-white">{creatorFreshnessRollup.dueSoon}</div>
+                    <div className="mt-2 text-sm text-slate-300">Lanes nearing the end of their current review window.</div>
+                  </div>
+                  <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
+                    <div className="eyebrow text-emerald-100">Healthy now</div>
+                    <div className="mt-1 text-2xl font-semibold text-white">{creatorFreshnessRollup.healthy}</div>
+                    <div className="mt-2 text-sm text-slate-300">
+                      Creator lanes still inside cadence across {creatorFreshnessRollup.tracked} tracked sources.
+                    </div>
+                  </div>
+                  <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
+                    <div className="eyebrow text-cyan-100">Thin import depth</div>
+                    <div className="mt-1 text-2xl font-semibold text-white">{creatorFreshnessRollup.thinImportDepth}</div>
+                    <div className="mt-2 text-sm text-slate-300">
+                      Lanes where linked reading is already strong but imported transcript/article depth still needs another pass.
+                    </div>
+                  </div>
+                </div>
+                {creatorRefreshPriorityPreview.length ? (
+                  <div className="grid gap-3 pt-1 md:grid-cols-3">
+                    {creatorRefreshPriorityPreview.map((item) => (
+                      <div className="rounded-2xl border border-white/10 bg-black/20 p-4" key={item.sourceId}>
+                        <div className="text-sm font-semibold text-white">{item.sourceName}</div>
+                        <div className="mt-2 text-[11px] uppercase tracking-[0.16em] text-cyan-100">{item.reason}</div>
+                        <div className="mt-2 text-sm text-slate-300">
+                          {item.importedRecords} imported • {item.linkedRecords} linked
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </section>
+
+              <section className="panel space-y-4 p-5">
+                <div>
                   <div className="eyebrow">Popular themes</div>
                   <h2 className="text-2xl font-semibold text-white">Featured topics</h2>
                 </div>
                 <div className="grid gap-4">
                   {featuredTopics.map((topic) => (
                     <TopicCard key={topic.id} topic={topic} />
+                  ))}
+                </div>
+              </section>
+
+              <section className="panel space-y-4 p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <div className="eyebrow">Trending compounds</div>
+                    <h2 className="text-2xl font-semibold text-white">
+                      {trendingPeptideFeed.mode === "activity" ? "Moving fastest in local research" : "Popular starter compounds"}
+                    </h2>
+                  </div>
+                  <Link className="text-sm text-cyan-300" to="/peptides">
+                    Browse compounds
+                  </Link>
+                </div>
+                <p className="text-sm leading-7 text-slate-300">
+                  {trendingPeptideFeed.mode === "activity"
+                    ? `Based on recent local browsing across ${trendingPeptideFeed.activePeptideCount} compounds and related research pages.`
+                    : "Built from the strongest starter-compound coverage until there is enough recent local activity to rank live trends."}
+                </p>
+                <div className="grid gap-4">
+                  {trendingPeptideFeed.items.map((item) => (
+                    <PeptideCard key={item.id} peptide={item} />
                   ))}
                 </div>
               </section>
@@ -425,9 +550,32 @@ export function ResearchPage() {
                   <p className="text-sm leading-7 text-slate-300">{group.description}</p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {group.items.map(({ source, counts, importSummary, linkedRecords }) => {
-                    const hasLiveCoverage = linkedRecords > 0 || importSummary.importedRecords > 0;
+                  {group.items.map(({ source, counts, importSummary, freshness, cadence }) => {
+                    const hasLiveCoverage = freshness.linkedRecords > 0 || importSummary.importedRecords > 0;
+                    const hasThinImportDepth =
+                      hasLiveCoverage && freshness.linkedRecords >= 4 && freshness.importedRecords <= 1;
                     const coverageLabel = hasLiveCoverage ? "Live coverage" : "Expansion target";
+                    const freshnessLabel = freshness.latestImportedAt
+                      ? `Refreshed ${new Date(freshness.latestImportedAt).toLocaleDateString()}`
+                      : freshness.latestUpdatedAt
+                        ? `Updated ${new Date(freshness.latestUpdatedAt).toLocaleDateString()}`
+                        : "Awaiting deeper expansion";
+                    const cadenceLabel =
+                      cadence.dueStatus === "overdue"
+                        ? "Refresh overdue"
+                        : cadence.dueStatus === "due-soon"
+                          ? "Refresh due soon"
+                          : cadence.dueStatus === "healthy"
+                            ? "Freshness healthy"
+                            : "Cadence unscheduled";
+                    const cadenceClassName =
+                      cadence.dueStatus === "overdue"
+                        ? "border-rose-400/20 bg-rose-400/10 text-rose-100"
+                        : cadence.dueStatus === "due-soon"
+                          ? "border-amber-400/20 bg-amber-400/10 text-amber-100"
+                          : cadence.dueStatus === "healthy"
+                            ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
+                            : "border-white/10 bg-white/[0.05] text-slate-300";
                     return (
                       <div
                         className="rounded-3xl border border-white/10 bg-white/[0.03] p-4"
@@ -443,6 +591,24 @@ export function ResearchPage() {
                           </span>
                         </div>
                         <p className="mt-3 text-sm leading-7 text-slate-300">{source.shortDescription}</p>
+                        <div className="mt-3 text-xs uppercase tracking-[0.16em] text-slate-500">
+                          {freshnessLabel}
+                        </div>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          <span
+                            className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.16em] ${cadenceClassName}`}
+                          >
+                            {cadenceLabel}
+                          </span>
+                          {hasThinImportDepth ? (
+                            <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-amber-100">
+                              Import depth still thin
+                            </span>
+                          ) : null}
+                          <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-slate-300">
+                            Next review {formatShortDate(cadence.nextReviewAt)}
+                          </span>
+                        </div>
                         <div className="mt-4 flex flex-wrap gap-2">
                           {source.tags.slice(0, 4).map((tag) => (
                             <span
@@ -455,9 +621,14 @@ export function ResearchPage() {
                         </div>
                         <div className="mt-4 text-sm text-slate-400">
                           {hasLiveCoverage
-                            ? `${linkedRecords} linked records • ${importSummary.citationChunks} citations • ${counts.compounds} linked compounds`
+                            ? `${freshness.importedRecords} imported records • ${freshness.linkedRecords} linked records • ${importSummary.citationChunks} citations • ${counts.compounds} linked compounds`
                             : "Tracked for public research expansion as the site grows its creator and catalog coverage."}
                         </div>
+                        {hasThinImportDepth ? (
+                          <div className="mt-2 text-sm text-amber-100/90">
+                            Linked reading is already strong here, but imported transcript/article depth still needs another pass.
+                          </div>
+                        ) : null}
                         <div className="mt-4 flex flex-wrap gap-3">
                           <Link className="text-sm font-medium text-cyan-300" to="/assistant">
                             Ask assistant
