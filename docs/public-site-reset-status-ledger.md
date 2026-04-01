@@ -1,6 +1,6 @@
 # Public Site Reset Status Ledger
 
-Date updated: 2026-03-31 10:04 -04:00  
+Date updated: 2026-04-01 -04:00  
 Primary source of truth: [public-site-reset-requirements.md](C:\Users\chris\Peptide-Wiki\docs\public-site-reset-requirements.md)
 
 This document is the execution ledger for the reset plan.  
@@ -202,6 +202,48 @@ It exists so the original review stays preserved while implementation status is 
     - Tesamorelin
     - Semaglutide
     - Tirzepatide
+  - compound guide depth was extended to cover all remaining standalone catalog compounds:
+    - GHRP-6
+    - IGF-1 DES
+    - NA-Semax Amidate
+    - Dihexa
+    - Metformin
+    - Methylene Blue
+    - Adipotide
+    - VIP
+    - Thymalin
+    - Cardiogen
+    - Curcumin
+    - SLU-PP-332
+    - BDNF
+    - PNC-28
+    - Methylcobalamin
+    - MSC Exosomes
+    - a-Klotho MAB
+    - ATX-304
+  - all standalone compounds in the catalog now have guide summary band data (storage, protocol facts, research indications, reconstitution steps, and pharmacokinetics where applicable)
+  - flagship compounds now also have doseGuides (sidebar dosage/administration guidance with dose options, schedules, and side effects):
+    - BPC-157
+    - TB-500
+    - Semaglutide
+    - Tirzepatide
+    - CJC-1295
+    - Ipamorelin
+    - hCG
+    - Enclomiphene
+    - Sermorelin
+    - Tesamorelin
+    - GHK-Cu (subcutaneous + topical)
+    - PT-141
+    - AOD-9604
+    - Thymosin Alpha-1
+    - Epitalon
+    - Oxytocin
+    - Selank
+    - Semax
+  - these 18 flagship compounds now show real dosage options, administration methods, schedule guidance, and side-effect information in the sidebar instead of the empty "No public protocol attached" fallback
+  - experimental compounds (Adipotide, PNC-28, SLU-PP-332, a-Klotho MAB, ATX-304, MSC Exosomes) use guardrail notes and honest reference labels instead of false confidence
+  - MSC Exosomes intentionally omits PK data because exosome biodistribution does not follow classical small-molecule pharmacokinetics
 - First responsive tightening pass is in:
   - assistant intro tiles no longer jump to a cramped three-column layout on mid-width screens
   - category visual tiles no longer jump to a cramped four-column layout on mid-width screens
