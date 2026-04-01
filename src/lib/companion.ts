@@ -14,6 +14,7 @@ interface AssistantRequest {
   searchedCorpora: string[];
   citations: ChatCitation[];
   passages: string[];
+  groundingMode?: "grounded" | "general-fallback";
 }
 
 interface PipelineRunResponse {

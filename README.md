@@ -241,18 +241,19 @@ Relevant files:
 - [server/local-companion.mjs](C:\Users\chris\Peptide-Wiki\server\local-companion.mjs)
 - [server/assistant-provider.mjs](C:\Users\chris\Peptide-Wiki\server\assistant-provider.mjs)
 
-### Future Local AI Mode
+### Local AI Mode
 
 The current structure now supports:
 
-- `mock` synthesis through the companion
-- `ollama` generation via `OLLAMA_BASE_URL` and `OLLAMA_MODEL`
-- `openai-compatible` generation via `OPENAI_API_KEY`, `OPENAI_MODEL`, and optional `OPENAI_BASE_URL`
+- `ollama` generation as the preferred local open-source path
+- `openai-compatible` generation as an optional secondary provider path
+- `mock` fallback only when no real provider is configured
 
-Set the provider mode with:
+Use the preferred local open-source path with:
 
 ```bash
 $env:RV_ASSISTANT_PROVIDER="ollama"
+$env:OLLAMA_MODEL="qwen3:8b"
 ```
 
 or:
@@ -271,6 +272,8 @@ Important:
 
 - Do not embed a live OpenAI API key directly in the browser client for this project
 - Remote API keys belong in the local companion environment, not in frontend code
+- Ollama is the intended default for zero per-chat API cost
+- In local-model mode, the assistant now uses site retrieval first and can fall back to broader model knowledge when no matching site evidence exists
 
 ## Import Workflows
 
@@ -528,7 +531,7 @@ The app includes:
 
 ## Current Limitations
 
-- Assistant generation is mocked; retrieval is real but final synthesis is local placeholder logic
+- Assistant quality now depends on the configured local model and prompt quality rather than staying purely mocked
 - Website importers normalize records but do not fetch remote pages directly in browser-only mode
 - PDF extraction works locally but page/chunk citations are not fully implemented yet
 - Sci-Hub integration is intentionally not included; use PubMed indexing plus your own locally owned papers and PDFs instead

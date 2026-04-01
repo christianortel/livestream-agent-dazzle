@@ -6,11 +6,7 @@ import GlassSurface from "@/components/effects/glass-surface";
 import Lightning from "@/components/effects/lightning";
 import { TextType } from "@/components/effects/text-type";
 import { useVaultData } from "@/hooks/use-vault-data";
-import {
-  getCreatorRefreshCadenceRollup,
-  getCreatorRefreshPriorityPreview,
-  getTrendingPeptides,
-} from "@/lib/catalog";
+import { getTrendingPeptides } from "@/lib/catalog";
 
 const typedSuggestions = [
   "Search peptides, categories, vendors, and research...",
@@ -81,15 +77,6 @@ export function LandingPage() {
   const typedText = useTypedText(typedSuggestions);
 
   const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 5), [data]);
-  const creatorFreshnessRollup = useMemo(
-    () => getCreatorRefreshCadenceRollup(data),
-    [data.sources, data.articles, data.documents, data.transcripts],
-  );
-  const creatorRefreshPriorityPreview = useMemo(
-    () => getCreatorRefreshPriorityPreview(data, 3),
-    [data.sources, data.articles, data.documents, data.transcripts],
-  );
-
   const featuredCategories = data.categories.filter((item) => item.featured).slice(0, 4);
 
   function openQuery(path: string) {
@@ -321,95 +308,8 @@ export function LandingPage() {
               <div className="text-center text-xs text-slate-400">
                 {trendingPeptideFeed.mode === "activity"
                   ? `Based on recent local browsing activity across ${trendingPeptideFeed.activePeptideCount} compounds and related pages.`
-                  : "Until traffic builds up, this list falls back to the strongest-covered starter compounds."}
+                  : null}
               </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <GlassSurface
-                  {...landingGlassProps}
-                  borderRadius={28}
-                  className="landing-glass-inline"
-                  height="auto"
-                  style={{ width: "100%" }}
-                  width="100%"
-                >
-                  <div className="px-4 py-4 text-left">
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-rose-100/80">Overdue now</div>
-                    <div className="mt-2 text-2xl font-semibold text-white">{creatorFreshnessRollup.overdue}</div>
-                    <div className="mt-2 text-xs leading-6 text-slate-300">Creator lanes that need another pass first.</div>
-                  </div>
-                </GlassSurface>
-                <GlassSurface
-                  {...landingGlassProps}
-                  borderRadius={28}
-                  className="landing-glass-inline"
-                  height="auto"
-                  style={{ width: "100%" }}
-                  width="100%"
-                >
-                  <div className="px-4 py-4 text-left">
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-amber-100/80">Due soon</div>
-                    <div className="mt-2 text-2xl font-semibold text-white">{creatorFreshnessRollup.dueSoon}</div>
-                    <div className="mt-2 text-xs leading-6 text-slate-300">Lanes nearing the end of their current review window.</div>
-                  </div>
-                </GlassSurface>
-                <GlassSurface
-                  {...landingGlassProps}
-                  borderRadius={28}
-                  className="landing-glass-inline"
-                  height="auto"
-                  style={{ width: "100%" }}
-                  width="100%"
-                >
-                  <div className="px-4 py-4 text-left">
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-emerald-100/80">Healthy now</div>
-                    <div className="mt-2 text-2xl font-semibold text-white">{creatorFreshnessRollup.healthy}</div>
-                    <div className="mt-2 text-xs leading-6 text-slate-300">
-                      Lanes still inside cadence across {creatorFreshnessRollup.tracked} tracked sources.
-                    </div>
-                  </div>
-                </GlassSurface>
-                <GlassSurface
-                  {...landingGlassProps}
-                  borderRadius={28}
-                  className="landing-glass-inline"
-                  height="auto"
-                  style={{ width: "100%" }}
-                  width="100%"
-                >
-                  <div className="px-4 py-4 text-left">
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-cyan-100/80">Thin import depth</div>
-                    <div className="mt-2 text-2xl font-semibold text-white">{creatorFreshnessRollup.thinImportDepth}</div>
-                    <div className="mt-2 text-xs leading-6 text-slate-300">
-                      Lanes where linked reading is already strong but imported depth still needs another pass.
-                    </div>
-                  </div>
-                </GlassSurface>
-              </div>
-
-              {creatorRefreshPriorityPreview.length ? (
-                <div className="grid gap-3 pt-4 md:grid-cols-3">
-                  {creatorRefreshPriorityPreview.map((item) => (
-                    <GlassSurface
-                      {...landingGlassProps}
-                      borderRadius={24}
-                      className="landing-glass-inline"
-                      height="auto"
-                      key={item.sourceId}
-                      style={{ width: "100%" }}
-                      width="100%"
-                    >
-                      <div className="px-4 py-4 text-left">
-                        <div className="text-sm font-semibold text-white">{item.sourceName}</div>
-                        <div className="mt-2 text-[10px] uppercase tracking-[0.22em] text-cyan-100/80">{item.reason}</div>
-                        <div className="mt-2 text-xs leading-6 text-slate-300">
-                          {item.importedRecords} imported • {item.linkedRecords} linked
-                        </div>
-                      </div>
-                    </GlassSurface>
-                  ))}
-                </div>
-              ) : null}
 
               <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-slate-300">
                 <span className="font-medium text-cyan-100">Categories:</span>

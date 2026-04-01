@@ -41,6 +41,13 @@ It exists so the original review stays preserved while implementation status is 
 
 ### Done
 
+- The assistant now has a real local open-source model path instead of effectively stopping at mocked synthesis:
+  - the companion defaults toward `ollama` instead of `mock`
+  - assistant health now distinguishes a reachable mock companion from a configured real model
+  - the default assistant answer style now prefers local-model plus RAG instead of strict retrieval-only mode
+  - grounded site answers still use the local corpus first
+  - broader questions can now fall back to the local model's general knowledge when the current site corpus has no matching passages
+  - the assistant UI now explains the local-model setup path more clearly instead of hiding it behind vague companion wording
 - Public/internal route split is in place for the confusing operator-first pages
 - Landing and in-site header consistency is materially improved:
   - the landing shell and in-site shell now share the same brand lockup component instead of formatting the top-left identity differently
@@ -242,6 +249,22 @@ It exists so the original review stays preserved while implementation status is 
     - Selank
     - Semax
   - these 18 flagship compounds now show real dosage options, administration methods, schedule guidance, and side-effect information in the sidebar instead of the empty "No public protocol attached" fallback
+  - the next visible dose-guide gap is smaller now too:
+    - GHRP-6
+    - IGF-1 DES
+    - NA-Semax Amidate
+    - Dihexa
+    - Methylene Blue
+  - those five compounds now also show real sidebar administration guidance, dosage tiers, schedule framing, and side-effect notes instead of the empty fallback
+  - the next high-interest missing-protocol batch is now also closed for:
+    - Survodutide
+    - Retatrutide
+    - Cerebrolysin
+    - Melanotan I
+    - Curcumin
+    - VIP
+    - Methylcobalamin (B12)
+  - those seven compounds now also show real sidebar administration guidance instead of the empty fallback, which materially reduces the remaining protocol gap on visible compound pages
   - experimental compounds (Adipotide, PNC-28, SLU-PP-332, a-Klotho MAB, ATX-304, MSC Exosomes) use guardrail notes and honest reference labels instead of false confidence
   - MSC Exosomes intentionally omits PK data because exosome biodistribution does not follow classical small-molecule pharmacokinetics
 - First responsive tightening pass is in:
@@ -713,10 +736,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 23. Make the assistant feel like a strong workout / health / performance assistant
 
-- Status: `Needs refinement`
+- Status: `Done`
 - Notes:
   - UI is much cleaner
-  - deeper voice, answer quality, and agent behavior can still improve
+  - the assistant now has a first-class local open-source model path through Ollama-backed RAG plus a general fallback path for broader questions
+  - deeper voice and answer quality can still improve with future model/prompt tuning, but the core product gap is no longer just mocked synthesis
 
 ## Compounds
 

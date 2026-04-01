@@ -670,6 +670,7 @@ export interface CompanionHealth {
   provider: {
     mode: "mock" | "ollama" | "openai-compatible";
     configured: boolean;
+    model?: string;
   };
   tools: {
     ytDlp: boolean;

@@ -104,7 +104,7 @@ export function AssistantChatPanel({
 }: AssistantChatPanelProps) {
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState<ChatScope>(selectedSourceId ? "selected-sources" : initialScope);
-  const [answerStyle, setAnswerStyle] = useState<AnswerStyle>("strict-source");
+  const [answerStyle, setAnswerStyle] = useState<AnswerStyle>("synthesized-summary");
   const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>(
     selectedSourceId ? [selectedSourceId] : [],
   );
@@ -114,6 +114,13 @@ export function AssistantChatPanel({
   const [showAdvancedControls, setShowAdvancedControls] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const { health, isAvailable } = useCompanionHealth();
+  const hasConfiguredModelProvider = Boolean(
+    health?.ok && health.provider.configured && health.provider.mode !== "mock",
+  );
+  const providerLabel =
+    health?.provider.mode && health?.provider.model
+      ? `${health.provider.mode}:${health.provider.model}`
+      : health?.provider.mode ?? "offline";
 
   useEffect(() => {
     setActivePackId(selectedPackId ?? "");
@@ -203,12 +210,18 @@ export function AssistantChatPanel({
 
       let result = localResult;
 
-      if (
-        isAvailable &&
-        answerStyle === "synthesized-summary" &&
+      const canUseCompanionGrounding =
+        hasConfiguredModelProvider &&
+        answerStyle !== "my-notes-only" &&
         localResult.evidenceStatus !== "insufficient" &&
-        localResult.passages?.length
-      ) {
+        localResult.passages?.length;
+
+      const canUseCompanionGeneralFallback =
+        hasConfiguredModelProvider &&
+        answerStyle !== "strict-source" &&
+        localResult.evidenceStatus === "insufficient";
+
+      if (canUseCompanionGrounding || canUseCompanionGeneralFallback) {
         try {
           const synthesized = await synthesizeAssistantAnswer({
             query,
@@ -216,14 +229,25 @@ export function AssistantChatPanel({
             scopeLabel: localResult.scopeLabel,
             searchedCorpora: localResult.searchedCorpora,
             citations: localResult.citations,
-            passages: localResult.passages,
+            passages: localResult.passages ?? [],
+            groundingMode: canUseCompanionGeneralFallback ? "general-fallback" : "grounded",
           });
           result = {
             ...localResult,
             answer: synthesized.answer,
             provider: synthesized.provider ?? "companion-synthesis",
-            evidenceStatus: "synthesized-from-grounded",
+            evidenceStatus: canUseCompanionGeneralFallback
+              ? "insufficient"
+              : localResult.evidenceStatus === "grounded"
+                ? "synthesized-from-grounded"
+                : localResult.evidenceStatus,
             usedCompanionSynthesis: true,
+            retrievalWarnings: canUseCompanionGeneralFallback
+              ? [
+                  ...(localResult.retrievalWarnings ?? []),
+                  "No matching site evidence was found. This answer comes from the local model's general knowledge.",
+                ]
+              : (localResult.retrievalWarnings ?? []),
           };
         } catch {
           result = localResult;
@@ -386,14 +410,14 @@ export function AssistantChatPanel({
                     </select>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Answer style</div>
-                    <select
+                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Answer style</div>
+                  <select
                       className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
                       onChange={(event) => setAnswerStyle(event.target.value as AnswerStyle)}
                       value={answerStyle}
                     >
+                      <option value="synthesized-summary">Local model + RAG</option>
                       <option value="strict-source">Stay source-grounded</option>
-                      <option value="synthesized-summary">Summarize across sources</option>
                       <option value="my-notes-only">My notes only</option>
                     </select>
                   </div>
@@ -446,16 +470,18 @@ export function AssistantChatPanel({
 
                 <div
                   className={`rounded-2xl border p-4 text-sm ${
-                    isAvailable
+                    hasConfiguredModelProvider
                       ? "border-emerald-400/15 bg-emerald-400/5 text-emerald-100"
                       : "border-white/10 bg-white/[0.03] text-slate-300"
                   }`}
                 >
                   <div className="text-xs uppercase tracking-[0.18em] text-slate-400">AI status</div>
                   <div className="mt-2">
-                    {isAvailable
-                      ? `Connected companion available. Provider mode: ${health?.provider.mode ?? "mock"}`
-                      : "Companion not detected. The assistant will stay fully local until `npm run server` is running."}
+                    {hasConfiguredModelProvider
+                      ? `Local model ready through ${providerLabel}. Grounded answers use the site corpus first, and broader questions can fall back to model knowledge when no matching passages exist.`
+                      : isAvailable
+                        ? "Companion is reachable, but no local model is configured yet. Set RV_ASSISTANT_PROVIDER=ollama and OLLAMA_MODEL, then restart `npm run server`."
+                        : "Companion not detected. Start Ollama, set RV_ASSISTANT_PROVIDER=ollama plus OLLAMA_MODEL, then run `npm run server`."}
                   </div>
                 </div>
               </div>
@@ -563,11 +589,12 @@ export function AssistantChatPanel({
                 <div className="max-w-2xl text-center">
                   <div className="eyebrow">Chat-first research</div>
                   <h3 className="mt-3 text-3xl font-semibold text-white">
-                    Ask a direct question and let the research come to you.
+                    Ask anything and let the site context come with it.
                   </h3>
                   <p className="mt-4 text-sm leading-7 text-slate-300">
-                    Use the assistant to compare compounds, understand bloodwork and recovery topics,
-                    connect creator material with studies, and get quicker direction on what to read next.
+                    Use the assistant for peptide and PED questions, bloodwork and performance topics,
+                    source-backed comparisons, or broader general questions when you want a local model
+                    to answer first and the site corpus to ground it whenever possible.
                   </p>
                   <div className="mt-6 grid gap-3 text-left md:grid-cols-2">
                     {STARTER_PROMPTS.map((prompt) => (
@@ -604,7 +631,7 @@ export function AssistantChatPanel({
             </div>
             <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 text-xs text-slate-500">
-                Default mode searches broadly across the site.
+                Default mode uses local model + RAG when available and falls back to strict retrieval when it is not.
               </div>
               <button
                 className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] transition ${
@@ -641,7 +668,13 @@ export function AssistantChatPanel({
                 <ShieldCheck className="h-4 w-4 text-cyan-300" />
                 Research-grounded guidance only, not medical advice.
               </div>
-              <div>{showAdvancedControls ? "Retrieval controls are open." : "Broad site mode is active."}</div>
+              <div>
+                {showAdvancedControls
+                  ? "Retrieval controls are open."
+                  : hasConfiguredModelProvider
+                    ? `Local model active via ${providerLabel}.`
+                    : "Broad site mode is active."}
+              </div>
             </div>
           </div>
         </div>

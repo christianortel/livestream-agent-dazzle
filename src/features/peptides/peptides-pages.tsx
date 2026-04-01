@@ -21,7 +21,6 @@ import { recordRecentView } from "@/lib/actions";
 import {
   getPeptideCoverageSnapshot,
   getPeptidePresentation,
-  getTrendingPeptides,
   isChemistryReady,
   isPeptideFullyReady,
   isProtocolReady,
@@ -293,27 +292,6 @@ export function PeptidesPage() {
         .slice(0, 6),
     [data.categories],
   );
-  const publicCounts = useMemo(() => {
-    const compoundsWithVendorContext = data.peptides.filter((item) =>
-      getPeptideCoverageSnapshot(data, item).hasVendorCoverage,
-    ).length;
-    const compoundsWithDoseGuides = data.peptides.filter((item) =>
-      getPeptideCoverageSnapshot(data, item).hasDoseGuides,
-    ).length;
-    const compoundsWithStudyLinks = data.peptides.filter((item) =>
-      data.articles.some((article) => article.relatedPeptideIds.includes(item.id)) ||
-      data.documents.some((document) => document.relatedEntityIds.includes(item.id)) ||
-      data.transcripts.some((transcript) => transcript.relatedPeptideIds.includes(item.id)),
-    ).length;
-
-    return {
-      compoundsWithVendorContext,
-      compoundsWithDoseGuides,
-      compoundsWithStudyLinks,
-    };
-  }, [data]);
-  const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 4), [data]);
-  const showTrendingLane = !query && !category && !vendor && !favoritesOnly && !audit;
   const activeFilterBadges = [
     category ? data.categories.find((item) => item.id === category)?.name : null,
     vendor ? data.vendors.find((item) => item.id === vendor)?.name : null,
@@ -367,67 +345,6 @@ export function PeptidesPage() {
           ))}
         </div>
       </section>
-
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-          <div className="eyebrow">Compounds</div>
-          <div className="mt-3 text-2xl font-semibold text-white">{data.peptides.length}</div>
-          <div className="mt-1 text-sm text-slate-400">Profiles in the current knowledge base</div>
-        </div>
-        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-          <div className="eyebrow">Vendor context</div>
-          <div className="mt-3 text-2xl font-semibold text-white">
-            {publicCounts.compoundsWithVendorContext}/{data.peptides.length}
-          </div>
-          <div className="mt-1 text-sm text-slate-400">Compounds with mapped vendor coverage</div>
-        </div>
-        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-          <div className="eyebrow">Dose guidance</div>
-          <div className="mt-3 text-2xl font-semibold text-white">
-            {publicCounts.compoundsWithDoseGuides}/{data.peptides.length}
-          </div>
-          <div className="mt-1 text-sm text-slate-400">Compounds with practical dose guides</div>
-        </div>
-        <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-          <div className="eyebrow">Related reading</div>
-          <div className="mt-3 text-2xl font-semibold text-white">
-            {publicCounts.compoundsWithStudyLinks}/{data.peptides.length}
-          </div>
-          <div className="mt-1 text-sm text-slate-400">Compounds already tied to research records</div>
-        </div>
-      </section>
-
-      {showTrendingLane ? (
-        <section className="panel space-y-4 p-5">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="eyebrow">Trending compounds</div>
-              <h2 className="section-title">
-                {trendingPeptideFeed.mode === "activity"
-                  ? "Moving fastest in recent browsing"
-                  : "Popular starter compounds"}
-              </h2>
-            </div>
-            <Link className="text-sm text-cyan-300" to="/research">
-              Open research hub
-            </Link>
-          </div>
-          <p className="text-sm leading-7 text-slate-300">
-            {trendingPeptideFeed.mode === "activity"
-              ? `Based on recent local browsing across ${trendingPeptideFeed.activePeptideCount} compounds and related pages.`
-              : "Built from the strongest starter-compound coverage until there is enough recent local activity to rank live trends."}
-          </p>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {trendingPeptideFeed.items.map((item) => (
-              <PeptideCard
-                key={item.id}
-                peptide={item}
-                preview={getPeptidePresentation(data, item)}
-              />
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[0.84fr_2fr]">
         <div className="panel space-y-4 p-5 xl:sticky xl:top-24 xl:h-fit">

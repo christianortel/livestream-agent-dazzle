@@ -1,5 +1,5 @@
 function getProviderMode() {
-  const mode = process.env.RV_ASSISTANT_PROVIDER || "mock";
+  const mode = process.env.RV_ASSISTANT_PROVIDER || "ollama";
   if (mode === "ollama" || mode === "openai-compatible") {
     return mode;
   }
@@ -12,6 +12,7 @@ export function getProviderHealth() {
     return {
       mode,
       configured: Boolean(process.env.OLLAMA_MODEL),
+      model: process.env.OLLAMA_MODEL,
     };
   }
 
@@ -19,21 +20,37 @@ export function getProviderHealth() {
     return {
       mode,
       configured: Boolean(process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL),
+      model: process.env.OPENAI_MODEL,
     };
   }
 
   return {
     mode: "mock",
     configured: true,
+    model: "mock",
   };
 }
 
 function buildPrompt(input) {
   const citationLabels = input.citations.map((citation, index) => `${index + 1}. ${citation.label}`);
 
+  if (input.groundingMode === "general-fallback") {
+    return [
+      "You are the Peptipedia assistant.",
+      "This is a public peptide, PED, bodybuilding, bloodwork, and performance research site.",
+      "You may answer broad general questions when the local site corpus does not contain enough matching passages.",
+      "Be concise, direct, practical, and clear about uncertainty.",
+      "Do not provide medical advice, diagnosis, or procurement guidance.",
+      "If the question is health-related, keep the answer educational and non-prescriptive.",
+      "State clearly that this answer is general model knowledge rather than grounded in the current site corpus.",
+      `User question: ${input.query}`,
+      "Write a direct answer, then end with a short 'Grounding:' sentence.",
+    ].join("\n");
+  }
+
   return [
-    "You are a local research workstation assistant.",
-    "Answer only from the provided grounded passages.",
+    "You are the Peptipedia assistant.",
+    "Answer from the provided grounded passages first.",
     "Be concise, structured, and explicit about uncertainty.",
     "Do not provide medical advice or procurement guidance.",
     `Active answer style: ${input.answerStyle}.`,
@@ -77,7 +94,9 @@ async function callOllama(input) {
         {
           role: "system",
           content:
-            "You are a grounded research assistant. Only use the supplied passages. Avoid procurement advice. Keep medical certainty modest.",
+            input.groundingMode === "general-fallback"
+              ? "You are a local open-source assistant for a peptide and performance knowledge site. You may answer broadly from general knowledge when the local corpus has no matching evidence. Avoid medical advice and procurement guidance."
+              : "You are a grounded research assistant. Use the supplied passages first, keep uncertainty visible, and avoid procurement advice or overconfident medical claims.",
         },
         {
           role: "user",
@@ -120,7 +139,9 @@ async function callOpenAiCompatible(input) {
         {
           role: "system",
           content:
-            "You are a grounded research assistant. Answer only from the supplied passages. Avoid medical advice and procurement guidance.",
+            input.groundingMode === "general-fallback"
+              ? "You are a local assistant for a peptide and performance knowledge site. You may answer from general knowledge when the local corpus has no matching evidence. Avoid medical advice and procurement guidance."
+              : "You are a grounded research assistant. Use the supplied passages first, keep uncertainty visible, and avoid medical advice and procurement guidance.",
         },
         {
           role: "user",
