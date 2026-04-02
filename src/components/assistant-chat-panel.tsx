@@ -421,7 +421,7 @@ export function AssistantChatPanel({
                       onChange={(event) => setAnswerStyle(event.target.value as AnswerStyle)}
                       value={answerStyle}
                     >
-                      <option value="synthesized-summary">AI backend + RAG</option>
+                      <option value="synthesized-summary">Best available summary</option>
                       <option value="strict-source">Stay source-grounded</option>
                       <option value="my-notes-only">My notes only</option>
                     </select>
@@ -485,7 +485,7 @@ export function AssistantChatPanel({
                     {hasConfiguredModelProvider
                       ? `AI backend ready through ${providerLabel}. Grounded answers use the site corpus first, and broader questions can fall back to model knowledge when no matching passages exist.`
                       : isAvailable
-                        ? "The assistant API is reachable, but no synthesis provider is configured yet. The chat can still stay source-grounded until a provider is attached."
+                        ? "The assistant API is reachable in public retrieval-first mode. Answers stay tied to the site corpus until a hosted synthesis provider is attached."
                         : "The assistant backend is unavailable right now. Retrieval still works, but broader synthesized answers are temporarily offline."}
                   </div>
                 </div>
@@ -603,8 +603,8 @@ export function AssistantChatPanel({
                   </h3>
                   <p className="mt-4 text-sm leading-7 text-slate-300">
                     Use the assistant for peptide and PED questions, bloodwork and performance topics,
-                    source-backed comparisons, or broader general questions when you want the AI backend
-                    to answer first and the site corpus to ground it whenever possible.
+                    source-backed comparisons, and research navigation when you want the current site
+                    corpus to answer first instead of guessing beyond the imported material.
                   </p>
                   <div className="mt-6 grid gap-3 text-left md:grid-cols-2">
                     {STARTER_PROMPTS.map((prompt) => (
@@ -641,7 +641,7 @@ export function AssistantChatPanel({
             </div>
             <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 text-xs text-slate-500">
-                Default mode uses the AI backend + RAG when available and falls back to strict retrieval when it is not.
+                Default mode uses the strongest available grounded retrieval path and falls back to stricter source-only retrieval when needed.
               </div>
               <button
                 className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] transition ${

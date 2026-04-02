@@ -749,6 +749,7 @@ It exists so the original review stays preserved while implementation status is 
   - the assistant now has a deployable synthesis path through `/api/health` and `/api/assistant/respond`, so production no longer depends on the local companion for chat generation
   - the assistant still supports the local open-source Ollama path in dev, but the deployed app can now call a real backend provider instead of stopping at mocked synthesis
   - provider fallback is now surfaced explicitly in the chat UI and response metadata, so dead or unauthorized backend providers do not silently masquerade as healthy synthesis
+  - the live public deployment is now framed honestly as retrieval-first until a valid hosted provider is attached, so the public assistant no longer over-promises broader general chat that the current production stack cannot yet support
   - deeper voice and answer quality can still improve with future model/prompt tuning, but the core product gap is no longer just mocked synthesis
 
 ## Compounds

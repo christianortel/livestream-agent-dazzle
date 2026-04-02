@@ -236,6 +236,7 @@ Current v1 behavior:
 - Supports both local dev and deployed Vercel API routes:
   - local dev proxies `/api/*` to the companion at `127.0.0.1:8787`
   - production serves `/api/health` and `/api/assistant/respond` through Vercel Functions
+- The current live public deployment is intentionally retrieval-first unless a working hosted provider is attached
 - Stores sessions and messages locally
 - Supports answer styles:
   - strict source mode
