@@ -15,8 +15,8 @@ export function AssistantPage() {
         <h1 className="text-3xl font-semibold text-white sm:text-4xl">Assistant</h1>
         <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
           Ask direct questions about peptides, PEDs, bloodwork, recovery, training, vendors, and
-          research themes through a normal chat-first interface. When the local model is running,
-          the assistant can also handle broader general questions while still grounding peptide and
+          research themes through a normal chat-first interface. When the assistant backend is live,
+          it can also handle broader general questions while still grounding peptide and
           performance answers in the site corpus whenever matching evidence exists.
         </p>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -32,9 +32,9 @@ export function AssistantPage() {
           <div className={assistantTileClassName}>
             <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
             <div className="absolute right-[-20%] top-[-24%] h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
-            <div className="eyebrow">Local model + RAG</div>
+            <div className="eyebrow">AI backend + RAG</div>
             <div className="mt-2 text-sm leading-7 text-slate-300">
-              Let the assistant use the local corpus first, then widen out with the open-source model
+              Let the assistant use the local corpus first, then widen out with the configured model
               when your question goes beyond the imported site material.
             </div>
           </div>

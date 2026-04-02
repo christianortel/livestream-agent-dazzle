@@ -416,7 +416,7 @@ export function AssistantChatPanel({
                       onChange={(event) => setAnswerStyle(event.target.value as AnswerStyle)}
                       value={answerStyle}
                     >
-                      <option value="synthesized-summary">Local model + RAG</option>
+                      <option value="synthesized-summary">AI backend + RAG</option>
                       <option value="strict-source">Stay source-grounded</option>
                       <option value="my-notes-only">My notes only</option>
                     </select>
@@ -478,10 +478,10 @@ export function AssistantChatPanel({
                   <div className="text-xs uppercase tracking-[0.18em] text-slate-400">AI status</div>
                   <div className="mt-2">
                     {hasConfiguredModelProvider
-                      ? `Local model ready through ${providerLabel}. Grounded answers use the site corpus first, and broader questions can fall back to model knowledge when no matching passages exist.`
+                      ? `AI backend ready through ${providerLabel}. Grounded answers use the site corpus first, and broader questions can fall back to model knowledge when no matching passages exist.`
                       : isAvailable
-                        ? "Companion is reachable, but no local model is configured yet. Set RV_ASSISTANT_PROVIDER=ollama and OLLAMA_MODEL, then restart `npm run server`."
-                        : "Companion not detected. Start Ollama, set RV_ASSISTANT_PROVIDER=ollama plus OLLAMA_MODEL, then run `npm run server`."}
+                        ? "The assistant API is reachable, but no synthesis provider is configured yet. The chat can still stay source-grounded until a provider is attached."
+                        : "The assistant backend is unavailable right now. Retrieval still works, but broader synthesized answers are temporarily offline."}
                   </div>
                 </div>
               </div>
@@ -593,7 +593,7 @@ export function AssistantChatPanel({
                   </h3>
                   <p className="mt-4 text-sm leading-7 text-slate-300">
                     Use the assistant for peptide and PED questions, bloodwork and performance topics,
-                    source-backed comparisons, or broader general questions when you want a local model
+                    source-backed comparisons, or broader general questions when you want the AI backend
                     to answer first and the site corpus to ground it whenever possible.
                   </p>
                   <div className="mt-6 grid gap-3 text-left md:grid-cols-2">
@@ -631,7 +631,7 @@ export function AssistantChatPanel({
             </div>
             <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 text-xs text-slate-500">
-                Default mode uses local model + RAG when available and falls back to strict retrieval when it is not.
+                Default mode uses the AI backend + RAG when available and falls back to strict retrieval when it is not.
               </div>
               <button
                 className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] transition ${
@@ -672,7 +672,7 @@ export function AssistantChatPanel({
                 {showAdvancedControls
                   ? "Retrieval controls are open."
                   : hasConfiguredModelProvider
-                    ? `Local model active via ${providerLabel}.`
+                    ? `AI backend active via ${providerLabel}.`
                     : "Broad site mode is active."}
               </div>
             </div>

@@ -232,7 +232,10 @@ The assistant is intentionally split into:
 Current v1 behavior:
 
 - Uses local retrieval over compounds, articles, documents, transcripts, and notes
-- Retrieves locally in-browser, then optionally routes answer generation through the local companion
+- Retrieves locally in-browser, then routes answer generation through `/api/assistant/respond` when a synthesis provider is configured
+- Supports both local dev and deployed Vercel API routes:
+  - local dev proxies `/api/*` to the companion at `127.0.0.1:8787`
+  - production serves `/api/health` and `/api/assistant/respond` through Vercel Functions
 - Stores sessions and messages locally
 - Supports answer styles:
   - strict source mode
