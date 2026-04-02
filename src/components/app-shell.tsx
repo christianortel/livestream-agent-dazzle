@@ -31,8 +31,6 @@ export function AppShell() {
     "/favorites",
     "/notes",
     "/saved",
-    "/sources",
-    "/packs",
     "/quality",
   ];
   const isInternalLikeRoute = internalPrefixes.some(

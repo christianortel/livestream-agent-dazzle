@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { recordSharedRecentView } from "@/lib/shared-analytics";
 import { downloadJson, uid } from "@/lib/utils";
 import type { GeneratedImportBundle, ImportMeta, ImportPayload, VaultEntityType } from "@/types/models";
 
@@ -23,6 +24,13 @@ export async function recordRecentView(
   };
 
   await db.recentViews.put(payload);
+  void recordSharedRecentView({
+    entityType,
+    entityId,
+    title,
+    slug,
+    viewedAt: payload.viewedAt,
+  });
 }
 
 export async function exportVaultMetadata() {

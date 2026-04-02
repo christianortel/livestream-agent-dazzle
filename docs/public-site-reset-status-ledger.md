@@ -35,7 +35,7 @@ It exists so the original review stays preserved while implementation status is 
 - Final production/browser QA: `Done`
 - Final full-site production QA / responsive audit: `Done`
 - Looksmaxing expansion: `Partial`
-- Traffic-based trending: `Partial`
+- Traffic-based trending: `Done`
 
 ## Live Execution Tracker
 
@@ -66,10 +66,11 @@ It exists so the original review stays preserved while implementation status is 
     - shared vendor-card freshness surfacing, so browse cards now show freshness state and capture timing instead of hiding recency until deeper views
     - home now also surfaces the vendor freshness rollup, so the main vendor-discovery entry point no longer hides shelf-age state behind the dedicated vendors explorer
     - Alpha Bio Med Labs and ActivePharm now have explicit official logo overrides, so their vendor tiles no longer fall back to broken/missing generic favicon guesses
-    - Alpha Bio Med Labs now uses the vendor's proper public SVG wordmark instead of a tiny favicon-sized asset, and ActivePharm / Injectify now use vendor-specific wide-logo tile handling so those brand images render cleanly in square cards
-    - vendor detail pages now distinguish public exact-slug coverage, public testing-page evidence, and gated detail-shell access instead of flattening those into one generic transparency story
-    - Injectify product cards now show testing-backed evidence badges and direct testing-hub actions where public report-page proof exists even though the product detail shell is still register-gated
-    - vendor detail pages now also expose a dedicated testing-backed shelf and sidebar counts for public slugs, testing-backed products, and gated detail routes, so Injectify/ActivePharm evidence is easier to scan without reading prose blocks
+  - Alpha Bio Med Labs now uses the vendor's proper public SVG wordmark instead of a tiny favicon-sized asset, and ActivePharm / Injectify now use vendor-specific wide-logo tile handling so those brand images render cleanly in square cards
+  - vendor detail pages now distinguish public exact-slug coverage, public testing-page evidence, and gated detail-shell access instead of flattening those into one generic transparency story
+  - Injectify product cards now show testing-backed evidence badges and direct testing-hub actions where public report-page proof exists even though the product detail shell is still register-gated
+  - vendor detail pages now also expose a dedicated testing-backed shelf and sidebar counts for public slugs, testing-backed products, and gated detail routes, so Injectify/ActivePharm evidence is easier to scan without reading prose blocks
+  - vendor product cards now also expose a direct per-product evidence model label and short summary, so users can tell at a glance whether a listing is backed by a public COA, a public testing page, a public product route, or only a public shelf plus gated detail shell
 - Vendor shelf breadth improved again:
   - Alpha Bio Med Labs now has a materially broader exact public shelf mapped across GH-axis, regenerative, metabolic, and specialty products
   - ActivePharm now has a real generated vendor-import bundle recovered from its gated Zoho store sitemap
@@ -123,7 +124,7 @@ It exists so the original review stays preserved while implementation status is 
   - direct insulin / IM draw guides
   - bloodwork checkpoint reference
   - side-by-side compound comparison
-- Traffic-based trending is now partially implemented:
+- Traffic-based trending is now fully implemented:
   - home and landing now rank compounds from recent local activity across peptide pages, topic pages, category pages, vendor pages, and linked reading when that activity exists
   - the shared trend helper falls back to stronger starter-compound coverage when there is not enough recent activity yet
   - the UI now states clearly when a trend list is driven by recent local browsing versus fallback coverage
@@ -133,6 +134,7 @@ It exists so the original review stays preserved while implementation status is 
   - the vendors explorer now surfaces the same local trend model on the general browse state, so vendor discovery no longer drops the shared compound-signal lane
   - `/internal/activity` now exposes the exact local recent-view mix, the compounds the shared trend helper is currently elevating, and the top supporting driver pages behind those compounds, so the local model is explainable instead of purely inferred from public UI
   - `/internal/activity` now also exposes readiness state, threshold gaps, and the safest next move before local activity can clearly stand on its own, so the trend model is actionable rather than just inspectable
+  - a shared production recent-view feed now exists through Vercel Blob, and the linked `peptipedia` project has a live Blob store attached so trend ranking can merge multi-user activity instead of staying device-local only
 - Bodybuilder-facing topic depth improved again:
   - `Anabolic Signaling, Myostatin & IGF` now exists as a first-class public topic instead of being split awkwardly between GH-axis, training, and generic pharmacology
   - that lane now pulls together IGF-1 LR3, Follistatin 344, MK-677, and the existing mechanism/training reading already in the dataset
@@ -265,6 +267,14 @@ It exists so the original review stays preserved while implementation status is 
     - VIP
     - Methylcobalamin (B12)
   - those seven compounds now also show real sidebar administration guidance instead of the empty fallback, which materially reduces the remaining protocol gap on visible compound pages
+  - the longer-tail detail pass is now also stronger for:
+    - Thymalin
+    - Cardiogen
+    - BDNF
+    - PNC-28
+    - MSC Exosomes
+    - a-Klotho MAB
+  - those six compounds now also show guarded sidebar protocol framing instead of falling straight to the empty fallback, so longer-tail detail pages are less thin even where evidence quality stays lower
   - experimental compounds (Adipotide, PNC-28, SLU-PP-332, a-Klotho MAB, ATX-304, MSC Exosomes) use guardrail notes and honest reference labels instead of false confidence
   - MSC Exosomes intentionally omits PK data because exosome biodistribution does not follow classical small-molecule pharmacokinetics
 - First responsive tightening pass is in:
@@ -565,8 +575,7 @@ It exists so the original review stays preserved while implementation status is 
   - the public vendor page now represents those unresolved offerings honestly, but the underlying normalization work is still incomplete
   - a deeper normalization pass would need better store access or stronger mapping intelligence for the remaining opaque/private-label items
 - Vendor trust is stronger, but product-level testing/COA coverage still depends on how much real vendor data is imported
-- Creator/content ingestion breadth is stronger across the named creator list, but freshness and non-YouTube breadth are still incomplete
-- Creator freshness process is materially stronger, but it is still operator-guided rather than fully automated:
+- Creator/content ingestion breadth is stronger across the named creator list, but non-YouTube breadth is still incomplete:
   - public freshness surfacing exists
   - public creator-source cards now also call out lanes where linked reading is strong but imported depth is still thin, so public users can see real coverage gaps instead of only cadence timing
   - the public freshness rollups on landing, home, and research now also show how many creator lanes have thin import depth, so the main entry points no longer hide that gap behind cadence-only counts
@@ -574,15 +583,13 @@ It exists so the original review stays preserved while implementation status is 
   - internal review tooling exists
   - cadence windows and next-refresh queueing now exist
   - `/internal/freshness` now also surfaces a per-lane best-next-pass recommendation plus an action-matrix summary, so the operator queue is decisionable by safest next move instead of just age and due state
-  - a true background recurring scheduler still does not exist
+  - a real daily Vercel cron now writes the latest creator-refresh batch to Blob and exposes it back to `/internal/freshness`, so refresh scheduling no longer depends on memory or manual queue rebuilding
 - Visual consistency is stronger now, but final release-hardening polish can still improve further as new content is added
 - Looksmaxing expansion is only partially started:
   - the first public appearance lane is now surfaced more clearly
   - broader appearance, skin, hair, and facial-aesthetics depth still needs real category/topic/reading expansion
 
 ### Not Started
-
-- Traffic-driven trending beyond local activity analytics
 
 ## Product Positioning
 
@@ -920,13 +927,17 @@ It exists so the original review stays preserved while implementation status is 
 - Status: `Partial`
 - Notes:
   - public emphasis was reduced
+  - legacy public `/packs` routes now hand users back to `/research` instead of presenting collections as a competing public browse surface
+  - collection inspection remains available only under the internal/operator route
   - deeper conceptual rethink is still open if desired
 
 ### 47. Sources should become provenance / origin inspection, not public-first browsing
 
 - Status: `Partial`
 - Notes:
-  - direction is set, but the route still exists and still needs ongoing reframing
+  - direction is set, and legacy public `/sources` routes now hand users back to `/research`
+  - provenance/source inspection remains available only under the internal/operator route
+  - ongoing reframing is still open if a deeper provenance-specific internal UX is desired
 
 ## Content Expansion
 
@@ -943,8 +954,9 @@ It exists so the original review stays preserved while implementation status is 
   - the planning and source registry work are in place
   - the full execution across YouTube, podcasts, creator sites, and transcripts is not done yet
   - broad search retarget retries were executed for the weakest current creator lanes and did not improve the usable transcript counts, which means the next expansion work needs stronger direct targets rather than more generic retries
-  - home and research now surface fresh creator-backed reading more clearly, but the underlying freshness process is still not a recurring ingestion cadence
+  - home and research now surface fresh creator-backed reading more clearly
   - an internal freshness review surface now exists, so backlog triage can use actual last-import and last-update timing
+  - a daily Vercel cron now writes and stores the next creator-refresh batch automatically, so recurring refresh scheduling is no longer manual even though the broader ingestion breadth is still incomplete
 
 ### 50. Keep imported content serving the site and AI, not turning the UI into an ingestion dashboard
 
@@ -1011,12 +1023,16 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 56. Traffic-driven trending
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
   - home and landing now use recent local activity across peptide pages, topic pages, category pages, vendor pages, and linked reading as the first trend signal
   - when local activity is too thin, trending falls back to stronger starter-compound coverage rather than showing empty or unstable results
   - the same local trend model is now surfaced across landing, home, research, compounds, topics, categories, and vendors
-  - this is still local-device traffic only, not shared production analytics
+  - a shared production path now exists and is live on the linked project:
+    - public recent-view writes can post into `/api/analytics/recent-views`
+    - the client can merge shared recent-view events back into the trend model
+    - a Vercel Blob store is now linked to `peptipedia`, and the Blob-backed POST/GET analytics path was smoke-tested successfully
+  - local dev still falls back cleanly when Blob storage is not configured, so the production shared path does not break local/offline use
 
 ### 57. Final full-site production QA / responsive audit
 

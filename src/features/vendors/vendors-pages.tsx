@@ -138,6 +138,67 @@ function productDetailRouteIsGated(
   );
 }
 
+function getVendorProductEvidenceModel(
+  product: ReturnType<typeof useVaultData>["vendorProducts"][number],
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+  testingHubUrl?: string,
+) {
+  const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
+  const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
+  const hasCoa = Boolean(product.certificateUrl);
+  const hasExactPublicRoute = !isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl);
+
+  if (hasCoa && detailRouteIsGated) {
+    return {
+      label: "Public COA, gated detail",
+      summary:
+        "Lab evidence is public, but fuller product detail still sits behind the current vendor access wall.",
+    };
+  }
+
+  if (hasTestingHubEvidence && detailRouteIsGated) {
+    return {
+      label: "Testing-backed public shelf",
+      summary:
+        "The product is publicly evidenced through the testing hub while direct product detail remains gated.",
+    };
+  }
+
+  if (hasCoa) {
+    return {
+      label: "Public product + COA",
+      summary: "Both the product route and a public certificate link are available from the current vendor surface.",
+    };
+  }
+
+  if (hasTestingHubEvidence) {
+    return {
+      label: "Public testing-backed detail",
+      summary: "The product route is public and the vendor also exposes separate public testing-page evidence.",
+    };
+  }
+
+  if (detailRouteIsGated) {
+    return {
+      label: hasExactPublicRoute ? "Public slug, gated detail" : "Mapped shelf, gated detail",
+      summary:
+        "This product is tracked on the public shelf, but fuller detail currently resolves through the vendor gate.",
+    };
+  }
+
+  if (hasExactPublicRoute) {
+    return {
+      label: "Public product detail",
+      summary: "The current vendor surface exposes a directly reachable public product page.",
+    };
+  }
+
+  return {
+    label: "Mapped vendor shelf",
+    summary: "This product is represented through the mapped public shelf even though the source page is thinner.",
+  };
+}
+
 export function VendorsPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
@@ -733,12 +794,13 @@ export function VendorDetailPage() {
                 const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
                 const categoryLabel =
                   peptide && data.categories.find((item) => peptide.categoryIds.includes(item.id))?.name;
-                        const adminLabel =
-                          peptide?.doseGuides?.find((guide) => guide.recommended)?.administrationMethod.name ??
-                          peptide?.doseGuides?.[0]?.administrationMethod.name;
-                        const hasPurity = hasPurityValue(product.purity);
-                        const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
-                        const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
+                const adminLabel =
+                  peptide?.doseGuides?.find((guide) => guide.recommended)?.administrationMethod.name ??
+                  peptide?.doseGuides?.[0]?.administrationMethod.name;
+                const hasPurity = hasPurityValue(product.purity);
+                const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
+                const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
+                const evidenceModel = getVendorProductEvidenceModel(product, vendor, testingHubUrl);
 
                 return (
                   <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={product.id}>
@@ -811,6 +873,17 @@ export function VendorDetailPage() {
                             </div>
                           </div>
                         </div>
+                        <div className="rounded-2xl border border-white/10 bg-black/20 p-3">
+                          <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                            Evidence model
+                          </div>
+                          <div className="mt-2 text-sm font-medium text-white">
+                            {evidenceModel.label}
+                          </div>
+                          <div className="mt-2 text-sm leading-6 text-slate-400">
+                            {evidenceModel.summary}
+                          </div>
+                        </div>
                         <div className="flex flex-wrap gap-2">
                           {product.couponCode ? (
                             <Badge variant="default">{product.couponCode}</Badge>
@@ -865,18 +938,20 @@ export function VendorDetailPage() {
                 {testingEvidenceProducts.map((product) => {
                   const peptide = data.peptides.find((item) => item.id === product.peptideId);
                   const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
+                  const evidenceModel = getVendorProductEvidenceModel(product, vendor, testingHubUrl);
 
                   return (
                     <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={`testing-${product.id}`}>
                       <div className="space-y-2">
                         <div className="text-lg font-semibold text-white">{productLabel}</div>
                         <div className="flex flex-wrap gap-2">
-                          <Badge variant="muted">Public testing evidence</Badge>
+                          <Badge variant="muted">{evidenceModel.label}</Badge>
                           {peptide ? <Badge variant="muted">{peptide.name}</Badge> : null}
                           {productDetailRouteIsGated(product, vendor) ? (
                             <Badge variant="muted">{detailAccessLabel}</Badge>
                           ) : null}
                         </div>
+                        <div className="text-sm leading-6 text-slate-400">{evidenceModel.summary}</div>
                       </div>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <a href={product.productUrl} rel="noreferrer" target="_blank">
@@ -907,17 +982,20 @@ export function VendorDetailPage() {
                 {certificateProducts.map((product) => {
                   const peptide = data.peptides.find((item) => item.id === product.peptideId);
                   const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
+                  const evidenceModel = getVendorProductEvidenceModel(product, vendor, testingHubUrl);
 
                   return (
                     <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={`coa-${product.id}`}>
                       <div className="space-y-2">
                         <div className="text-lg font-semibold text-white">{productLabel}</div>
                         <div className="flex flex-wrap gap-2">
+                          <Badge variant="muted">{evidenceModel.label}</Badge>
                           {hasPurityValue(product.purity) ? (
                             <Badge variant="muted">{cleanDisplayText(product.purity)}</Badge>
                           ) : null}
                           {peptide ? <Badge variant="muted">{peptide.name}</Badge> : null}
                         </div>
+                        <div className="text-sm leading-6 text-slate-400">{evidenceModel.summary}</div>
                       </div>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <a href={product.productUrl} rel="noreferrer" target="_blank">

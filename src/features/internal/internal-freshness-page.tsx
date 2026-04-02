@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useCreatorRefreshPlan } from "@/hooks/use-creator-refresh-plan";
 import { useVaultData } from "@/hooks/use-vault-data";
 import {
   getCreatorRefreshActionSummary,
@@ -29,6 +30,7 @@ function getAgeInDays(value?: string) {
 
 export function InternalFreshnessPage() {
   const data = useVaultData();
+  const scheduledPlan = useCreatorRefreshPlan();
 
   const creatorSources = PUBLIC_CREATOR_SOURCE_IDS
     .map((sourceId) => {
@@ -169,6 +171,58 @@ export function InternalFreshnessPage() {
           <div className="text-sm text-slate-400">Lanes with real linked reading already present but weak imported depth</div>
         </Card>
       </section>
+
+      {scheduledPlan.enabled && scheduledPlan.items.length ? (
+        <section className="panel space-y-4 p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div className="eyebrow">Automated creator refresh schedule</div>
+              <h2 className="text-2xl font-semibold text-white">Daily scheduled batch</h2>
+              <p className="mt-2 max-w-4xl text-sm leading-7 text-slate-300">
+                The background scheduler now writes a durable creator refresh batch every day, so
+                the next sweep no longer depends on memory or manual queue rebuilding.
+              </p>
+            </div>
+            <div className="grid gap-2 text-sm text-slate-300 sm:text-right">
+              <div>
+                Last automated run: <span className="text-white">{formatFreshnessLabel(scheduledPlan.generatedAt ?? undefined)}</span>
+              </div>
+              <div>
+                Next scheduled run: <span className="text-white">{formatFreshnessLabel(scheduledPlan.nextScheduledRunAt ?? undefined)}</span>
+              </div>
+            </div>
+          </div>
+          <div className="grid gap-4 xl:grid-cols-3">
+            {scheduledPlan.items.map((item) => (
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4" key={item.presetId}>
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="eyebrow">
+                      {item.dueStatus === "unscheduled"
+                        ? "First scheduled pass"
+                        : item.dueStatus === "due-now"
+                          ? `Due now${item.daysOverdue ? ` · ${item.daysOverdue}d overdue` : ""}`
+                          : "Queued on cadence"}
+                    </div>
+                    <h3 className="text-lg font-semibold text-white">{item.label}</h3>
+                  </div>
+                  <div className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-slate-300">
+                    {item.cadenceDays}d cadence
+                  </div>
+                </div>
+                <div className="mt-3 text-sm leading-7 text-slate-300">{item.description}</div>
+                <div className="mt-4 text-sm text-slate-400">
+                  Targets: <span className="text-white">{item.sourceNames.join(", ")}</span>
+                </div>
+                <div className="mt-4 rounded-2xl border border-white/10 bg-black/20 p-3 text-sm text-slate-300">
+                  <div className="eyebrow">Runbook</div>
+                  <div className="mt-1 font-medium text-white">{item.runbookLabel}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="grid gap-6 xl:grid-cols-2">
         <Card className="space-y-4 p-5">
@@ -364,7 +418,7 @@ export function InternalFreshnessPage() {
               Current cadence windows tighten when a lane has no imported records yet, and they tighten again when a lane already drives a larger linked reading footprint.
             </p>
             <p>
-              This is a repeatable operator cadence layer, not a background scheduler. Use it to decide the next refresh sweep without relying on memory or static docs.
+              The daily background scheduler now writes the next creator refresh batch automatically, while this page stays useful for auditing why lanes are due and which follow-up type is safest.
             </p>
             <p>
               Lanes with strong linked reading but thin imported depth are now called out separately so the queue can prioritize real content-deepening work instead of looking only at age.

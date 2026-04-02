@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   BookOpenText,
   BrainCircuit,
   ExternalLink,
@@ -11,15 +10,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { TopicCard } from "@/components/cards";
 import { useVaultData } from "@/hooks/use-vault-data";
-import {
-  getCreatorRefreshCadenceSummary,
-  getLinkedContentCounts,
-  getSourceFreshnessSummary,
-  getSourceImportSummary,
-  isPublicCreatorSourceId,
-} from "@/lib/catalog";
+import { isPublicCreatorSourceId } from "@/lib/catalog";
 import type { Article, Document, Transcript } from "@/types/models";
 
 type ResearchView = "overview" | "studies" | "creator-insights" | "guides" | "ai-research";
@@ -303,7 +295,6 @@ export function ResearchPage() {
   );
 
   const guides = useMemo(() => data.documents.slice(0, 8), [data.documents]);
-  const featuredTopics = data.topics.filter((item) => item.featured).slice(0, 4);
 
   const studyReaderItems = useMemo<ReaderItem[]>(
     () =>
@@ -414,66 +405,6 @@ export function ResearchPage() {
     creatorReaderItems[0]?.id ??
     "";
 
-  const creatorSourceGroups = useMemo(() => {
-    const buildGroup = (title: string, description: string, sourceIds: string[]) => ({
-      title,
-      description,
-      items: sourceIds
-        .map((sourceId) => {
-          const source = sourceMap.get(sourceId);
-          if (!source) return null;
-          const counts = getLinkedContentCounts(data, sourceId);
-          const importSummary = getSourceImportSummary(data, sourceId);
-          const freshness = getSourceFreshnessSummary(data, sourceId);
-          const cadence = getCreatorRefreshCadenceSummary(data, sourceId);
-          return { source, counts, importSummary, freshness, cadence };
-        })
-        .filter((item): item is NonNullable<typeof item> => Boolean(item))
-        .sort((left, right) => right.cadence.queueScore - left.cadence.queueScore),
-    });
-
-    return [
-      buildGroup(
-        "PED and bodybuilding voices",
-        "The main public creator lane for bodybuilding, PED education, bloodwork, and applied performance discussion.",
-        [
-          "src-mpmd",
-          "src-vigorous-steve",
-          "src-chase-irons",
-          "src-greg-doucette",
-          "src-tclinic-usa",
-          "src-the-man-lab",
-          "src-first-detachment",
-        ],
-      ),
-      buildGroup(
-        "Peptide-first voices",
-        "Peptide explainers, public study review, and peptide-centered channels that fit the product directly.",
-        ["src-peptide-buddy", "src-tanner-tattered", "src-jacob-nach", "src-nyle-nayga"],
-      ),
-      buildGroup(
-        "Longevity and health voices",
-        "Secondary expansion lanes for longevity, biomarkers, sleep, training, and broader health optimization.",
-        [
-          "src-huberman",
-          "src-peter-attia",
-          "src-bryan-johnson",
-          "src-david-sinclair",
-          "src-valter-longo",
-          "src-gary-brecka",
-          "src-ultimate-human",
-          "src-leo-longevity",
-          "src-paul-saladino",
-          "src-santa-cruz-paleo",
-          "src-squat-university",
-        ],
-      ),
-    ];
-  }, [data, sourceMap]);
-
-  const researchTileClassName =
-    "group relative overflow-hidden rounded-[1.35rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] shadow-[0_18px_45px_rgba(2,8,20,0.24)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
-
   return (
     <div className="space-y-8 overflow-x-hidden">
       <section className="panel relative z-10 isolate -mx-4 rounded-none border-x-0 border-t-0 space-y-5 overflow-hidden p-5 shadow-none sm:mx-0 sm:rounded-3xl sm:border sm:p-6 sm:shadow-panel">
@@ -482,9 +413,8 @@ export function ResearchPage() {
           <div className="min-w-0 max-w-5xl space-y-3">
             <h1 className="text-3xl font-semibold text-white sm:text-4xl">Research</h1>
             <p className="text-sm leading-7 text-slate-300">
-              Explore studies, creator insights, guides, and AI-assisted research tied to peptides,
-              PEDs, bloodwork, recovery, training, and broader performance topics. This hub is now
-              built to let you start reading directly instead of only bouncing between index cards.
+              Read studies, guides, creator material, and AI-assisted research without bouncing
+              across separate indexes.
             </p>
           </div>
           <div className="flex w-full flex-wrap gap-3 sm:w-auto">
@@ -522,92 +452,24 @@ export function ResearchPage() {
             );
           })}
         </div>
-        <div className={`${researchTileClassName} p-4`}>
-          <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-          <div className="absolute right-[-20%] top-[-24%] h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15" />
-          <div className="text-sm font-medium text-white">{currentView.label}</div>
-          <div className="mt-2 text-sm leading-7 text-slate-300">{currentView.description}</div>
-        </div>
       </section>
 
       {view === "overview" ? (
         <>
-          <section className="grid gap-4 xl:grid-cols-3">
-            {[
-              {
-                title: "Studies",
-                description: "Start with literature when you want the evidence base first.",
-                to: "/research?view=studies",
-                icon: BookOpenText,
-              },
-              {
-                title: "Creator insights",
-                description: "Start with practical interpretation when you want applied discussion and long-form commentary.",
-                to: "/research?view=creator-insights",
-                icon: Mic2,
-              },
-              {
-                title: "Guides",
-                description: "Start with structured documents when you want protocols, explainers, and longer reference material.",
-                to: "/research?view=guides",
-                icon: FileStack,
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <Card className={`${researchTileClassName} space-y-4 p-5`} key={item.title}>
-                  <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
-                  <div className="absolute right-[-20%] top-[-18%] hidden h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="eyebrow">{item.title}</div>
-                      <h3 className="text-xl font-semibold text-white">{item.title}</h3>
-                    </div>
-                    <div className="rounded-[1.15rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-3 text-cyan-300 transition group-hover:border-cyan-400/25 group-hover:bg-cyan-400/10">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                  </div>
-                  <p className="text-sm leading-7 text-slate-300">{item.description}</p>
-                  <Link className="inline-flex items-center text-sm font-medium text-cyan-300" to={item.to}>
-                    Open {item.title.toLowerCase()}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Card>
-              );
-            })}
-          </section>
-
           <InlineReadingWorkspace
-            description="Read a study, guide, or creator-backed item directly from the hub, then jump into the full entry or original source only when you need more depth."
+            description="Read a study, guide, or creator-backed item directly from the hub, then open the full entry or source only when you need more."
             eyebrow="Read directly from the hub"
             items={overviewReaderItems}
             onSelect={setSelectedOverviewId}
             selectedId={activeOverviewId}
             title="Start reading before you leave the page"
           />
-
-          <section className="space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <div className="eyebrow">Popular themes</div>
-                <h2 className="section-title">Featured topics</h2>
-              </div>
-              <Link className="text-sm text-cyan-300" to="/topics">
-                Browse topics
-              </Link>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {featuredTopics.map((topic) => (
-                <TopicCard key={topic.id} topic={topic} />
-              ))}
-            </div>
-          </section>
         </>
       ) : null}
 
       {view === "studies" ? (
         <InlineReadingWorkspace
-          description="This view lets you read study-backed material directly in the hub, then open the full article page, PMID, DOI, or source when needed."
+          description="Read study-backed material directly in the hub, then open the article page or source only when needed."
           eyebrow="Study-backed reading"
           items={studyReaderItems}
           onSelect={setSelectedStudyId}
@@ -617,68 +479,19 @@ export function ResearchPage() {
       ) : null}
 
       {view === "creator-insights" ? (
-        <div className="space-y-6">
-          <InlineReadingWorkspace
-            description="Read creator articles and transcript excerpts directly from the hub, then open the full detail page or source only when you want the full context."
-            eyebrow="Creator ecosystem"
-            items={creatorReaderItems}
-            onSelect={setSelectedCreatorId}
-            selectedId={activeCreatorId}
-            title="Creator insights"
-          />
-
-          <section className="space-y-6">
-            {creatorSourceGroups.map((group) => (
-              <Card className="space-y-4 p-5" key={group.title}>
-                <div className="space-y-2">
-                  <div className="eyebrow">{group.title}</div>
-                  <p className="text-sm leading-7 text-slate-300">{group.description}</p>
-                </div>
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {group.items.map(({ source, counts, importSummary, freshness, cadence }) => (
-                    <div
-                      className="rounded-3xl border border-white/10 bg-white/[0.03] p-4"
-                      key={source.id}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <div className="eyebrow">Source lane</div>
-                          <h3 className="text-lg font-semibold text-white">{source.name}</h3>
-                        </div>
-                        <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-slate-300">
-                          {source.type.replace(/-/g, " ")}
-                        </span>
-                      </div>
-                      <p className="mt-3 text-sm leading-7 text-slate-300">{source.shortDescription}</p>
-                      <div className="mt-4 grid gap-2 text-sm text-slate-400">
-                        <div>{freshness.importedRecords} imported records</div>
-                        <div>{freshness.linkedRecords} linked records</div>
-                        <div>{importSummary.citationChunks} citation chunks</div>
-                        <div>Next review {formatShortDate(cadence.nextReviewAt) || "TBD"}</div>
-                        <div>{counts.compounds} linked compounds</div>
-                      </div>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {source.tags.slice(0, 3).map((tag) => (
-                          <span
-                            className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] uppercase tracking-[0.16em] text-slate-300"
-                            key={tag}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            ))}
-          </section>
-        </div>
+        <InlineReadingWorkspace
+          description="Read creator articles and transcript excerpts directly from the hub, then open the full detail page or source when you want more context."
+          eyebrow="Creator ecosystem"
+          items={creatorReaderItems}
+          onSelect={setSelectedCreatorId}
+          selectedId={activeCreatorId}
+          title="Creator insights"
+        />
       ) : null}
 
       {view === "guides" ? (
         <InlineReadingWorkspace
-          description="Read extracted guide text and document previews directly in the hub, then jump into the full document page or local/original file when you need the complete reference."
+          description="Read extracted guide text and document previews directly in the hub, then jump into the full document page or file when needed."
           eyebrow="Long-form reading"
           items={guideReaderItems}
           onSelect={setSelectedGuideId}
@@ -698,14 +511,7 @@ export function ResearchPage() {
               </div>
             </div>
             <div className="space-y-3 text-sm leading-7 text-slate-300">
-              <p>
-                Start with the assistant when you want faster direction through studies, creator
-                material, guides, and compound pages.
-              </p>
-              <p>
-                It works best when you need comparison, synthesis, or help narrowing down what to
-                read next.
-              </p>
+              <p>Use the assistant when you want comparison, synthesis, or help narrowing down what to read next.</p>
             </div>
             <Link to="/assistant">
               <Button variant="secondary">Open assistant</Button>

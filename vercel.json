@@ -1,4 +1,10 @@
 {
+  "crons": [
+    {
+      "path": "/api/cron/creator-refresh",
+      "schedule": "0 13 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|import-presets/|favicon\\.svg$|icon-192\\.svg$|icon-512\\.svg$|manifest\\.webmanifest$|sw\\.js$|workbox-.*\\.js$|robots\\.txt$).*)",

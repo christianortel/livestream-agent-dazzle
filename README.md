@@ -68,6 +68,21 @@ npm run build
 
 The production bundle is written to `dist/`.
 
+## Automated Creator Refresh Scheduling
+
+Creator refresh scheduling now has a production cron path instead of relying only on manual internal review.
+
+- Vercel cron hits `/api/cron/creator-refresh` once per day
+- The cron route requires `CRON_SECRET`
+- Scheduled creator-refresh batches are stored in Vercel Blob
+- The latest batch is readable at `/api/creator-refresh-plan`
+- `/internal/freshness` now surfaces the latest automated refresh batch alongside the live cadence queue
+
+Required production env:
+
+- `BLOB_READ_WRITE_TOKEN`
+- `CRON_SECRET`
+
 ## Offline / PWA Behavior
 
 - App shell and static assets are cached through `vite-plugin-pwa`
@@ -502,9 +517,20 @@ This is handled through `scope` plus `selectedSourceIds` in the assistant panel.
 ## Recently Viewed / Favorites / Notes Workflow
 
 - Detail pages write recent-view records locally
+- recent-view tracking can also post into `/api/analytics/recent-views` when Vercel Blob is configured, which lets the public trend model merge shared production activity instead of staying purely device-local
 - favorites are toggled per entity
 - notes attach to compounds, sources, articles, documents, and transcripts
 - all of that metadata is available offline
+
+## Shared Trending Analytics
+
+The repo now includes a production-ready shared recent-view path for traffic-based trending:
+
+- API route: [api/analytics/recent-views.js](C:\Users\chris\Peptide-Wiki\api\analytics\recent-views.js)
+- client utilities: [src/lib/shared-analytics.ts](C:\Users\chris\Peptide-Wiki\src\lib\shared-analytics.ts)
+- merge hook: [src/hooks/use-shared-recent-views.ts](C:\Users\chris\Peptide-Wiki\src\hooks\use-shared-recent-views.ts)
+
+When `BLOB_READ_WRITE_TOKEN` is available through Vercel Blob, recent public page views are written into a shared snapshot and merged back into the trend model. Without Blob configured, the app falls back cleanly to local-only recent activity.
 
 ## Accessibility
 
@@ -532,6 +558,7 @@ The app includes:
 ## Current Limitations
 
 - Assistant quality now depends on the configured local model and prompt quality rather than staying purely mocked
+- Shared analytics code is implemented, but production multi-user trend ranking still requires a real Vercel Blob store configured on the project
 - Website importers normalize records but do not fetch remote pages directly in browser-only mode
 - PDF extraction works locally but page/chunk citations are not fully implemented yet
 - Sci-Hub integration is intentionally not included; use PubMed indexing plus your own locally owned papers and PDFs instead

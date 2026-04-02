@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
+import { useSharedRecentViews } from "@/hooks/use-shared-recent-views";
 import { db } from "@/lib/db";
 import { useSeedData } from "@/hooks/use-seed-data";
 
@@ -12,6 +13,7 @@ function mergeByKey<T>(base: T[], incoming: T[], keySelector: (item: T) => strin
 
 export function useVaultData() {
   const { seedData, isReady: isSeedReady } = useSeedData();
+  const sharedRecentViews = useSharedRecentViews();
   const dynamic = useLiveQuery(async () => {
     const [
       favorites,
@@ -123,7 +125,13 @@ export function useVaultData() {
       favorites: dynamic?.favorites ?? [],
       notes: dynamic?.notes ?? [],
       ingestionJobs: dynamic?.ingestionJobs ?? [],
-      recentViews: dynamic?.recentViews ?? [],
+      recentViews: mergeByKey(
+        dynamic?.recentViews ?? [],
+        sharedRecentViews.recentViews,
+        (item) => item.id,
+      )
+        .sort((left, right) => right.viewedAt.localeCompare(left.viewedAt))
+        .slice(0, 96),
       calculatorHistory: dynamic?.calculatorHistory ?? [],
       savedVials: dynamic?.savedVials ?? [],
       chatSessions: dynamic?.chatSessions ?? [],
@@ -131,6 +139,6 @@ export function useVaultData() {
       settings: dynamic?.settings ?? [],
       isReady: Boolean(dynamic) && isSeedReady,
     }),
-    [baseData, dynamic, isSeedReady],
+    [baseData, dynamic, isSeedReady, sharedRecentViews.recentViews],
   );
 }

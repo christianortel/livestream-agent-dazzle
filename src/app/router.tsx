@@ -132,6 +132,11 @@ function LegacyInternalRedirect({
   return <Navigate replace to={`${nextPath}${location.search}${location.hash}`} />;
 }
 
+function LegacyResearchRedirect() {
+  const location = useLocation();
+  return <Navigate replace to={`/research${location.search}${location.hash}`} />;
+}
+
 export function RouterProvider() {
   return useRoutes([
     {
@@ -149,8 +154,8 @@ export function RouterProvider() {
         { path: "categories/:slug", element: withSuspense(<CategoryDetailPage />) },
         { path: "topics", element: withSuspense(<TopicsPage />) },
         { path: "topics/:slug", element: withSuspense(<TopicDetailPage />) },
-        { path: "sources", element: <LegacyInternalRedirect from="sources" to="/internal/sources" /> },
-        { path: "sources/:slug", element: <LegacyInternalRedirect from="sources" to="/internal/sources" /> },
+        { path: "sources", element: <LegacyResearchRedirect /> },
+        { path: "sources/:slug", element: <LegacyResearchRedirect /> },
         { path: "internal/sources", element: withSuspense(<SourcesPage />) },
         { path: "internal/sources/:slug", element: withSuspense(<SourceDetailPage />) },
         { path: "articles", element: withSuspense(<ArticlesPage />) },
@@ -159,8 +164,8 @@ export function RouterProvider() {
         { path: "documents/:slug", element: withSuspense(<DocumentDetailPage />) },
         { path: "internal/documents", element: withSuspense(<DocumentsPage />) },
         { path: "internal/documents/:slug", element: withSuspense(<DocumentDetailPage />) },
-        { path: "packs", element: <LegacyInternalRedirect from="packs" to="/internal/collections" /> },
-        { path: "packs/:packId", element: <LegacyInternalRedirect from="packs" to="/internal/collections" /> },
+        { path: "packs", element: <LegacyResearchRedirect /> },
+        { path: "packs/:packId", element: <LegacyResearchRedirect /> },
         { path: "internal/collections", element: withSuspense(<PacksPage />) },
         { path: "internal/collections/:packId", element: withSuspense(<PackDetailPage />) },
         { path: "transcripts", element: withSuspense(<TranscriptsPage />) },

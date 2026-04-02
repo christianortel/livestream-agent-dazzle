@@ -665,6 +665,30 @@ export interface RetrievalResult {
   provider?: string;
 }
 
+export interface CreatorRefreshScheduleItem {
+  presetId: string;
+  label: string;
+  description: string;
+  sourceIds: string[];
+  sourceNames: string[];
+  cadenceDays: number;
+  lastScheduledAt: string | null;
+  nextDueAt: string;
+  dueStatus: "unscheduled" | "due-now" | "scheduled";
+  daysOverdue: number;
+  priorityScore?: number;
+  runbookLabel: string;
+}
+
+export interface CreatorRefreshScheduleSnapshot {
+  enabled: boolean;
+  generatedAt: string | null;
+  nextScheduledRunAt: string | null;
+  batchSize: number;
+  totalTrackedPresets: number;
+  items: CreatorRefreshScheduleItem[];
+}
+
 export interface CompanionHealth {
   ok: boolean;
   provider: {
