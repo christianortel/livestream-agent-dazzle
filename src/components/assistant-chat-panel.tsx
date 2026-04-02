@@ -236,18 +236,22 @@ export function AssistantChatPanel({
             ...localResult,
             answer: synthesized.answer,
             provider: synthesized.provider ?? "companion-synthesis",
+            providerError: synthesized.providerError,
             evidenceStatus: canUseCompanionGeneralFallback
               ? "insufficient"
               : localResult.evidenceStatus === "grounded"
                 ? "synthesized-from-grounded"
                 : localResult.evidenceStatus,
             usedCompanionSynthesis: true,
-            retrievalWarnings: canUseCompanionGeneralFallback
-              ? [
-                  ...(localResult.retrievalWarnings ?? []),
-                  "No matching site evidence was found. This answer comes from the local model's general knowledge.",
-                ]
-              : (localResult.retrievalWarnings ?? []),
+            retrievalWarnings: [
+              ...(localResult.retrievalWarnings ?? []),
+              ...(canUseCompanionGeneralFallback
+                ? ["No matching site evidence was found. This answer comes from the configured model's general knowledge."]
+                : []),
+              ...(synthesized.providerError
+                ? [`AI backend fallback: ${synthesized.providerError}`]
+                : []),
+            ],
           };
         } catch {
           result = localResult;
@@ -271,6 +275,7 @@ export function AssistantChatPanel({
           usedCompanionSynthesis: result.usedCompanionSynthesis,
           retrievalWarnings: result.retrievalWarnings,
           provider: result.provider,
+          providerError: result.providerError,
         },
         createdAt: new Date().toISOString(),
       });
@@ -542,6 +547,11 @@ export function AssistantChatPanel({
                         ))}
                       </div>
                     ) : null}
+                    {message.meta.providerError ? (
+                      <div className="mt-3 rounded-2xl border border-rose-400/20 bg-rose-400/10 px-3 py-2 text-xs text-rose-100">
+                        AI backend issue: {message.meta.providerError}
+                      </div>
+                    ) : null}
                     {message.meta.searchedCorpora?.length ? (
                       <div className="mt-3 flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.18em] text-slate-500">
                         {message.meta.searchedCorpora.map((item) => (
@@ -673,7 +683,9 @@ export function AssistantChatPanel({
                   ? "Retrieval controls are open."
                   : hasConfiguredModelProvider
                     ? `AI backend active via ${providerLabel}.`
-                    : "Broad site mode is active."}
+                    : health?.provider.mode === "mock"
+                      ? "Public retrieval-only mode is active."
+                      : "Broad site mode is active."}
               </div>
             </div>
           </div>

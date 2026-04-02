@@ -37,6 +37,7 @@ export default async function handler(req, res) {
       searchedCorpora: body.searchedCorpora ?? [],
       passages: body.passages ?? [],
       provider: providerResult.provider,
+      providerError: providerResult.error,
     });
   } catch (error) {
     return res.status(500).json({

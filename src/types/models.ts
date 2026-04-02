@@ -508,6 +508,7 @@ export interface ChatMessage {
     selectedSourceIds?: string[];
     usedCompanionSynthesis?: boolean;
     retrievalWarnings?: string[];
+    providerError?: string;
   };
   createdAt: string;
 }
@@ -663,6 +664,7 @@ export interface RetrievalResult {
   usedCompanionSynthesis?: boolean;
   retrievalWarnings?: string[];
   provider?: string;
+  providerError?: string;
 }
 
 export interface CreatorRefreshScheduleItem {
@@ -698,5 +700,6 @@ export interface CompanionHealth {
   };
   tools: {
     ytDlp: boolean;
+    sharedAnalytics?: boolean;
   };
 }
