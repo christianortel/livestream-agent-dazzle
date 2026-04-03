@@ -1572,6 +1572,27 @@ It exists so the original review stays preserved while implementation status is 
     - add enough records to clear the minimums
     - verify the actual post-build audit result before calling the task done
 
+### 92. Priority evidence completion batch for immune, repair-rhythm, and resilience compounds
+
+- Status: `Done`
+- Notes:
+  - this batch again targeted compounds that were already publicly modeled and guide-complete, but still had zero direct reading depth in the audit
+  - the batch now adds direct PubMed, creator-article, and transcript-backed reading around:
+    - ARA-290
+    - SS-31
+    - LL-37
+    - DSIP
+    - Thymosin Alpha-1
+  - the lane stayed coherent instead of drifting into mixed filler:
+    - tissue-protection and immune-fit framing
+    - resilience and recovery-rhythm framing
+    - sleep, inflammation, and mitochondrial boundary language
+  - this keeps the stronger operating pattern intact:
+    - use the audit report directly
+    - target compounds that only need evidence depth
+    - add enough records to clear the minimums
+    - verify the actual post-build audit result before calling the task done
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
