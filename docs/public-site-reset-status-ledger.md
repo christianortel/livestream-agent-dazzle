@@ -1439,9 +1439,36 @@ It exists so the original review stays preserved while implementation status is 
     - specialized deep dives
   - this keeps the landing page aligned with the newer public information architecture without turning the hero into a cluttered dashboard
 
+### 86. Internal evidence operating system
+
+- Status: `Done`
+- Notes:
+  - `/internal/evidence` now exists as a dedicated operator surface for compound, topic, and creator evidence completion
+  - the new audit layer scores every compound, topic, and tracked public creator lane against explicit minimums for:
+    - PubMed depth
+    - article depth
+    - transcript depth
+    - creator-source breadth
+    - overall reading depth
+  - the audit now also exposes the highest-value completion queues directly instead of forcing that work to stay ad hoc:
+    - compounds missing PubMed coverage
+    - compounds missing article coverage
+    - compounds missing transcript coverage
+    - compounds missing creator coverage
+    - topics below standard
+    - creators below standard
+  - compounds are also checked for the core public-page readiness fields that should stay complete while evidence work continues:
+    - guide coverage
+    - dose-guide coverage
+    - vendor context
+    - medical disclaimer
+    - overview depth
+    - mechanism depth
+  - the internal hub now links directly to this evidence audit surface so the next all-night evidence pass can be run from a real checklist instead of memory or one-off spot checks
+
 ## Recommended Next Priorities
 
-1. Continue category expansion so every major public topic has strong compound and research coverage beyond the new bloodwork lane
+1. Use the new internal evidence audit to run the first full PubMed/article/transcript/creator completion pass across the lowest-scoring compounds
 2. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for the remaining opaque/private-label SKUs
 3. Keep broadening creator/content freshness and non-YouTube depth so research and assistant context stay strong as public coverage expands
-4. Decide whether the remaining opaque ActivePharm proprietary/store records should stay unresolved until better source data exists
+4. Finish the hosted public assistant inference path so the deployed assistant stops relying on fallback-only behavior

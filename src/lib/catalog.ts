@@ -1,8 +1,13 @@
 import type {
   Article,
   Category,
+  CreatorEvidenceAudit,
   Document,
+  EvidenceAuditReport,
+  EvidenceAuditStatus,
+  EvidenceMinimumStandard,
   Favorite,
+  CompoundEvidenceAudit,
   PeptideCompound,
   RecentView,
   SavedVial,
@@ -10,6 +15,7 @@ import type {
   Source,
   SourceCitation,
   SourceMixItem,
+  TopicEvidenceAudit,
   Topic,
   Transcript,
   UserNote,
@@ -29,6 +35,7 @@ const searchIndexCache = new WeakMap<CatalogInput, SearchResult[]>();
 const importedPackSummaryCache = new WeakMap<object, ImportedPackSummary[]>();
 const packThemeSummaryCache = new WeakMap<object, PackThemeSummary[]>();
 const sourceImportSummaryCache = new WeakMap<object, Map<string, SourceImportSummary>>();
+const evidenceAuditReportCache = new WeakMap<object, EvidenceAuditReport>();
 
 export interface CatalogInput {
   categories: Category[];
@@ -262,6 +269,22 @@ export interface TrendingPeptideReadinessSummary {
     | "Add more related-page touches"
     | "No extra readiness work needed";
 }
+
+const COMPOUND_EVIDENCE_MINIMUMS: EvidenceMinimumStandard = {
+  pubmedCount: 1,
+  articleCount: 2,
+  transcriptCount: 1,
+  creatorSourceCount: 1,
+  totalReadingCount: 4,
+};
+
+const TOPIC_EVIDENCE_MINIMUMS: EvidenceMinimumStandard = {
+  pubmedCount: 1,
+  articleCount: 2,
+  transcriptCount: 1,
+  creatorSourceCount: 1,
+  totalReadingCount: 4,
+};
 
 export type CreatorContentRecord = Article | Document | Transcript;
 
@@ -1749,4 +1772,305 @@ export function getPackCoverageForRecords(
       if (right.citationCount !== left.citationCount) return right.citationCount - left.citationCount;
       return left.label.localeCompare(right.label);
     });
+}
+
+function hasMeaningfulText(value?: string) {
+  return Boolean(value && value.trim().length >= 40);
+}
+
+function getAuditStatus(score: number): EvidenceAuditStatus {
+  if (score >= 0.82) return "complete";
+  if (score >= 0.58) return "partial";
+  return "thin";
+}
+
+function getCheckScore(checks: boolean[]) {
+  if (!checks.length) return 0;
+  return Number((checks.filter(Boolean).length / checks.length).toFixed(2));
+}
+
+function sortAuditRowsByPriority<T extends { featured?: boolean; score: number; name: string }>(rows: T[]) {
+  return [...rows].sort((left, right) => {
+    if (Boolean(right.featured) !== Boolean(left.featured)) {
+      return Number(Boolean(right.featured)) - Number(Boolean(left.featured));
+    }
+    if (left.score !== right.score) return left.score - right.score;
+    return left.name.localeCompare(right.name);
+  });
+}
+
+function getUniqueCount(values: Array<string | undefined>) {
+  return new Set(values.filter((value): value is string => Boolean(value))).size;
+}
+
+function isPubmedRecord(record: Pick<Article, "sourceId" | "sourceSite">, sources: Source[]) {
+  if (record.sourceId === "src-pubmed") return true;
+  if (record.sourceSite?.toLowerCase().includes("pubmed")) return true;
+  const source = sources.find((item) => item.id === record.sourceId);
+  if (!source) return false;
+  return source.slug.includes("pubmed") || source.name.toLowerCase().includes("pubmed");
+}
+
+function getCreatorCoverageRecordCounts(
+  records: Array<Article | Document | Transcript>,
+) {
+  return getUniqueCount(records.map((record) => record.sourceId).filter((sourceId) => publicCreatorSourceIdSet.has(sourceId)));
+}
+
+function buildCompoundEvidenceAudit(
+  input: Pick<CatalogInput, "peptides" | "articles" | "documents" | "transcripts" | "vendorProducts" | "sourceCitations" | "sources">,
+) {
+  const sourceCitations = input.sourceCitations ?? [];
+
+  const rows: CompoundEvidenceAudit[] = input.peptides.map((peptide) => {
+    const relatedArticles = input.articles.filter((article) => article.relatedPeptideIds.includes(peptide.id));
+    const relatedDocuments = input.documents.filter((document) => document.relatedEntityIds.includes(peptide.id));
+    const relatedTranscripts = input.transcripts.filter((transcript) => transcript.relatedPeptideIds.includes(peptide.id));
+    const pubmedCount = relatedArticles.filter((article) => isPubmedRecord(article, input.sources)).length;
+    const creatorSourceCount = getCreatorCoverageRecordCounts([
+      ...relatedArticles,
+      ...relatedDocuments,
+      ...relatedTranscripts,
+    ]);
+    const totalReadingCount = relatedArticles.length + relatedDocuments.length + relatedTranscripts.length;
+    const vendorCoverageCount = input.vendorProducts.filter((product) => product.peptideId === peptide.id).length;
+    const citationCount = sourceCitations.filter(
+      (citation) =>
+        (citation.entityType === "peptide" && citation.entityId === peptide.id) ||
+        relatedArticles.some((record) => record.id === citation.entityId) ||
+        relatedDocuments.some((record) => record.id === citation.entityId) ||
+        relatedTranscripts.some((record) => record.id === citation.entityId),
+    ).length;
+
+    const missing: string[] = [];
+    if (pubmedCount < COMPOUND_EVIDENCE_MINIMUMS.pubmedCount) missing.push("PubMed coverage");
+    if (relatedArticles.length < COMPOUND_EVIDENCE_MINIMUMS.articleCount) missing.push("Article coverage");
+    if (relatedTranscripts.length < COMPOUND_EVIDENCE_MINIMUMS.transcriptCount) missing.push("Transcript coverage");
+    if (creatorSourceCount < COMPOUND_EVIDENCE_MINIMUMS.creatorSourceCount) missing.push("Creator coverage");
+    if (totalReadingCount < COMPOUND_EVIDENCE_MINIMUMS.totalReadingCount) missing.push("Overall reading depth");
+    if (!hasMeaningfulText(peptide.overview)) missing.push("Overview depth");
+    if (!hasMeaningfulText(peptide.mechanism)) missing.push("Mechanism depth");
+    if (!peptide.compoundGuide) missing.push("Guide coverage");
+    if (!peptide.doseGuides?.length) missing.push("Dose guide coverage");
+    if (!peptide.medicalDisclaimer) missing.push("Medical disclaimer");
+    if (!vendorCoverageCount) missing.push("Vendor context");
+
+    const checks = [
+      pubmedCount >= COMPOUND_EVIDENCE_MINIMUMS.pubmedCount,
+      relatedArticles.length >= COMPOUND_EVIDENCE_MINIMUMS.articleCount,
+      relatedTranscripts.length >= COMPOUND_EVIDENCE_MINIMUMS.transcriptCount,
+      creatorSourceCount >= COMPOUND_EVIDENCE_MINIMUMS.creatorSourceCount,
+      totalReadingCount >= COMPOUND_EVIDENCE_MINIMUMS.totalReadingCount,
+      hasMeaningfulText(peptide.overview),
+      hasMeaningfulText(peptide.mechanism),
+      Boolean(peptide.compoundGuide),
+      Boolean(peptide.doseGuides?.length),
+      Boolean(peptide.medicalDisclaimer),
+      vendorCoverageCount > 0,
+    ];
+
+    const score = getCheckScore(checks);
+
+    return {
+      peptideId: peptide.id,
+      slug: peptide.slug,
+      name: peptide.name,
+      featured: peptide.featured,
+      status: getAuditStatus(score),
+      score,
+      minimums: COMPOUND_EVIDENCE_MINIMUMS,
+      pubmedCount,
+      articleCount: relatedArticles.length,
+      documentCount: relatedDocuments.length,
+      transcriptCount: relatedTranscripts.length,
+      creatorSourceCount,
+      totalReadingCount,
+      relatedTopicCount: peptide.topicIds.length,
+      citationCount,
+      hasGuide: Boolean(peptide.compoundGuide),
+      hasDoseGuides: Boolean(peptide.doseGuides?.length),
+      hasVendorCoverage: vendorCoverageCount > 0,
+      hasMedicalDisclaimer: Boolean(peptide.medicalDisclaimer),
+      missing,
+    };
+  });
+
+  return sortAuditRowsByPriority(rows);
+}
+
+function buildTopicEvidenceAudit(
+  input: Pick<CatalogInput, "topics" | "articles" | "documents" | "transcripts" | "sources">,
+) {
+  const rows: TopicEvidenceAudit[] = input.topics.map((topic) => {
+    const relatedArticles = input.articles.filter(
+      (article) => article.topicIds.includes(topic.id) || article.relatedTopicIds.includes(topic.id),
+    );
+    const relatedDocuments = input.documents.filter((document) => document.topicIds.includes(topic.id));
+    const relatedTranscripts = input.transcripts.filter((transcript) => transcript.topicIds.includes(topic.id));
+    const pubmedCount = relatedArticles.filter((article) => isPubmedRecord(article, input.sources)).length;
+    const creatorSourceCount = getCreatorCoverageRecordCounts([
+      ...relatedArticles,
+      ...relatedDocuments,
+      ...relatedTranscripts,
+    ]);
+    const totalReadingCount = relatedArticles.length + relatedDocuments.length + relatedTranscripts.length;
+
+    const missing: string[] = [];
+    if (pubmedCount < TOPIC_EVIDENCE_MINIMUMS.pubmedCount) missing.push("PubMed coverage");
+    if (relatedArticles.length < TOPIC_EVIDENCE_MINIMUMS.articleCount) missing.push("Article coverage");
+    if (relatedTranscripts.length < TOPIC_EVIDENCE_MINIMUMS.transcriptCount) missing.push("Transcript coverage");
+    if (creatorSourceCount < TOPIC_EVIDENCE_MINIMUMS.creatorSourceCount) missing.push("Creator coverage");
+    if (totalReadingCount < TOPIC_EVIDENCE_MINIMUMS.totalReadingCount) missing.push("Overall reading depth");
+    if (topic.relatedPeptideIds.length < 2) missing.push("Compound crosslinks");
+    if (!hasMeaningfulText(topic.description)) missing.push("Topic framing");
+
+    const checks = [
+      pubmedCount >= TOPIC_EVIDENCE_MINIMUMS.pubmedCount,
+      relatedArticles.length >= TOPIC_EVIDENCE_MINIMUMS.articleCount,
+      relatedTranscripts.length >= TOPIC_EVIDENCE_MINIMUMS.transcriptCount,
+      creatorSourceCount >= TOPIC_EVIDENCE_MINIMUMS.creatorSourceCount,
+      totalReadingCount >= TOPIC_EVIDENCE_MINIMUMS.totalReadingCount,
+      topic.relatedPeptideIds.length >= 2,
+      hasMeaningfulText(topic.description),
+    ];
+    const score = getCheckScore(checks);
+
+    return {
+      topicId: topic.id,
+      slug: topic.slug,
+      name: topic.name,
+      featured: topic.featured,
+      status: getAuditStatus(score),
+      score,
+      minimums: TOPIC_EVIDENCE_MINIMUMS,
+      relatedCompoundCount: topic.relatedPeptideIds.length,
+      articleCount: relatedArticles.length,
+      documentCount: relatedDocuments.length,
+      transcriptCount: relatedTranscripts.length,
+      creatorSourceCount,
+      pubmedCount,
+      totalReadingCount,
+      missing,
+    };
+  });
+
+  return sortAuditRowsByPriority(rows);
+}
+
+function buildCreatorEvidenceAudit(
+  input: Pick<CatalogInput, "sources" | "articles" | "documents" | "transcripts">,
+) {
+  const rows = PUBLIC_CREATOR_SOURCE_IDS.map((sourceId): CreatorEvidenceAudit | null => {
+    const source = input.sources.find((item) => item.id === sourceId);
+    if (!source) return null;
+
+    const articles = input.articles.filter((article) => article.sourceId === sourceId);
+    const documents = input.documents.filter((document) => document.sourceId === sourceId);
+    const transcripts = input.transcripts.filter((transcript) => transcript.sourceId === sourceId);
+    const totalReadingCount = articles.length + documents.length + transcripts.length;
+    const linkedCompoundCount = getUniqueCount([
+      ...articles.flatMap((article) => article.relatedPeptideIds),
+      ...transcripts.flatMap((transcript) => transcript.relatedPeptideIds),
+    ]);
+    const linkedTopicCount = getUniqueCount([
+      ...articles.flatMap((article) => article.topicIds),
+      ...articles.flatMap((article) => article.relatedTopicIds),
+      ...documents.flatMap((document) => document.topicIds),
+      ...transcripts.flatMap((transcript) => transcript.topicIds),
+    ]);
+    const latestImportedAt = [articles, documents, transcripts]
+      .flat()
+      .map((record) => record.importMeta?.fetchedAt)
+      .filter((value): value is string => Boolean(value))
+      .sort((left, right) => right.localeCompare(left))[0];
+    const latestUpdatedAt = [articles, documents, transcripts]
+      .flat()
+      .map((record) => record.updatedAt)
+      .filter(Boolean)
+      .sort((left, right) => right.localeCompare(left))[0];
+
+    const targetTranscriptCount = source.type === "youtube-channel" ? 2 : 0;
+    const targetReadingCount = source.type === "youtube-channel" ? 3 : 2;
+    const missing: string[] = [];
+    if (totalReadingCount < targetReadingCount) missing.push("Overall reading depth");
+    if (source.type === "youtube-channel" && transcripts.length < targetTranscriptCount) {
+      missing.push("Transcript depth");
+    }
+    if (linkedCompoundCount < 2) missing.push("Compound coverage");
+    if (linkedTopicCount < 1) missing.push("Topic coverage");
+    if (!latestImportedAt && !latestUpdatedAt) missing.push("Freshness signal");
+
+    const checks = [
+      totalReadingCount >= targetReadingCount,
+      source.type === "youtube-channel" ? transcripts.length >= targetTranscriptCount : true,
+      linkedCompoundCount >= 2,
+      linkedTopicCount >= 1,
+      Boolean(latestImportedAt || latestUpdatedAt),
+    ];
+    const score = getCheckScore(checks);
+
+    return {
+      sourceId: source.id,
+      slug: source.slug,
+      name: source.name,
+      status: getAuditStatus(score),
+      score,
+      articleCount: articles.length,
+      documentCount: documents.length,
+      transcriptCount: transcripts.length,
+      totalReadingCount,
+      linkedCompoundCount,
+      linkedTopicCount,
+      latestImportedAt,
+      latestUpdatedAt,
+      missing,
+    };
+  }).filter((row): row is CreatorEvidenceAudit => row !== null);
+
+  return sortAuditRowsByPriority(rows);
+}
+
+export function getEvidenceAuditReport(
+  input: Pick<
+    CatalogInput,
+    "peptides" | "topics" | "sources" | "articles" | "documents" | "transcripts" | "vendorProducts" | "sourceCitations"
+  >,
+) {
+  const cached = evidenceAuditReportCache.get(input);
+  if (cached) return cached;
+
+  const compounds = buildCompoundEvidenceAudit(input);
+  const topics = buildTopicEvidenceAudit(input);
+  const creators = buildCreatorEvidenceAudit(input);
+
+  const report: EvidenceAuditReport = {
+    compounds,
+    topics,
+    creators,
+    summary: {
+      compoundsComplete: compounds.filter((item) => item.status === "complete").length,
+      compoundsPartial: compounds.filter((item) => item.status === "partial").length,
+      compoundsThin: compounds.filter((item) => item.status === "thin").length,
+      topicsComplete: topics.filter((item) => item.status === "complete").length,
+      topicsPartial: topics.filter((item) => item.status === "partial").length,
+      topicsThin: topics.filter((item) => item.status === "thin").length,
+      creatorsComplete: creators.filter((item) => item.status === "complete").length,
+      creatorsPartial: creators.filter((item) => item.status === "partial").length,
+      creatorsThin: creators.filter((item) => item.status === "thin").length,
+    },
+    queues: {
+      compoundsMissingPubmed: compounds.filter((item) => item.pubmedCount < item.minimums.pubmedCount),
+      compoundsMissingArticles: compounds.filter((item) => item.articleCount < item.minimums.articleCount),
+      compoundsMissingTranscripts: compounds.filter((item) => item.transcriptCount < item.minimums.transcriptCount),
+      compoundsMissingCreatorCoverage: compounds.filter(
+        (item) => item.creatorSourceCount < item.minimums.creatorSourceCount,
+      ),
+      compoundsBelowStandard: compounds.filter((item) => item.status !== "complete"),
+      topicsBelowStandard: topics.filter((item) => item.status !== "complete"),
+      creatorsBelowStandard: creators.filter((item) => item.status !== "complete"),
+    },
+  };
+
+  evidenceAuditReportCache.set(input, report);
+  return report;
 }

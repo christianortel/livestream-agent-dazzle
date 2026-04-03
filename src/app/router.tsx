@@ -162,6 +162,11 @@ const InternalFreshnessPage = lazy(() =>
     default: module.InternalFreshnessPage,
   })),
 );
+const InternalEvidencePage = lazy(() =>
+  import("@/features/internal/internal-evidence-page").then((module) => ({
+    default: module.InternalEvidencePage,
+  })),
+);
 const InternalActivityPage = lazy(() =>
   import("@/features/internal/internal-activity-page").then((module) => ({
     default: module.InternalActivityPage,
@@ -275,6 +280,7 @@ export function RouterProvider() {
         { path: "internal", element: withSuspense(<InternalPage />) },
         { path: "internal/ingestion", element: withSuspense(<InternalIngestionPage />) },
         { path: "internal/freshness", element: withSuspense(<InternalFreshnessPage />) },
+        { path: "internal/evidence", element: withSuspense(<InternalEvidencePage />) },
         { path: "internal/activity", element: withSuspense(<InternalActivityPage />) },
         { path: "saved", element: <LegacyInternalRedirect from="saved" to="/internal/saved" /> },
         { path: "internal/saved", element: withSuspense(<SavedPage />) },

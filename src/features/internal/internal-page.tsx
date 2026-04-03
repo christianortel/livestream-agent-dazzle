@@ -15,6 +15,12 @@ const internalSections = [
     description: "Review which creator lanes are freshest, which are stale, and where the next source-refresh pass should land.",
   },
   {
+    title: "Evidence audit",
+    href: "/internal/evidence",
+    eyebrow: "Knowledge ops",
+    description: "Track PubMed, article, transcript, creator, and reading-depth gaps by compound, topic, and creator lane.",
+  },
+  {
     title: "Activity review",
     href: "/internal/activity",
     eyebrow: "Local trends",

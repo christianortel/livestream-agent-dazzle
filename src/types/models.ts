@@ -450,6 +450,100 @@ export interface Transcript {
   updatedAt: string;
 }
 
+export type EvidenceAuditStatus = "complete" | "partial" | "thin";
+
+export interface EvidenceMinimumStandard {
+  pubmedCount: number;
+  articleCount: number;
+  transcriptCount: number;
+  creatorSourceCount: number;
+  totalReadingCount: number;
+}
+
+export interface CompoundEvidenceAudit {
+  peptideId: string;
+  slug: string;
+  name: string;
+  featured: boolean;
+  status: EvidenceAuditStatus;
+  score: number;
+  minimums: EvidenceMinimumStandard;
+  pubmedCount: number;
+  articleCount: number;
+  documentCount: number;
+  transcriptCount: number;
+  creatorSourceCount: number;
+  totalReadingCount: number;
+  relatedTopicCount: number;
+  citationCount: number;
+  hasGuide: boolean;
+  hasDoseGuides: boolean;
+  hasVendorCoverage: boolean;
+  hasMedicalDisclaimer: boolean;
+  missing: string[];
+}
+
+export interface TopicEvidenceAudit {
+  topicId: string;
+  slug: string;
+  name: string;
+  featured: boolean;
+  status: EvidenceAuditStatus;
+  score: number;
+  minimums: EvidenceMinimumStandard;
+  relatedCompoundCount: number;
+  articleCount: number;
+  documentCount: number;
+  transcriptCount: number;
+  creatorSourceCount: number;
+  pubmedCount: number;
+  totalReadingCount: number;
+  missing: string[];
+}
+
+export interface CreatorEvidenceAudit {
+  sourceId: string;
+  slug: string;
+  name: string;
+  status: EvidenceAuditStatus;
+  score: number;
+  articleCount: number;
+  documentCount: number;
+  transcriptCount: number;
+  totalReadingCount: number;
+  linkedCompoundCount: number;
+  linkedTopicCount: number;
+  latestImportedAt?: string;
+  latestUpdatedAt?: string;
+  missing: string[];
+}
+
+export interface EvidenceAuditReport {
+  compounds: CompoundEvidenceAudit[];
+  topics: TopicEvidenceAudit[];
+  creators: CreatorEvidenceAudit[];
+  summary: {
+    compoundsComplete: number;
+    compoundsPartial: number;
+    compoundsThin: number;
+    topicsComplete: number;
+    topicsPartial: number;
+    topicsThin: number;
+    creatorsComplete: number;
+    creatorsPartial: number;
+    creatorsThin: number;
+  };
+  queues: {
+    compoundsMissingPubmed: CompoundEvidenceAudit[];
+    compoundsMissingArticles: CompoundEvidenceAudit[];
+    compoundsMissingTranscripts: CompoundEvidenceAudit[];
+    compoundsMissingCreatorCoverage: CompoundEvidenceAudit[];
+    compoundsBelowStandard: CompoundEvidenceAudit[];
+    topicsBelowStandard: TopicEvidenceAudit[];
+    creatorsBelowStandard: CreatorEvidenceAudit[];
+  };
+}
+
 export interface UserNote {
   id: string;
   entityType: VaultEntityType;
