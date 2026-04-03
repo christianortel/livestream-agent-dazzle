@@ -1530,6 +1530,28 @@ It exists so the original review stays preserved while implementation status is 
     - regenerative signaling and shelf-novelty framing
     - frontier pharmacology and evidence-boundary framing
 
+### 90. Priority evidence completion batch for near-complete GH-axis, repair, and metabolic compounds
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted compounds that were already structurally complete in the product but still failed the internal audit mostly because of thin reading depth
+  - the goal here was not just to add more records, but to close evidence gaps tightly enough that the targeted compounds could clear the evidence minimums instead of staying stuck in partial status
+  - this batch adds direct PubMed, creator-article, and transcript-backed reading around:
+    - CJC-1295
+    - Ipamorelin
+    - TB-500
+    - GHK-Cu
+    - AOD-9604
+    - MOTS-c
+  - the lane breakdown stayed coherent rather than random:
+    - cleaner GH-axis signaling framing
+    - repair and remodeling boundary framing
+    - metabolic signaling and leverage framing
+  - this also marks a process improvement:
+    - pick compounds that only need evidence
+    - add enough evidence to clear the actual audit thresholds
+    - verify the post-build audit result instead of assuming the new records were sufficient
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
