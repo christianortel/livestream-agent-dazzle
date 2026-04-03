@@ -1429,6 +1429,16 @@ It exists so the original review stays preserved while implementation status is 
     - complete category browse grid
   - this keeps the categories route aligned with the cleaned-up home page and topics hub, while still preserving direct access to every public category lane
 
+### 85. Landing-page education navigation
+
+- Status: `Done`
+- Notes:
+  - the main landing page now exposes the first-class education surface directly instead of relying on users to enter `/home`, open `/topics`, or discover those pages through search alone
+  - the landing page now includes compact direct-entry chip rows for:
+    - core systems
+    - specialized deep dives
+  - this keeps the landing page aligned with the newer public information architecture without turning the hero into a cluttered dashboard
+
 ## Recommended Next Priorities
 
 1. Continue category expansion so every major public topic has strong compound and research coverage beyond the new bloodwork lane

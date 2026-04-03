@@ -78,6 +78,32 @@ export function LandingPage() {
 
   const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 5), [data]);
   const featuredCategories = data.categories.filter((item) => item.featured).slice(0, 4);
+  const systemLanes = [
+    { label: "Bloodwork", path: "/bloodwork" },
+    { label: "Endocrine", path: "/endocrine" },
+    { label: "Metabolic", path: "/metabolic" },
+    { label: "Recovery", path: "/recovery" },
+    { label: "Training", path: "/training" },
+    { label: "Cognition", path: "/cognition" },
+    { label: "GH Axis", path: "/gh-axis" },
+    { label: "Sleep & Stress", path: "/sleep-stress" },
+  ];
+  const deepDiveLanes = [
+    { label: "Anabolic", path: "/anabolic" },
+    { label: "Appearance", path: "/appearance" },
+    { label: "Diet Phase", path: "/diet-phase" },
+    { label: "Estrogen", path: "/estrogen" },
+    { label: "Fertility", path: "/fertility" },
+    { label: "Gut & Inflammation", path: "/gut-inflammation" },
+    { label: "Immune", path: "/immune" },
+    { label: "Insulin", path: "/insulin" },
+    { label: "Longevity", path: "/longevity" },
+    { label: "Nootropics", path: "/nootropics" },
+    { label: "PED Education", path: "/ped-education" },
+    { label: "Pharmacology", path: "/pharmacology" },
+    { label: "Sexual Health", path: "/sexual-health" },
+    { label: "Thyroid", path: "/thyroid" },
+  ];
 
   function openQuery(path: string) {
     const nextQuery = query.trim();
@@ -332,6 +358,46 @@ export function LandingPage() {
                   View all
                   <ArrowRight className="ml-1 h-3.5 w-3.5" />
                 </Link>
+              </div>
+
+              <div className="space-y-3 pt-2">
+                <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-slate-300">
+                  <span className="font-medium text-cyan-100">Systems:</span>
+                  {systemLanes.map((item) => (
+                    <GlassSurface
+                      {...landingGlassProps}
+                      borderRadius={50}
+                      className="landing-glass-inline landing-glass-chip"
+                      height="auto"
+                      key={item.path}
+                      style={{ width: "fit-content" }}
+                      width="fit-content"
+                    >
+                      <Link className="rounded-full px-3 py-1 text-slate-200 transition hover:text-white" to={item.path}>
+                        {item.label}
+                      </Link>
+                    </GlassSurface>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-slate-300">
+                  <span className="font-medium text-cyan-100">Deep dives:</span>
+                  {deepDiveLanes.map((item) => (
+                    <GlassSurface
+                      {...landingGlassProps}
+                      borderRadius={50}
+                      className="landing-glass-inline landing-glass-chip"
+                      height="auto"
+                      key={item.path}
+                      style={{ width: "fit-content" }}
+                      width="fit-content"
+                    >
+                      <Link className="rounded-full px-3 py-1 text-slate-200 transition hover:text-white" to={item.path}>
+                        {item.label}
+                      </Link>
+                    </GlassSurface>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </div>
