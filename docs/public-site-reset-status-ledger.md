@@ -1593,6 +1593,24 @@ It exists so the original review stays preserved while implementation status is 
     - add enough records to clear the minimums
     - verify the actual post-build audit result before calling the task done
 
+### 93. Priority evidence completion batch for frontier signaling and regenerative compounds
+
+- Status: `Done`
+- Notes:
+  - this batch targeted partial compounds that already had transcript coverage and only needed enough direct article depth to clear the evidence minimums
+  - the batch now adds direct PubMed and creator-article depth around:
+    - a-Klotho MAB
+    - MSC Exosomes
+    - PNC-28
+  - the lane stayed coherent instead of dragging in unrelated metabolic or endocrine compounds:
+    - frontier signaling framing
+    - regenerative and novelty-boundary language
+    - specialty-shelf confidence control
+  - this keeps the improved verification loop intact:
+    - finish the build first
+    - then read the newest built audit output
+    - then only ship the batch if the compounds actually clear the minimums
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
