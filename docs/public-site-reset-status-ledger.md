@@ -1685,6 +1685,27 @@ It exists so the original review stays preserved while implementation status is 
     - rebuild first
     - verify the newest built audit result before calling the batch done
 
+### 98. Structural completion batch for endurance-support compounds
+
+- Status: `Done`
+- Notes:
+  - this batch targets two real compounds that already had dose-guide, disclaimer, and vendor coverage but still lacked guide depth and direct reading support:
+    - AICAR
+    - Meldonium
+  - the batch now adds:
+    - compound-guide coverage for both compounds
+    - direct PubMed, creator-article, and transcript-backed reading
+    - matching source citations that point back to the new reading records
+  - the lane stays coherent instead of mixing unrelated cognition, endocrine, or shelf-noise entities:
+    - endurance-support framing
+    - AMPK and cardiometabolic support language
+    - work-capacity versus recovery-cost boundary logic
+  - this keeps the improved completion loop intact:
+    - choose compounds that are already structurally close enough to finish honestly
+    - fill the exact remaining audit gaps
+    - rebuild first
+    - verify the newest built audit result before calling the batch done
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
