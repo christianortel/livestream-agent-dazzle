@@ -1645,9 +1645,28 @@ It exists so the original review stays preserved while implementation status is 
     - clear the last holdout
     - verify the actual built audit result before calling it done
 
+### 96. Structural completion batch for Tesofensine
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally moves from evidence-only cleanup into structural completion for a real public compound that still had vendor coverage and guide coverage, but was missing protocol depth and direct reading support
+  - the batch now adds:
+    - oral dose-guide coverage
+    - medical disclaimer coverage
+    - direct PubMed/article/transcript-backed reading around Tesofensine
+  - the lane stays coherent instead of drifting into unrelated compounds:
+    - appetite suppression versus stimulant-like cost
+    - diet-phase bottleneck framing
+    - escalation restraint and cardiovascular awareness
+  - this keeps the stronger structural-completion pattern intact:
+    - use the audit to find the exact missing fields
+    - only fill the missing fields for one coherent compound slice
+    - rebuild first
+    - verify the newest built audit result before calling it done
+
 ## Recommended Next Priorities
 
-1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
+1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
 2. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for the remaining opaque/private-label SKUs
 3. Keep broadening creator/content freshness and non-YouTube depth so research and assistant context stay strong as public coverage expands
 4. Finish the hosted public assistant inference path so the deployed assistant stops relying on fallback-only behavior
