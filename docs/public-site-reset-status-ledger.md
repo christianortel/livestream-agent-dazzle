@@ -1466,9 +1466,31 @@ It exists so the original review stays preserved while implementation status is 
     - mechanism depth
   - the internal hub now links directly to this evidence audit surface so the next all-night evidence pass can be run from a real checklist instead of memory or one-off spot checks
 
+### 87. Priority evidence batch for high-interest undercovered compounds
+
+- Status: `Done`
+- Notes:
+  - the first evidence-completion batch after the audit system focused on high-interest compounds that were structurally complete on the product side but still thin in linked reading depth
+  - the first batch now adds direct PubMed, creator-article, and transcript-backed reading around:
+    - GHRP-6
+    - IGF-1 DES
+    - Survodutide
+    - Retatrutide
+    - Dihexa
+    - Methylene Blue
+  - each lane now has paired evidence instead of being left to generic topic spillover alone:
+    - PubMed-facing literature-map article
+    - creator/practical article coverage
+    - creator/transcript coverage
+  - this closes a real gap between compound page polish and actual evidence depth for several high-interest newer or hype-prone compounds
+  - the first batch was intentionally organized by coherent public lanes rather than random one-off articles:
+    - GH-axis experimental compounds
+    - next-wave incretins
+    - experimental cognition compounds
+
 ## Recommended Next Priorities
 
-1. Use the new internal evidence audit to run the first full PubMed/article/transcript/creator completion pass across the lowest-scoring compounds
+1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
 2. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for the remaining opaque/private-label SKUs
 3. Keep broadening creator/content freshness and non-YouTube depth so research and assistant context stay strong as public coverage expands
 4. Finish the hosted public assistant inference path so the deployed assistant stops relying on fallback-only behavior
