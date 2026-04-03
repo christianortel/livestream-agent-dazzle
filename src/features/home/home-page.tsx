@@ -151,6 +151,23 @@ export function HomePage() {
     },
   ];
 
+  const deepDiveLanes = [
+    { label: "Anabolic", to: "/anabolic" },
+    { label: "Appearance", to: "/appearance" },
+    { label: "Diet Phase", to: "/diet-phase" },
+    { label: "Estrogen", to: "/estrogen" },
+    { label: "Fertility", to: "/fertility" },
+    { label: "Gut & Inflammation", to: "/gut-inflammation" },
+    { label: "Immune", to: "/immune" },
+    { label: "Insulin", to: "/insulin" },
+    { label: "Longevity", to: "/longevity" },
+    { label: "Nootropics", to: "/nootropics" },
+    { label: "PED Education", to: "/ped-education" },
+    { label: "Pharmacology", to: "/pharmacology" },
+    { label: "Sexual Health", to: "/sexual-health" },
+    { label: "Thyroid", to: "/thyroid" },
+  ];
+
   const homeTileClassName =
     "group relative overflow-hidden border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] shadow-[0_18px_45px_rgba(2,8,20,0.24)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/[0.07]";
 
@@ -296,6 +313,20 @@ export function HomePage() {
               </Card>
             );
           })}
+        </div>
+        <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-sm font-medium text-white">More deep dives:</span>
+            {deepDiveLanes.map((item) => (
+              <Link
+                className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-slate-200 transition hover:bg-white/10"
+                key={item.label}
+                to={item.to}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

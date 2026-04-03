@@ -1375,6 +1375,37 @@ It exists so the original review stays preserved while implementation status is 
     - search
     - old direct topic URLs
 
+### 82. Expanded home-page education navigation
+
+- Status: `Done`
+- Notes:
+  - the home page systems-navigation section now exposes the full public education surface instead of only the initial first-wave lanes
+  - the main grid still keeps the highest-priority body-system guides prominent:
+    - Bloodwork
+    - Endocrine
+    - Metabolic
+    - Recovery
+    - Training
+    - Cognition
+    - GH Axis
+    - Sleep and Stress
+  - a compact secondary deep-dive row now makes the rest of the first-class education pages directly reachable from `/home` without turning the page back into a cluttered dashboard
+  - the added direct home-page deep-dive links now include:
+    - Anabolic
+    - Appearance
+    - Diet Phase
+    - Estrogen
+    - Fertility
+    - Gut & Inflammation
+    - Immune
+    - Insulin
+    - Longevity
+    - Nootropics
+    - PED Education
+    - Pharmacology
+    - Sexual Health
+    - Thyroid
+
 ## Recommended Next Priorities
 
 1. Continue category expansion so every major public topic has strong compound and research coverage beyond the new bloodwork lane
