@@ -1664,6 +1664,27 @@ It exists so the original review stays preserved while implementation status is 
     - rebuild first
     - verify the newest built audit result before calling it done
 
+### 97. Structural completion batch for frontier conditioning and pathway-modulation compounds
+
+- Status: `Done`
+- Notes:
+  - this batch targets two real public compounds that already had guide coverage and vendor context but were still structurally incomplete:
+    - ATX-304
+    - SLU-PP-332
+  - the batch now adds:
+    - oral dose-guide coverage for both compounds
+    - medical disclaimer coverage for both compounds
+    - direct PubMed and creator-article depth to clear the remaining evidence minimums
+  - the lane stays coherent instead of drifting into unrelated support products or opaque blends:
+    - frontier conditioning framing
+    - pathway-modulation boundary language
+    - contest-prep and metabolic hype restraint
+  - this keeps the stronger finish rule intact:
+    - pick compounds that already have enough public identity to finish honestly
+    - add only the fields the audit still says are missing
+    - rebuild first
+    - verify the newest built audit result before calling the batch done
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
