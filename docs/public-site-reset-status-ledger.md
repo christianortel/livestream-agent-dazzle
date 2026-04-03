@@ -1509,6 +1509,27 @@ It exists so the original review stays preserved while implementation status is 
     - bioregulator and resilience framing
     - neurorepair and cognition framing
 
+### 89. Priority evidence batch for specialty bioregulator, regenerative, and frontier compounds
+
+- Status: `Done`
+- Notes:
+  - the third evidence-completion batch targeted shelf-edge compounds that had real product and topic structure but still lacked direct reading depth tied to their exact identities
+  - this batch now adds direct PubMed, creator-article, and transcript-backed reading around:
+    - Pinealon
+    - Cartalax
+    - MSC Exosomes
+    - a-Klotho MAB
+    - ATX-304
+    - PNC-28
+  - each lane now has direct evidence instead of relying on generic topic spillover alone:
+    - PubMed-facing literature-map article
+    - creator/practical article coverage
+    - creator/transcript coverage
+  - the third batch was intentionally organized by coherent public lanes rather than random specialty add-ons:
+    - bioregulator tissue and cognition framing
+    - regenerative signaling and shelf-novelty framing
+    - frontier pharmacology and evidence-boundary framing
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
