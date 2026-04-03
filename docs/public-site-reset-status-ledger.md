@@ -275,6 +275,17 @@ It exists so the original review stays preserved while implementation status is 
     - MSC Exosomes
     - a-Klotho MAB
   - those six compounds now also show guarded sidebar protocol framing instead of falling straight to the empty fallback, so longer-tail detail pages are less thin even where evidence quality stays lower
+  - the final remaining sidebar dose-guide gap is now also closed for:
+    - Adipotide
+    - SS-31
+    - LL-37
+    - DSIP
+    - hMG
+    - IGF-1 LR3
+    - MK-677
+    - L-Carnitine
+  - those eight compounds now also show real sidebar administration guidance, dosage framing, schedule notes, and side-effect context instead of the empty fallback
+  - all current catalog compounds now have sidebar protocol coverage, even where the more experimental entries still use intentionally guarded educational language
   - experimental compounds (Adipotide, PNC-28, SLU-PP-332, a-Klotho MAB, ATX-304, MSC Exosomes) use guardrail notes and honest reference labels instead of false confidence
   - MSC Exosomes intentionally omits PK data because exosome biodistribution does not follow classical small-molecule pharmacokinetics
 - First responsive tightening pass is in:
