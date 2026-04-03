@@ -1,9 +1,16 @@
 import {
+  Activity,
   ArrowRight,
+  Brain,
   Bot,
   BookOpenText,
   Calculator,
   Compass,
+  Dumbbell,
+  FlaskConical,
+  HeartPulse,
+  MoonStar,
+  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -90,6 +97,57 @@ export function HomePage() {
         "Documents and practical reference material when you want deeper reading beyond headlines.",
       to: "/research?view=guides",
       icon: Compass,
+    },
+  ];
+
+  const systemLanes = [
+    {
+      title: "Bloodwork",
+      description: "Marker review, lab timing, and follow-through into endocrine and PED context.",
+      to: "/bloodwork",
+      icon: Activity,
+    },
+    {
+      title: "Endocrine",
+      description: "Suppression, recovery, fertility planning, and hormone-state troubleshooting.",
+      to: "/endocrine",
+      icon: HeartPulse,
+    },
+    {
+      title: "Metabolic",
+      description: "Appetite, insulin sensitivity, glucose control, and diet-phase bottlenecks.",
+      to: "/metabolic",
+      icon: FlaskConical,
+    },
+    {
+      title: "Recovery",
+      description: "Tissue repair, rehab quality, inflammation, and movement-friction context.",
+      to: "/recovery",
+      icon: Sparkles,
+    },
+    {
+      title: "Training",
+      description: "Hypertrophy, output, fatigue, conditioning, and practical return framing.",
+      to: "/training",
+      icon: Dumbbell,
+    },
+    {
+      title: "Cognition",
+      description: "Focus, calm, sleep-stress spillover, and nootropic comparison.",
+      to: "/cognition",
+      icon: Brain,
+    },
+    {
+      title: "GH Axis",
+      description: "Secretagogues, analogs, sleep-rhythm crossover, and growth-signaling expectations.",
+      to: "/gh-axis",
+      icon: TrendingUp,
+    },
+    {
+      title: "Sleep and Stress",
+      description: "Nighttime recovery, nervous-system drag, and rhythm-first troubleshooting.",
+      to: "/sleep-stress",
+      icon: MoonStar,
     },
   ];
 
@@ -201,6 +259,43 @@ export function HomePage() {
           {featuredCategories.map(({ category, count, imageUrls }) => (
             <CategoryCard category={category} count={count} imageUrls={imageUrls} key={category.id} />
           ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">System guides</div>
+            <h2 className="section-title">Move through the site by body system</h2>
+          </div>
+          <Link className="text-sm text-cyan-300" to="/topics">
+            All topic pages
+          </Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {systemLanes.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Card className={`${homeTileClassName} space-y-4 p-5`} key={item.title}>
+                <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/35 to-transparent" />
+                <div className="absolute right-[-16%] top-[-14%] hidden h-24 w-24 rounded-full bg-cyan-400/10 blur-3xl transition duration-300 group-hover:bg-cyan-400/15 sm:block" />
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="eyebrow">Education lane</div>
+                    <h3 className="text-xl font-semibold text-white">{item.title}</h3>
+                  </div>
+                  <div className="rounded-[1.15rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03))] p-3 text-cyan-300 transition group-hover:border-cyan-400/25 group-hover:bg-cyan-400/10">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                </div>
+                <p className="text-sm leading-7 text-slate-300">{item.description}</p>
+                <Link className="inline-flex items-center text-sm font-medium text-cyan-300" to={item.to}>
+                  Open {item.title.toLowerCase()}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Card>
+            );
+          })}
         </div>
       </section>
 

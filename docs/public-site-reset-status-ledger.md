@@ -1346,6 +1346,23 @@ It exists so the original review stays preserved while implementation status is 
     - direct follow-through into compounds, cognition, assistant, research, and topic pages
   - global search now indexes the dedicated nootropics page directly
 
+### 80. Home-page systems navigation
+
+- Status: `Done`
+- Notes:
+  - the home page now exposes the new first-class education lanes as a dedicated public navigation section instead of relying on users to discover them only through topics, search, or category drill-down
+  - `/home` now includes a focused systems-navigation grid for:
+    - Bloodwork
+    - Endocrine
+    - Metabolic
+    - Recovery
+    - Training
+    - Cognition
+    - GH Axis
+    - Sleep and Stress
+  - this makes the newly shipped public education pages materially easier to discover from the main in-site landing surface
+  - the new section stays intentionally concise so it improves navigation without turning the home page back into a cluttered dashboard
+
 ## Recommended Next Priorities
 
 1. Continue category expansion so every major public topic has strong compound and research coverage beyond the new bloodwork lane
