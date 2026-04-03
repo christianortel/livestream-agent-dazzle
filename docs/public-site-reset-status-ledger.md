@@ -1843,6 +1843,29 @@ It exists so the original review stays preserved while implementation status is 
     - rebuild first
     - verify the newest built audit result before calling the batch done
 
+### 105. Structural completion batch for experimental cognition and neuropeptide compounds
+
+- Status: `Done`
+- Notes:
+  - this batch targets four real cognition-facing compounds that already had vendor, dose-guide, and disclaimer coverage but still lacked guide depth and direct reading support:
+    - DNSP-11
+    - FGL
+    - P21
+    - PE-22-28
+  - the batch now adds:
+    - compound-guide coverage for all four compounds
+    - direct PubMed, creator-article, and transcript-backed reading
+    - matching source citations that point back to the new reading records
+  - the lane stays coherent instead of mixing unrelated compounds:
+    - experimental cognition and neuroplasticity framing
+    - mood, memory, and sleep-spillover context
+    - mechanism-vs-confidence discipline
+  - this keeps the stronger completion rule intact:
+    - pick compounds that can actually clear to complete in one pass
+    - fill the exact missing audit fields
+    - rebuild first
+    - verify the newest built audit result before calling the batch done
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
