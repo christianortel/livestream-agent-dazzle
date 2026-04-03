@@ -15,23 +15,38 @@ import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
 import {
   getLinkedContentCounts,
-  getPeptidePresentation,
   getSourceImportSummary,
-  getTrendingPeptides,
 } from "@/lib/catalog";
 import { getTopicDestinationPath, hasDedicatedTopicDestination } from "@/lib/topic-routes";
 
 export function TopicsPage() {
   const data = useVaultData();
-  const trendingPeptideFeed = useMemo(() => getTrendingPeptides(data, 3), [data]);
-  const trendingPeptideCards = useMemo(
-    () =>
-      trendingPeptideFeed.items.map((peptide) => ({
-        peptide,
-        preview: getPeptidePresentation(data, peptide),
-      })),
-    [data, trendingPeptideFeed.items],
-  );
+  const coreSystemTopicSlugs = [
+    "bloodwork-interpretation",
+    "endocrine-axis-recovery",
+    "metabolic-control-and-appetite",
+    "recovery",
+    "training",
+    "cognition-focus-memory",
+    "gh-axis-secretagogues",
+    "sleep-stress-recovery-rhythm",
+  ];
+  const deepDiveTopicSlugs = [
+    "anabolic-signaling-myostatin-igf",
+    "appearance-aesthetics",
+    "diet-phase-and-cutting",
+    "estrogen-management",
+    "fertility-support",
+    "gut-inflammation-gi-repair",
+    "immune-support-and-resilience",
+    "insulin-sensitivity",
+    "longevity",
+    "nootropics",
+    "ped-risk-protocols-harm-reduction",
+    "pharmacology",
+    "sexual-health-libido",
+    "thyroid",
+  ];
   const orderedTopics = useMemo(
     () =>
       [...data.topics].sort((left, right) => {
@@ -60,42 +75,98 @@ export function TopicsPage() {
       }),
     [data.topics],
   );
+  const topicMap = useMemo(
+    () => new Map(orderedTopics.map((topic) => [topic.slug, topic])),
+    [orderedTopics],
+  );
+  const coreSystemTopics = useMemo(
+    () =>
+      coreSystemTopicSlugs
+        .map((slug) => topicMap.get(slug))
+        .filter((topic): topic is (typeof orderedTopics)[number] => Boolean(topic)),
+    [coreSystemTopicSlugs, topicMap],
+  );
+  const deepDiveTopics = useMemo(
+    () =>
+      deepDiveTopicSlugs
+        .map((slug) => topicMap.get(slug))
+        .filter((topic): topic is (typeof orderedTopics)[number] => Boolean(topic)),
+    [deepDiveTopicSlugs, topicMap],
+  );
+  const groupedTopicSlugs = useMemo(
+    () => new Set([...coreSystemTopicSlugs, ...deepDiveTopicSlugs]),
+    [coreSystemTopicSlugs, deepDiveTopicSlugs],
+  );
+  const additionalTopics = useMemo(
+    () => orderedTopics.filter((topic) => !groupedTopicSlugs.has(topic.slug)),
+    [groupedTopicSlugs, orderedTopics],
+  );
+
   return (
     <div className="space-y-6">
-      <div>
-        <div className="eyebrow">Knowledge clusters</div>
-        <h1 className="text-4xl font-semibold text-white">Topics</h1>
-      </div>
-      {trendingPeptideCards.length ? (
-        <section className="panel space-y-4 p-5">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <div className="eyebrow">
-                {trendingPeptideFeed.mode === "activity" ? "Trending now" : "Popular starter compounds"}
-              </div>
-              <h2 className="text-xl font-semibold text-white">Compounds shaping current topic browsing</h2>
-            </div>
-            <Link className="text-sm text-cyan-300" to="/peptides">
-              Browse compounds
+      <section className="panel space-y-5 p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-4xl">
+            <div className="eyebrow">Education and system guides</div>
+            <h1 className="mt-3 text-4xl font-semibold text-white">Browse the site by topic</h1>
+            <p className="mt-4 text-sm leading-7 text-slate-300">
+              These topic lanes are the fastest way to move from a body system or practical question
+              into compounds, research, bloodwork context, and assistant follow-through without
+              bouncing through generic browse pages.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link className="text-sm text-cyan-300" to="/research">
+              Open research
+            </Link>
+            <Link className="text-sm text-cyan-300" to="/assistant">
+              Ask assistant
             </Link>
           </div>
-          <p className="text-sm leading-7 text-slate-300">
-            {trendingPeptideFeed.mode === "activity"
-              ? "This lane follows recent local browsing across compounds and related pages, so the topics hub reflects what people are actually checking next."
-              : "When local activity is still thin, the topics hub falls back to stronger starter-compound coverage so the discovery lane is still useful."}
-          </p>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">Core systems</div>
+            <h2 className="section-title">Start with the main body-system lanes</h2>
+          </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {coreSystemTopics.map((topic) => (
+            <TopicCard key={topic.id} topic={topic} />
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">Deep dives</div>
+            <h2 className="section-title">Open the more specialized education lanes directly</h2>
+          </div>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {deepDiveTopics.map((topic) => (
+            <TopicCard key={topic.id} topic={topic} />
+          ))}
+        </div>
+      </section>
+
+      {additionalTopics.length ? (
+        <section className="space-y-4">
+          <div>
+            <div className="eyebrow">Additional browse angles</div>
+            <h2 className="section-title">Remaining topic records</h2>
+          </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {trendingPeptideCards.map(({ peptide, preview }) => (
-              <PeptideCard key={`topic-trending-${peptide.id}`} peptide={peptide} preview={preview} />
+            {additionalTopics.map((topic) => (
+              <TopicCard key={topic.id} topic={topic} />
             ))}
           </div>
         </section>
       ) : null}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {orderedTopics.map((topic) => (
-          <TopicCard key={topic.id} topic={topic} />
-        ))}
-      </div>
     </div>
   );
 }

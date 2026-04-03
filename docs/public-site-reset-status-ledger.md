@@ -1406,6 +1406,18 @@ It exists so the original review stays preserved while implementation status is 
     - Sexual Health
     - Thyroid
 
+### 83. Topics hub converted into an education index
+
+- Status: `Done`
+- Notes:
+  - `/topics` no longer behaves like an older generic browse page with trending compound framing that distracts from the real public job of the route
+  - the page now works as a clean education index for the first-class topic lanes that have been built across the site
+  - the hub now separates:
+    - core systems
+    - specialized deep dives
+    - remaining fallback topic records only if any still exist outside those two groups
+  - this keeps the route aligned with the rest of the public product and makes the education lanes easier to scan without pushing users through unrelated trending-compound noise
+
 ## Recommended Next Priorities
 
 1. Continue category expansion so every major public topic has strong compound and research coverage beyond the new bloodwork lane
