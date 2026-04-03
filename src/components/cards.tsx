@@ -7,6 +7,7 @@ import {
   formatVendorFreshnessDate,
   getVendorFreshnessSummary,
 } from "@/lib/catalog";
+import { getTopicDestinationPath } from "@/lib/topic-routes";
 import type {
   PeptidePresentation,
   VendorCoverageSummary,
@@ -561,7 +562,7 @@ export function VendorCard({
 export function TopicCard({ topic }: { topic: Topic }) {
   return (
     <CardLink
-      to={`/topics/${topic.slug}`}
+      to={getTopicDestinationPath(topic.slug)}
       title={topic.name}
       subtitle="Topic"
       description={topic.description}

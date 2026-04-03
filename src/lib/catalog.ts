@@ -23,6 +23,7 @@ import {
   isFallbackVendorProduct,
   isLegacyVendorProduct,
 } from "@/lib/utils";
+import { getTopicDestinationPath } from "@/lib/topic-routes";
 
 const searchIndexCache = new WeakMap<CatalogInput, SearchResult[]>();
 const importedPackSummaryCache = new WeakMap<object, ImportedPackSummary[]>();
@@ -1040,7 +1041,7 @@ export function entityHref(type: VaultEntityType, slugOrId: string) {
     peptide: `/peptides/${slugOrId}`,
     vendor: `/vendors/${slugOrId}`,
     category: `/categories/${slugOrId}`,
-    topic: `/topics/${slugOrId}`,
+    topic: getTopicDestinationPath(slugOrId),
     source: `/internal/sources/${slugOrId}`,
     article: `/articles/${slugOrId}`,
     document: `/documents/${slugOrId}`,

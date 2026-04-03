@@ -1358,10 +1358,22 @@ It exists so the original review stays preserved while implementation status is 
     - Recovery
     - Training
     - Cognition
-    - GH Axis
-    - Sleep and Stress
+  - GH Axis
+  - Sleep and Stress
   - this makes the newly shipped public education pages materially easier to discover from the main in-site landing surface
   - the new section stays intentionally concise so it improves navigation without turning the home page back into a cluttered dashboard
+
+### 81. Dedicated topic-route handoff
+
+- Status: `Done`
+- Notes:
+  - topic cards, topic search results, and direct legacy `/topics/:slug` visits now hand off to the richer first-class public education pages wherever a dedicated lane exists
+  - this closes the mismatch where the site had already shipped stronger public pages like `/bloodwork`, `/endocrine`, `/metabolic`, and `/recovery`, but topic browse and search could still send users into the older thinner generic topic-detail route
+  - the legacy generic topic route still remains available as the fallback for any topic slug that does not yet have a dedicated first-class public page
+  - this makes the new education-depth work materially easier to discover from:
+    - topic cards
+    - search
+    - old direct topic URLs
 
 ## Recommended Next Priorities
 

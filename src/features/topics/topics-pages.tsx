@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArticleCard,
   DocumentCard,
@@ -19,6 +19,7 @@ import {
   getSourceImportSummary,
   getTrendingPeptides,
 } from "@/lib/catalog";
+import { getTopicDestinationPath, hasDedicatedTopicDestination } from "@/lib/topic-routes";
 
 export function TopicsPage() {
   const data = useVaultData();
@@ -103,6 +104,10 @@ export function TopicDetailPage() {
   const { slug = "" } = useParams();
   const data = useVaultData();
   const topic = data.topics.find((item) => item.slug === slug);
+
+  if (hasDedicatedTopicDestination(slug)) {
+    return <Navigate replace to={getTopicDestinationPath(slug)} />;
+  }
 
   useEffect(() => {
     if (topic) void recordRecentView("topic", topic.id, topic.name, topic.slug);
