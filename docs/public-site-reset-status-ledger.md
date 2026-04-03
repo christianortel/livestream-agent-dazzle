@@ -1629,6 +1629,22 @@ It exists so the original review stays preserved while implementation status is 
     - verify against the built audit after the build completes
     - only call the batch done if the compounds actually clear the minimums
 
+### 95. Priority evidence completion batch for the final evidence-only anabolic-signaling holdout
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally closes the last remaining evidence-only partial instead of leaving one thin compound behind just because it no longer fits a larger cluster
+  - the batch now adds direct PubMed and creator-article depth around:
+    - Follistatin 344
+  - the lane stays honest about what the compound actually is:
+    - myostatin-pathway curiosity
+    - anabolic-signaling interest
+    - high-hype, lower-certainty boundary language
+  - this keeps the improved finish rule intact:
+    - do not stop because the queue is smaller
+    - clear the last holdout
+    - verify the actual built audit result before calling it done
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
