@@ -284,6 +284,88 @@ export function CategoriesPage() {
     return entries;
   }, [categorySummaries]);
 
+  const streamlinedFeaturedCategories = categorySummaries.slice(0, 8);
+  const streamlinedCategoryBrowseRows = categorySummaries.map(
+    ({ category, recordCount, imageUrls, topPeptideNames }) => ({
+      category,
+      count: recordCount,
+      imageUrls,
+      highlights: topPeptideNames,
+    }),
+  );
+
+  return (
+    <div className="space-y-8">
+      <section className="panel space-y-6 p-6">
+        <div className="eyebrow">Category explorer</div>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-4xl space-y-3">
+            <h1 className="text-3xl font-semibold text-white sm:text-4xl">Browse by outcome, system, or use case</h1>
+            <p className="text-sm leading-7 text-slate-300">
+              Categories are the fastest public way to move from a goal like recovery, metabolic
+              control, endocrine support, bloodwork review, cognition, appearance, or performance
+              into the right compounds, reading, and related topic lanes.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/peptides">
+              <Button variant="secondary">Browse compounds</Button>
+            </Link>
+            <Link to="/topics">
+              <Button variant="ghost">Open topic index</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">Featured categories</div>
+            <h2 className="section-title">Start with the strongest public lanes</h2>
+          </div>
+          <Link className="text-sm text-cyan-300" to="/research">
+            Open research
+          </Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {streamlinedFeaturedCategories.map(({ category, recordCount, imageUrls, topPeptideNames }) => (
+            <CategoryCard
+              category={category}
+              count={recordCount}
+              highlights={topPeptideNames}
+              imageUrls={imageUrls}
+              key={category.id}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <div className="eyebrow">All categories</div>
+            <h2 className="section-title">Browse every public lane directly</h2>
+          </div>
+          <Link className="text-sm text-cyan-300" to="/peptides">
+            Browse all compounds
+          </Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {streamlinedCategoryBrowseRows.map(({ category, count, imageUrls, highlights }) => (
+            <CategoryCard
+              category={category}
+              count={count}
+              highlights={highlights}
+              imageUrls={imageUrls}
+              key={category.id}
+            />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+
   return (
     <div className="space-y-8">
       <section className="panel space-y-6 p-6">

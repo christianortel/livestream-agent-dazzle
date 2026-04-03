@@ -1418,6 +1418,17 @@ It exists so the original review stays preserved while implementation status is 
     - remaining fallback topic records only if any still exist outside those two groups
   - this keeps the route aligned with the rest of the public product and makes the education lanes easier to scan without pushing users through unrelated trending-compound noise
 
+### 84. Categories hub simplified into a cleaner index
+
+- Status: `Done`
+- Notes:
+  - `/categories` no longer leads with old dashboard-style stats, trending compounds, visual shelves, and explanatory filler that slow down category discovery
+  - the page now uses a simpler public pattern:
+    - concise route intro
+    - featured category grid
+    - complete category browse grid
+  - this keeps the categories route aligned with the cleaned-up home page and topics hub, while still preserving direct access to every public category lane
+
 ## Recommended Next Priorities
 
 1. Continue category expansion so every major public topic has strong compound and research coverage beyond the new bloodwork lane
