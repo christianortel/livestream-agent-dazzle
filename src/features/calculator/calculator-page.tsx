@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { CalculatorPanel } from "@/components/calculator-panel";
 import { useVaultData } from "@/hooks/use-vault-data";
 
@@ -17,6 +19,14 @@ export function CalculatorPage() {
         <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-400">
           It is a planning tool for common vial math and syringe reference, not medical advice.
         </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link to="/bloodwork">
+            <Button variant="secondary">Open bloodwork guide</Button>
+          </Link>
+          <Link to="/research?view=studies">
+            <Button variant="ghost">Open research</Button>
+          </Link>
+        </div>
       </div>
       <CalculatorPanel history={data.calculatorHistory} savedVials={data.savedVials} />
     </div>

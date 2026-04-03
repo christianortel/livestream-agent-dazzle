@@ -68,6 +68,84 @@ const TranscriptDetailPage = lazy(() =>
 const CalculatorPage = lazy(() =>
   import("@/features/calculator/calculator-page").then((module) => ({ default: module.CalculatorPage })),
 );
+const BloodworkPage = lazy(() =>
+  import("@/features/bloodwork/bloodwork-page").then((module) => ({ default: module.BloodworkPage })),
+);
+const MetabolicPage = lazy(() =>
+  import("@/features/metabolic/metabolic-page").then((module) => ({ default: module.MetabolicPage })),
+);
+const InsulinPage = lazy(() =>
+  import("@/features/insulin/insulin-page").then((module) => ({ default: module.InsulinPage })),
+);
+const EndocrinePage = lazy(() =>
+  import("@/features/endocrine/endocrine-page").then((module) => ({ default: module.EndocrinePage })),
+);
+const EstrogenPage = lazy(() =>
+  import("@/features/estrogen/estrogen-page").then((module) => ({ default: module.EstrogenPage })),
+);
+const RecoveryPage = lazy(() =>
+  import("@/features/recovery/recovery-page").then((module) => ({ default: module.RecoveryPage })),
+);
+const LongevityPage = lazy(() =>
+  import("@/features/longevity/longevity-page").then((module) => ({ default: module.LongevityPage })),
+);
+const CognitionPage = lazy(() =>
+  import("@/features/cognition/cognition-page").then((module) => ({ default: module.CognitionPage })),
+);
+const NootropicsPage = lazy(() =>
+  import("@/features/nootropics/nootropics-page").then((module) => ({
+    default: module.NootropicsPage,
+  })),
+);
+const GhAxisPage = lazy(() =>
+  import("@/features/gh-axis/gh-axis-page").then((module) => ({ default: module.GhAxisPage })),
+);
+const AppearancePage = lazy(() =>
+  import("@/features/appearance/appearance-page").then((module) => ({ default: module.AppearancePage })),
+);
+const SexualHealthPage = lazy(() =>
+  import("@/features/sexual-health/sexual-health-page").then((module) => ({ default: module.SexualHealthPage })),
+);
+const PedEducationPage = lazy(() =>
+  import("@/features/ped-education/ped-education-page").then((module) => ({ default: module.PedEducationPage })),
+);
+const TrainingPage = lazy(() =>
+  import("@/features/training/training-page").then((module) => ({ default: module.TrainingPage })),
+);
+const AnabolicPage = lazy(() =>
+  import("@/features/anabolic/anabolic-page").then((module) => ({ default: module.AnabolicPage })),
+);
+const ImmunePage = lazy(() =>
+  import("@/features/immune/immune-page").then((module) => ({ default: module.ImmunePage })),
+);
+const SleepStressPage = lazy(() =>
+  import("@/features/sleep-stress/sleep-stress-page").then((module) => ({
+    default: module.SleepStressPage,
+  })),
+);
+const ThyroidPage = lazy(() =>
+  import("@/features/thyroid/thyroid-page").then((module) => ({ default: module.ThyroidPage })),
+);
+const GutInflammationPage = lazy(() =>
+  import("@/features/gut-inflammation/gut-inflammation-page").then((module) => ({
+    default: module.GutInflammationPage,
+  })),
+);
+const FertilityPage = lazy(() =>
+  import("@/features/fertility/fertility-page").then((module) => ({
+    default: module.FertilityPage,
+  })),
+);
+const DietPhasePage = lazy(() =>
+  import("@/features/diet-phase/diet-phase-page").then((module) => ({
+    default: module.DietPhasePage,
+  })),
+);
+const PharmacologyPage = lazy(() =>
+  import("@/features/pharmacology/pharmacology-page").then((module) => ({
+    default: module.PharmacologyPage,
+  })),
+);
 const AssistantPage = lazy(() =>
   import("@/features/assistant/assistant-page").then((module) => ({ default: module.AssistantPage })),
 );
@@ -171,6 +249,28 @@ export function RouterProvider() {
         { path: "transcripts", element: withSuspense(<TranscriptsPage />) },
         { path: "transcripts/:slug", element: withSuspense(<TranscriptDetailPage />) },
         { path: "calculator", element: withSuspense(<CalculatorPage />) },
+        { path: "bloodwork", element: withSuspense(<BloodworkPage />) },
+        { path: "metabolic", element: withSuspense(<MetabolicPage />) },
+        { path: "insulin", element: withSuspense(<InsulinPage />) },
+        { path: "endocrine", element: withSuspense(<EndocrinePage />) },
+        { path: "estrogen", element: withSuspense(<EstrogenPage />) },
+        { path: "recovery", element: withSuspense(<RecoveryPage />) },
+        { path: "longevity", element: withSuspense(<LongevityPage />) },
+        { path: "cognition", element: withSuspense(<CognitionPage />) },
+        { path: "nootropics", element: withSuspense(<NootropicsPage />) },
+        { path: "gh-axis", element: withSuspense(<GhAxisPage />) },
+        { path: "appearance", element: withSuspense(<AppearancePage />) },
+        { path: "sexual-health", element: withSuspense(<SexualHealthPage />) },
+        { path: "ped-education", element: withSuspense(<PedEducationPage />) },
+        { path: "training", element: withSuspense(<TrainingPage />) },
+        { path: "anabolic", element: withSuspense(<AnabolicPage />) },
+        { path: "immune", element: withSuspense(<ImmunePage />) },
+        { path: "sleep-stress", element: withSuspense(<SleepStressPage />) },
+        { path: "thyroid", element: withSuspense(<ThyroidPage />) },
+        { path: "gut-inflammation", element: withSuspense(<GutInflammationPage />) },
+        { path: "fertility", element: withSuspense(<FertilityPage />) },
+        { path: "diet-phase", element: withSuspense(<DietPhasePage />) },
+        { path: "pharmacology", element: withSuspense(<PharmacologyPage />) },
         { path: "assistant", element: withSuspense(<AssistantPage />) },
         { path: "internal", element: withSuspense(<InternalPage />) },
         { path: "internal/ingestion", element: withSuspense(<InternalIngestionPage />) },

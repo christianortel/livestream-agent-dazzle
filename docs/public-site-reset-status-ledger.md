@@ -1045,6 +1045,296 @@ It exists so the original review stays preserved while implementation status is 
   - settled live mobile and desktop screenshot sets were captured and spot-checked
   - final results are recorded in [final-production-qa-report.md](C:\Users\chris\Peptide-Wiki\docs\final-production-qa-report.md)
 
+### 58. Bloodwork education depth
+
+- Status: `Done`
+- Notes:
+  - bloodwork is now a first-class public lane at `/bloodwork` instead of being spread only across calculator checkpoints, category metadata, and research fragments
+  - the new page turns the existing bloodwork category, topic, article, document, transcript, and linked-compound records into one coherent public education surface
+  - users can now move through:
+    - marker-system education
+    - a bloodwork-specific reading workspace
+    - direct links into research, assistant, calculator checkpoints, category detail, and topic detail
+  - global search now indexes the dedicated bloodwork page directly
+  - calculator now links directly into the new bloodwork guide so the practical dose-math flow and the lab-interpretation flow are connected on purpose
+
+### 59. Metabolic education depth
+
+- Status: `Done`
+- Notes:
+  - metabolic control is now a first-class public lane at `/metabolic` instead of being split across separate insulin, diet-phase, thyroid, and general research fragments
+  - the new page pulls together the existing metabolic category/topic graph, article set, guide set, transcript set, and linked compounds into one public-facing reading surface
+  - users can now move through:
+    - appetite and adherence framing
+    - insulin-sensitivity and glucose-management reading
+    - diet-phase and thyroid bottleneck framing
+    - direct follow-through into compounds, research, assistant, and topic pages
+  - global search now indexes the dedicated metabolic page directly
+
+### 60. Endocrine education depth
+
+- Status: `Done`
+- Notes:
+  - endocrine recovery is now a first-class public lane at `/endocrine` instead of being split across fertility, estrogen, bloodwork, and general research fragments
+  - the new page pulls together the existing endocrine category/topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - suppression and recovery timeline framing
+    - fertility planning
+    - estrogen and symptom-overlap context
+    - direct follow-through into compounds, bloodwork, research, assistant, and topic pages
+  - global search now indexes the dedicated endocrine page directly
+
+### 61. Recovery education depth
+
+- Status: `Done`
+- Notes:
+  - recovery is now a first-class public lane at `/recovery` instead of being split across compounds, topic pages, rehab notes, and general research fragments
+  - the new page pulls together the existing recovery category/topic graph, article set, rehab document, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - soft tissue and healing log framing
+    - rehab quality and patience framing
+    - inflammation and movement-friction context
+    - direct follow-through into compounds, assistant, research, and topic pages
+  - global search now indexes the dedicated recovery page directly
+
+### 62. Longevity education depth
+
+- Status: `Done`
+- Notes:
+  - longevity is now a first-class public lane at `/longevity` instead of being split across immune, sleep, metabolic, and general research fragments
+  - the new page pulls together the existing longevity category/topic graph, article set, notes/documents, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - foundational-controls framing
+    - bioregulator and resilience context
+    - metabolic-stability framing
+    - direct follow-through into compounds, assistant, research, and topic pages
+  - global search now indexes the dedicated longevity page directly
+
+### 63. Cognition education depth
+
+- Status: `Done`
+- Notes:
+  - cognition is now a first-class public lane at `/cognition` instead of being split across nootropics topics, mixed research browse, and compound-detail fragments
+  - the new page pulls together the existing cognition and peptide-nootropic category/topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - focus versus calm framing
+    - memory and neuroplasticity context
+    - sleep-stress versus cognition troubleshooting
+    - direct follow-through into compounds, assistant, research, and topic pages
+  - global search now indexes the dedicated cognition page directly
+
+### 64. GH-axis education depth
+
+- Status: `Done`
+- Notes:
+  - GH-axis is now a first-class public lane at `/gh-axis` instead of being split across GH category browse, training notes, anabolic-signaling reading, and compound-detail fragments
+  - the new page pulls together the existing GH-axis category/topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - secretagogue versus analog framing
+    - sleep and recovery-rhythm context
+    - body-composition versus signaling expectations
+    - direct follow-through into compounds, assistant, research, and topic pages
+  - global search now indexes the dedicated GH-axis page directly
+
+### 65. Appearance education depth
+
+- Status: `Done`
+- Notes:
+  - appearance is now a first-class public lane at `/appearance` instead of being split across category browse, topic fragments, recovery crossover, and mixed research pages
+  - the new page pulls together the existing appearance category/topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - skin quality versus repair context
+    - tanning and melanocortin risk framing
+    - libido crossover versus pure aesthetics context
+    - direct follow-through into compounds, assistant, research, and topic pages
+  - global search now indexes the dedicated appearance page directly
+
+### 66. Sexual-health education depth
+
+- Status: `Done`
+- Notes:
+  - sexual health is now a first-class public lane at `/sexual-health` instead of being split across endocrine, fertility, estrogen, and mixed research fragments
+  - the new page pulls together the existing sexual-health topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - libido versus endocrine-state framing
+    - fertility planning and timeline context
+    - acute effect versus system-repair distinction
+    - direct follow-through into compounds, endocrine, assistant, research, and topic pages
+  - global search now indexes the dedicated sexual-health page directly
+
+### 67. PED education depth
+
+- Status: `Done`
+- Notes:
+  - PED education is now a first-class public lane at `/ped-education` instead of being split across bloodwork, endocrine, fertility, and mixed research fragments
+  - the new page pulls together the existing PED risk topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - risk versus protocol-fantasy framing
+    - bloodwork and marker-review context
+    - fertility and endocrine-preservation planning
+    - direct follow-through into compounds, bloodwork, assistant, research, and topic pages
+  - global search now indexes the dedicated PED education page directly
+
+### 68. Training education depth
+
+- Status: `Done`
+- Notes:
+  - training is now a first-class public lane at `/training` instead of being split across performance category browse, conditioning fragments, anabolic-signaling reading, and mixed research pages
+  - the new page pulls together the existing training/performance category-topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - training output versus fatigue framing
+    - hypertrophy signaling versus practical return
+    - conditioning and diet-phase support context
+    - direct follow-through into compounds, assistant, research, and topic pages
+  - global search now indexes the dedicated training page directly
+
+### 69. Anabolic education depth
+
+- Status: `Done`
+- Notes:
+  - anabolic signaling is now a first-class public lane at `/anabolic` instead of being split across training pages, GH-axis overlap, signaling topic fragments, and mixed research pages
+  - the new page pulls together the existing anabolic-signaling topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - mechanism versus outcome framing
+    - high-interest versus high-confidence comparison
+    - training-structure versus compound-escalation context
+    - direct follow-through into compounds, assistant, research, and topic pages
+  - global search now indexes the dedicated anabolic page directly
+
+### 70. Immune-support education depth
+
+- Status: `Done`
+- Notes:
+  - immune support is now a first-class public lane at `/immune` instead of being split across longevity overlap, recovery fragments, gut-inflammation topic paths, and mixed research pages
+  - the new page pulls together the existing immune-support category-topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - thymic-support versus vague resilience framing
+    - repair and inflammation overlap
+    - gut barrier and downstream stress context
+    - direct follow-through into compounds, recovery, longevity, assistant, research, and topic pages
+  - global search now indexes the dedicated immune-support page directly
+
+### 71. Sleep and stress education depth
+
+- Status: `Done`
+- Notes:
+  - sleep and stress is now a first-class public lane at `/sleep-stress` instead of being split across GH-axis overlap, cognition fragments, recovery pages, and mixed research surfaces
+  - the new page pulls together the existing sleep/stress category-topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - sleep quality versus sleep fantasy framing
+    - stress load and nervous-system drag
+    - GH-axis and nighttime recovery context
+    - direct follow-through into compounds, cognition, GH-axis, assistant, research, and topic pages
+  - global search now indexes the dedicated sleep-and-stress page directly
+
+### 72. Thyroid education depth
+
+- Status: `Done`
+- Notes:
+  - thyroid is now a first-class public lane at `/thyroid` instead of being split across metabolic pages, diet-phase fragments, bloodwork overlap, and mixed research surfaces
+  - the new page pulls together the existing thyroid category-topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - metabolic drag versus simple under-eating framing
+    - diet phase and bottleneck review
+    - insulin and glucose crossover context
+    - direct follow-through into compounds, metabolic, bloodwork, assistant, research, and topic pages
+  - global search now indexes the dedicated thyroid page directly
+
+### 73. Gut-and-inflammation education depth
+
+- Status: `Done`
+- Notes:
+  - gut and inflammation is now a first-class public lane at `/gut-inflammation` instead of being split across recovery overlap, immune-support fragments, and mixed research surfaces
+  - the new page pulls together the existing gut-inflammation topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - barrier stress versus generic inflammation framing
+    - repair overlap and tissue context
+    - diet phase, appetite, and digestion context
+    - direct follow-through into compounds, recovery, immune, assistant, research, and topic pages
+  - global search now indexes the dedicated gut-and-inflammation page directly
+
+### 74. Fertility education depth
+
+- Status: `Done`
+- Notes:
+  - fertility is now a first-class public lane at `/fertility` instead of being split across endocrine overlap, sexual-health fragments, bloodwork context, and mixed research surfaces
+  - the new page pulls together the existing fertility topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - timeline and planning-first framing
+    - markers and reality checks
+    - hCG, hMG, and SERM context
+    - direct follow-through into compounds, endocrine, bloodwork, assistant, research, and topic pages
+  - global search now indexes the dedicated fertility page directly
+
+### 75. Diet-phase education depth
+
+- Status: `Done`
+- Notes:
+  - diet phase is now a first-class public lane at `/diet-phase` instead of being split across metabolic overlap, training fragments, thyroid slowdown context, and mixed research surfaces
+  - the new page pulls together the existing diet-phase topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - adherence before escalation framing
+    - output and recovery drag
+    - glucose, appetite, and partitioning context
+    - direct follow-through into compounds, metabolic, training, thyroid, assistant, research, and topic pages
+  - global search now indexes the dedicated diet-phase page directly
+
+### 76. Pharmacology education depth
+
+- Status: `Done`
+- Notes:
+  - pharmacology is now a first-class public lane at `/pharmacology` instead of being split across compound detail pages, mixed research browse, and isolated mechanism-oriented topic records
+  - the new page pulls together the existing pharmacology topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - mechanism versus outcome framing
+    - half-life and timing context
+    - interaction and overlap review
+    - evidence quality and confidence framing
+    - direct follow-through into compounds, assistant, research, and topic pages
+  - global search now indexes the dedicated pharmacology page directly
+
+### 77. Estrogen education depth
+
+- Status: `Done`
+- Notes:
+  - estrogen is now a first-class public lane at `/estrogen` instead of being split across endocrine overlap, sexual-health fragments, bloodwork context, and mixed research surfaces
+  - the new page pulls together the existing estrogen topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - symptom overlap versus certainty
+    - lab timing and trend review
+    - aromatization and endocrine context
+    - reaction versus restraint framing
+    - direct follow-through into compounds, endocrine, bloodwork, assistant, research, and topic pages
+  - global search now indexes the dedicated estrogen page directly
+
+### 78. Insulin education depth
+
+- Status: `Done`
+- Notes:
+  - insulin sensitivity is now a first-class public lane at `/insulin` instead of being split across metabolic overlap, bloodwork fragments, diet-phase context, and mixed research surfaces
+  - the new page pulls together the existing insulin-sensitivity topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - glucose handling versus appetite control
+    - insulin sensitivity versus partitioning hype
+    - lifestyle leverage before escalation
+    - escalation and tradeoff review
+    - direct follow-through into compounds, metabolic, bloodwork, assistant, research, and topic pages
+  - global search now indexes the dedicated insulin page directly
+
+### 79. Nootropics education depth
+
+- Status: `Done`
+- Notes:
+  - peptide nootropics is now a first-class public lane at `/nootropics` instead of being split across cognition overlap, sleep-stress fragments, and mixed research surfaces
+  - the new page pulls together the existing nootropics topic graph, article set, document set, transcript set, and linked compounds into one public-facing education surface
+  - users can now move through:
+    - calm versus stimulation framing
+    - focus and work-state fit
+    - sleep and stress spillover context
+    - experimental versus practical comparison
+    - direct follow-through into compounds, cognition, assistant, research, and topic pages
+  - global search now indexes the dedicated nootropics page directly
+
 ## Recommended Next Priorities
 
 1. Continue category expansion so every major public topic has strong compound and research coverage beyond the new bloodwork lane
