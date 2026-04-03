@@ -1488,6 +1488,27 @@ It exists so the original review stays preserved while implementation status is 
     - next-wave incretins
     - experimental cognition compounds
 
+### 88. Priority evidence batch for recovery, bioregulator, and neurorepair compounds
+
+- Status: `Done`
+- Notes:
+  - the second evidence-completion batch targeted compounds that still had product/detail structure but weak direct reading depth in recovery, longevity, and cognition-adjacent lanes
+  - this batch now adds direct PubMed, creator-article, and transcript-backed reading around:
+    - VIP
+    - Curcumin
+    - Thymalin
+    - Cardiogen
+    - BDNF
+    - Cerebrolysin
+  - each lane again now has paired evidence instead of depending only on generic topic spillover:
+    - PubMed-facing literature-map article
+    - creator/practical article coverage
+    - creator/transcript coverage
+  - the second batch was organized by coherent public lanes rather than disconnected compound trivia:
+    - gut and inflammation repair framing
+    - bioregulator and resilience framing
+    - neurorepair and cognition framing
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
