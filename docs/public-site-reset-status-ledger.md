@@ -1611,6 +1611,24 @@ It exists so the original review stays preserved while implementation status is 
     - then read the newest built audit output
     - then only ship the batch if the compounds actually clear the minimums
 
+### 94. Priority evidence completion batch for appetite, hunger, and energy-signaling compounds
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally closed a mixed but still evidence-only holdout set instead of forcing one more fake category story
+  - the batch now adds direct PubMed, creator-article, and transcript-backed reading around:
+    - Cagrilintide
+    - MK-677
+    - Methylcobalamin (B12)
+  - the batch stayed honest about the real connective thread:
+    - appetite versus hunger signaling
+    - fatigue and support-product context
+    - escalation and bottleneck framing
+  - this keeps the better execution pattern intact:
+    - close the evidence-only queue directly
+    - verify against the built audit after the build completes
+    - only call the batch done if the compounds actually clear the minimums
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
