@@ -1552,6 +1552,26 @@ It exists so the original review stays preserved while implementation status is 
     - add enough evidence to clear the actual audit thresholds
     - verify the post-build audit result instead of assuming the new records were sufficient
 
+### 91. Priority evidence completion batch for sexual-health, melanocortin, and fertility-signaling compounds
+
+- Status: `Done`
+- Notes:
+  - this batch again targeted compounds that were already publicly modeled and guide-complete, but still needed direct reading depth before they could honestly be treated as complete
+  - the batch now adds direct PubMed, creator-article, and transcript-backed reading around:
+    - PT-141
+    - Melanotan II
+    - Kisspeptin-10
+    - Oxytocin
+  - the lane stayed coherent instead of drifting into mixed-compound filler:
+    - melanocortin and acute-effect framing
+    - fertility and endocrine-signaling framing
+    - libido, arousal, and evidence-boundary framing
+  - this also continues the better operating pattern from the last batch:
+    - use the audit report directly
+    - target compounds that only need evidence depth
+    - add enough records to clear the minimums
+    - verify the actual post-build audit result before calling the task done
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next completion batch across the remaining lowest-scoring compounds that still lack strong PubMed/article/transcript breadth
