@@ -348,7 +348,10 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "prostatilen",
   "retinalamin",
   "riociguat",
+  "svetinorm",
   "testoluten",
+  "thyreogen",
+  "vesselget",
   "visoluten",
   "zhenoluten",
 ]);
