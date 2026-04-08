@@ -2628,6 +2628,19 @@ It exists so the original review stays preserved while implementation status is 
     - `Oxiracetam` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real imported-record singleton with exact local gaps instead of padding lower-yield blends and shelf artifacts
 
+### 148. Structural completion batch for Vasoactive Intestinal Peptide
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Vasoactive Intestinal Peptide` as the next real featured thin compound because vendor context, dose-guide coverage, and disclaimer coverage were already present, while the remaining gaps were concentrated in direct reading depth, guide coverage, pharmacokinetics, storage/reconstitution, evidence-confidence framing, and system mapping
+  - fully completed:
+    - `Vasoactive Intestinal Peptide`
+  - closed the duplicate-record gap by wiring the richer existing VIP article and transcript lane to the featured imported record instead of inventing a second parallel evidence corpus
+  - added structural narrative backfills plus a full compound-guide backfill for the imported slug so timing, storage, handling, pharmacokinetics, and system mapping are expressed directly on the actual featured record
+  - verified against the compiled audit after build:
+    - `Vasoactive Intestinal Peptide` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by fixing the real alias/import split instead of padding a lower-yield compound with new filler records
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

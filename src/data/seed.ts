@@ -1212,6 +1212,15 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism can help explain the stimulating racetam profile, but the practical evidence remains limited enough that cognition claims should stay restrained.",
   },
+  "vasoactive-intestinal-peptide": {
+    topicIds: ["topic-gut-inflammation", "topic-recovery", "topic-immune", "topic-pharmacology"],
+    summarySuffix:
+      "The mechanistic and inflammatory-signaling story is stronger than the practical human-confidence level, so repair and immune-support language should stay inside a cautious educational frame.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad repair narrative often attached to VIP, especially once symptom relief, route differences, and durability of response are asked directly.",
+    mechanismSuffix:
+      "Its mechanism is useful context for gut, immune, and epithelial questions, but the practical evidence remains limited enough that repair claims should stay restrained.",
+  },
   livagen: {
     topicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity"],
     summarySuffix:
@@ -3408,6 +3417,44 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
       { id: "vip-step-1", title: "Confirm nasal vs injectable format", detail: "VIP is available in intranasal and injectable formats; storage and dosing depend on the exact product." },
       { id: "vip-step-2", title: "If using a vial, reconstitute gently", detail: "Add BAC water slowly down the vial wall and avoid vigorous shaking." },
       { id: "vip-step-3", title: "Keep the protocol consistent", detail: "Store cold after mixing and maintain a stable daily cadence through the course." },
+    ],
+    pharmacokinetics: {
+      peak: "15-30 min",
+      halfLife: "~30-60 min",
+      clearance: "~4-6 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 0.25, relativeLevel: 68 },
+        { hour: 0.5, relativeLevel: 100 },
+        { hour: 1, relativeLevel: 52 },
+        { hour: 2, relativeLevel: 20 },
+        { hour: 4, relativeLevel: 6 },
+        { hour: 24, relativeLevel: 0 },
+      ],
+      referenceLabel: "Vasoactive-peptide timing snapshot",
+    },
+  },
+  "vasoactive-intestinal-peptide": {
+    storage: [
+      { label: "Storage temp", value: "2-8 C after mixing" },
+      { label: "Powder handling", value: "Keep lyophilized peptide refrigerated and protected from light" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "1-3 times daily" },
+      { label: "Typical cycle", value: "2-6 weeks" },
+      { label: "Route", value: "Intranasal or subcutaneous depending format" },
+      { label: "Timing", value: "Discussed in context of GI or respiratory support windows" },
+    ],
+    researchIndications: [
+      { label: "GI and inflammatory support", status: "Primary use case" },
+      { label: "Respiratory context", status: "Commonly discussed" },
+      { label: "Neuropeptide signaling", status: "Core mechanism" },
+    ],
+    reconstitutionSteps: [
+      { id: "vip-import-step-1", title: "Confirm nasal vs injectable format", detail: "VIP is available in intranasal and injectable formats; storage and dosing depend on the exact product." },
+      { id: "vip-import-step-2", title: "If using a vial, reconstitute gently", detail: "Add BAC water slowly down the vial wall and avoid vigorous shaking." },
+      { id: "vip-import-step-3", title: "Keep the protocol consistent", detail: "Store cold after mixing and maintain a stable daily cadence through the course." },
     ],
     pharmacokinetics: {
       peak: "15-30 min",
@@ -12454,7 +12501,7 @@ export const articles: Article[] = [
     summary: "Organizes VIP and curcumin literature around barrier stress, inflammatory signaling, and why broad repair language often overstates what the evidence can actually support.",
     excerpt: "Gut-repair narratives get noisy when anti-inflammatory interest is mistaken for a complete practical answer.",
     bodyText: "This literature-map record groups PubMed-visible work around VIP and curcumin into the questions that matter for a public knowledge site: barrier stress, inflammatory tone, symptom interpretation, and why practical confidence has to stay lower than community enthusiasm when the evidence remains mixed or context dependent.",
-    relatedPeptideIds: ["pepti-vip", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
     relatedTopicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
     createdAt: iso("2025-05-09"),
     updatedAt: iso("2026-04-02"),
@@ -12474,7 +12521,7 @@ export const articles: Article[] = [
     summary: "Reframes VIP and curcumin around symptom pattern, recovery friction, and realistic fit instead of generic gut-healing hype.",
     excerpt: "A gut-support tool is only useful when the problem definition is clear enough to judge whether anything is improving.",
     bodyText: "This creator-backed note treats VIP and curcumin as fit questions first. It focuses on barrier stress, inflammatory friction, symptom overlap, and the need to separate broad anti-inflammatory language from concrete evidence and clearly defined use cases.",
-    relatedPeptideIds: ["pepti-vip", "pepti-curcumin", "pep-bpc157"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157"],
     relatedTopicIds: ["topic-gut-inflammation", "topic-recovery"],
     createdAt: iso("2025-06-21"),
     updatedAt: iso("2026-04-02"),
@@ -12494,7 +12541,7 @@ export const articles: Article[] = [
     summary: "Separates lower-friction symptom support from actual tissue or gut recovery confidence.",
     excerpt: "Less friction is not automatically the same thing as better healing.",
     bodyText: "This practical note compares VIP and curcumin through a rehab-oriented lens: symptom reduction, gut comfort, inflammatory drag, and why a smoother short-term experience should not be confused with high-confidence tissue or barrier repair claims.",
-    relatedPeptideIds: ["pepti-vip", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
     relatedTopicIds: ["topic-recovery", "topic-gut-inflammation", "topic-pharmacology"],
     createdAt: iso("2025-07-16"),
     updatedAt: iso("2026-04-02"),
@@ -14563,7 +14610,7 @@ export const transcripts: Transcript[] = [
     summary: "Private transcript placeholder on VIP, curcumin, gut-support fit, and why symptom relief should not be oversold as full resolution.",
     tags: ["vip", "curcumin", "gut inflammation"],
     topicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-vip", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
     createdAt: iso("2025-08-15"),
     updatedAt: iso("2026-04-02"),
   },
