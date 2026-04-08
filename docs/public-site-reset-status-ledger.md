@@ -2219,6 +2219,25 @@ It exists so the original review stays preserved while implementation status is 
     - all four compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
 
+### 123. Structural completion batch for second organ-bioregulator partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real organ-bioregulator compounds that were already structurally strong and only missing confidence framing plus system relevance mapping
+  - fully completed:
+    - `Bronchogen`
+    - `Chonluten`
+    - `Crystagen`
+    - `Ovagen`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting tissue-target naming imply more confidence than the evidence supports
+  - added topic mapping backfills so they now resolve into the correct public systems lanes:
+    - recovery
+    - pharmacology support context
+    - longevity where applicable
+  - verified against the compiled audit after build:
+    - all four compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

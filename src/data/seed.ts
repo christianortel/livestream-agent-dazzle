@@ -1210,6 +1210,42 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cardiovascular restoration.",
   },
+  bronchogen: {
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    summarySuffix:
+      "The respiratory-support framing is plausible, but the practical evidence remains limited enough that tissue-target language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the product identity suggests, so airway and epithelial-support discussion should stay tied to bounded recovery questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad respiratory restoration.",
+  },
+  chonluten: {
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    summarySuffix:
+      "The connective-tissue support framing is plausible, but the practical evidence remains limited enough that cartilage-target language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the product identity suggests, so cartilage and joint-support discussion should stay tied to bounded recovery questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad connective-tissue repair.",
+  },
+  crystagen: {
+    topicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity"],
+    summarySuffix:
+      "The immune-support framing is plausible, but the practical evidence remains limited enough that resilience and rejuvenation language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the product identity suggests, so immune-support discussion should stay tied to bounded recovery and resilience questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad system-wide rejuvenation.",
+  },
+  ovagen: {
+    topicIds: ["topic-recovery", "topic-endocrine", "topic-fertility", "topic-pharmacology"],
+    summarySuffix:
+      "The reproductive-support framing is plausible, but the practical evidence remains limited enough that organ-target language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the product identity suggests, so endocrine and fertility-support discussion should stay tied to bounded support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad reproductive restoration.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
