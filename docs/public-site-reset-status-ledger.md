@@ -1935,9 +1935,23 @@ It exists so the original review stays preserved while implementation status is 
     - rebuild first
     - verify the newest built audit result before calling the batch done
 
+### 109. Hosted public assistant provider activation
+
+- Status: `Done`
+- Notes:
+  - the production assistant is no longer pinned to mock-only mode
+  - the live Vercel production env now uses:
+    - `RV_ASSISTANT_PROVIDER=openai-compatible`
+    - `OPENAI_MODEL=gpt-4.1-mini`
+  - the previous stored OpenAI key was invalid and was replaced with a working production key
+  - live production verification is complete:
+    - `/api/health` reports `openai-compatible` with `gpt-4.1-mini`
+    - `/api/assistant/respond` returns a real generated answer in production
+  - this closes the earlier blocker where the public assistant backend existed but was still fallback/mock-backed in practice
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
 2. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for the remaining opaque/private-label SKUs
 3. Keep broadening creator/content freshness and non-YouTube depth so research and assistant context stay strong as public coverage expands
-4. Finish the hosted public assistant inference path so the deployed assistant stops relying on fallback-only behavior
+4. Improve the now-live hosted assistant with stronger citations, request logging, timeout handling, and stricter guardrails instead of leaving it at the first working production cut
