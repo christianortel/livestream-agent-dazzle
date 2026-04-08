@@ -364,6 +364,7 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "ventfort",
   "vesselget",
   "visoluten",
+  "vosoritide",
   "zinc-thymulin",
   "zhenoluten",
 ]);

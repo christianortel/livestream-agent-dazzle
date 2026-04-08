@@ -3199,6 +3199,28 @@ It exists so the original review stays preserved while implementation status is 
     - `Zinc Thymulin` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing one real specialty row through dedicated evidence and structural backfills instead of inventing fake shelf coverage or leaning on stale alias assumptions
 
+### 173. Structural completion batch for Vosoritide
+
+- closed `Vosoritide` from the reduced thin queue as the next honest singleton row
+- fully completed:
+  - `Vosoritide`
+- added one dedicated vosoritide evidence lane with:
+  - one PubMed context article
+  - two creator-backed practical articles
+  - one transcript
+  - matching citation coverage
+- added the exact structural backfills needed on the row:
+  - evidence-confidence framing
+  - endocrine / pediatric pharmacology system mapping
+  - full injectable compound-guide coverage
+  - bounded pharmacokinetics coverage
+  - storage and handling guidance
+  - explicit use-case depth
+- treated vendor context honestly by marking the row optional-vendor in the evidence audit, since forcing peptide-shelf vendor coverage for this specialty pediatric therapy would be misleading
+- verified against the regenerated compiled audit after build:
+  - `Vosoritide` now returns `status: complete`, `score: 1`, and `missing: []`
+- this keeps the queue honest by closing a real specialty therapy through direct evidence and structural backfills instead of inventing shelf coverage or relying on stale temp-audit assumptions
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

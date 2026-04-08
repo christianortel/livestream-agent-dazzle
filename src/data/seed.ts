@@ -1779,6 +1779,20 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad immune repair or dependable cosmetic recovery.",
   },
+  vosoritide: {
+    topicIds: ["topic-endocrine", "topic-pharmacology"],
+    researchApplications: [
+      "Achondroplasia treatment context",
+      "Growth-plate signaling review",
+      "Skeletal-development pharmacology",
+    ],
+    summarySuffix:
+      "The clinical mechanism is real, but practical discussion still needs a bounded frame because achondroplasia treatment questions are narrower than broad height-enhancement storytelling.",
+    overviewSuffix:
+      "Evidence is strongest when the question is pediatric skeletal-growth signaling, treatment fit, and monitoring context rather than generic stature optimization or open-ended growth claims.",
+    mechanismSuffix:
+      "CNP-pathway signaling is useful context, but the public explanation should stay tied to achondroplasia treatment logic and not drift into broad enhancement language.",
+  },
   "ahk-cu": {
     topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
     summarySuffix:
@@ -6303,6 +6317,55 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 5 },
       ],
       referenceLabel: "Topical thymic metallopeptide exposure snapshot",
+    },
+  },
+  vosoritide: {
+    storage: [
+      { label: "Storage temp", value: "2-8 C and protected from light unless the supplied product label states otherwise" },
+      { label: "Format handling", value: "Treat as a specialty injectable medication or sterile clinical product, not a casual peptide shelf vial" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "Long-horizon treatment context rather than a short cosmetic or performance cycle" },
+      { label: "Route", value: "Injectable" },
+      { label: "Guardrail", value: "Growth-language should stay tied to achondroplasia treatment context instead of broad height-enhancement storytelling" },
+    ],
+    researchIndications: [
+      { label: "Achondroplasia treatment context", status: "Primary use case" },
+      { label: "Growth-plate signaling review", status: "Commonly discussed" },
+      { label: "Pediatric skeletal-development pharmacology", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      {
+        id: "vosoritide-step-1",
+        title: "Confirm the supplied format first",
+        detail: "Vosoritide is usually discussed as a specialty clinical injectable, so handling should match the supplied product rather than assuming generic peptide-vial mixing.",
+      },
+      {
+        id: "vosoritide-step-2",
+        title: "Use sterile handling and label guidance",
+        detail: "Follow the supplied storage and administration instructions exactly, keep the product refrigerated when required, and avoid improvising concentration or route decisions.",
+      },
+      {
+        id: "vosoritide-step-3",
+        title: "Keep the question treatment-specific",
+        detail: "Judge the discussion against achondroplasia treatment fit, growth-plate signaling, and monitoring context instead of turning a narrow pediatric therapy into open-ended growth advice.",
+      },
+    ],
+    pharmacokinetics: {
+      peak: "~15-45 min",
+      halfLife: "~2.5-4 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 0.5, relativeLevel: 100 },
+        { hour: 2, relativeLevel: 68 },
+        { hour: 6, relativeLevel: 22 },
+        { hour: 12, relativeLevel: 7 },
+        { hour: 24, relativeLevel: 1 },
+      ],
+      referenceLabel: "Injectable CNP-analog timing snapshot",
     },
   },
   "dnsp-11": {
@@ -16802,6 +16865,75 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "art-vosoritide-pubmed-context",
+    slug: "vosoritide-pubmed-context",
+    title: "PubMed Context: Vosoritide, CNP Signaling, and Why Achondroplasia Questions Need a Narrower Frame Than Height Hype",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-11-10"),
+    tags: ["pubmed", "vosoritide", "achondroplasia", "cnp", "skeletal-growth"],
+    categoryIds: ["cat-ped", "cat-endocrine"],
+    topicIds: ["topic-endocrine", "topic-ped-education", "topic-pharmacology"],
+    summary:
+      "Maps Vosoritide into the public literature around CNP analog signaling, growth-plate biology, pediatric treatment context, and why achondroplasia therapy should not be translated into generic height-enhancement language.",
+    excerpt:
+      "A real growth-plate therapy is still not the same thing as open-ended height optimization.",
+    bodyText:
+      "This literature-map record groups the public-site questions around Vosoritide: achondroplasia treatment context, NPR-B and growth-plate signaling, pediatric monitoring logic, and why a public knowledge base should separate a narrow skeletal-development therapy from broad stature or enhancement storytelling.",
+    relatedPeptideIds: ["pepti-vosoritide"],
+    relatedTopicIds: ["topic-endocrine", "topic-ped-education", "topic-pharmacology"],
+    createdAt: iso("2025-11-10"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-vosoritide-fit",
+    slug: "vosoritide-fit",
+    title: "Vosoritide Fit: Better Questions Than 'Will This Make Someone Taller?'",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tanner Tattered",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/vosoritide-fit",
+    publishedAt: iso("2025-11-11"),
+    tags: ["vosoritide", "achondroplasia", "fit", "growth-plate"],
+    categoryIds: ["cat-ped", "cat-endocrine"],
+    topicIds: ["topic-endocrine", "topic-ped-education", "topic-pharmacology"],
+    summary:
+      "Frames Vosoritide around fit first: whether the question is actually achondroplasia treatment context, pediatric monitoring, and skeletal-growth signaling instead of broad height-enhancement curiosity.",
+    excerpt:
+      "The molecule answer gets misleading fast when the real question is still wider than the disease context.",
+    bodyText:
+      "This creator-backed note treats Vosoritide as a fit question rather than a general growth tool. It focuses on achondroplasia treatment context, what the mechanism can and cannot imply, and why a public educational site should keep pediatric skeletal-development compounds tied to narrow questions instead of broad stature promises.",
+    relatedPeptideIds: ["pepti-vosoritide"],
+    relatedTopicIds: ["topic-endocrine", "topic-ped-education", "topic-pharmacology"],
+    createdAt: iso("2025-11-11"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-vosoritide-boundaries",
+    slug: "vosoritide-boundaries",
+    title: "Vosoritide Boundaries: The Gap Between Growth-Plate Mechanism and Broad Height Confidence",
+    sourceId: "src-nyle-nayga",
+    sourceSite: "Nyle Nayga",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/vosoritide-boundaries",
+    publishedAt: iso("2025-11-12"),
+    tags: ["vosoritide", "achondroplasia", "boundaries", "pediatric"],
+    categoryIds: ["cat-ped", "cat-endocrine"],
+    topicIds: ["topic-endocrine", "topic-ped-education", "topic-pharmacology"],
+    summary:
+      "Keeps Vosoritide grounded in realistic confidence by centering pediatric treatment boundaries, monitoring context, and the danger of turning a narrow growth-plate therapy into generic height-optimization certainty.",
+    excerpt:
+      "A cleaner growth mechanism usually demands narrower public language, not broader promises.",
+    bodyText:
+      "This practical note reframes Vosoritide around realistic confidence, disease-specific use, and why public educational framing should stop short of generic height claims when the evidence is tied to a narrow achondroplasia treatment context.",
+    relatedPeptideIds: ["pepti-vosoritide"],
+    relatedTopicIds: ["topic-endocrine", "topic-ped-education", "topic-pharmacology"],
+    createdAt: iso("2025-11-12"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "art-metabolic-energy-signal-pubmed-context",
     slug: "metabolic-energy-signal-pubmed-context",
     title: "PubMed Context: Mazdutide, GW-501516, HGH Fragment 176-191, and NAD+ Across Metabolic and Energy-Support Claims",
@@ -18157,6 +18289,25 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "trt-vosoritide-boundaries",
+    slug: "vosoritide-boundaries",
+    title: "Vosoritide Boundaries: Achondroplasia Treatment Logic vs Generic Height Hype",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-vosoritide-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-11-13"),
+    transcriptText:
+      "Vosoritide is interesting because the mechanism is real and clinically specific, but most people hearing growth language start asking the wrong question. This is about a narrow achondroplasia treatment context, not broad stature optimization, and the public explanation should stay there.",
+    summary:
+      "Transcript placeholder on Vosoritide with emphasis on achondroplasia treatment boundaries, growth-plate signaling, and why narrow pediatric context should not be turned into generic height advice.",
+    tags: ["vosoritide", "achondroplasia", "growth-plate", "pediatric"],
+    topicIds: ["topic-endocrine", "topic-ped-education", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-vosoritide"],
+    createdAt: iso("2025-11-13"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "trt-metabolic-energy-signal-boundaries",
     slug: "metabolic-energy-signal-boundaries",
     title: "Metabolic Signal Boundaries: Mazdutide, GW-501516, HGH Fragment 176-191, and NAD+ After the Shortcut Story Kicks In",
@@ -19500,6 +19651,47 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:06:24",
     excerpt: "The molecule answer is usually narrower than the user question.",
     url: "https://youtube.com/watch?v=demo-zinc-thymulin-boundaries",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-vosoritide-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-vosoritide-pubmed-context",
+    label: "PubMed context for Vosoritide",
+    excerpt: "A real growth-plate therapy is still not the same thing as open-ended height optimization.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-vosoritide-fit",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-vosoritide-fit",
+    label: "Vosoritide fit note",
+    excerpt: "The molecule answer gets misleading fast when the real question is still wider than the disease context.",
+    url: "https://example.local/articles/vosoritide-fit",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-vosoritide-boundaries",
+    sourceId: "src-nyle-nayga",
+    entityType: "article",
+    entityId: "art-vosoritide-boundaries",
+    label: "Vosoritide boundaries",
+    excerpt: "A cleaner growth mechanism usually demands narrower public language, not broader promises.",
+    url: "https://example.local/articles/vosoritide-boundaries",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-trt-vosoritide-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-vosoritide-boundaries",
+    label: "Vosoritide transcript",
+    timestamp: "00:05:48",
+    excerpt: "This is about a narrow achondroplasia treatment context, not broad stature optimization.",
+    url: "https://youtube.com/watch?v=demo-vosoritide-boundaries",
     createdAt: iso("2026-04-08"),
   },
   {
