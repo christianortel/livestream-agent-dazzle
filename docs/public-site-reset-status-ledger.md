@@ -2615,6 +2615,19 @@ It exists so the original review stays preserved while implementation status is 
     - `Glutathione` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real thin singleton with exact local gaps instead of padding lower-yield shelf entities
 
+### 147. Structural completion batch for Oxiracetam
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Oxiracetam` as the next real thin singleton because vendor context, dose-guide coverage, and disclaimer coverage were already present, while the remaining gaps were concentrated in direct reading depth, guide coverage, pharmacokinetics, storage/reconstitution, evidence-confidence framing, and system mapping
+  - fully completed:
+    - `Oxiracetam`
+  - added one PubMed context article, two creator-backed articles, one transcript, and matching citation coverage so the record now has direct literature, practical framing, and transcript depth instead of relying on adjacent racetam coverage
+  - added structural narrative backfills plus a full compound-guide backfill so timing, storage, handling, pharmacokinetics, and system mapping are expressed directly on the record instead of being inferred from nearby nootropics
+  - verified against the compiled audit after build:
+    - `Oxiracetam` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real imported-record singleton with exact local gaps instead of padding lower-yield blends and shelf artifacts
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
