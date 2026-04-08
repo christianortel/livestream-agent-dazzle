@@ -2942,6 +2942,27 @@ It exists so the original review stays preserved while implementation status is 
     - `Riociguat` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real vascular-pharmacology lane through shared evidence and shared structural backfills instead of inventing shelf coverage or overstating vasodilation as a system fix
 
+### 164. Structural completion batch for 9-Me-BC
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `9-Me-BC` because it was a real thin cognition row with no vendor blocker and an honest shared-evidence path through the existing experimental-cognition lane
+  - fully completed:
+    - `9-Me-BC`
+  - extended the existing experimental cognition evidence lane onto `9-Me-BC` by wiring the compound into:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+  - kept the previously added structural backfills in place so the row now also carries:
+    - evidence-confidence framing
+    - cognition / nootropics / sleep-stress / pharmacology topic mapping
+    - full compound-guide coverage
+    - bounded pharmacokinetics coverage
+    - storage and handling guidance
+  - verified against the regenerated compiled audit after build:
+    - `9-Me-BC` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by extending an existing experimental cognition reading lane instead of fabricating a disconnected evidence pack for a thin but legitimate compound
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

@@ -1266,6 +1266,15 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its wakefulness profile is useful context, but the practical evidence remains limited enough that alertness claims should stay restrained and educational.",
   },
+  "9-me-bc": {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "Its neuroregenerative and nootropic framing is mechanistically interesting, but the practical human-confidence level remains much narrower than the internet performance story suggests.",
+    overviewSuffix:
+      "Evidence remains limited enough that Parkinson's, dopamine, and cognition language should stay inside a cautious educational frame instead of reading like practical readiness.",
+    mechanismSuffix:
+      "Its MAO-A and neurotrophic signaling story is useful context, but the practical evidence remains narrow enough that nootropic or neurorestorative claims should stay restrained.",
+  },
   "pnc-27": {
     topicIds: ["topic-longevity", "topic-pharmacology", "topic-immune-support"],
     summarySuffix:
@@ -4576,6 +4585,43 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 20 },
       ],
       referenceLabel: "Longer wakefulness-support timing snapshot",
+    },
+  },
+  "9-me-bc": {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral powder or capsule format; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily earlier in the day" },
+      { label: "Typical cycle", value: "Short experimental cognition blocks" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Mechanistic dopamine and neuroregeneration language should not be mistaken for high-confidence human cognition or disease-modification support" },
+    ],
+    researchIndications: [
+      { label: "Experimental cognition support context", status: "Primary use case" },
+      { label: "Dopamine and neurodegeneration curiosity", status: "Commonly discussed" },
+      { label: "Parkinson's-adjacent exploration", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "9mebc-step-1", title: "Treat as a ready-to-use oral product", detail: "9-Me-BC is handled as an oral research compound and does not require peptide-style vial preparation or mixing." },
+      { id: "9mebc-step-2", title: "Keep the question narrow", detail: "Use it to compare experimental cognition or neurodegeneration-adjacent interest, not as proof of reliable productivity, mood repair, or disease modification." },
+      { id: "9mebc-step-3", title: "Track stimulation and sleep honestly", detail: "Judge the run against focus quality, irritability, sleep carryover, and next-day function instead of over-crediting the mechanism story." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-10 hrs",
+      clearance: "~24-36 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 48 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 62 },
+        { hour: 16, relativeLevel: 24 },
+        { hour: 24, relativeLevel: 8 },
+      ],
+      referenceLabel: "Experimental dopamine-support timing snapshot",
     },
   },
   "ghrp-2": {
@@ -13618,7 +13664,7 @@ export const articles: Article[] = [
     summary: "Maps experimental cognition literature around Dihexa and methylene blue without pretending receptor intrigue or mitochondrial framing automatically means practical confidence.",
     excerpt: "Interesting cognition compounds often create more mechanism conversation than high-confidence outcome guidance.",
     bodyText: "This literature-map record covers the public-site questions around Dihexa and methylene blue: neuroplasticity signaling, mitochondrial framing, study limits, model quality, and why evidence strength needs to stay visibly below community enthusiasm.",
-    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax", "pep-na-semax-amidate"],
+    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax", "pep-na-semax-amidate", "pepti-9-me-bc"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
     createdAt: iso("2025-05-04"),
     updatedAt: iso("2026-04-02"),
@@ -13638,7 +13684,7 @@ export const articles: Article[] = [
     summary: "Explains why Dihexa and methylene blue belong in an experimental cognition bucket instead of a plug-and-play productivity stack.",
     excerpt: "If sleep, stress, and work-state fit are unclear, the cognition compound conversation gets noisy fast.",
     bodyText: "This practical note compares Dihexa and methylene blue through the public-site lens: experimental fit, work-state expectations, sleep/stress spillover, and why users should distinguish between cognition curiosity, practical utility, and genuine evidence confidence.",
-    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax", "pep-selank"],
+    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax", "pep-selank", "pepti-9-me-bc"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-06-14"),
     updatedAt: iso("2026-04-02"),
@@ -13658,7 +13704,7 @@ export const articles: Article[] = [
     summary: "Reframes Dihexa and methylene blue around user intent: clearer thinking, lower friction, and realistic evidence limits rather than mechanistic storytelling.",
     excerpt: "Users usually want a clearer work state, not a mythology about signal cascades.",
     bodyText: "This creator-backed note focuses on the gap between mechanistic language and user reality. It compares Dihexa and methylene blue in terms of experimental confidence, likely expectations, cognitive friction, and the importance of not overselling thin evidence.",
-    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax", "pep-na-semax-amidate"],
+    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax", "pep-na-semax-amidate", "pepti-9-me-bc"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
     createdAt: iso("2025-07-29"),
     updatedAt: iso("2026-04-02"),
@@ -16154,7 +16200,7 @@ export const transcripts: Transcript[] = [
     summary: "Private transcript placeholder on Dihexa, methylene blue, cognition fit, and the importance of sleep/stress context.",
     tags: ["dihexa", "methylene blue", "cognition"],
     topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax", "pep-selank"],
+    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax", "pep-selank", "pepti-9-me-bc"],
     createdAt: iso("2025-08-07"),
     updatedAt: iso("2026-04-02"),
   },
