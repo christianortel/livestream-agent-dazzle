@@ -1,3 +1,5 @@
+const DEFAULT_ASSISTANT_TIMEOUT_MS = 15000;
+
 function getProviderMode() {
   const mode = process.env.RV_ASSISTANT_PROVIDER || "ollama";
   if (mode === "ollama" || mode === "openai-compatible") {
@@ -6,13 +8,59 @@ function getProviderMode() {
   return "mock";
 }
 
+export function getAssistantTimeoutMs() {
+  const parsed = Number(process.env.RV_ASSISTANT_TIMEOUT_MS);
+  if (Number.isFinite(parsed) && parsed >= 1000) {
+    return Math.round(parsed);
+  }
+  return DEFAULT_ASSISTANT_TIMEOUT_MS;
+}
+
+function createTimeoutError(timeoutMs) {
+  const error = new Error(`Provider request timed out after ${timeoutMs} ms.`);
+  error.name = "TimeoutError";
+  return error;
+}
+
+function normalizeProviderError(error, timeoutMs) {
+  if (error instanceof Error) {
+    if (error.name === "TimeoutError") {
+      return error;
+    }
+
+    if (error.name === "AbortError") {
+      return createTimeoutError(timeoutMs);
+    }
+  }
+
+  return error instanceof Error ? error : new Error("Provider request failed.");
+}
+
+async function fetchWithTimeout(url, init, timeoutMs = getAssistantTimeoutMs()) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    return await fetch(url, {
+      ...init,
+      signal: controller.signal,
+    });
+  } catch (error) {
+    throw normalizeProviderError(error, timeoutMs);
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 export function getProviderHealth() {
   const mode = getProviderMode();
+  const timeoutMs = getAssistantTimeoutMs();
   if (mode === "ollama") {
     return {
       mode,
       configured: Boolean(process.env.OLLAMA_MODEL),
       model: process.env.OLLAMA_MODEL,
+      timeoutMs,
     };
   }
 
@@ -21,6 +69,7 @@ export function getProviderHealth() {
       mode,
       configured: Boolean(process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL),
       model: process.env.OPENAI_MODEL,
+      timeoutMs,
     };
   }
 
@@ -28,6 +77,7 @@ export function getProviderHealth() {
     mode: "mock",
     configured: true,
     model: "mock",
+    timeoutMs,
   };
 }
 
@@ -78,11 +128,12 @@ function buildMockAnswer(input) {
 async function callOllama(input) {
   const baseUrl = process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434";
   const model = process.env.OLLAMA_MODEL;
+  const timeoutMs = getAssistantTimeoutMs();
   if (!model) {
     throw new Error("OLLAMA_MODEL is not configured.");
   }
 
-  const response = await fetch(`${baseUrl.replace(/\/$/, "")}/api/chat`, {
+  const response = await fetchWithTimeout(`${baseUrl.replace(/\/$/, "")}/api/chat`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -104,7 +155,7 @@ async function callOllama(input) {
         },
       ],
     }),
-  });
+  }, timeoutMs);
 
   if (!response.ok) {
     throw new Error(`Ollama request failed with status ${response.status}.`);
@@ -121,12 +172,13 @@ async function callOpenAiCompatible(input) {
   const apiKey = process.env.OPENAI_API_KEY;
   const model = process.env.OPENAI_MODEL;
   const baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
+  const timeoutMs = getAssistantTimeoutMs();
 
   if (!apiKey || !model) {
     throw new Error("OPENAI_API_KEY and OPENAI_MODEL are required for openai-compatible mode.");
   }
 
-  const response = await fetch(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
+  const response = await fetchWithTimeout(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -149,7 +201,7 @@ async function callOpenAiCompatible(input) {
         },
       ],
     }),
-  });
+  }, timeoutMs);
 
   if (!response.ok) {
     throw new Error(`OpenAI-compatible request failed with status ${response.status}.`);
@@ -174,10 +226,11 @@ export async function generateAssistantAnswer(input) {
       return await callOpenAiCompatible(input);
     }
   } catch (error) {
+    const normalizedError = normalizeProviderError(error, getAssistantTimeoutMs());
     return {
       ...buildMockAnswer(input),
       provider: `${mode}-fallback`,
-      error: error instanceof Error ? error.message : "Provider request failed.",
+      error: normalizedError.message,
     };
   }
 

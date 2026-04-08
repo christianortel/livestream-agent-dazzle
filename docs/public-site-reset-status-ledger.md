@@ -1949,6 +1949,20 @@ It exists so the original review stays preserved while implementation status is 
     - `/api/assistant/respond` returns a real generated answer in production
   - this closes the earlier blocker where the public assistant backend existed but was still fallback/mock-backed in practice
 
+### 110. Hosted assistant timeout handling
+
+- Status: `Done`
+- Notes:
+  - the hosted assistant path no longer waits indefinitely on upstream model calls
+  - provider requests now use a real timeout with a default of `15000 ms`, overridable through `RV_ASSISTANT_TIMEOUT_MS`
+  - timeout failures now normalize into an explicit provider error message instead of hanging the response path:
+    - `Provider request timed out after ... ms.`
+  - `/api/health` now exposes the active assistant timeout so the configured behavior is visible during verification
+  - the client assistant helpers now also stop waiting forever on:
+    - `/api/health`
+    - `/api/assistant/respond`
+  - this keeps the first live hosted assistant cut safer by failing fast and surfacing the timeout state honestly instead of silently stalling
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

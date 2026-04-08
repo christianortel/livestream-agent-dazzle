@@ -791,6 +791,7 @@ export interface CompanionHealth {
     mode: "mock" | "ollama" | "openai-compatible";
     configured: boolean;
     model?: string;
+    timeoutMs?: number;
   };
   tools: {
     ytDlp: boolean;

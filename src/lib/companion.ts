@@ -30,16 +30,47 @@ interface PipelineRunResponse {
   manifestEntry?: GeneratedImportBundle;
 }
 
-async function readJson<T>(input: RequestInfo | URL, init?: RequestInit): Promise<T> {
-  const response = await fetch(input, init);
-  if (!response.ok) {
-    throw new Error(`Request failed with status ${response.status}`);
+interface ReadJsonOptions {
+  timeoutMs?: number;
+  timeoutLabel?: string;
+}
+
+async function readJson<T>(input: RequestInfo | URL, init?: RequestInit, options?: ReadJsonOptions): Promise<T> {
+  const timeoutMs = options?.timeoutMs;
+  const controller = typeof AbortController !== "undefined" && timeoutMs ? new AbortController() : null;
+  const timeoutId =
+    controller && timeoutMs
+      ? globalThis.setTimeout(() => {
+          controller.abort();
+        }, timeoutMs)
+      : null;
+
+  try {
+    const response = await fetch(input, {
+      ...init,
+      signal: controller?.signal ?? init?.signal,
+    });
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+    return (await response.json()) as T;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError" && timeoutMs) {
+      throw new Error(`${options?.timeoutLabel ?? "Request"} timed out after ${timeoutMs} ms`);
+    }
+    throw error;
+  } finally {
+    if (timeoutId !== null) {
+      globalThis.clearTimeout(timeoutId);
+    }
   }
-  return (await response.json()) as T;
 }
 
 export async function getCompanionHealth() {
-  return readJson<CompanionHealth>("/api/health");
+  return readJson<CompanionHealth>("/api/health", undefined, {
+    timeoutMs: 5000,
+    timeoutLabel: "Assistant health check",
+  });
 }
 
 export async function runIngestionJob(job: Pick<IngestionJob, "adapter" | "name" | "query" | "target" | "sourceId" | "config">) {
@@ -66,5 +97,8 @@ export async function synthesizeAssistantAnswer(payload: AssistantRequest) {
       "content-type": "application/json",
     },
     body: JSON.stringify(payload),
+  }, {
+    timeoutMs: 20000,
+    timeoutLabel: "Assistant response",
   });
 }
