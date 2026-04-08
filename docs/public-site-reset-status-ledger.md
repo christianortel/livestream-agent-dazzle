@@ -2517,6 +2517,21 @@ It exists so the original review stays preserved while implementation status is 
     - both compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing a clean two-record lane with one exact remaining gap instead of jumping prematurely into much thinner entities
 
+### 140. Structural completion batch for short-signal GH-axis and IGF partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted two real compounds that were already structurally strong and only missing overall reading depth plus evidence-confidence framing
+  - fully completed:
+    - `IGF-1 DES`
+    - `Sermorelin`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting short-signal GH-axis or IGF language imply more confidence than the evidence supports
+  - added one shared creator-backed reading record to increase linked reading depth without padding the catalog with redundant filler:
+    - `Short-Signal Fit: Sermorelin, IGF-1 DES, and Why Faster Pathways Still Need Narrow Questions`
+  - verified against the compiled audit after build:
+    - both compounds now drop out of the below-standard queue
+  - this keeps the queue honest by closing a coherent two-record lane with identical remaining gaps instead of forcing lower-yield compounds with larger missing-field sets
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

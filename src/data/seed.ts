@@ -1270,6 +1270,14 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad anabolic or recovery restoration.",
   },
+  sermorelin: {
+    summarySuffix:
+      "The GH-axis support framing is plausible, but the practical evidence remains limited enough that better-sleep or cleaner-pulse language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet GH-support story suggests, so sleep and recovery discussion should stay tied to bounded pulse-support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad recovery restoration or dependable endocrine leverage.",
+  },
   "cjc-1295-no-dac": {
     topicIds: ["topic-gh-axis", "topic-recovery", "topic-training", "topic-pharmacology"],
     summarySuffix:
@@ -1296,6 +1304,14 @@ const structuralNarrativeBackfillBySlug: Record<
       "Evidence remains narrower than the internet muscle-repair story suggests, so training and recovery discussion should stay tied to bounded signaling questions instead of certainty.",
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hypertrophy or tissue-regeneration restoration.",
+  },
+  "igf-1-des": {
+    summarySuffix:
+      "The short-acting growth-factor framing is plausible, but the practical evidence remains limited enough that localized-outcome language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet local-growth story suggests, so anabolic and recovery discussion should stay tied to bounded signaling questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hypertrophy restoration or dependable local-repair leverage.",
   },
   "mt-1": {
     topicIds: ["topic-appearance", "topic-sexual-health", "topic-pharmacology"],
@@ -12402,6 +12418,29 @@ export const articles: Article[] = [
     relatedTopicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-06-24"),
     updatedAt: iso("2026-04-02"),
+  },
+  {
+    id: "art-sermorelin-igfdes-short-signal-fit",
+    slug: "sermorelin-igfdes-short-signal-fit",
+    title: "Short-Signal Fit: Sermorelin, IGF-1 DES, and Why Faster Pathways Still Need Narrow Questions",
+    sourceId: "src-vigorous-steve",
+    sourceSite: "Vigorous Steve",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/sermorelin-igfdes-short-signal-fit",
+    publishedAt: iso("2025-07-02"),
+    tags: ["sermorelin", "igf-1 des", "gh-axis", "anabolic signaling"],
+    categoryIds: ["cat-gh", "cat-performance"],
+    topicIds: ["topic-gh-axis", "topic-anabolic-signaling", "topic-sleep-stress", "topic-pharmacology"],
+    summary:
+      "Frames Sermorelin and IGF-1 DES around short-signal logic, expectation control, and why a faster pathway story still needs a narrow use-case before it deserves confidence.",
+    excerpt:
+      "A faster pulse or faster signal is not the same thing as a clearer answer.",
+    bodyText:
+      "This creator-backed note treats Sermorelin and IGF-1 DES as short-signal context problems first. It focuses on pulse timing, sleep and recovery expectations, localized-growth hype, and why a public knowledge base should separate mechanistic appeal from dependable practical return instead of letting faster-onset language read like certainty.",
+    relatedPeptideIds: ["pep-sermorelin", "pep-igf1-des", "pep-cjc1295", "pep-igf1-lr3"],
+    relatedTopicIds: ["topic-gh-axis", "topic-anabolic-signaling", "topic-sleep-stress", "topic-pharmacology"],
+    createdAt: iso("2025-07-02"),
+    updatedAt: iso("2026-04-08"),
   },
   {
     id: "art-ghkcu-tb500-pubmed-context",
