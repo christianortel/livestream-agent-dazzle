@@ -1478,6 +1478,33 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad immune restoration or dependable rejuvenation support.",
   },
+  "ahk-cu": {
+    topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
+    summarySuffix:
+      "The hair-support framing is interesting, but the practical evidence remains limited enough that regrowth language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet appearance story suggests, so hair and scalp discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hair restoration or dependable cosmetic recovery.",
+  },
+  "snap-8": {
+    topicIds: ["topic-appearance", "topic-sexual-health", "topic-recovery", "topic-pharmacology"],
+    summarySuffix:
+      "The cosmetic-support framing is interesting, but the practical evidence remains limited enough that visible anti-aging language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet cosmetic story suggests, so appearance discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad wrinkle reversal or dependable skin restoration.",
+  },
+  topilutamide: {
+    topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
+    summarySuffix:
+      "The topical anti-androgen framing is interesting, but the practical evidence remains limited enough that regrowth language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet hair-loss story suggests, so scalp and appearance discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hair restoration or dependable anti-androgen success.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {

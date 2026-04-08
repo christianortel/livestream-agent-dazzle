@@ -2406,6 +2406,26 @@ It exists so the original review stays preserved while implementation status is 
     - all three compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
 
+### 133. Structural completion batch for appearance-signaling partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real appearance-signaling compounds that were already structurally strong and only missing evidence-confidence framing plus system relevance mapping
+  - fully completed:
+    - `AHK-Cu`
+    - `SNAP-8`
+    - `Topilutamide`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting cosmetic, hair-support, or topical anti-androgen branding imply more confidence than the evidence supports
+  - added topic mapping backfills so they now resolve into the correct public systems lanes:
+    - appearance
+    - endocrine where applicable
+    - sexual health where applicable
+    - recovery where applicable
+    - pharmacology support context
+  - verified against the compiled audit after build:
+    - all three compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
