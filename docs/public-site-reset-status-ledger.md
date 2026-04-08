@@ -2680,6 +2680,19 @@ It exists so the original review stays preserved while implementation status is 
     - `Bacteriostatic Water` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by finishing a real support entity with existing vendor context instead of faking completion through unmapped blend or shelf artifacts
 
+### 152. Structural completion batch for Acetic Acid
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Acetic Acid` as the next real thin support singleton because honest vendor context was already present, while the remaining gaps were concentrated in direct reading depth, guide coverage, dose-guide coverage, pharmacokinetics, risk framing, storage/reconstitution, and system mapping
+  - fully completed:
+    - `Acetic Acid`
+  - added one PubMed context article, two creator-backed practical articles, one transcript, and matching citation coverage so the record now has direct literature, practical solvent-framing, and transcript depth instead of remaining a vendor-only prep entry
+  - added a full local merged-record override with guide coverage, dose-guide coverage, risk coverage, bounded pharmacokinetics framing, storage and reconstitution handling, and recovery/pharmacology topic mapping so the actual imported record expresses the narrow low-pH workflow directly
+  - verified against the compiled audit after build:
+    - `Acetic Acid` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by finishing a real support entity with existing vendor context instead of padding low-value blend or shelf artifacts
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

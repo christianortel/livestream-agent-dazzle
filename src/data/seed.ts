@@ -9529,6 +9529,163 @@ export const peptides: PeptideCompound[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "pepti-acetic-acid",
+    slug: "acetic-acid",
+    name: "Acetic Acid",
+    aliases: ["Ethylic acid", "Vinegar acid", "Ethoic acid", "Ethanoic acid"],
+    summary:
+      "Acetic acid is tracked here as a solvent and acidifying support entity for narrow preparation, antiseptic, and peptide-reconstitution contexts rather than as a performance compound with broad carryover effects.",
+    overview:
+      "Useful as a public support-product entity because some injectable workflows, especially fragile IGF-style discussions, still reference dilute acetic-acid handling. The practical question is concentration, irritation, and stability tradeoff discipline, not turning a solvent into a protocol centerpiece.",
+    mechanism:
+      "Acetic acid works by lowering pH and changing the local chemical environment, which can help with solubility, microbial suppression, or short-horizon reconstitution logic depending on the context. That mechanism is real, but the evidence around routine peptide-use benefit is narrower than the confidence often borrowed from basic chemistry language.",
+    categoryIds: ["cat-recovery"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    tagIds: ["solvent", "reconstitution", "acidification"],
+    researchApplications: [
+      "Peptide reconstitution support",
+      "Acidification and solubility context",
+      "Handling and stability comparison",
+    ],
+    relatedPeptideIds: ["pepti-bacteriostatic-water", "pepti-igf-1-des", "pepti-kisspeptin-10"],
+    sourceIds: ["src-pubmed", "src-tanner-tattered", "src-mpmd", "src-vigorous-steve"],
+    references: [
+      ref("Acetic acid literature overview", "https://pubmed.ncbi.nlm.nih.gov/"),
+      ref("Moglabs Acetic Acid", "https://moglabs.bio/product/acetic-acid/"),
+    ],
+    quickFacts: [
+      { label: "Family", value: "Solvent / acidifying support" },
+      { label: "Topic Fit", value: "Reconstitution / handling" },
+      { label: "Coverage", value: "Low" },
+    ],
+    doseGuides: [
+      {
+        id: "guide-acetic-acid-reconstitution",
+        name: "Acidifying diluent guidance",
+        description:
+          "Public acetic-acid discussion should stay narrow: low-concentration handling for specific reconstitution or solubility situations, not broad routine use for every injectable peptide.",
+        administrationMethod: {
+          id: "admin-acidifying-reconstitution",
+          name: "Reconstitution support",
+          description:
+            "Used in dilute form as an acidifying solvent or handling aid for specific research-prep contexts.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-acetic-acid-dilute",
+            name: "Dilute handling tier",
+            amount: 0.6,
+            unit: "%",
+            severityLevel: "low",
+            description:
+              "Conservative educational tier reflecting low-concentration acetic-acid handling rather than aggressive caustic use.",
+            notes:
+              "The real variable is not chasing more acidity. It is whether the preparation problem actually calls for a low-pH solvent at all.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-acetic-acid-dilute",
+              name: "Per preparation event",
+              frequency: "As needed",
+              timing: "At reconstitution or prep",
+              duration: "Single prep session",
+              instructions:
+                "Keep the concentration explicit, use the minimum necessary volume, and avoid drifting into stronger acid handling just because the chemistry story sounds cleaner.",
+            },
+            sideEffects: [
+              {
+                id: "effect-acetic-acid-irritation",
+                name: "Local irritation or sting",
+                severityLevel: "medium",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Low-pH solvent handling can increase sting, tissue irritation, or tolerance issues if the format and concentration are not respected.",
+              },
+              {
+                id: "effect-acetic-acid-miscalculation",
+                name: "Concentration error",
+                severityLevel: "medium",
+                frequency: "occasional",
+                category: "Handling",
+                description:
+                  "The main practical risk is concentration drift or using the wrong solvent logic for the wrong peptide rather than some exotic pharmacology.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        {
+          label: "Storage temp",
+          value: "Room temperature, tightly sealed, and clearly labeled as a dilute acid support product",
+        },
+        {
+          label: "Format handling",
+          value:
+            "Treat as a narrow prep solvent. Keep it separated from routine bacteriostatic-water workflows and avoid ambiguous unlabeled transfer containers.",
+        },
+      ],
+      protocolFacts: [
+        { label: "Typical role", value: "Dilute acidifying support for specific prep contexts" },
+        { label: "Typical concentration", value: "Low concentration such as 0.6% vendor formats" },
+        { label: "Primary use", value: "Solubility and reconstitution comparison" },
+        {
+          label: "Guardrail",
+          value:
+            "The solvent story should stay narrower than the confidence people borrow from basic chemistry and forum protocol lore.",
+        },
+      ],
+      researchIndications: [
+        { label: "Acidifying solvent support", status: "Primary use case" },
+        { label: "Reconstitution comparison for fragile compounds", status: "Core handling role" },
+        { label: "Antiseptic or irrigation context", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "acetic-step-1",
+          title: "Confirm the compound actually needs a low-pH solvent",
+          detail:
+            "Use acetic acid only when the preparation problem genuinely calls for dilute acidification instead of defaulting to it because a forum or old protocol mentioned it once.",
+        },
+        {
+          id: "acetic-step-2",
+          title: "Keep the dilution explicit and gentle",
+          detail:
+            "Track the exact concentration, use small measured volumes, and avoid escalating acidity beyond the narrow range the prep context can justify.",
+        },
+        {
+          id: "acetic-step-3",
+          title: "Label the format and watch irritation",
+          detail:
+            "If the solvent changes tolerance, sting, or handling confidence, treat that as part of the protocol cost rather than pretending the chemistry step is invisible.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "Immediate local acidification",
+        halfLife: "Not a systemic protocol target; local effect is tied to dilution and contact window",
+        clearance: "~minutes to hours depending on prep and local exposure",
+        window: "4h",
+        points: [
+          { hour: 0, relativeLevel: 100 },
+          { hour: 0.25, relativeLevel: 76 },
+          { hour: 1, relativeLevel: 42 },
+          { hour: 2, relativeLevel: 18 },
+          { hour: 4, relativeLevel: 4 },
+        ],
+        referenceLabel: "Low-pH handling window",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
+    featured: false,
+    createdAt: iso("2025-01-26"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "pepti-msc-exosomes",
     slug: "msc-exosomes",
     name: "MSC Exosomes",
@@ -14615,6 +14772,74 @@ export const articles: Article[] = [
     createdAt: iso("2025-10-27"),
     updatedAt: iso("2026-04-08"),
   },
+  {
+    id: "art-acetic-acid-pubmed-context",
+    slug: "acetic-acid-pubmed-context",
+    title: "PubMed Context: Acetic Acid, Low-pH Solvent Logic, and Why Reconstitution Chemistry Needs Tighter Boundaries",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-10-30"),
+    tags: ["acetic-acid", "reconstitution", "solvent", "pharmacology"],
+    categoryIds: ["cat-recovery"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    summary:
+      "Maps acetic acid into the public literature around low-pH solvent behavior, fragile-compound handling, irritation tradeoffs, and why chemistry support should stay narrower than broad protocol confidence.",
+    excerpt: "A solvent can matter without becoming the main character of the protocol.",
+    bodyText:
+      "This literature-map record keeps acetic acid tied to the public questions that actually matter: when dilute acidification helps, where irritation and handling costs start to outweigh elegance, and why a one-stop knowledge base should explain the prep tradeoff instead of treating every chemistry note like proof of superior practical results.",
+    relatedPeptideIds: ["pepti-acetic-acid", "pepti-igf-1-des", "pepti-bacteriostatic-water"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology"],
+    createdAt: iso("2025-10-30"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-acetic-acid-fit",
+    slug: "acetic-acid-fit",
+    title: "Acetic Acid Fit: When a Low-pH Solvent Actually Solves the Prep Problem and When It Just Adds Friction",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tanner Tattered",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/acetic-acid-fit",
+    publishedAt: iso("2025-11-02"),
+    tags: ["acetic-acid", "reconstitution", "fit", "solvent"],
+    categoryIds: ["cat-recovery"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    summary:
+      "Frames acetic acid around fit first: whether the real problem is solubility and stability for a narrow compound or whether low-pH handling is just adding irritation and complexity to an otherwise simple prep.",
+    excerpt:
+      "The chemistry story becomes noise when the preparation question was never narrow enough to justify the extra friction.",
+    bodyText:
+      "This creator-backed note treats acetic acid as a prep decision rather than a status move. It focuses on when low-pH solvent logic actually helps, when BAC-water style handling is cleaner, and why public educational framing should tell users when they are solving a real formulation problem versus borrowing authority from chemistry language.",
+    relatedPeptideIds: ["pepti-acetic-acid", "pepti-bacteriostatic-water", "pepti-igf-1-des"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology"],
+    createdAt: iso("2025-11-02"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-acetic-acid-errors",
+    slug: "acetic-acid-errors",
+    title: "Acetic Acid Errors: Low-pH Overkill, Irritation Drift, and the Easy Ways Solvent Logic Gets Overextended",
+    sourceId: "src-mpmd",
+    sourceSite: "More Plates More Dates",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/acetic-acid-errors",
+    publishedAt: iso("2025-11-06"),
+    tags: ["acetic-acid", "errors", "reconstitution", "solvent"],
+    categoryIds: ["cat-recovery"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    summary:
+      "Keeps acetic acid grounded in error-control logic, especially stronger-than-needed dilution, unnecessary irritation, and the tendency to promote solvent notes into universal protocol rules.",
+    excerpt:
+      "A narrow solvent trick ages badly the moment it starts getting treated like a universal injectable upgrade.",
+    bodyText:
+      "This practical note organizes acetic acid around preventable solvent mistakes: using acid when neutral prep would work, overstating stability benefit, and letting chemistry language hide the fact that the user is creating more irritation and complexity than the protocol required.",
+    relatedPeptideIds: ["pepti-acetic-acid", "pepti-bacteriostatic-water", "pepti-kisspeptin-10"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology"],
+    createdAt: iso("2025-11-06"),
+    updatedAt: iso("2026-04-08"),
+  },
 ];
 
 export const documents: Document[] = [
@@ -15511,6 +15736,25 @@ export const transcripts: Transcript[] = [
     createdAt: iso("2025-10-29"),
     updatedAt: iso("2026-04-08"),
   },
+  {
+    id: "trt-acetic-acid-boundaries",
+    slug: "acetic-acid-boundaries",
+    title: "Acetic Acid Boundaries: Low-pH Solvent Logic, Reconstitution Friction, and Why Chemistry Notes Need Restraint",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-acetic-acid-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-11-08"),
+    transcriptText:
+      "The solvent note is not the whole story. If the compound can be prepared cleanly without extra acidity, but the workflow keeps getting more irritating and more complicated, the chemistry may be buying friction faster than it buys a better result.",
+    summary:
+      "Transcript placeholder on acetic acid with emphasis on narrow low-pH use cases, irritation tradeoffs, and why solvent logic should not become a universal peptide-prep identity.",
+    tags: ["acetic-acid", "reconstitution", "solvent", "handling"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-acetic-acid", "pepti-bacteriostatic-water", "pepti-igf-1-des"],
+    createdAt: iso("2025-11-08"),
+    updatedAt: iso("2026-04-08"),
+  },
 ];
 
 export const sourceCitations: SourceCitation[] = [
@@ -15598,6 +15842,50 @@ export const sourceCitations: SourceCitation[] = [
     excerpt:
       "If the math is loose and the vial-use window is being stretched anyway, the protocol may be buying uncertainty faster than a clean result.",
     url: "https://youtube.com/watch?v=demo-bacwater-boundaries",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-acetic-acid-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-acetic-acid-pubmed-context",
+    label: "PubMed context for acetic acid",
+    excerpt: "A solvent can matter without becoming the main character of the protocol.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-acetic-acid-fit",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-acetic-acid-fit",
+    label: "Acetic acid fit note",
+    excerpt:
+      "The chemistry story becomes noise when the preparation question was never narrow enough to justify the extra friction.",
+    url: "https://example.local/articles/acetic-acid-fit",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-acetic-acid-errors",
+    sourceId: "src-mpmd",
+    entityType: "article",
+    entityId: "art-acetic-acid-errors",
+    label: "Acetic acid error-control note",
+    excerpt:
+      "A narrow solvent trick ages badly the moment it starts getting treated like a universal injectable upgrade.",
+    url: "https://example.local/articles/acetic-acid-errors",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-acetic-acid-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-acetic-acid-boundaries",
+    label: "Acetic acid boundaries",
+    timestamp: "00:06:42",
+    excerpt:
+      "If the workflow keeps getting more irritating and more complicated, the chemistry may be buying friction faster than a better result.",
+    url: "https://youtube.com/watch?v=demo-acetic-acid-boundaries",
     createdAt: iso("2026-04-08"),
   },
   {
