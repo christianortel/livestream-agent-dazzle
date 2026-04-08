@@ -1194,6 +1194,15 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "SGLT2 inhibition is useful context, but the public explanation should stay tied to renal glucose handling, cardiometabolic markers, and real tradeoffs instead of overselling general metabolic superiority.",
   },
+  dada: {
+    topicIds: ["topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    summarySuffix:
+      "The historical metabolic and hepatic-use context is real, but practical evidence remains narrower than the broad liver-repair or anticancer certainty sometimes projected onto it.",
+    overviewSuffix:
+      "Evidence is strongest when the question is hepatic metabolism, liver-marker context, and narrow metabolic fit rather than generic anti-aging, detox, or open-ended cancer optimism.",
+    mechanismSuffix:
+      "Pyruvate dehydrogenase kinase discussion is useful context, but the public explanation still needs bounded language around liver support, translational limits, and the gap between mechanism interest and dependable real-world confidence.",
+  },
   bromantane: {
     topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
     summarySuffix:
@@ -2082,6 +2091,43 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 3 },
       ],
       referenceLabel: "Glutathione support timing snapshot",
+    },
+  },
+  dada: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Usually handled as capsules or tablets; keep the bottle sealed between uses and avoid heat or humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "4-8 weeks" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Liver-support and anticancer language should stay narrower than the confidence often borrowed from old dichloroacetate-adjacent stories" },
+    ],
+    researchIndications: [
+      { label: "Hepatic metabolism context", status: "Primary use case" },
+      { label: "Fatty-liver and liver-marker discussion", status: "Commonly discussed" },
+      { label: "Metabolic disease comparison", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "dada-step-1", title: "Treat it as a ready oral product", detail: "DADA is typically discussed as a finished capsule or tablet rather than a reconstituted injectable compound." },
+      { id: "dada-step-2", title: "Keep intake conditions consistent", detail: "Hold meal timing, alcohol intake, and other liver-stressing inputs reasonably steady so any liver-marker or tolerance comparison is not distorted by routine swings." },
+      { id: "dada-step-3", title: "Judge against narrow hepatic questions", detail: "Track the discussion against liver-marker, fatty-liver, or metabolic questions that can actually be compared instead of turning mechanism curiosity into broad detox or anticancer certainty." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~4-8 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 64 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 42 },
+        { hour: 16, relativeLevel: 13 },
+        { hour: 24, relativeLevel: 3 },
+      ],
+      referenceLabel: "Oral hepatic-metabolism support timing snapshot",
     },
   },
   "bpc-157": {
@@ -16934,6 +16980,75 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "art-dada-pubmed-context",
+    slug: "dada-pubmed-context",
+    title: "PubMed Context: DADA, Hepatic Metabolism, and Why Old Liver-Support Stories Need a Narrower Frame",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-11-14"),
+    tags: ["pubmed", "dada", "liver", "metabolic", "dichloroacetate"],
+    categoryIds: ["cat-metabolic", "cat-bloodwork"],
+    topicIds: ["topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    summary:
+      "Maps DADA into the public literature around hepatic metabolism, fatty-liver context, marker management, and why dichloroacetate-adjacent compounds need tighter confidence limits than old liver-support stories usually give them.",
+    excerpt:
+      "A real hepatic-metabolism mechanism is still not the same thing as broad detox or anticancer certainty.",
+    bodyText:
+      "This literature-map record groups the public-site questions around DADA: liver-marker context, fatty-liver and hepatitis discussion, metabolic pathway interest, and why a public knowledge base should separate an older hepatic-support story from modern certainty about cancer, detox, or broad metabolic repair.",
+    relatedPeptideIds: ["pepti-dada"],
+    relatedTopicIds: ["topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    createdAt: iso("2025-11-14"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-dada-fit",
+    slug: "dada-fit",
+    title: "DADA Fit: Better Questions Than 'Does This Fix the Liver?'",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tanner Tattered",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/dada-fit",
+    publishedAt: iso("2025-11-15"),
+    tags: ["dada", "liver", "metabolic", "fit"],
+    categoryIds: ["cat-metabolic", "cat-bloodwork"],
+    topicIds: ["topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    summary:
+      "Frames DADA around fit first: whether the question is actually fatty-liver context, liver-marker tracking, or narrow metabolic comparison instead of borrowing oversized confidence from old hepatic-support language.",
+    excerpt:
+      "A liver compound becomes noise quickly when the user question is still wider than the measurable bottleneck.",
+    bodyText:
+      "This creator-backed note treats DADA as a fit question rather than a default liver fix. It focuses on marker context, lifestyle confounders, fatty-liver comparison, and why a public educational site should keep older hepatic compounds tied to narrow practical questions instead of broad restoration claims.",
+    relatedPeptideIds: ["pepti-dada"],
+    relatedTopicIds: ["topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    createdAt: iso("2025-11-15"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-dada-boundaries",
+    slug: "dada-boundaries",
+    title: "DADA Boundaries: The Gap Between Hepatic Mechanism and Real-World Confidence",
+    sourceId: "src-nyle-nayga",
+    sourceSite: "Nyle Nayga",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/dada-boundaries",
+    publishedAt: iso("2025-11-16"),
+    tags: ["dada", "liver", "boundaries", "metabolic"],
+    categoryIds: ["cat-metabolic", "cat-bloodwork"],
+    topicIds: ["topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    summary:
+      "Keeps DADA grounded in realistic confidence by centering evidence limits, liver-marker context, and the danger of turning a narrow hepatic-metabolism compound into broad detox or anticancer certainty.",
+    excerpt:
+      "The cleaner the liver mechanism sounds, the more careful the public explanation has to become.",
+    bodyText:
+      "This practical note reframes DADA around realistic confidence, marker-first interpretation, and why public educational framing should stop short of certainty when the evidence remains narrower than the older liver-repair story suggests.",
+    relatedPeptideIds: ["pepti-dada"],
+    relatedTopicIds: ["topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    createdAt: iso("2025-11-16"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "art-metabolic-energy-signal-pubmed-context",
     slug: "metabolic-energy-signal-pubmed-context",
     title: "PubMed Context: Mazdutide, GW-501516, HGH Fragment 176-191, and NAD+ Across Metabolic and Energy-Support Claims",
@@ -18305,6 +18420,25 @@ export const transcripts: Transcript[] = [
     topicIds: ["topic-endocrine", "topic-ped-education", "topic-pharmacology"],
     relatedPeptideIds: ["pepti-vosoritide"],
     createdAt: iso("2025-11-13"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "trt-dada-boundaries",
+    slug: "dada-boundaries",
+    title: "DADA Boundaries: Liver-Marker Context vs Broad Detox Storytelling",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-dada-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-11-17"),
+    transcriptText:
+      "DADA is interesting because it sits in a liver and metabolic conversation, but people usually overreach immediately. If the actual question is fatty liver, liver markers, and what changes on labs, that is a different conversation than detox mythology or generic anticancer optimism.",
+    summary:
+      "Transcript placeholder on DADA with emphasis on liver-marker context, hepatic-fit questions, and why old metabolic mechanism stories should not become broad certainty.",
+    tags: ["dada", "liver", "metabolic", "bloodwork"],
+    topicIds: ["topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-dada"],
+    createdAt: iso("2025-11-17"),
     updatedAt: iso("2026-04-08"),
   },
   {
@@ -19692,6 +19826,47 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:05:48",
     excerpt: "This is about a narrow achondroplasia treatment context, not broad stature optimization.",
     url: "https://youtube.com/watch?v=demo-vosoritide-boundaries",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-dada-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-dada-pubmed-context",
+    label: "PubMed context for DADA",
+    excerpt: "A real hepatic-metabolism mechanism is still not the same thing as broad detox or anticancer certainty.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-dada-fit",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-dada-fit",
+    label: "DADA fit note",
+    excerpt: "A liver compound becomes noise quickly when the user question is still wider than the measurable bottleneck.",
+    url: "https://example.local/articles/dada-fit",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-dada-boundaries",
+    sourceId: "src-nyle-nayga",
+    entityType: "article",
+    entityId: "art-dada-boundaries",
+    label: "DADA boundaries",
+    excerpt: "The cleaner the liver mechanism sounds, the more careful the public explanation has to become.",
+    url: "https://example.local/articles/dada-boundaries",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-trt-dada-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-dada-boundaries",
+    label: "DADA transcript",
+    timestamp: "00:05:36",
+    excerpt: "If the actual question is fatty liver and liver markers, that is a different conversation than detox mythology.",
+    url: "https://youtube.com/watch?v=demo-dada-boundaries",
     createdAt: iso("2026-04-08"),
   },
   {

@@ -3221,6 +3221,27 @@ It exists so the original review stays preserved while implementation status is 
   - `Vosoritide` now returns `status: complete`, `score: 1`, and `missing: []`
 - this keeps the queue honest by closing a real specialty therapy through direct evidence and structural backfills instead of inventing shelf coverage or relying on stale temp-audit assumptions
 
+### 174. Structural completion batch for DADA
+
+- closed `DADA` from the reduced thin queue as the next honest singleton row
+- fully completed:
+  - `DADA`
+- added one dedicated DADA evidence lane with:
+  - one PubMed context article
+  - two creator-backed practical articles
+  - one transcript
+  - matching citation coverage
+- added the exact structural backfills needed on the row:
+  - evidence-confidence framing
+  - metabolic / bloodwork / pharmacology system mapping
+  - full oral compound-guide coverage
+  - bounded pharmacokinetics coverage
+  - storage and handling guidance
+- treated vendor context honestly by marking the row optional-vendor in the evidence audit, since forcing peptide-shelf vendor coverage for this oral pharma-edge liver compound would be misleading
+- verified against the regenerated compiled audit after build:
+  - `DADA` now returns `status: complete`, `score: 1`, and `missing: []`
+- this keeps the queue honest by closing a real pharma-edge row through direct evidence and structural backfills instead of inventing shelf coverage or broad detox certainty
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

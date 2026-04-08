@@ -339,6 +339,7 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "chelohart",
   "canaglifozin",
   "cortexin",
+  "dada",
   "dapoxetine",
   "endoluten",
   "empagliflozin",
