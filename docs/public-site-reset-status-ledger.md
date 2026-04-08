@@ -2446,6 +2446,20 @@ It exists so the original review stays preserved while implementation status is 
     - all four compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
 
+### 135. Structural completion batch for bioregulator and signaling confidence partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real compounds that were already structurally strong and only missing evidence-confidence framing
+  - fully completed:
+    - `Cardiogen`
+    - `Oxytocin`
+    - `Thymalin`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting organ-support, intimacy-signaling, or immune-resilience branding imply more confidence than the evidence supports
+  - verified against the compiled audit after build:
+    - all three compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another small high-confidence lane instead of padding the ledger with broader unfinished claims
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

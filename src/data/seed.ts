@@ -1541,6 +1541,30 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad regeneration or dependable muscle-repair support.",
   },
+  cardiogen: {
+    summarySuffix:
+      "The organ-support framing is interesting, but the practical evidence remains limited enough that broad cardioprotection language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet bioregulator story suggests, so resilience and recovery discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cardiac restoration or dependable longevity support.",
+  },
+  oxytocin: {
+    summarySuffix:
+      "The social and sexual-signaling framing is interesting, but the practical evidence remains limited enough that connection or arousal language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet intimacy story suggests, so fertility, sexual-health, and behavior discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad relationship repair or dependable sexual-health support.",
+  },
+  thymalin: {
+    summarySuffix:
+      "The resilience and immune-support framing is interesting, but the practical evidence remains limited enough that rejuvenation language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet bioregulator story suggests, so immune and longevity discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad immune restoration or dependable anti-aging support.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
