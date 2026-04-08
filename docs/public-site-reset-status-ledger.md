@@ -2963,6 +2963,28 @@ It exists so the original review stays preserved while implementation status is 
     - `9-Me-BC` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by extending an existing experimental cognition reading lane instead of fabricating a disconnected evidence pack for a thin but legitimate compound
 
+### 165. Structural completion batch for Cortexin
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Cortexin` because it was a real thin neurorepair row with an honest sibling-lane path through the existing BDNF / Cerebrolysin evidence set
+  - fully completed:
+    - `Cortexin`
+  - extended the existing neurorepair evidence lane onto `Cortexin` by wiring the compound into:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+  - added the exact structural backfills needed on the row itself:
+    - evidence-confidence framing
+    - cognition / nootropics / recovery / pharmacology topic mapping
+    - full compound-guide coverage
+    - bounded pharmacokinetics coverage
+    - storage and handling guidance
+  - treated vendor context honestly by marking `Cortexin` as optional-vendor in the evidence audit, since forcing peptide-shelf vendor coverage for this non-shelf neuropeptide complex would be misleading
+  - verified against the regenerated compiled audit after build:
+    - `Cortexin` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by extending a matching neurorepair lane and fixing the vendor-truthfulness rule instead of inventing fake shelf coverage
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

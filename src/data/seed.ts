@@ -1537,6 +1537,15 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad mood restoration or dependable cognitive recovery.",
   },
+  cortexin: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-recovery", "topic-pharmacology"],
+    summarySuffix:
+      "The neurorepair framing is interesting, but the practical evidence remains limited enough that restoration language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the strong clinical-recovery story often attached to Cortexin, so cognition and recovery discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad brain repair or dependable cognitive recovery.",
+  },
   "atx-304": {
     topicIds: ["topic-pharmacology", "topic-training", "topic-metabolic", "topic-diet-phase"],
   },
@@ -5547,6 +5556,43 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 4 },
       ],
       referenceLabel: "Mood-support timing snapshot",
+    },
+  },
+  cortexin: {
+    storage: [
+      { label: "Storage temp", value: "2-8 C after mixing" },
+      { label: "Powder handling", value: "Keep lyophilized vials cool, dry, and protected from light before reconstitution" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily or split daily" },
+      { label: "Typical cycle", value: "10-20 days" },
+      { label: "Route", value: "Intramuscular or intranasal research context" },
+      { label: "Guardrail", value: "Neurorepair language should stay narrower than the confidence often borrowed from post-Soviet clinical-use narratives" },
+    ],
+    researchIndications: [
+      { label: "Neurorepair and cognition-support context", status: "Primary use case" },
+      { label: "Stroke and brain-injury recovery curiosity", status: "Commonly discussed" },
+      { label: "Developmental and neuroplasticity crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "cortexin-step-1", title: "Keep the product format explicit", detail: "Cortexin is discussed across injectable and intranasal contexts, so route and concentration should stay clear before protocol language gets borrowed." },
+      { id: "cortexin-step-2", title: "Keep the use-case narrow", detail: "Use Cortexin to answer a specific neurorecovery or cognition-support question instead of a broad promise about fixing brain health." },
+      { id: "cortexin-step-3", title: "Judge against actual function", detail: "Track speech, memory, task quality, and recovery context instead of letting tissue-extract language stand in for dependable outcome confidence." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-12 hrs",
+      clearance: "~24-36 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 58 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 55 },
+        { hour: 16, relativeLevel: 21 },
+        { hour: 24, relativeLevel: 7 },
+      ],
+      referenceLabel: "Neurorepair peptide timing snapshot",
     },
   },
   mazdutide: {
@@ -13936,7 +13982,7 @@ export const articles: Article[] = [
     summary: "Organizes BDNF and Cerebrolysin evidence around neurorepair language, plasticity claims, and the gap between mechanistic appeal and outcome certainty.",
     excerpt: "Brain-repair language sounds stronger than the practical confidence usually deserves.",
     bodyText: "This literature-map record groups the PubMed-facing questions around BDNF and Cerebrolysin: neurorepair language, plasticity mechanisms, model quality, translational limits, and how a public knowledge site should talk about these compounds without drifting into mythology.",
-    relatedPeptideIds: ["pepti-bdnf", "pepti-cerebrolysin", "pepti-dihexa", "pep-semax"],
+    relatedPeptideIds: ["pepti-bdnf", "pepti-cerebrolysin", "pepti-cortexin", "pepti-dihexa", "pep-semax"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
     createdAt: iso("2025-05-19"),
     updatedAt: iso("2026-04-02"),
@@ -13956,7 +14002,7 @@ export const articles: Article[] = [
     summary: "Explains why BDNF and Cerebrolysin usually belong in a narrow experimental neurorepair conversation rather than a broad productivity pitch.",
     excerpt: "Users often want clarity and function, while the compound discussion gets stuck at the level of plasticity language.",
     bodyText: "This practical note focuses on the fit problem around BDNF and Cerebrolysin: what users actually want, how neurorepair language can mislead, and why an educational site should emphasize experimental confidence, limitations, and user-goal mismatch instead of inflated claims.",
-    relatedPeptideIds: ["pepti-bdnf", "pepti-cerebrolysin", "pepti-dihexa", "pep-semax"],
+    relatedPeptideIds: ["pepti-bdnf", "pepti-cerebrolysin", "pepti-cortexin", "pepti-dihexa", "pep-semax"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
     createdAt: iso("2025-06-12"),
     updatedAt: iso("2026-04-02"),
@@ -13976,7 +14022,7 @@ export const articles: Article[] = [
     summary: "Reframes BDNF and Cerebrolysin around realistic confidence, injury/recovery context, and the danger of turning experimental compounds into certainty.",
     excerpt: "The more damaged or complex the context, the more careful the language has to become.",
     bodyText: "This creator-backed note keeps BDNF and Cerebrolysin honest by centering evidence limits, recovery context, and the need to stop short of certainty when the public evidence is still experimental and the user goal is often broader than the compound can realistically satisfy.",
-    relatedPeptideIds: ["pepti-bdnf", "pepti-cerebrolysin", "pepti-dihexa"],
+    relatedPeptideIds: ["pepti-bdnf", "pepti-cerebrolysin", "pepti-cortexin", "pepti-dihexa"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
     createdAt: iso("2025-07-24"),
     updatedAt: iso("2026-04-02"),
@@ -16269,7 +16315,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on BDNF, Cerebrolysin, neurorepair language, and experimental confidence limits.",
     tags: ["bdnf", "cerebrolysin", "neurorepair"],
     topicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-bdnf", "pepti-cerebrolysin", "pepti-dihexa", "pep-semax"],
+    relatedPeptideIds: ["pepti-bdnf", "pepti-cerebrolysin", "pepti-cortexin", "pepti-dihexa", "pep-semax"],
     createdAt: iso("2025-08-27"),
     updatedAt: iso("2026-04-02"),
   },

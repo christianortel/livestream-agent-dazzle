@@ -336,6 +336,7 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "adipotide",
   "amino-tadalafil",
   "canaglifozin",
+  "cortexin",
   "dapoxetine",
   "empagliflozin",
   "fasudil",
