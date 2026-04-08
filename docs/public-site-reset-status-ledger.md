@@ -2828,6 +2828,41 @@ It exists so the original review stays preserved while implementation status is 
     - `Adipotide` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real metabolic research row through direct evidence and a narrow vendor-truthfulness fix instead of fabricating peptide-vendor context
 
+### 160. Structural completion batch for SGLT2 metabolic partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Canaglifozin` and `Empagliflozin` because both rows shared the same ten-field missing pattern:
+    - PubMed coverage
+    - article coverage
+    - transcript coverage
+    - creator coverage
+    - overall reading depth
+    - pharmacokinetics coverage
+    - storage / reconstitution
+    - evidence-confidence framing
+    - guide coverage
+    - system relevance mapping
+  - fully completed:
+    - `Canaglifozin`
+    - `Empagliflozin`
+  - added a shared SGLT2 evidence pack with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added shared structural narrative backfills so SGLT2 discussion stays tied to glucose, renal, cardiometabolic, and bloodwork questions instead of broad metabolic hype
+  - added full oral compound-guide coverage for both rows with:
+    - storage handling
+    - protocol facts
+    - use-case framing
+    - oral handling guidance
+    - bounded pharmacokinetics snapshots
+  - verified against the compiled audit after build:
+    - `Canaglifozin` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Empagliflozin` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real metabolic/marker-management lane through shared evidence and shared structural backfills instead of inventing vendor coverage or scattering one-off edits
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

@@ -1176,6 +1176,24 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Mitochondrial signaling interest is real, but the practical evidence remains limited and should not be inflated into a broad outcome claim.",
   },
+  canaglifozin: {
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    summarySuffix:
+      "The clinical evidence is real, but SGLT2 language still needs a narrower educational frame than broad metabolic or longevity hype usually gives it.",
+    overviewSuffix:
+      "Evidence is strongest when the question is glucose, renal, cardiovascular, and marker management rather than broad body-composition certainty or generic anti-aging leverage.",
+    mechanismSuffix:
+      "SGLT2 inhibition is useful context, but the public explanation should stay tied to renal glucose handling, cardiometabolic markers, and real tradeoffs instead of overselling general metabolic superiority.",
+  },
+  empagliflozin: {
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    summarySuffix:
+      "The clinical evidence is real, but SGLT2 language still needs a narrower educational frame than broad metabolic or longevity hype usually gives it.",
+    overviewSuffix:
+      "Evidence is strongest when the question is glucose, renal, cardiovascular, and marker management rather than broad body-composition certainty or generic anti-aging leverage.",
+    mechanismSuffix:
+      "SGLT2 inhibition is useful context, but the public explanation should stay tied to renal glucose handling, cardiometabolic markers, and real tradeoffs instead of overselling general metabolic superiority.",
+  },
   bromantane: {
     topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
     summarySuffix:
@@ -3359,6 +3377,80 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 3 },
       ],
       referenceLabel: "Oral biguanide exposure snapshot",
+    },
+  },
+  canaglifozin: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Standard oral tablet format; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "Ongoing marker-management use" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "SGLT2 discussion should stay tied to glucose, renal, and cardiometabolic questions rather than vague anti-aging certainty" },
+    ],
+    researchIndications: [
+      { label: "Type 2 diabetes marker support", status: "Primary use case" },
+      { label: "Kidney and cardiovascular risk discussion", status: "Commonly discussed" },
+      { label: "Metabolic comparison framing", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "cana-step-1", title: "Treat as ready-to-use oral product", detail: "Canaglifozin is handled as an oral tablet and does not require peptide-style vial preparation or mixing." },
+      { id: "cana-step-2", title: "Compare against the right question", detail: "Use it to answer glucose, blood pressure, renal, or cardiometabolic questions instead of treating it like a generic physique or longevity upgrade." },
+      { id: "cana-step-3", title: "Track markers and tolerance honestly", detail: "Judge the run against blood glucose, renal markers, hydration status, and tolerance rather than assuming urinary glucose loss automatically solves the whole metabolic picture." },
+    ],
+    pharmacokinetics: {
+      peak: "1-2 hrs",
+      halfLife: "~10-13 hrs",
+      clearance: "~24-48 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 82 },
+        { hour: 2, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 62 },
+        { hour: 16, relativeLevel: 28 },
+        { hour: 24, relativeLevel: 10 },
+      ],
+      referenceLabel: "Oral SGLT2-inhibitor exposure snapshot",
+    },
+  },
+  empagliflozin: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Standard oral tablet format; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "Ongoing marker-management use" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "SGLT2 discussion should stay tied to glucose, renal, and cardiometabolic questions rather than vague anti-aging certainty" },
+    ],
+    researchIndications: [
+      { label: "Type 2 diabetes marker support", status: "Primary use case" },
+      { label: "Kidney and cardiovascular risk discussion", status: "Commonly discussed" },
+      { label: "Metabolic comparison framing", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "empa-step-1", title: "Treat as ready-to-use oral product", detail: "Empagliflozin is handled as an oral tablet and does not require peptide-style vial preparation or mixing." },
+      { id: "empa-step-2", title: "Compare against the right question", detail: "Use it to answer glucose, blood pressure, renal, or cardiometabolic questions instead of treating it like a generic physique or longevity upgrade." },
+      { id: "empa-step-3", title: "Track markers and tolerance honestly", detail: "Judge the run against blood glucose, renal markers, hydration status, and tolerance rather than assuming urinary glucose loss automatically solves the whole metabolic picture." },
+    ],
+    pharmacokinetics: {
+      peak: "1-2 hrs",
+      halfLife: "~10-13 hrs",
+      clearance: "~24-48 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 80 },
+        { hour: 2, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 60 },
+        { hour: 16, relativeLevel: 26 },
+        { hour: 24, relativeLevel: 9 },
+      ],
+      referenceLabel: "Oral SGLT2-inhibitor exposure snapshot",
     },
   },
   "methylene-blue": {
@@ -12884,6 +12976,75 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "art-sglt2-pubmed-context",
+    slug: "sglt2-pubmed-context",
+    title: "PubMed Context: SGLT2 Inhibitors, Glucose Handling, and the Difference Between Marker Control and Broad Metabolic Hype",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-10-26"),
+    tags: ["pubmed", "sglt2", "canaglifozin", "empagliflozin", "metabolic"],
+    categoryIds: ["cat-metabolic"],
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    summary:
+      "Maps SGLT2 inhibitors into the literature around renal glucose handling, cardiometabolic markers, kidney-risk framing, and why broad anti-aging or physique claims still need tighter public boundaries than the mechanism story alone can support.",
+    excerpt:
+      "Better glucose and cardiometabolic markers are not the same thing as a universal metabolic-upgrade claim.",
+    bodyText:
+      "This literature-map record organizes the public questions around canaglifozin and empagliflozin: renal glucose excretion, blood-pressure spillover, cardiometabolic marker support, kidney and hydration tradeoffs, and why a knowledge base should keep SGLT2 discussion tied to real markers instead of vague body-composition or longevity certainty.",
+    relatedPeptideIds: ["pepti-canaglifozin", "pepti-empagliflozin", "pep-metformin"],
+    relatedTopicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    createdAt: iso("2025-10-26"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-sglt2-fit",
+    slug: "sglt2-fit",
+    title: "SGLT2 Fit Check: When Marker Control Questions Matter More Than Generic Fat-Loss Hype",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tanner Tattered",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/sglt2-fit",
+    publishedAt: iso("2025-09-18"),
+    tags: ["sglt2", "canaglifozin", "empagliflozin", "glucose", "renal"],
+    categoryIds: ["cat-metabolic"],
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork"],
+    summary:
+      "Explains where SGLT2 inhibitors fit best in public education and why they belong in marker-driven metabolic discussions more than generic fat-loss or anti-aging chatter.",
+    excerpt:
+      "If the real question is A1c, albuminuria, blood pressure, or kidney-risk framing, SGLT2 discussion has a clear place; if the question is generic physique hype, it usually does not.",
+    bodyText:
+      "This article contrasts canaglifozin and empagliflozin with other metabolic-support lanes so the conversation stays tied to glucose, renal, and cardiovascular questions instead of drifting into broad hype.",
+    relatedPeptideIds: ["pepti-canaglifozin", "pepti-empagliflozin", "pep-metformin"],
+    relatedTopicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork"],
+    createdAt: iso("2025-09-18"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-sglt2-reality-check",
+    slug: "sglt2-reality-check",
+    title: "SGLT2 Reality Check: Hydration, Kidney Context, and Why Better Markers Still Need Real-World Interpretation",
+    sourceId: "src-nyle-nayga",
+    sourceSite: "Nyle Nayga",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/sglt2-reality-check",
+    publishedAt: iso("2025-08-27"),
+    tags: ["sglt2", "hydration", "kidney", "glucose"],
+    categoryIds: ["cat-metabolic"],
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    summary:
+      "Keeps SGLT2 discussion inside a practical frame by emphasizing hydration, urinary side effects, and why marker improvement still needs real-world context.",
+    excerpt:
+      "Cleaner lab markers do not remove the need to think about hydration, infection risk, and the actual problem being solved.",
+    bodyText:
+      "This article focuses on the real guardrails around SGLT2 inhibitors: hydration status, infection risk, renal context, and the difference between useful marker movement and broad metabolic certainty.",
+    relatedPeptideIds: ["pepti-canaglifozin", "pepti-empagliflozin"],
+    relatedTopicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    createdAt: iso("2025-08-27"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "art-gda-context",
     slug: "gda-context",
     title: "Context for GDAs, Metformin, and Glucose Management Notes",
@@ -15424,6 +15585,25 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-01-21"),
   },
   {
+    id: "trt-sglt2-boundaries",
+    slug: "sglt2-boundaries",
+    title: "SGLT2 Boundaries: Marker Control, Hydration Tradeoffs, and Why the Metabolic Story Needs a Narrower Frame",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-sglt2",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-08-09"),
+    transcriptText:
+      "SGLT2 inhibitors can move useful markers, but people still need to think about hydration, urinary side effects, renal context, and what problem they are actually solving. Better glucose numbers do not magically answer every physique or longevity question.",
+    summary:
+      "Transcript placeholder on SGLT2 inhibitors with emphasis on glucose control, renal context, hydration tradeoffs, and why marker gains should not be inflated into broad metabolic certainty.",
+    tags: ["sglt2", "canaglifozin", "empagliflozin", "glucose", "hydration"],
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-canaglifozin", "pepti-empagliflozin", "pep-metformin"],
+    createdAt: iso("2025-08-09"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "trt-adipotide-boundaries",
     slug: "adipotide-boundaries",
     title: "Adipotide Boundaries: Old Fat-Loss Curiosity vs Modern Metabolic Reality",
@@ -16221,6 +16401,51 @@ export const sourceCitations: SourceCitation[] = [
     excerpt:
       "Once kidney concern and limited translation enter the frame, it stops reading like a practical first-line metabolic tool.",
     url: "https://youtube.com/watch?v=demo-adipotide",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-sglt2-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-sglt2-pubmed-context",
+    label: "PubMed context for SGLT2 inhibitors",
+    excerpt:
+      "Better glucose and cardiometabolic markers are not the same thing as a universal metabolic-upgrade claim.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-sglt2-fit",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-sglt2-fit",
+    label: "SGLT2 fit check",
+    excerpt:
+      "If the real question is A1c, albuminuria, blood pressure, or kidney-risk framing, SGLT2 discussion has a clear place; if the question is generic physique hype, it usually does not.",
+    url: "https://example.local/articles/sglt2-fit",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-sglt2-reality-check",
+    sourceId: "src-nyle-nayga",
+    entityType: "article",
+    entityId: "art-sglt2-reality-check",
+    label: "SGLT2 reality check",
+    excerpt:
+      "Cleaner lab markers do not remove the need to think about hydration, infection risk, and the actual problem being solved.",
+    url: "https://example.local/articles/sglt2-reality-check",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-sglt2-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-sglt2-boundaries",
+    label: "SGLT2 boundaries",
+    timestamp: "00:05:42",
+    excerpt:
+      "Better glucose numbers do not magically answer every physique or longevity question.",
+    url: "https://youtube.com/watch?v=demo-sglt2",
     createdAt: iso("2026-04-08"),
   },
   {
