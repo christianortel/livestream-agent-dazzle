@@ -3014,6 +3014,37 @@ It exists so the original review stays preserved while implementation status is 
     - `Visoluten` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real shared lane through one ocular-support evidence pack and route-specific guide backfills instead of inventing fake shelf coverage or scattering one-off edits
 
+### 167. Structural completion batch for reproductive bioregulator partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Zhenoluten`, `Testoluten`, and `Prostatilen` because all three rows shared the same honest reproductive-bioregulator thin pattern:
+    - zero reading depth
+    - no structural guide layer
+    - no system mapping
+    - no honest shelf/vendor path
+  - fully completed:
+    - `Zhenoluten`
+    - `Testoluten`
+    - `Prostatilen`
+  - added one shared reproductive-bioregulator evidence lane with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added the exact structural backfills needed on all three rows:
+    - evidence-confidence framing
+    - fertility / endocrine / sexual-health / pharmacology system mapping
+    - full compound-guide coverage
+    - bounded pharmacokinetics coverage
+    - route-aware storage and handling guidance
+  - treated vendor context honestly by marking all three rows optional-vendor in the evidence audit, since forcing peptide-shelf vendor coverage for these non-shelf reproductive bioregulators would be misleading
+  - verified against the regenerated compiled audit after build:
+    - `Zhenoluten` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Testoluten` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Prostatilen` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing one real reproductive-support lane through shared evidence and route-specific guide backfills instead of inventing fake shelf coverage or fragmented one-off records
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
