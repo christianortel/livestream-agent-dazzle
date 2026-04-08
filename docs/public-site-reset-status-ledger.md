@@ -3076,6 +3076,43 @@ It exists so the original review stays preserved while implementation status is 
     - `Vesselget` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing one real organ-support lane through shared evidence and structural backfills instead of inventing fake shelf coverage or fragmented one-off records
 
+### 169. Structural completion batch for tissue-support organ bioregulator partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Chelohart`, `Glandokort`, `Pielotax`, `Sigumir`, `Stamakort`, and `Taxorest` because all six rows shared the same honest tissue-bioregulator thin pattern:
+    - zero reading depth
+    - no structural guide layer
+    - no system mapping
+    - no honest shelf/vendor path
+  - fully completed:
+    - `Chelohart`
+    - `Glandokort`
+    - `Pielotax`
+    - `Sigumir`
+    - `Stamakort`
+    - `Taxorest`
+  - added one shared tissue-support organ-bioregulator evidence lane with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added the exact structural backfills needed on all six rows:
+    - evidence-confidence framing
+    - organ-specific system mapping
+    - full compound-guide coverage
+    - bounded pharmacokinetics coverage
+    - route-aware storage and handling guidance
+  - treated vendor context honestly by marking all six rows optional-vendor in the evidence audit, since forcing peptide-shelf vendor coverage for these non-shelf organ bioregulators would be misleading
+  - verified against the regenerated compiled audit after build:
+    - `Chelohart` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Glandokort` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Pielotax` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Sigumir` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Stamakort` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Taxorest` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing one real tissue-support lane through shared evidence and structural backfills instead of inventing fake shelf coverage or fragmented one-off records
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

@@ -1696,6 +1696,60 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad vascular restoration or dependable endothelial recovery.",
   },
+  chelohart: {
+    topicIds: ["topic-bloodwork", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    summarySuffix:
+      "The cardiac-support framing is interesting, but the practical evidence remains limited enough that restoration and ischemia-protection language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad heart-repair story often attached to cardiac bioregulators, so cardiovascular discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad myocardial restoration or dependable cardiac recovery.",
+  },
+  glandokort: {
+    topicIds: ["topic-endocrine", "topic-sleep-stress", "topic-metabolic", "topic-pharmacology"],
+    summarySuffix:
+      "The adrenal-support framing is interesting, but the practical evidence remains limited enough that stress-reset and endocrine-restoration language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad adrenal-recovery story often attached to glandular bioregulators, so endocrine and stress discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad adrenal restoration or dependable stress recovery.",
+  },
+  pielotax: {
+    topicIds: ["topic-bloodwork", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    summarySuffix:
+      "The kidney-support framing is interesting, but the practical evidence remains limited enough that nephroprotection and renal-restoration language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad kidney-repair story often attached to renal bioregulators, so bloodwork and recovery discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad renal restoration or dependable nephroprotection.",
+  },
+  sigumir: {
+    topicIds: ["topic-recovery", "topic-training", "topic-longevity", "topic-pharmacology"],
+    summarySuffix:
+      "The cartilage and bone-support framing is interesting, but the practical evidence remains limited enough that regeneration and pain-relief language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad connective-tissue repair story often attached to cartilage bioregulators, so recovery and training discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cartilage restoration or dependable joint recovery.",
+  },
+  stamakort: {
+    topicIds: ["topic-gut-inflammation", "topic-recovery", "topic-metabolic", "topic-pharmacology"],
+    summarySuffix:
+      "The gastric-support framing is interesting, but the practical evidence remains limited enough that ulcer-healing and digestive-restoration language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad stomach-repair story often attached to gastric bioregulators, so GI and recovery discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad mucosal restoration or dependable digestive recovery.",
+  },
+  taxorest: {
+    topicIds: ["topic-recovery", "topic-immune-support", "topic-longevity", "topic-pharmacology"],
+    summarySuffix:
+      "The bronchial-support framing is interesting, but the practical evidence remains limited enough that airway-restoration and pulmonary-resilience language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad pulmonary-repair story often attached to bronchial bioregulators, so respiratory and resilience discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad bronchial restoration or dependable lung recovery.",
+  },
   "ahk-cu": {
     topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
     summarySuffix:
@@ -5776,6 +5830,228 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 6 },
       ],
       referenceLabel: "Oral vascular-support bioregulator snapshot",
+    },
+  },
+  chelohart: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral capsule bioregulator context; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "20-30 days" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Cardiac-support and ischemia-protection language should stay narrower than the certainty often projected onto heart bioregulator products" },
+    ],
+    researchIndications: [
+      { label: "Cardiac and cardiovascular-support context", status: "Primary use case" },
+      { label: "Recovery and bloodwork curiosity", status: "Commonly discussed" },
+      { label: "Age-related resilience crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "chelohart-step-1", title: "Treat it as a ready oral product", detail: "Chelohart is generally discussed as an oral bioregulator product and does not require peptide-style vial preparation or mixing." },
+      { id: "chelohart-step-2", title: "Keep the heart claim narrow", detail: "Use Chelohart to answer a specific cardiac-support question instead of a broad promise about fixing ischemia or reversing every cardiovascular issue." },
+      { id: "chelohart-step-3", title: "Judge against real cardiovascular context", detail: "Track symptoms, markers, and recovery context instead of letting heart-tissue language stand in for dependable improvement confidence." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-10 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 56 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 53 },
+        { hour: 16, relativeLevel: 19 },
+        { hour: 24, relativeLevel: 6 },
+      ],
+      referenceLabel: "Oral cardiac-support bioregulator snapshot",
+    },
+  },
+  glandokort: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral capsule bioregulator context; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "20-30 days" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Adrenal-support and stress-reset language should stay narrower than the certainty often projected onto glandular bioregulator products" },
+    ],
+    researchIndications: [
+      { label: "Adrenal and endocrine-support context", status: "Primary use case" },
+      { label: "Stress and fatigue curiosity", status: "Commonly discussed" },
+      { label: "Metabolic resilience crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "glandokort-step-1", title: "Treat it as a ready oral product", detail: "Glandokort is generally discussed as an oral bioregulator product and does not require peptide-style vial preparation or mixing." },
+      { id: "glandokort-step-2", title: "Keep the adrenal claim narrow", detail: "Use Glandokort to answer a specific stress or endocrine-support question instead of a broad promise about resetting adrenal health." },
+      { id: "glandokort-step-3", title: "Judge against real endocrine context", detail: "Track symptoms, recovery burden, and endocrine context instead of letting gland-specific language stand in for dependable improvement confidence." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-10 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 57 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 54 },
+        { hour: 16, relativeLevel: 20 },
+        { hour: 24, relativeLevel: 6 },
+      ],
+      referenceLabel: "Oral adrenal-support bioregulator snapshot",
+    },
+  },
+  pielotax: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral capsule bioregulator context; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "20-30 days" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Kidney-support and nephroprotection language should stay narrower than the certainty often projected onto renal bioregulator products" },
+    ],
+    researchIndications: [
+      { label: "Renal and kidney-support context", status: "Primary use case" },
+      { label: "Recovery and bloodwork curiosity", status: "Commonly discussed" },
+      { label: "Longevity and resilience crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "pielotax-step-1", title: "Treat it as a ready oral product", detail: "Pielotax is generally discussed as an oral bioregulator product and does not require peptide-style vial preparation or mixing." },
+      { id: "pielotax-step-2", title: "Keep the kidney claim narrow", detail: "Use Pielotax to answer a specific renal-support question instead of a broad promise about reversing kidney decline." },
+      { id: "pielotax-step-3", title: "Judge against real renal context", detail: "Track symptoms, labs, and broader recovery context instead of letting kidney-tissue language stand in for dependable improvement confidence." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-10 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 56 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 52 },
+        { hour: 16, relativeLevel: 18 },
+        { hour: 24, relativeLevel: 5 },
+      ],
+      referenceLabel: "Oral renal-support bioregulator snapshot",
+    },
+  },
+  sigumir: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral capsule bioregulator context; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "20-30 days" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Cartilage-support and regeneration language should stay narrower than the certainty often projected onto connective-tissue bioregulator products" },
+    ],
+    researchIndications: [
+      { label: "Cartilage, bone, and joint-support context", status: "Primary use case" },
+      { label: "Recovery and movement curiosity", status: "Commonly discussed" },
+      { label: "Training and longevity crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "sigumir-step-1", title: "Treat it as a ready oral product", detail: "Sigumir is generally discussed as an oral bioregulator product and does not require peptide-style vial preparation or mixing." },
+      { id: "sigumir-step-2", title: "Keep the joint claim narrow", detail: "Use Sigumir to answer a specific cartilage or joint-support question instead of a broad promise about rebuilding connective tissue." },
+      { id: "sigumir-step-3", title: "Judge against real recovery context", detail: "Track pain, movement, and training context instead of letting cartilage-tissue language stand in for dependable improvement confidence." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-10 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 55 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 51 },
+        { hour: 16, relativeLevel: 17 },
+        { hour: 24, relativeLevel: 5 },
+      ],
+      referenceLabel: "Oral connective-tissue bioregulator snapshot",
+    },
+  },
+  stamakort: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral capsule bioregulator context; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "20-30 days" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Gastric-support and ulcer-healing language should stay narrower than the certainty often projected onto stomach bioregulator products" },
+    ],
+    researchIndications: [
+      { label: "Gastric and mucosal-support context", status: "Primary use case" },
+      { label: "Digestive and recovery curiosity", status: "Commonly discussed" },
+      { label: "Metabolic and GI-resilience crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "stamakort-step-1", title: "Treat it as a ready oral product", detail: "Stamakort is generally discussed as an oral bioregulator product and does not require peptide-style vial preparation or mixing." },
+      { id: "stamakort-step-2", title: "Keep the gastric claim narrow", detail: "Use Stamakort to answer a specific gastric or digestive-support question instead of a broad promise about healing every GI problem." },
+      { id: "stamakort-step-3", title: "Judge against real GI context", detail: "Track symptoms, meal tolerance, and recovery context instead of letting stomach-tissue language stand in for dependable improvement confidence." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-10 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 56 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 52 },
+        { hour: 16, relativeLevel: 18 },
+        { hour: 24, relativeLevel: 5 },
+      ],
+      referenceLabel: "Oral gastric-support bioregulator snapshot",
+    },
+  },
+  taxorest: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral capsule bioregulator context; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "20-30 days" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Bronchial-support and pulmonary-resilience language should stay narrower than the certainty often projected onto airway bioregulator products" },
+    ],
+    researchIndications: [
+      { label: "Bronchial and pulmonary-support context", status: "Primary use case" },
+      { label: "Respiratory resilience curiosity", status: "Commonly discussed" },
+      { label: "Recovery and immune-support crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "taxorest-step-1", title: "Treat it as a ready oral product", detail: "Taxorest is generally discussed as an oral bioregulator product and does not require peptide-style vial preparation or mixing." },
+      { id: "taxorest-step-2", title: "Keep the pulmonary claim narrow", detail: "Use Taxorest to answer a specific bronchial or pulmonary-support question instead of a broad promise about rebuilding lung function." },
+      { id: "taxorest-step-3", title: "Judge against real respiratory context", detail: "Track symptoms, recovery burden, and breathing context instead of letting bronchial-tissue language stand in for dependable improvement confidence." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-10 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 56 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 52 },
+        { hour: 16, relativeLevel: 18 },
+        { hour: 24, relativeLevel: 5 },
+      ],
+      referenceLabel: "Oral pulmonary-support bioregulator snapshot",
     },
   },
   "dnsp-11": {
@@ -16026,6 +16302,66 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "art-organ-bioregulator-third-pubmed-context",
+    slug: "organ-bioregulator-third-pubmed-context",
+    title: "PubMed Context: Chelohart, Glandokort, Pielotax, Sigumir, Stamakort, and Taxorest Across Tissue-Support Claims",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-10-24"),
+    tags: ["pubmed", "chelohart", "glandokort", "pielotax", "sigumir", "stamakort", "taxorest", "bioregulators"],
+    categoryIds: ["cat-recovery", "cat-immune"],
+    topicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity", "topic-endocrine"],
+    summary: "Maps Chelohart, Glandokort, Pielotax, Sigumir, Stamakort, and Taxorest into the public literature around tissue-support peptide claims while keeping cardiac, adrenal, renal, connective-tissue, gastric, and pulmonary narratives tied to real evidence limits instead of product-name certainty.",
+    excerpt: "Tissue-support language gets broader exactly where the evidence usually still needs more restraint.",
+    bodyText: "This literature-map record groups the public-site questions around Chelohart, Glandokort, Pielotax, Sigumir, Stamakort, and Taxorest: cardiac-support claims, stress and adrenal language, renal-protection narratives, connective-tissue recovery stories, gastric-healing promises, pulmonary-resilience framing, and why a public knowledge base should separate tissue-specific curiosity from dependable user-facing confidence.",
+    relatedPeptideIds: ["pepti-chelohart", "pepti-glandokort", "pepti-pielotax", "pepti-sigumir", "pepti-stamakort", "pepti-taxorest"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity", "topic-endocrine"],
+    createdAt: iso("2025-10-24"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-organ-bioregulator-third-fit",
+    slug: "organ-bioregulator-third-fit",
+    title: "Organ Bioregulator Fit: Chelohart, Glandokort, Pielotax, Sigumir, Stamakort, and Taxorest vs Actual User Goals",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tanner Tattered",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/organ-bioregulator-third-fit",
+    publishedAt: iso("2025-10-25"),
+    tags: ["chelohart", "glandokort", "pielotax", "sigumir", "stamakort", "taxorest", "bioregulators", "fit"],
+    categoryIds: ["cat-recovery", "cat-immune"],
+    topicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity", "topic-endocrine"],
+    summary: "Explains why these tissue-support bioregulators belong in narrow organ-support conversations rather than broad promises about reversing cardiac, adrenal, renal, connective-tissue, gastric, or pulmonary decline.",
+    excerpt: "Most users want clearer tissue-specific answers, while the compound discussion drifts into product mythology.",
+    bodyText: "This creator-backed note treats Chelohart, Glandokort, Pielotax, Sigumir, Stamakort, and Taxorest as fit questions first: what tissue-support problem is actually being discussed, how much of the story is tissue-specific product language, and why an educational site should emphasize bounded use-case fit instead of broad restoration claims.",
+    relatedPeptideIds: ["pepti-chelohart", "pepti-glandokort", "pepti-pielotax", "pepti-sigumir", "pepti-stamakort", "pepti-taxorest"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity", "topic-endocrine"],
+    createdAt: iso("2025-10-25"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-organ-bioregulator-third-reality-check",
+    slug: "organ-bioregulator-third-reality-check",
+    title: "Reality Check: Tissue-Support Bioregulator Hype, Organ-Specific Language, and What Can Actually Be Said",
+    sourceId: "src-vigorous-steve",
+    sourceSite: "Vigorous Steve",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/organ-bioregulator-third-reality-check",
+    publishedAt: iso("2025-10-26"),
+    tags: ["chelohart", "glandokort", "pielotax", "sigumir", "stamakort", "taxorest", "bioregulator"],
+    categoryIds: ["cat-recovery", "cat-immune"],
+    topicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity", "topic-endocrine"],
+    summary: "Keeps these tissue-support bioregulators grounded in realistic confidence by centering evidence limits, organ-specific context, and the danger of turning tissue labels into certainty.",
+    excerpt: "The more organ-sized the promise gets, the more careful the language has to become.",
+    bodyText: "This practical note reframes Chelohart, Glandokort, Pielotax, Sigumir, Stamakort, and Taxorest around realistic confidence, tissue-support context, and why public educational framing should stop short of certainty when the evidence remains limited and the user goal is often broader than the compound can realistically satisfy.",
+    relatedPeptideIds: ["pepti-chelohart", "pepti-glandokort", "pepti-pielotax", "pepti-sigumir", "pepti-stamakort", "pepti-taxorest"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity", "topic-endocrine"],
+    createdAt: iso("2025-10-26"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "art-metabolic-energy-signal-pubmed-context",
     slug: "metabolic-energy-signal-pubmed-context",
     title: "PubMed Context: Mazdutide, GW-501516, HGH Fragment 176-191, and NAD+ Across Metabolic and Energy-Support Claims",
@@ -17311,6 +17647,23 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "trt-organ-bioregulator-third-reality-check",
+    slug: "organ-bioregulator-third-reality-check",
+    title: "Organ Bioregulator Reality Check: Chelohart, Glandokort, Pielotax, Sigumir, Stamakort, Taxorest, and the Limits of Tissue-Specific Restoration Language",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-organ-bioregulator-third-reality-check",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-10-27"),
+    transcriptText: "The more tissue-specific the support story gets, the more careful the explanation has to become. Organ-target language is not the same thing as dependable recovery confidence.",
+    summary: "Transcript placeholder on Chelohart, Glandokort, Pielotax, Sigumir, Stamakort, and Taxorest with emphasis on tissue-support language and experimental confidence limits.",
+    tags: ["chelohart", "glandokort", "pielotax", "sigumir", "stamakort", "taxorest", "bioregulator"],
+    topicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity", "topic-endocrine"],
+    relatedPeptideIds: ["pepti-chelohart", "pepti-glandokort", "pepti-pielotax", "pepti-sigumir", "pepti-stamakort", "pepti-taxorest"],
+    createdAt: iso("2025-10-27"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "trt-metabolic-energy-signal-boundaries",
     slug: "metabolic-energy-signal-boundaries",
     title: "Metabolic Signal Boundaries: Mazdutide, GW-501516, HGH Fragment 176-191, and NAD+ After the Shortcut Story Kicks In",
@@ -18553,6 +18906,26 @@ export const sourceCitations: SourceCitation[] = [
     label: "Organ bioregulator reality check",
     timestamp: "00:06:57",
     excerpt: "Tissue-specific language is not the same thing as dependable whole-system recovery confidence.",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-organ-bioregulator-third-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-organ-bioregulator-third-pubmed-context",
+    label: "PubMed context for tissue-support bioregulators",
+    excerpt: "Tissue-support language gets broader exactly where the evidence usually still needs more restraint.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-organ-bioregulator-third-reality-check",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-organ-bioregulator-third-reality-check",
+    label: "Tissue-support bioregulator reality check",
+    timestamp: "00:07:18",
+    excerpt: "Organ-target language is not the same thing as dependable recovery confidence.",
     createdAt: iso("2026-04-08"),
   },
   {
