@@ -11059,9 +11059,12 @@ export const peptides: PeptideCompound[] = [
     slug: "thymosin-alpha-1-thymulin-complex",
     name: "Thymosin Alpha-1 / Thymulin Complex",
     aliases: ["Thymosin Alpha 1 Complex Thymulin"],
-    summary: "Immune-support blend tracked for thymic and resilience-oriented shelf coverage.",
-    overview: "Useful as a public stack entity when vendors package thymic support peptides into one product.",
-    mechanism: "Usually discussed through thymic signaling and immune resilience narratives.",
+    summary:
+      "Immune-support blend tracked for thymic and resilience-oriented shelf coverage, but the practical human evidence remains narrower than the product label can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendors package thymic support peptides into one product, especially for educational comparison against standalone TA1 or thymulin narratives rather than as an established broad immune solution.",
+    mechanism:
+      "Usually discussed through thymic signaling and immune resilience narratives, with the key guardrail that combined-stack language still rests on limited practical evidence rather than a well-settled human outcome profile.",
     categoryIds: ["cat-immune"],
     topicIds: ["topic-longevity", "topic-pharmacology", "topic-immune-support"],
     tagIds: ["blend", "immune", "thymic"],
@@ -11070,9 +11073,116 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs", "src-tanner-faq"],
     references: [ref("Thymic peptide overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Immune-support stack" }, { label: "Topic Fit", value: "Thymic / resilience" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-ta1-thymulin-complex-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats TA1 / thymulin stack products as fixed short subcutaneous courses rather than open-ended escalation.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-ta1-thymulin-complex-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "low",
+            description:
+              "Educational midpoint for a fixed TA1 / thymulin blend draw when the vendor presents the complex as one injectable product.",
+            notes:
+              "Keep the stack language narrow and avoid reading a blend label as proof that the immune or resilience outcome is established in humans.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-ta1-thymulin-complex-standard",
+              name: "Twice weekly course",
+              frequency: "2x weekly",
+              timing: "Evenly spaced",
+              duration: "4-8 weeks",
+              instructions:
+                "Keep the concentration fixed after reconstitution, use a consistent twice-weekly cadence, and reassess instead of escalating the blend by feel.",
+            },
+            sideEffects: [
+              {
+                id: "effect-ta1-thymulin-complex-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness or redness can show up when the blended product is drawn and injected subcutaneously.",
+              },
+              {
+                id: "effect-ta1-thymulin-complex-fatigue",
+                name: "Transient fatigue",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Short immune-oriented peptide courses can feel heavier or flatter before any resilience narrative becomes measurable.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and keep the product on a fixed short course instead of leaving it mixed indefinitely." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous stack product" },
+        { label: "Typical cadence", value: "Short fixed course, commonly twice weekly" },
+        { label: "Guardrail", value: "Direct human evidence for the combined TA1 / thymulin stack remains limited, so immune-support language should stay educational and bounded." },
+      ],
+      researchIndications: [
+        { label: "Thymic-support stack context", status: "Primary use case" },
+        { label: "Immune resilience review", status: "Commonly discussed" },
+        { label: "Vendor shelf comparison", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "ta1-thymulin-complex-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and keep the stopper handling clean so the blended product is not shaken aggressively.",
+        },
+        {
+          id: "ta1-thymulin-complex-step-2",
+          title: "Mark the final concentration clearly",
+          detail: "Treat the product as one stack concentration after mixing so TA1-style and thymulin-style narratives do not get split into imaginary separate dosing tracks.",
+        },
+        {
+          id: "ta1-thymulin-complex-step-3",
+          title: "Keep the course finite",
+          detail: "Refrigerate after mixing and keep the run inside a defined short course instead of turning a thymic-support stack into indefinite escalation.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Short peptide window; blend-specific human timing is not well established",
+        clearance: "Same day for the acute signaling window, with recovery and resilience interpretation judged over the course rather than one injection",
+        window: "Hours for acute signal, weeks for course-level interpretation",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.64 },
+          { hour: 3, relativeLevel: 1 },
+          { hour: 8, relativeLevel: 0.52 },
+          { hour: 24, relativeLevel: 0.14 },
+        ],
+        referenceLabel: "Thymic stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-08"),
   },
   {
     id: "pepti-methylene-blue-methylliberine-blend",
@@ -13454,7 +13564,7 @@ export const articles: Article[] = [
     summary: "Maps ARA-290, SS-31, LL-37, DSIP, and Thymosin Alpha-1 into the literature around tissue protection, immune modulation, recovery rhythm, and why resilience compounds need narrower confidence language than public discussion usually gives them.",
     excerpt: "The more a compound seems to promise 'resilience,' the more carefully the evidence has to be separated into the specific problem it may actually address.",
     bodyText: "This literature-map record organizes the public-site questions around ARA-290, SS-31, LL-37, DSIP, and Thymosin Alpha-1: tissue-protection signaling, mitochondrial resilience, innate-immune repair crossover, sleep-rhythm context, thymic support language, and why a public knowledge site should resist turning recovery-oriented compounds into broad claims about total healing or total system reset.",
-    relatedPeptideIds: ["pepti-ara-290", "pep-ss31", "pep-ll37", "pep-dsip", "pep-thymosin-alpha-1"],
+    relatedPeptideIds: ["pepti-ara-290", "pep-ss31", "pep-ll37", "pep-dsip", "pep-thymosin-alpha-1", "pepti-thymosin-alpha1-thymulin-complex"],
     relatedTopicIds: ["topic-immune-support", "topic-recovery", "topic-sleep-stress", "topic-longevity", "topic-pharmacology"],
     createdAt: iso("2025-05-30"),
     updatedAt: iso("2026-04-02"),
@@ -13474,7 +13584,7 @@ export const articles: Article[] = [
     summary: "Frames ARA-290, LL-37, Thymosin Alpha-1, and SS-31 around immune fit, tissue-repair context, and why users should separate an interesting signal from a proven broad recovery solution.",
     excerpt: "A repair-looking signal is not the same thing as a clear recovery solution.",
     bodyText: "This creator-backed note treats ARA-290, LL-37, Thymosin Alpha-1, SS-31, and DSIP as fit questions first. It focuses on immune context, inflammation and tissue-repair overlap, sleep and stress drag, and why a public knowledge site should keep resilience compounds tied to narrower practical questions instead of vague promises about full-system healing.",
-    relatedPeptideIds: ["pepti-ara-290", "pep-ll37", "pep-thymosin-alpha-1", "pep-ss31", "pep-dsip"],
+    relatedPeptideIds: ["pepti-ara-290", "pep-ll37", "pep-thymosin-alpha-1", "pep-ss31", "pep-dsip", "pepti-thymosin-alpha1-thymulin-complex"],
     relatedTopicIds: ["topic-immune-support", "topic-recovery", "topic-gut-inflammation", "topic-pharmacology"],
     createdAt: iso("2025-07-09"),
     updatedAt: iso("2026-04-02"),
@@ -13494,7 +13604,7 @@ export const articles: Article[] = [
     summary: "Keeps DSIP, SS-31, ARA-290, Thymosin Alpha-1, and LL-37 grounded in recovery rhythm, fatigue load, sleep drag, and the discipline to define which bottleneck a user is actually trying to move.",
     excerpt: "Resilience compounds become useful only after the stress, sleep, immune, or tissue-repair bottleneck is defined clearly enough to test.",
     bodyText: "This creator-backed note approaches DSIP, SS-31, ARA-290, Thymosin Alpha-1, and LL-37 through the practical lens of recovery rhythm. It focuses on sleep quality, fatigue load, inflammatory drag, tissue-protection framing, and why these compounds should be evaluated as narrow-fit tools rather than generic proof that the whole system is finally 'optimized.'",
-    relatedPeptideIds: ["pep-dsip", "pep-ss31", "pepti-ara-290", "pep-thymosin-alpha-1", "pep-ll37"],
+    relatedPeptideIds: ["pep-dsip", "pep-ss31", "pepti-ara-290", "pep-thymosin-alpha-1", "pep-ll37", "pepti-thymosin-alpha1-thymulin-complex"],
     relatedTopicIds: ["topic-sleep-stress", "topic-recovery", "topic-immune-support", "topic-longevity", "topic-pharmacology"],
     createdAt: iso("2025-08-14"),
     updatedAt: iso("2026-04-02"),
@@ -15407,7 +15517,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on ARA-290, SS-31, LL-37, DSIP, and Thymosin Alpha-1 with emphasis on recovery-fit logic and evidence boundaries.",
     tags: ["ara-290", "ss-31", "ll-37", "dsip", "thymosin-alpha-1"],
     topicIds: ["topic-immune-support", "topic-recovery", "topic-sleep-stress", "topic-longevity", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-ara-290", "pep-ss31", "pep-ll37", "pep-dsip", "pep-thymosin-alpha-1"],
+    relatedPeptideIds: ["pepti-ara-290", "pep-ss31", "pep-ll37", "pep-dsip", "pep-thymosin-alpha-1", "pepti-thymosin-alpha1-thymulin-complex"],
     createdAt: iso("2025-08-29"),
     updatedAt: iso("2026-04-02"),
   },

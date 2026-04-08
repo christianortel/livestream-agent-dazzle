@@ -2693,9 +2693,31 @@ It exists so the original review stays preserved while implementation status is 
     - `Acetic Acid` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by finishing a real support entity with existing vendor context instead of padding low-value blend or shelf artifacts
 
+### 153. Structural completion batch for Thymosin Alpha-1 / Thymulin Complex
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Thymosin Alpha-1 / Thymulin Complex` because the remaining blocker was not vendor absence; the generated Alpha BioMed product was already mapped, while the record itself still lacked direct reading depth, guide coverage, dose-guide coverage, pharmacokinetics, risk framing, storage/reconstitution, evidence-confidence language, and disclaimer depth
+  - fully completed:
+    - `Thymosin Alpha-1 / Thymulin Complex`
+  - extended the existing repair, resilience, and thymic-reading lane to include the actual stack record:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+  - added a direct stack-style local guide with:
+    - dose-guide coverage
+    - side-effect coverage
+    - bounded pharmacokinetics framing
+    - storage and reconstitution handling
+    - explicit evidence-confidence language
+    - medical disclaimer coverage
+  - verified against the compiled audit after build:
+    - `Thymosin Alpha-1 / Thymulin Complex` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by finishing a real vendor-backed thymic stack through mapped evidence and structural coverage instead of treating it like an unfinishable shelf artifact
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
 2. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for the remaining opaque/private-label SKUs
 3. Keep broadening creator/content freshness and non-YouTube depth so research and assistant context stay strong as public coverage expands
-4. Improve the now-live hosted assistant with stronger citations, request logging, timeout handling, and stricter guardrails instead of leaving it at the first working production cut
+4. Add the next honest compound-page evidence and thin-record completion slice instead of letting the remaining queue get dominated by unmapped shelf noise
