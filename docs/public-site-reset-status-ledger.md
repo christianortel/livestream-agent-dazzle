@@ -2886,6 +2886,34 @@ It exists so the original review stays preserved while implementation status is 
     - `Phenibut FAA` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by extending a real sibling lane instead of inventing a disconnected FAA evidence pack
 
+### 162. Structural completion batch for oral sexual-health pharma partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Amino Tadalafil` and `Dapoxetine` because both rows shared the same honest thin pattern:
+    - no real vendor blocker
+    - no missing disclaimer or dose-guide layer
+    - identical missing evidence, guide, pharmacokinetics, confidence, and system-mapping gaps
+  - fully completed:
+    - `Amino Tadalafil`
+    - `Dapoxetine`
+  - added a shared oral sexual-health pharma evidence pack with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added shared structural narrative backfills so both rows stay tied to narrow timing, side-effect, and fit logic instead of broad libido, endocrine, or relationship claims
+  - added full oral compound-guide coverage for both rows with:
+    - storage handling
+    - protocol facts
+    - use-case framing
+    - oral handling guidance
+    - bounded pharmacokinetics snapshots
+  - verified against the regenerated compiled audit after build:
+    - `Amino Tadalafil` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Dapoxetine` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real oral sexual-health lane through shared evidence and shared structural backfills instead of inventing peptide-style vendor coverage
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
