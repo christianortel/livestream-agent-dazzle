@@ -2460,6 +2460,21 @@ It exists so the original review stays preserved while implementation status is 
     - all three compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another small high-confidence lane instead of padding the ledger with broader unfinished claims
 
+### 136. Structural completion batch for appearance and longevity system-mapping partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real compounds that were already structurally strong and only missing system relevance mapping
+  - fully completed:
+    - `CB-03-01`
+    - `Pancragen`
+  - added topic mapping backfills so they now resolve into the correct public systems lanes:
+    - appearance, endocrine, and pharmacology for `CB-03-01`
+    - longevity, immune support, endocrine, and pharmacology for `Pancragen`
+  - verified against the compiled audit after build:
+    - both compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another narrow exact-gap lane instead of stretching into larger unfinished compounds
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

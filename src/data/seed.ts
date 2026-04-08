@@ -1549,6 +1549,9 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cardiac restoration or dependable longevity support.",
   },
+  "cb-03-01": {
+    topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
+  },
   oxytocin: {
     summarySuffix:
       "The social and sexual-signaling framing is interesting, but the practical evidence remains limited enough that connection or arousal language should stay cautious.",
@@ -1556,6 +1559,9 @@ const structuralNarrativeBackfillBySlug: Record<
       "Evidence remains narrower than the internet intimacy story suggests, so fertility, sexual-health, and behavior discussion should stay tied to bounded educational questions instead of certainty.",
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad relationship repair or dependable sexual-health support.",
+  },
+  pancragen: {
+    topicIds: ["topic-longevity", "topic-immune-support", "topic-endocrine", "topic-pharmacology"],
   },
   thymalin: {
     summarySuffix:
