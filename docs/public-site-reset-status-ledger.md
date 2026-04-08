@@ -2588,6 +2588,20 @@ It exists so the original review stays preserved while implementation status is 
     - `5-Amino-1MQ` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real imported-record singleton through the correct backfill layer instead of patching the merged output or inventing unnecessary new source records
 
+### 145. Structural completion batch for KPV
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `KPV` as the next clean singleton because vendor context and dose-guide coverage were already present, leaving only overall reading depth, guide coverage, pharmacokinetics, storage/reconstitution, evidence-confidence framing, and system relevance mapping
+  - fully completed:
+    - `KPV`
+  - added one public creator-backed article to close the remaining reading-depth gap without padding the catalog with redundant filler:
+    - `KPV Fit: Gut Irritation, Barrier Friction, and Why Anti-Inflammatory Language Still Needs Restraint`
+  - added structural narrative backfills plus a full compound-guide backfill so timing, handling, storage, and system mapping are expressed directly on the record instead of being inferred from nearby gut-support compounds
+  - verified against the compiled audit after build:
+    - `KPV` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by clearing a real imported-record singleton through the correct backfill layer instead of forcing vendor-context edits on compounds that still have broader blockers
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

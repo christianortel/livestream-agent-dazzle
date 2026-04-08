@@ -1121,6 +1121,15 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "NNMT inhibition is useful context, but the practical evidence remains limited and should not be overstated as dependable physique leverage.",
   },
+  kpv: {
+    topicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology", "topic-immune"],
+    summarySuffix:
+      "The anti-inflammatory framing is real, but practical human evidence remains limited enough that gut- and repair-support language should stay bounded and educational.",
+    overviewSuffix:
+      "Evidence remains narrower than the broader healing story often attached to KPV, so inflammation and barrier-support discussion should stay tied to narrow use-case questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful context, but the practical evidence remains limited and should not be overstated as dependable whole-system recovery leverage.",
+  },
   "ace-031": {
     topicIds: ["topic-anabolic-signaling", "topic-training", "topic-recovery", "topic-metabolic", "topic-pharmacology"],
   },
@@ -1688,6 +1697,43 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 4 },
       ],
       referenceLabel: "Oral NNMT-inhibition timing snapshot",
+    },
+  },
+  kpv: {
+    storage: [
+      { label: "Storage temp", value: "2-8 C after mixing" },
+      { label: "Powder handling", value: "Keep lyophilized vials cool, dry, and protected from light before reconstitution" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "1-2 times daily" },
+      { label: "Typical cycle", value: "2-6 weeks" },
+      { label: "Route", value: "Subcutaneous or oral depending format" },
+      { label: "Guardrail", value: "Anti-inflammatory and gut-support language should stay narrower than the broad healing certainty often attached to it" },
+    ],
+    researchIndications: [
+      { label: "Gut inflammation context", status: "Primary use case" },
+      { label: "Barrier-support discussion", status: "Commonly discussed" },
+      { label: "Recovery and tissue-irritation support", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "kpv-step-1", title: "Confirm the format first", detail: "KPV can be discussed as either an oral support product or a reconstituted peptide, so match the handling to the exact product before planning use." },
+      { id: "kpv-step-2", title: "Reconstitute gently if using a vial", detail: "For injectable peptide formats, add bacteriostatic water slowly against the vial wall and avoid aggressive shaking." },
+      { id: "kpv-step-3", title: "Keep the question narrow", detail: "Judge the run against gut irritation, inflammatory friction, or recovery comfort instead of letting broad healing language define the outcome." },
+    ],
+    pharmacokinetics: {
+      peak: "30-90 min",
+      halfLife: "~2-4 hrs",
+      clearance: "~12-24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 0.75, relativeLevel: 100 },
+        { hour: 2, relativeLevel: 62 },
+        { hour: 6, relativeLevel: 24 },
+        { hour: 12, relativeLevel: 9 },
+        { hour: 24, relativeLevel: 2 },
+      ],
+      referenceLabel: "Short-acting anti-inflammatory peptide timing snapshot",
     },
   },
   "bpc-157": {
@@ -12367,6 +12413,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-02"),
   },
   {
+    id: "art-kpv-gut-repair-fit",
+    slug: "kpv-gut-repair-fit",
+    title: "KPV Fit: Gut Irritation, Barrier Friction, and Why Anti-Inflammatory Language Still Needs Restraint",
+    sourceId: "src-vigorous-steve",
+    sourceSite: "Vigorous Steve",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/kpv-gut-repair-fit",
+    publishedAt: iso("2025-09-12"),
+    tags: ["kpv", "gut inflammation", "recovery", "anti-inflammatory"],
+    categoryIds: ["cat-recovery", "cat-immune"],
+    topicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
+    summary:
+      "Frames KPV around gut irritation, inflammatory friction, and why smoother symptom days should not be confused with broad repair certainty.",
+    excerpt:
+      "KPV sounds cleaner when it gets framed as a gut-healing anti-inflammatory peptide, but the useful question is still what concrete friction is being reduced and how confidently that change can be judged.",
+    bodyText:
+      "This creator-backed note keeps KPV inside a narrow educational frame: gut irritation, barrier-friction context, short-horizon symptom change, and why public explanations should separate anti-inflammatory curiosity from high-confidence tissue-restoration claims.",
+    relatedPeptideIds: ["pepti-kpv", "pepti-vip", "pepti-curcumin", "pep-bpc157"],
+    relatedTopicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
+    createdAt: iso("2025-09-12"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "art-thymalin-cardiogen-pubmed-context",
     slug: "thymalin-cardiogen-pubmed-context",
     title: "PubMed Context: Bioregulators, Resilience Narratives, and How Far the Evidence Really Goes",
@@ -15418,6 +15487,16 @@ export const sourceCitations: SourceCitation[] = [
     label: "Pinealon practical fit note",
     excerpt: "Slow-burn bioregulator language should not be confused with high-confidence cognition or anti-aging certainty.",
     url: "https://example.local/articles/pinealon-neuroprotection-fit",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-kpv-gut-repair-fit",
+    sourceId: "src-vigorous-steve",
+    entityType: "article",
+    entityId: "art-kpv-gut-repair-fit",
+    label: "KPV practical fit note",
+    excerpt: "Anti-inflammatory language should not be mistaken for broad gut-repair certainty when the real question is narrower symptom friction and tolerance.",
+    url: "https://example.local/articles/kpv-gut-repair-fit",
     createdAt: iso("2026-04-08"),
   },
   {
