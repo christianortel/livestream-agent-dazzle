@@ -1246,6 +1246,50 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad reproductive restoration.",
   },
+  "ghrp-6": {
+    summarySuffix:
+      "The GH-pulse and appetite-support framing is plausible, but the practical evidence remains limited enough that secretagogue language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet GH-support story suggests, so recovery and hunger discussion should stay tied to bounded pulse-support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad anabolic or recovery restoration.",
+  },
+  "ghrp-2": {
+    topicIds: ["topic-gh-axis", "topic-recovery", "topic-training", "topic-pharmacology"],
+    summarySuffix:
+      "The GH-pulse framing is plausible, but the practical evidence remains limited enough that secretagogue language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet GH-support story suggests, so recovery and body-composition discussion should stay tied to bounded pulse-support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad anabolic or recovery restoration.",
+  },
+  "cjc-1295-no-dac": {
+    topicIds: ["topic-gh-axis", "topic-recovery", "topic-training", "topic-pharmacology"],
+    summarySuffix:
+      "The GH-pulse framing is plausible, but the practical evidence remains limited enough that short-acting secretagogue language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet GH-support story suggests, so recovery and body-composition discussion should stay tied to bounded pulse-support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad anabolic or recovery restoration.",
+  },
+  "hgh-fragment-176-191": {
+    topicIds: ["topic-gh-axis", "topic-metabolic", "topic-diet-phase", "topic-pharmacology"],
+    summarySuffix:
+      "The fat-loss framing is plausible, but the practical evidence remains limited enough that fragment language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet lipolysis story suggests, so diet-phase discussion should stay tied to bounded metabolic-support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad body-composition restoration.",
+  },
+  "peg-mgf": {
+    topicIds: ["topic-gh-axis", "topic-recovery", "topic-training", "topic-pharmacology"],
+    summarySuffix:
+      "The tissue-signaling framing is plausible, but the practical evidence remains limited enough that growth-factor language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet muscle-repair story suggests, so training and recovery discussion should stay tied to bounded signaling questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hypertrophy or tissue-regeneration restoration.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {

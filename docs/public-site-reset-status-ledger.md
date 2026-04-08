@@ -2238,6 +2238,28 @@ It exists so the original review stays preserved while implementation status is 
     - all four compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
 
+### 124. Structural completion batch for secondary GH-axis partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real GH-axis and downstream-signaling compounds that were already structurally strong and only missing confidence framing plus system relevance mapping
+  - fully completed:
+    - `GHRP-2`
+    - `GHRP-6`
+    - `CJC-1295 NO DAC`
+    - `PEG-MGF`
+    - `HGH Fragment 176-191`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting GH-axis or growth-factor branding imply more confidence than the evidence supports
+  - added topic mapping backfills so they now resolve into the correct public systems lanes:
+    - GH axis
+    - recovery
+    - training
+    - metabolic / diet phase where applicable
+    - pharmacology support context
+  - verified against the compiled audit after build:
+    - all five compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
