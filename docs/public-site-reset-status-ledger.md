@@ -3143,6 +3143,34 @@ It exists so the original review stays preserved while implementation status is 
     - `Ventfort` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing one real Tanner bioregulator lane through shared evidence and structural backfills instead of inventing fake shelf coverage or fragmented one-off records
 
+### 171. Structural completion batch for experimental signaling partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Astressin-B` and `ITPP` because both rows shared the same honest experimental non-shelf pattern:
+    - no reading depth
+    - no structural guide layer
+    - no system mapping
+    - no honest peptide-shelf vendor path
+  - fully completed:
+    - `Astressin-B`
+    - `ITPP`
+  - added one shared experimental-signaling evidence lane with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added the exact structural backfills needed on both rows:
+    - system relevance mapping
+    - full compound-guide coverage
+    - bounded pharmacokinetics coverage
+    - route-aware storage and handling guidance
+  - treated vendor context honestly by marking both rows optional-vendor in the evidence audit, since forcing peptide-shelf vendor coverage for these non-shelf experimental compounds would be misleading
+  - verified against the regenerated compiled audit after build:
+    - `Astressin-B` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `ITPP` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing one real experimental-signaling lane through shared evidence and structural backfills instead of inventing fake shelf coverage or fragmented one-off records
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
