@@ -2863,6 +2863,29 @@ It exists so the original review stays preserved while implementation status is 
     - `Empagliflozin` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real metabolic/marker-management lane through shared evidence and shared structural backfills instead of inventing vendor coverage or scattering one-off edits
 
+### 161. Structural completion batch for Phenibut FAA
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Phenibut FAA` because it was a real thin row with an honest sibling evidence lane already present on `Phenibut`
+  - fully completed:
+    - `Phenibut FAA`
+  - extended the existing calm-focus evidence lane so `Phenibut FAA` now inherits:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added FAA-specific structural narrative backfills so the free-amino-acid format stays tied to the same rebound, tolerance, and dependence boundaries as the base compound
+  - added full compound-guide coverage for the imported FAA row with:
+    - storage handling
+    - protocol facts
+    - use-case framing
+    - oral-format handling guidance
+    - bounded pharmacokinetics snapshot
+  - verified against the regenerated compiled audit after build:
+    - `Phenibut FAA` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by extending a real sibling lane instead of inventing a disconnected FAA evidence pack
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

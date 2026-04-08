@@ -1212,6 +1212,15 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism can explain the acute effect, but the practical evidence stays bounded by rebound, tolerance, and dependence concerns.",
   },
+  "phenibut-faa": {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The free-amino-acid format changes handling, but it does not remove the real rebound, tolerance, and dependence context that has to stay visible.",
+    overviewSuffix:
+      "FAA language should stay inside the same narrow educational frame as Phenibut itself instead of reading like a cleaner loophole around the core dependence and rebound tradeoff.",
+    mechanismSuffix:
+      "Format differences matter less than the same bounded GABA-B and alpha-2-delta context, so public explanations still need to center rebound, tolerance drift, and next-day cost.",
+  },
   phenylpiracetam: {
     topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
     summarySuffix:
@@ -4157,6 +4166,43 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 2, relativeLevel: 62 },
         { hour: 4, relativeLevel: 100 },
         { hour: 8, relativeLevel: 58 },
+        { hour: 16, relativeLevel: 24 },
+        { hour: 24, relativeLevel: 8 },
+      ],
+      referenceLabel: "GABA-B support timing snapshot",
+    },
+  },
+  "phenibut-faa": {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and tightly sealed" },
+      { label: "Format handling", value: "Free-amino-acid powder; protect from moisture and keep sealed between uses" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Intermittent only" },
+      { label: "Typical cycle", value: "Short, spaced use" },
+      { label: "Route", value: "Oral or sublingual handling context" },
+      { label: "Guardrail", value: "Format changes do not remove dependence and rebound risk" },
+    ],
+    researchIndications: [
+      { label: "Anxiety relief", status: "Primary use case" },
+      { label: "Sleep-support context", status: "Commonly discussed" },
+      { label: "Stress-heavy social or performance windows", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "phenibut-faa-step-1", title: "Treat as ready-to-use oral powder", detail: "Phenibut FAA is still an oral-format compound and does not involve peptide-style reconstitution or vial preparation." },
+      { id: "phenibut-faa-step-2", title: "Keep spacing conservative", detail: "The FAA form can change handling and gram-for-gram discussion, but the public guardrail is still tolerance, rebound, and dependence pull." },
+      { id: "phenibut-faa-step-3", title: "Judge the next day, not just the first hours", detail: "Track sleep, rebound anxiety, mood, and dependence pressure instead of treating short-term calm as proof the format is safer." },
+    ],
+    pharmacokinetics: {
+      peak: "2-4 hrs",
+      halfLife: "~5-8 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 2, relativeLevel: 60 },
+        { hour: 4, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 56 },
         { hour: 16, relativeLevel: 24 },
         { hour: 24, relativeLevel: 8 },
       ],
@@ -14326,7 +14372,7 @@ export const articles: Article[] = [
     summary: "Maps Bromantane, Phenibut, and Phenylpiracetam into the literature around calm-focus support, stimulant tradeoffs, GABAergic risk, and why nootropic performance compounds need tighter boundaries than internet discussions usually give them.",
     excerpt: "A compound can improve calm, drive, or output and still be a bad fit once tolerance, rebound, and sleep cost are counted honestly.",
     bodyText: "This literature-map record organizes Bromantane, Phenibut, and Phenylpiracetam around the public-site questions that actually matter: smooth stimulation versus hidden sleep cost, anxiolysis versus dependence risk, alertness versus rebound, and why a one-stop knowledge base has to separate acute usefulness from whether a compound still makes sense after tolerance, next-day function, and total stimulant load are considered.",
-    relatedPeptideIds: ["pepti-bromantane", "pepti-phenibut", "pepti-phenylpiracetam", "pepti-noopept", "pepti-fladrafinil"],
+    relatedPeptideIds: ["pepti-bromantane", "pepti-phenibut", "pepti-phenibut-faa", "pepti-phenylpiracetam", "pepti-noopept", "pepti-fladrafinil"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-07-03"),
     updatedAt: iso("2026-04-03"),
@@ -14346,7 +14392,7 @@ export const articles: Article[] = [
     summary: "Frames Bromantane, Phenibut, and Phenylpiracetam around fit first: whether the user needs calm, stimulation, sleep support, or stress relief, and whether the compound is being used to cover for a broken baseline instead of solving a narrow problem.",
     excerpt: "Acute productivity is the easiest thing in the world to over-credit when the baseline system was already unstable.",
     bodyText: "This creator-backed note treats Bromantane, Phenibut, and Phenylpiracetam as fit questions rather than default nootropic wins. It focuses on smooth stimulation, anxiolytic pull, sleep and rebound cost, and why a public knowledge site should keep calm-focus compounds tied to specific bottlenecks instead of letting them substitute for sleep, total stimulant management, or basic stress control.",
-    relatedPeptideIds: ["pepti-bromantane", "pepti-phenibut", "pepti-phenylpiracetam", "pepti-noopept", "pepti-fladrafinil"],
+    relatedPeptideIds: ["pepti-bromantane", "pepti-phenibut", "pepti-phenibut-faa", "pepti-phenylpiracetam", "pepti-noopept", "pepti-fladrafinil"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-09-11"),
     updatedAt: iso("2026-04-03"),
@@ -14366,7 +14412,7 @@ export const articles: Article[] = [
     summary: "Keeps Bromantane, Phenibut, and Phenylpiracetam grounded in escalation logic, especially the tradeoff between acute output or calm and the longer-term cost in tolerance, rebound, and system stability.",
     excerpt: "The nootropic starts looking worse the moment the next day matters as much as the first few hours.",
     bodyText: "This creator-backed note organizes Bromantane, Phenibut, and Phenylpiracetam around escalation discipline. It focuses on tolerance drift, rebound anxiety or fatigue, stimulation layering, and why the public explanation has to include what happens after the useful window ends, not just what the compound feels like in the first productive hour.",
-    relatedPeptideIds: ["pepti-bromantane", "pepti-phenibut", "pepti-phenylpiracetam", "pepti-noopept", "pepti-fladrafinil"],
+    relatedPeptideIds: ["pepti-bromantane", "pepti-phenibut", "pepti-phenibut-faa", "pepti-phenylpiracetam", "pepti-noopept", "pepti-fladrafinil"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-09-15"),
     updatedAt: iso("2026-04-03"),
@@ -16094,7 +16140,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on Bromantane, Phenibut, and Phenylpiracetam with emphasis on tolerance, rebound, calm-focus tradeoffs, and next-day cost.",
     tags: ["bromantane", "phenibut", "phenylpiracetam", "focus", "rebound"],
     topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-bromantane", "pepti-phenibut", "pepti-phenylpiracetam", "pepti-noopept", "pepti-fladrafinil"],
+    relatedPeptideIds: ["pepti-bromantane", "pepti-phenibut", "pepti-phenibut-faa", "pepti-phenylpiracetam", "pepti-noopept", "pepti-fladrafinil"],
     createdAt: iso("2025-09-17"),
     updatedAt: iso("2026-04-03"),
   },
