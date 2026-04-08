@@ -1505,6 +1505,42 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hair restoration or dependable anti-androgen success.",
   },
+  follistatin: {
+    topicIds: ["topic-anabolic-signaling", "topic-training", "topic-recovery", "topic-metabolic", "topic-pharmacology"],
+    summarySuffix:
+      "The myostatin-pathway framing is interesting, but the practical evidence remains limited enough that broad growth language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet anabolic story suggests, so training and recovery discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad muscle gain or dependable recomposition support.",
+  },
+  hexarelin: {
+    topicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-recovery", "topic-pharmacology"],
+    summarySuffix:
+      "The stronger-pulse framing is interesting, but the practical evidence remains limited enough that recovery and body-composition language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet GH-axis story suggests, so pulse and recovery discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad recovery improvement or dependable physique support.",
+  },
+  mazdutide: {
+    topicIds: ["topic-metabolic", "topic-diet-phase", "topic-pharmacology", "topic-training"],
+    summarySuffix:
+      "The weekly metabolic-tool framing is interesting, but the practical evidence remains limited enough that effortless-fat-loss language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet metabolic story suggests, so appetite and diet-phase discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad metabolic repair or dependable fat-loss support.",
+  },
+  mgf: {
+    topicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-recovery", "topic-pharmacology"],
+    summarySuffix:
+      "The repair-signaling framing is interesting, but the practical evidence remains limited enough that local-growth language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet repair story suggests, so recovery and tissue-signaling discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad regeneration or dependable muscle-repair support.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
