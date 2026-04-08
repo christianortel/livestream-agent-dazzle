@@ -2386,6 +2386,26 @@ It exists so the original review stays preserved while implementation status is 
     - all six compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent confidence-only lane before moving back into harder partials that still need guide, vendor, or evidence-depth work
 
+### 132. Structural completion batch for longevity-signaling partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real longevity-signaling compounds that were already structurally strong and only missing evidence-confidence framing plus system relevance mapping
+  - fully completed:
+    - `Humanin`
+    - `FOXO4-DRI`
+    - `Vilon`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting anti-aging, senolytic, or resilience branding imply more confidence than the evidence supports
+  - added topic mapping backfills so they now resolve into the correct public systems lanes:
+    - longevity
+    - recovery
+    - immune support where applicable
+    - cognition where applicable
+    - pharmacology support context
+  - verified against the compiled audit after build:
+    - all three compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

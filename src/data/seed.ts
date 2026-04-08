@@ -1451,6 +1451,33 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad energy restoration or a stand-in for fixing every fatigue problem.",
   },
+  humanin: {
+    topicIds: ["topic-longevity", "topic-recovery", "topic-cognition", "topic-pharmacology"],
+    summarySuffix:
+      "The longevity framing is interesting, but the practical evidence remains limited enough that resilience and mitochondrial-support language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet anti-aging story suggests, so recovery and longevity discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad anti-aging restoration or dependable mitochondrial recovery.",
+  },
+  "foxo4-dri": {
+    topicIds: ["topic-longevity", "topic-recovery", "topic-immune-support", "topic-pharmacology"],
+    summarySuffix:
+      "The senolytic framing is interesting, but the practical evidence remains limited enough that anti-aging language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet longevity story suggests, so recovery and resilience discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad senescent-cell cleanup or dependable anti-aging recovery.",
+  },
+  vilon: {
+    topicIds: ["topic-longevity", "topic-immune-support", "topic-recovery", "topic-pharmacology"],
+    summarySuffix:
+      "The immune-support and longevity framing is interesting, but the practical evidence remains limited enough that rejuvenation language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet bioregulator story suggests, so resilience discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad immune restoration or dependable rejuvenation support.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
