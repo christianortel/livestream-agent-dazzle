@@ -2328,6 +2328,26 @@ It exists so the original review stays preserved while implementation status is 
     - all three compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent near-complete flagship lane before moving down into thinner records
 
+### 129. Structural completion batch for cognition-signaling partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real cognition-signaling compounds that were already structurally strong and only missing evidence-confidence framing plus system relevance mapping
+  - fully completed:
+    - `DNSP-11`
+    - `FGL`
+    - `P21`
+    - `PE-22-28`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting neurorepair or cognition-restoration branding imply more confidence than the evidence supports
+  - added topic mapping backfills so they now resolve into the correct public systems lanes:
+    - cognition
+    - nootropics
+    - sleep and stress
+    - pharmacology support context
+  - verified against the compiled audit after build:
+    - all four compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

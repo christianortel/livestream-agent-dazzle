@@ -1358,6 +1358,42 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad anabolic restoration.",
   },
+  "dnsp-11": {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The neurorepair framing is interesting, but the practical evidence remains limited enough that restoration language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet cognition-recovery story suggests, so focus and resilience discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad neurorestoration or dependable cognitive recovery.",
+  },
+  fgl: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The cognition-support framing is interesting, but the practical evidence remains limited enough that synaptic-optimization language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet nootropics story suggests, so cognition and resilience discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cognitive repair or reliable performance support.",
+  },
+  p21: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The experimental neurorepair framing is interesting, but the practical evidence remains limited enough that restoration language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet cognition-recovery story suggests, so nootropic discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad neural restoration or dependable cognitive recovery.",
+  },
+  "pe-22-28": {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The experimental mood-and-cognition framing is interesting, but the practical evidence remains limited enough that restoration language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet nootropic story suggests, so cognition and stress-load discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad mood restoration or dependable cognitive recovery.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
