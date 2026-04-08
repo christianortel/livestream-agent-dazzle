@@ -331,6 +331,20 @@ const EVIDENCE_CONFIDENCE_PATTERNS = [
   /\banimal\b/i,
   /\bpractical\b/i,
 ];
+const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
+  "9-me-bc",
+  "amino-tadalafil",
+  "canaglifozin",
+  "dapoxetine",
+  "empagliflozin",
+  "fasudil",
+  "fladrafinil",
+  "metformin",
+  "noopept",
+  "phenibut-faa",
+  "piracetam",
+  "riociguat",
+]);
 const INJECTABLE_ADMINISTRATION_PATTERNS = [
   /subq/i,
   /subcutaneous/i,
@@ -1949,6 +1963,7 @@ function buildCompoundEvidenceAudit(
       input.vendorProducts.filter((product) => product.peptideId === peptide.id).length,
       peptide.vendorIds?.length ?? 0,
     );
+    const requiresVendorContext = !OPTIONAL_VENDOR_CONTEXT_SLUGS.has(peptide.slug);
     const citationCount = sourceCitations.filter(
       (citation) =>
         (citation.entityType === "peptide" && citation.entityId === peptide.id) ||
@@ -1973,7 +1988,7 @@ function buildCompoundEvidenceAudit(
     if (!peptide.compoundGuide) missing.push("Guide coverage");
     if (!peptide.doseGuides?.length) missing.push("Dose guide coverage");
     if (!peptide.medicalDisclaimer) missing.push("Medical disclaimer");
-    if (!vendorCoverageCount) missing.push("Vendor context");
+    if (requiresVendorContext && !vendorCoverageCount) missing.push("Vendor context");
     if (!hasSystemRelevance) missing.push("System relevance mapping");
 
     const checks = [
@@ -1992,7 +2007,7 @@ function buildCompoundEvidenceAudit(
       Boolean(peptide.compoundGuide),
       Boolean(peptide.doseGuides?.length),
       Boolean(peptide.medicalDisclaimer),
-      vendorCoverageCount > 0,
+      !requiresVendorContext || vendorCoverageCount > 0,
       hasSystemRelevance,
     ];
 

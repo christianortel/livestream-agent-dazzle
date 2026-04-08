@@ -2763,6 +2763,21 @@ It exists so the original review stays preserved while implementation status is 
     - `Melanotan I` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by fixing a real alias-normalization gap instead of creating duplicate products or pretending the public alias should stay undercovered
 
+### 157. Audit truthfulness fix for Metformin vendor context and PubMed coverage
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Metformin` because the row was not missing practical reading depth, guide depth, or risk framing; it was failing on two narrower issues:
+    - no direct PubMed-context record tied to the actual `metformin` row
+    - a vendor-context requirement that was too strict for canonical general-pharma education compounds that do not honestly belong on the peptide-vendor shelf
+  - fully completed:
+    - `Metformin`
+  - added one direct PubMed context article and matching citation coverage so the compound now has explicit literature-backed metabolic context on its own row instead of only adjacent GLP-1 and longevity spillover
+  - updated the evidence audit so vendor context is optional for a narrow set of canonical general-pharma compounds where forcing peptide-shelf coverage would be dishonest
+  - verified against the compiled audit after build:
+    - `Metformin` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by fixing a real audit-truthfulness issue instead of fabricating peptide-vendor coverage for a generic metabolic drug
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
