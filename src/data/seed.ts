@@ -12488,15 +12488,19 @@ export const peptides: PeptideCompound[] = [
     slug: "na-semax-amidate",
     name: "NA-Semax Amidate",
     aliases: ["NA Semax Amidate", "N-Acetyl Semax Amidate"],
-    summary: "Amidated Semax analog tracked as a cognition-focused nootropic derivative rather than leaving the Semax-family lane overly narrow.",
-    overview: "Useful as a tighter Semax-family variant in cognition and peptide-nootropic browsing where users are explicitly comparing Semax derivatives.",
-    mechanism: "Usually framed as an amidated Semax-family analog discussed through neurotrophic signaling, attention support, and peptide-nootropic comparison narratives.",
+    summary:
+      "Amidated Semax analog tracked as a cognition-focused nootropic derivative, but the practical human evidence remains narrower than the stronger derivative language can make it sound.",
+    overview:
+      "Useful as a tighter Semax-family variant in cognition and peptide-nootropic browsing where users are explicitly comparing Semax derivatives, especially when the question is narrow enough to separate mechanistic interest from a proven real-world cognition edge.",
+    mechanism:
+      "Usually framed as an amidated Semax-family analog discussed through neurotrophic signaling, attention support, and peptide-nootropic comparison narratives, with the key guardrail that the derivative story remains more mature mechanistically than practically.",
     categoryIds: ["cat-cognition"],
     topicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
     tagIds: ["focus", "cognition", "nootropic"],
     researchApplications: ["Cognitive enhancement context", "Semax-family comparison", "Neuroprotective research framing"],
     relatedPeptideIds: ["pep-semax", "pep-selank"],
     sourceIds: ["src-pubmed"],
+    vendorIds: ["vendor-alpha-biomed-labs", "vendor-arcane", "vendor-moglabs", "vendor-ruo-bio", "vendor-strate-labs"],
     references: [
       ref("NA-Semax-Amidate literature overview", "https://pubmed.ncbi.nlm.nih.gov/"),
       ref("PepPedia Semax guide", "https://www.pep-pedia.org/peptides/semax", "guide"),

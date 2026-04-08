@@ -2731,6 +2731,21 @@ It exists so the original review stays preserved while implementation status is 
     - `VIP` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by fixing a real alias/vendor-context mismatch instead of duplicating vendor products or marking an obviously split record complete by assertion
 
+### 155. Structural completion batch for NA-Semax Amidate alias vendor context
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `NA-Semax Amidate` because the row was already structurally complete and the only remaining failures were alias-level:
+    - missing evidence-confidence framing
+    - missing vendor context on the derivative record
+  - fully completed:
+    - `NA-Semax Amidate`
+  - added bounded evidence-confidence language directly on the alias record so the derivative story stays narrower than the practical human evidence base
+  - added explicit vendor IDs drawn from the real Semax shelf so the amidated derivative record now carries honest public vendor context instead of looking artificially unmapped
+  - verified against the compiled audit after build:
+    - `NA-Semax Amidate` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by fixing a real alias/vendor-context gap instead of fabricating new evidence or duplicating product rows
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
