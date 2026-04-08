@@ -1963,6 +1963,31 @@ It exists so the original review stays preserved while implementation status is 
     - `/api/assistant/respond`
   - this keeps the first live hosted assistant cut safer by failing fast and surfacing the timeout state honestly instead of silently stalling
 
+### 111. Hosted assistant request logging
+
+- Status: `Done`
+- Notes:
+  - `/api/assistant/respond` now emits structured assistant request logs instead of relying on ad hoc console output
+  - each request now records:
+    - request id
+    - method
+    - answer style
+    - grounding mode
+    - scope label
+    - searched-corpora counts
+    - citation and passage counts
+    - query length only, not the raw user question
+    - duration
+    - provider result
+    - fallback state
+    - provider error when present
+  - request completion and failure are now distinguishable in logs:
+    - `assistant.respond.received`
+    - `assistant.respond.completed`
+    - `assistant.respond.failed`
+    - `assistant.respond.method_not_allowed`
+  - this keeps the first production logging layer useful without leaking the raw prompt or retrieved passage text into logs
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
