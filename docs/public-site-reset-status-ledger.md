@@ -2308,6 +2308,26 @@ It exists so the original review stays preserved while implementation status is 
     - both compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
 
+### 128. Structural completion batch for near-complete flagship partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted high-interest real compounds that were already near complete and only missing one or two structural audit fields
+  - fully completed:
+    - `NAD+`
+    - `IGF-1 LR3`
+    - `GHK-Cu`
+  - added structural narrative backfills so `NAD+` and `IGF-1 LR3` now carry explicit evidence-boundary language instead of letting mitochondrial or growth-factor branding imply more confidence than the evidence supports
+  - added topic mapping backfills so `NAD+` now resolves into the correct public systems lanes:
+    - metabolic
+    - longevity
+    - recovery
+    - pharmacology support context
+  - added the missing `GHK-Cu` pharmacokinetics block so the record now clears the last remaining compound-guide audit gap
+  - verified against the compiled audit after build:
+    - all three compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent near-complete flagship lane before moving down into thinner records
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

@@ -1341,6 +1341,23 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cognitive restoration.",
   },
+  "nad+": {
+    topicIds: ["topic-metabolic", "topic-longevity", "topic-recovery", "topic-pharmacology"],
+    summarySuffix:
+      "The energy-support framing is plausible, but the practical evidence remains limited enough that mitochondrial and anti-aging language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet longevity story suggests, so metabolic and recovery discussion should stay tied to bounded energy-support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad anti-aging or metabolic restoration.",
+  },
+  "igf-1-lr3": {
+    summarySuffix:
+      "The anabolic-signaling framing is plausible, but the practical evidence remains limited enough that growth-factor language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet muscle-growth story suggests, so training and bloodwork discussion should stay tied to bounded signaling questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad anabolic restoration.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
@@ -1931,6 +1948,21 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
       { id: "ghk-step-2", title: "If using a vial, mix gently", detail: "Add BAC water slowly down the vial wall and avoid harsh shaking during reconstitution." },
       { id: "ghk-step-3", title: "Protect the finished solution", detail: "Keep the prepared vial or topical solution cool and protected once opened." },
     ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~6-12 hrs",
+      clearance: "~24-36 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 62 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 58 },
+        { hour: 16, relativeLevel: 24 },
+        { hour: 24, relativeLevel: 8 },
+      ],
+      referenceLabel: "Copper-peptide signaling timing snapshot",
+    },
   },
   "melanotan-i": {
     storage: [
