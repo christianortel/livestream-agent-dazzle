@@ -2475,6 +2475,17 @@ It exists so the original review stays preserved while implementation status is 
     - both compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another narrow exact-gap lane instead of stretching into larger unfinished compounds
 
+### 137. Structural completion batch for MSC Exosomes
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `MSC Exosomes` as a real high-interest singleton that was already structurally strong and only missing pharmacokinetics coverage plus evidence-confidence framing
+  - added structural narrative backfills so the summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting regenerative branding imply more confidence than the evidence supports
+  - added a format-bounded pharmacokinetics block so the record no longer presents exosomes as a timeless concept without any exposure or handling window at all
+  - verified against the compiled audit after build:
+    - `MSC Exosomes` now drops out of the below-standard queue
+  - this keeps the queue honest by closing a finishable high-interest singleton instead of forcing a weaker vendor-context workaround on a different compound
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

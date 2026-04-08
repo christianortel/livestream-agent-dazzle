@@ -1563,6 +1563,14 @@ const structuralNarrativeBackfillBySlug: Record<
   pancragen: {
     topicIds: ["topic-longevity", "topic-immune-support", "topic-endocrine", "topic-pharmacology"],
   },
+  "msc-exosomes": {
+    summarySuffix:
+      "The regenerative-support framing is interesting, but the practical evidence remains limited enough that broad repair language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet regenerative story suggests, so recovery and appearance discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad tissue restoration or dependable anti-aging support.",
+  },
   thymalin: {
     summarySuffix:
       "The resilience and immune-support framing is interesting, but the practical evidence remains limited enough that rejuvenation language should stay cautious.",
@@ -3504,6 +3512,20 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
       { id: "msc-step-2", title: "Use immediately after thawing", detail: "Exosomes degrade quickly once thawed. Do not re-freeze thawed product." },
       { id: "msc-step-3", title: "Confirm the product format", detail: "MSC exosome products vary widely in format (topical, injectable, IV); follow the specific product handling instructions." },
     ],
+    pharmacokinetics: {
+      peak: "Format-dependent; local uptake or systemic exposure varies widely by product",
+      halfLife: "Not standardized across public products",
+      clearance: "Hours to days depending route and vesicle handling",
+      window: "Product- and route-specific",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 2, relativeLevel: 48 },
+        { hour: 8, relativeLevel: 72 },
+        { hour: 24, relativeLevel: 55 },
+        { hour: 48, relativeLevel: 28 },
+      ],
+      referenceLabel: "MSC exosome format-dependent exposure snapshot",
+    },
   },
   "a-klotho-mab": {
     storage: [
