@@ -2914,6 +2914,34 @@ It exists so the original review stays preserved while implementation status is 
     - `Dapoxetine` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real oral sexual-health lane through shared evidence and shared structural backfills instead of inventing peptide-style vendor coverage
 
+### 163. Structural completion batch for vascular-pharmacology partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Fasudil` and `Riociguat` because both rows shared the same honest thin pattern:
+    - no real vendor blocker
+    - no missing disclaimer or dose-guide layer
+    - identical missing evidence, guide, pharmacokinetics, confidence, and system-mapping gaps
+  - fully completed:
+    - `Fasudil`
+    - `Riociguat`
+  - added a shared vascular-pharmacology evidence pack with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added shared structural narrative backfills so both rows stay tied to narrow vascular-fit, pressure-tradeoff, and hypotension logic instead of broad cardiovascular or sexual-health restoration claims
+  - added full oral compound-guide coverage for both rows with:
+    - storage handling
+    - protocol facts
+    - use-case framing
+    - oral handling guidance
+    - bounded pharmacokinetics snapshots
+  - verified against the regenerated compiled audit after build:
+    - `Fasudil` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Riociguat` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real vascular-pharmacology lane through shared evidence and shared structural backfills instead of inventing shelf coverage or overstating vasodilation as a system fix
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
