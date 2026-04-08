@@ -1290,6 +1290,33 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hypertrophy or tissue-regeneration restoration.",
   },
+  "mt-1": {
+    topicIds: ["topic-appearance", "topic-sexual-health", "topic-pharmacology"],
+    summarySuffix:
+      "The tanning and melanocortin framing is plausible, but the practical evidence remains limited enough that appearance language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet tanning story suggests, so pigmentation discussion should stay tied to bounded appearance-support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad aesthetic or libido restoration.",
+  },
+  "mt-2": {
+    topicIds: ["topic-appearance", "topic-sexual-health", "topic-pharmacology"],
+    summarySuffix:
+      "The tanning and melanocortin framing is plausible, but the practical evidence remains limited enough that appearance language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet tanning story suggests, so pigmentation and side-effect discussion should stay tied to bounded appearance-support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad aesthetic or libido restoration.",
+  },
+  "ru-58841": {
+    topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
+    summarySuffix:
+      "The hair-preservation framing is plausible, but the practical evidence remains limited enough that topical antiandrogen language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet hair-loss story suggests, so appearance discussion should stay tied to bounded topical-use questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hair-restoration certainty.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {

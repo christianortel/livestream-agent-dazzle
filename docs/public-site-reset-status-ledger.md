@@ -2260,6 +2260,25 @@ It exists so the original review stays preserved while implementation status is 
     - all five compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
 
+### 125. Structural completion batch for appearance-signaling partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real appearance-signaling compounds that were already structurally strong and only missing confidence framing plus system relevance mapping
+  - fully completed:
+    - `MT-1`
+    - `MT-2`
+    - `RU-58841`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting tanning or antiandrogen branding imply more confidence than the evidence supports
+  - added topic mapping backfills so they now resolve into the correct public systems lanes:
+    - appearance
+    - sexual health where applicable
+    - endocrine where applicable
+    - pharmacology support context
+  - verified against the compiled audit after build:
+    - all three compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
