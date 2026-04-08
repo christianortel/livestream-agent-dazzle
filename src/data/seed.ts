@@ -1317,6 +1317,22 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad hair-restoration certainty.",
   },
+  hcg: {
+    summarySuffix:
+      "The fertility-support framing is plausible, but the practical evidence remains limited enough that maintenance and recovery language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet fertility-support story suggests, so endocrine and fertility discussion should stay tied to bounded planning questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad fertility or endocrine restoration.",
+  },
+  enclomiphene: {
+    summarySuffix:
+      "The recovery and fertility-support framing is plausible, but the practical evidence remains limited enough that SERM language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet recovery story suggests, so endocrine and fertility discussion should stay tied to bounded planning questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad endocrine restoration.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
@@ -11445,6 +11461,26 @@ export const articles: Article[] = [
     relatedTopicIds: ["topic-fertility"],
     createdAt: iso("2025-10-03"),
     updatedAt: iso("2026-02-03"),
+  },
+  {
+    id: "art-fertility-axis-pubmed-context",
+    slug: "fertility-axis-pubmed-context",
+    title: "PubMed Context: hCG, hMG, Enclomiphene, and Fertility Planning After Suppression",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-06-09"),
+    tags: ["pubmed", "fertility", "hcg", "hmg", "enclomiphene"],
+    categoryIds: ["cat-endocrine", "cat-bloodwork", "cat-ped"],
+    topicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-pharmacology"],
+    summary: "Maps hCG, hMG, and enclomiphene into the fertility-planning literature while keeping suppression depth, timeline, and lab context more important than protocol fantasy.",
+    excerpt: "Fertility planning only gets more confusing when recovery tools are treated like guarantees instead of timeline-dependent context.",
+    bodyText: "This literature-map record organizes hCG, hMG, and enclomiphene around the questions that matter for a public knowledge base: how much suppression occurred, what the planning window is, how labs should steer interpretation, and why fertility-support compounds should be framed through evidence limits and timelines instead of certainty.",
+    relatedPeptideIds: ["pep-hcg", "pep-hmg", "pep-enclomiphene"],
+    relatedTopicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-pharmacology"],
+    createdAt: iso("2025-06-09"),
+    updatedAt: iso("2026-04-08"),
   },
   {
     id: "art-estrogen-context",

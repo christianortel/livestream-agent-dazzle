@@ -2279,6 +2279,21 @@ It exists so the original review stays preserved while implementation status is 
     - all three compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
 
+### 126. Structural completion batch for fertility and endocrine partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real fertility and endocrine compounds that were already structurally strong and only missing PubMed depth plus confidence framing where applicable
+  - fully completed:
+    - `Enclomiphene`
+    - `hCG`
+    - `hMG`
+  - added a shared PubMed literature-map article so fertility planning around gonadotropins and SERM support now has direct literature-backed reading instead of only creator and practical article coverage
+  - added structural narrative backfills so the `Enclomiphene` and `hCG` summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting recovery or fertility branding imply more confidence than the evidence supports
+  - verified against the compiled audit after build:
+    - all three compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
