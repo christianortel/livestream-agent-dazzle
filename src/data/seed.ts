@@ -1106,6 +1106,7 @@ const structuralNarrativeBackfillBySlug: Record<
   string,
   {
     topicIds?: string[];
+    researchApplications?: string[];
     summarySuffix?: string;
     overviewSuffix?: string;
     mechanismSuffix?: string;
@@ -1496,6 +1497,20 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad wrinkle reversal or dependable skin restoration.",
   },
+  "sm-04554": {
+    topicIds: ["topic-appearance", "topic-sexual-health", "topic-recovery", "topic-pharmacology"],
+    researchApplications: [
+      "Topical cosmetic-signaling review",
+      "Appearance and tissue-support context",
+      "Claim-boundary and tolerance review",
+    ],
+    summarySuffix:
+      "The cosmetic-signaling framing is interesting, but the practical evidence remains limited enough that regeneration and appearance language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet cosmetic story suggests, so topical appearance discussion should stay tied to bounded visible-change questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad skin restoration or dependable regenerative support.",
+  },
   topilutamide: {
     topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
     summarySuffix:
@@ -1600,6 +1615,7 @@ function applyStructuralNarrativeBackfill(peptide: PeptideCompound): PeptideComp
     overview: appendNarrativeSuffix(peptide.overview, template.overviewSuffix),
     mechanism: appendNarrativeSuffix(peptide.mechanism, template.mechanismSuffix),
     topicIds: uniqueStrings([...(peptide.topicIds ?? []), ...(template.topicIds ?? [])]),
+    researchApplications: uniqueStrings([...(peptide.researchApplications ?? []), ...(template.researchApplications ?? [])]),
   };
 }
 
