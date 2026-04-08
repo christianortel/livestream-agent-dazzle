@@ -2746,6 +2746,23 @@ It exists so the original review stays preserved while implementation status is 
     - `NA-Semax Amidate` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by fixing a real alias/vendor-context gap instead of fabricating new evidence or duplicating product rows
 
+### 156. Structural completion batch for Melanotan I alias normalization
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Melanotan I` because the row was already structurally and evidentially complete, and the only remaining failures were alias-level:
+    - missing evidence-confidence framing
+    - missing vendor context on the public alias record
+    - missing recovery-lane system mapping for the photoprotection / skin-stress crossover
+  - fully completed:
+    - `Melanotan I`
+  - added bounded evidence-confidence language directly on the alias record so the cosmetic and photoprotection story stays narrower than the practical evidence base
+  - added explicit vendor IDs drawn from the real `MT-1` shelf so the public alias now carries honest vendor context instead of looking artificially unmapped
+  - added recovery topic mapping to reflect the existing photoprotection and skin-stress crossover already present in the appearance/cosmetic literature lane
+  - verified against the compiled audit after build:
+    - `Melanotan I` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by fixing a real alias-normalization gap instead of creating duplicate products or pretending the public alias should stay undercovered
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

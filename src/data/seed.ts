@@ -8367,15 +8367,19 @@ export const peptides: PeptideCompound[] = [
     slug: "melanotan-i",
     name: "Melanotan I",
     aliases: ["Afamelanotide", "MT1"],
-    summary: "Melanocortin receptor agonist tracked for tanning, photoprotection, and safer melanocortin comparison against the harsher MT-II branch.",
-    overview: "Useful as a first-class appearance-lane entity when users are comparing photoprotection-oriented melanocortin material instead of collapsing everything into Melanotan II.",
-    mechanism: "Usually framed through selective MC1 receptor agonism, melanin production support, and photoprotective pigmentation narratives.",
+    summary:
+      "Melanocortin receptor agonist tracked for tanning, photoprotection, and safer melanocortin comparison against the harsher MT-II branch, but the practical evidence remains narrower than the clean cosmetic story can make it sound.",
+    overview:
+      "Useful as a first-class appearance-lane entity when users are comparing photoprotection-oriented melanocortin material instead of collapsing everything into Melanotan II, especially when the question overlaps with UV stress, pigment response, and skin-recovery tradeoffs rather than generic aesthetic certainty.",
+    mechanism:
+      "Usually framed through selective MC1 receptor agonism, melanin production support, and photoprotective pigmentation narratives, with the key guardrail that mechanistic selectivity is stronger than broad real-world confidence about appearance outcomes.",
     categoryIds: ["cat-cosmetic"],
-    topicIds: ["topic-pharmacology", "topic-appearance"],
+    topicIds: ["topic-pharmacology", "topic-appearance", "topic-recovery"],
     tagIds: ["tanning", "melanocortin", "photoprotection"],
     researchApplications: ["Photoprotection review", "Tanning workflow context", "Melanocortin selectivity comparison"],
     relatedPeptideIds: ["pep-melanotan2", "pep-pt141"],
     sourceIds: ["src-pubmed"],
+    vendorIds: ["vendor-arcane", "vendor-moglabs", "vendor-ruo-bio"],
     references: [
       ref("Melanotan I literature overview", "https://pubmed.ncbi.nlm.nih.gov/"),
       ref("PepPedia Melanotan I guide", "https://www.pep-pedia.org/peptides/melanotan-1", "guide"),
