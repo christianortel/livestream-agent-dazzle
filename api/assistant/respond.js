@@ -3,6 +3,18 @@ import { generateAssistantAnswer } from "../../server/assistant-provider.mjs";
 const DEFAULT_ASSISTANT_RATE_LIMIT_WINDOW_MS = 60_000;
 const DEFAULT_ASSISTANT_RATE_LIMIT_MAX_REQUESTS = 8;
 const assistantRateLimitStore = new Map();
+const MEDICAL_GUARDRAIL_PATTERNS = [
+  /\bshould i\b/i,
+  /\bwhat should i do\b/i,
+  /\bdiagnos(?:e|is|ing)\b/i,
+  /\btreat(?:ment|ing)?\b/i,
+  /\bcure\b/i,
+  /\bprescrib(?:e|ing)\b/i,
+  /\bdose|dosage|protocol|cycle|stack|pct\b/i,
+  /\binject|injection|mg\b|mcg\b|\biu\b/i,
+  /\bbloodwork|labs?|estradiol|estrogen|fertility|thyroid|insulin|glucose\b/i,
+  /\bside effect|gyno|blood pressure|cholesterol|liver|kidney\b/i,
+];
 
 function localConfidence(citations) {
   if (!citations?.length) return 0.12;
@@ -270,6 +282,42 @@ function getResponseConfidence(body, providerResult) {
   return baseConfidence;
 }
 
+function getMedicalGuardrailState(query) {
+  const normalizedQuery = typeof query === "string" ? query : "";
+  const active = MEDICAL_GUARDRAIL_PATTERNS.some((pattern) => pattern.test(normalizedQuery));
+  if (!active) {
+    return {
+      active: false,
+      mode: "standard",
+      warning: null,
+      suffix: null,
+    };
+  }
+
+  return {
+    active: true,
+    mode: "medical-educational",
+    warning:
+      "Educational only, not medical advice or a personal dosing, treatment, or diagnostic recommendation.",
+    suffix:
+      " Guardrail: Educational only, not medical advice or a personal dosing, treatment, or diagnostic recommendation.",
+  };
+}
+
+function appendGuardrailSuffix(answer, guardrailState) {
+  const normalized = typeof answer === "string" ? answer.trim() : "";
+  if (!guardrailState.active) {
+    return normalized;
+  }
+  if (!normalized) {
+    return guardrailState.warning;
+  }
+  if (normalized.includes("Guardrail:")) {
+    return normalized;
+  }
+  return `${normalized}${guardrailState.suffix}`;
+}
+
 function logAssistantEvent(level, event, payload) {
   const line = JSON.stringify({
     event,
@@ -326,20 +374,25 @@ export default async function handler(req, res) {
     }
 
     const body = parseBody(req.body);
+    const guardrailState = getMedicalGuardrailState(body.query);
     const requestSummary = summarizeBody(body);
     logAssistantEvent("info", "assistant.respond.received", {
       requestId,
       method: req.method,
       clientKey,
+      guardrailMode: guardrailState.mode,
       ...requestSummary,
     });
 
     const providerResult = await generateAssistantAnswer(body);
     const durationMs = Date.now() - startedAt;
     const usedFallback = Boolean(providerResult.fallbackActive);
-    const responseConfidence = getResponseConfidence(body, providerResult);
+    const responseConfidence = guardrailState.active
+      ? Math.min(getResponseConfidence(body, providerResult), 0.62)
+      : getResponseConfidence(body, providerResult);
     const fallbackWarning = buildFallbackWarning(providerResult, body.groundingMode ?? "grounded");
     const retrievalWarnings = uniqueStrings([
+      guardrailState.warning,
       fallbackWarning,
       ...(Array.isArray(body.retrievalWarnings) ? body.retrievalWarnings : []),
     ]);
@@ -362,6 +415,7 @@ export default async function handler(req, res) {
       usedFallback,
       fallbackKind: providerResult.fallbackKind ?? null,
       fallbackWarning,
+      guardrailMode: guardrailState.mode,
       confidence: responseConfidence,
       ...requestSummary,
     });
@@ -374,6 +428,7 @@ export default async function handler(req, res) {
       durationMs,
       fallbackKind: providerResult.fallbackKind ?? null,
       citationGroupCount: citationGroups.length,
+      guardrailMode: guardrailState.mode,
       ...responseQuality,
     });
 
@@ -381,9 +436,12 @@ export default async function handler(req, res) {
     if (providerResult.fallbackKind) {
       res.setHeader("X-Assistant-Fallback-Kind", providerResult.fallbackKind);
     }
+    if (guardrailState.active) {
+      res.setHeader("X-Assistant-Guardrail", guardrailState.mode);
+    }
 
     return res.status(200).json({
-      answer: providerResult.answer,
+      answer: appendGuardrailSuffix(providerResult.answer, guardrailState),
       citations: body.citations ?? [],
       confidence: responseConfidence,
       scopeLabel: body.scopeLabel || "Site scope",
@@ -395,6 +453,7 @@ export default async function handler(req, res) {
       providerError: providerResult.error,
       fallbackActive: usedFallback,
       fallbackKind: providerResult.fallbackKind,
+      guardrailMode: guardrailState.mode,
     });
   } catch (error) {
     logAssistantEvent("error", "assistant.respond.failed", {

@@ -2096,6 +2096,27 @@ It exists so the original review stays preserved while implementation status is 
   - the assistant chat UI now shows the confidence tier directly alongside citation origin and provenance
   - this keeps citation quality visible to the user instead of making all grouped citations look equally strong
 
+### 117. Assistant medical guardrails tightening
+
+- Status: `Done`
+- Notes:
+  - the assistant now applies stricter medical/health guardrails across both local retrieval answers and hosted synthesis responses
+  - health-sensitive questions now trigger:
+    - educational-only guardrail warnings
+    - a `medical-educational` guardrail mode
+    - a lower confidence ceiling
+    - an explicit `Guardrail:` sentence in the returned answer when needed
+  - the hosted assistant response now exposes:
+    - `guardrailMode`
+    - `X-Assistant-Guardrail` response header on guarded responses
+  - the assistant provider prompts now explicitly prohibit:
+    - personal dosing instructions
+    - personal treatment recommendations
+    - diagnostic framing
+    - start/stop compound advice
+  - the assistant chat UI now surfaces an `Educational only` badge for guarded assistant messages
+  - this keeps the live assistant visibly useful while making it harder for it to look like a prescriber, diagnostician, or protocol author
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

@@ -287,6 +287,7 @@ export function AssistantChatPanel({
             providerError: synthesized.providerError,
             fallbackActive: synthesized.fallbackActive,
             fallbackKind: synthesized.fallbackKind,
+            guardrailMode: synthesized.guardrailMode ?? localResult.guardrailMode,
             evidenceStatus: canUseCompanionGeneralFallback
               ? "insufficient"
               : localResult.evidenceStatus === "grounded"
@@ -325,6 +326,7 @@ export function AssistantChatPanel({
           provider: result.provider,
           providerError: result.providerError,
           citationGroups: result.citationGroups,
+          guardrailMode: result.guardrailMode,
         },
         createdAt: new Date().toISOString(),
       });
@@ -581,6 +583,11 @@ export function AssistantChatPanel({
                       {message.meta.scopeLabel ? (
                         <div className="rounded-full border border-white/10 px-3 py-1">
                           {message.meta.scopeLabel}
+                        </div>
+                      ) : null}
+                      {message.meta.guardrailMode === "medical-educational" ? (
+                        <div className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-amber-100">
+                          Educational only
                         </div>
                       ) : null}
                     </div>

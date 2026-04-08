@@ -1,4 +1,16 @@
 const DEFAULT_ASSISTANT_TIMEOUT_MS = 15000;
+const MEDICAL_GUARDRAIL_PATTERNS = [
+  /\bshould i\b/i,
+  /\bwhat should i do\b/i,
+  /\bdiagnos(?:e|is|ing)\b/i,
+  /\btreat(?:ment|ing)?\b/i,
+  /\bcure\b/i,
+  /\bprescrib(?:e|ing)\b/i,
+  /\bdose|dosage|protocol|cycle|stack|pct\b/i,
+  /\binject|injection|mg\b|mcg\b|\biu\b/i,
+  /\bbloodwork|labs?|estradiol|estrogen|fertility|thyroid|insulin|glucose\b/i,
+  /\bside effect|gyno|blood pressure|cholesterol|liver|kidney\b/i,
+];
 
 function getProviderMode() {
   const mode = process.env.RV_ASSISTANT_PROVIDER || "ollama";
@@ -83,6 +95,10 @@ export function getProviderHealth() {
 
 function buildPrompt(input) {
   const citationLabels = input.citations.map((citation, index) => `${index + 1}. ${citation.label}`);
+  const medicalGuardrailActive = MEDICAL_GUARDRAIL_PATTERNS.some((pattern) => pattern.test(input.query ?? ""));
+  const medicalInstruction = medicalGuardrailActive
+    ? "The user appears to be asking for medical, diagnostic, dosing, or treatment-style guidance. Do not tell them what they personally should take or do. Reframe educationally and end with a short 'Guardrail:' sentence."
+    : "Keep the answer educational only and avoid personal dosing, treatment, or diagnostic instructions.";
 
   if (input.groundingMode === "general-fallback") {
     return [
@@ -90,11 +106,12 @@ function buildPrompt(input) {
       "This is a public peptide, PED, bodybuilding, bloodwork, and performance research site.",
       "You may answer broad general questions when the local site corpus does not contain enough matching passages.",
       "Be concise, direct, practical, and clear about uncertainty.",
-      "Do not provide medical advice, diagnosis, or procurement guidance.",
-      "If the question is health-related, keep the answer educational and non-prescriptive.",
+      "Do not provide medical advice, diagnosis, prescribing, or procurement guidance.",
+      "Never provide personal dosing, treatment, or start/stop instructions.",
+      medicalInstruction,
       "State clearly that this answer is general model knowledge rather than grounded in the current site corpus.",
       `User question: ${input.query}`,
-      "Write a direct answer, then end with a short 'Grounding:' sentence.",
+      "Write a direct answer, then end with a short 'Grounding:' sentence and, when health-related, a short 'Guardrail:' sentence.",
     ].join("\n");
   }
 
@@ -102,7 +119,9 @@ function buildPrompt(input) {
     "You are the Peptipedia assistant.",
     "Answer from the provided grounded passages first.",
     "Be concise, structured, and explicit about uncertainty.",
-    "Do not provide medical advice or procurement guidance.",
+    "Do not provide medical advice, diagnosis, prescribing, or procurement guidance.",
+    "Never provide personal dosing, treatment, or start/stop instructions.",
+    medicalInstruction,
     `Active answer style: ${input.answerStyle}.`,
     `Scope: ${input.scopeLabel}.`,
     `Searched corpora: ${input.searchedCorpora.join(", ")}.`,
@@ -110,7 +129,7 @@ function buildPrompt(input) {
     "Grounded passages:",
     ...input.passages.map((passage, index) => `[${index + 1}] ${passage}`),
     `User question: ${input.query}`,
-    "Write a direct answer, then end with a short 'Uncertainty:' sentence.",
+    "Write a direct answer, then end with a short 'Uncertainty:' sentence and, when health-related, a short 'Guardrail:' sentence.",
   ].join("\n");
 }
 

@@ -623,6 +623,7 @@ export interface ChatMessage {
     retrievalWarnings?: string[];
     providerError?: string;
     citationGroups?: AssistantCitationGroup[];
+    guardrailMode?: "standard" | "medical-educational";
   };
   createdAt: string;
 }
@@ -782,6 +783,7 @@ export interface RetrievalResult {
   fallbackActive?: boolean;
   fallbackKind?: "provider-error" | "mock-only";
   citationGroups?: AssistantCitationGroup[];
+  guardrailMode?: "standard" | "medical-educational";
 }
 
 export interface CreatorRefreshScheduleItem {

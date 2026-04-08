@@ -42,6 +42,39 @@ const MAX_SEARCH_HITS = 16;
 const MAX_FINAL_HITS = 5;
 const MAX_HITS_PER_ENTITY = 2;
 const WEAK_CONFIDENCE_THRESHOLD = 0.36;
+const MEDICAL_GUARDRAIL_PATTERNS = [
+  /\bshould i\b/i,
+  /\bwhat should i do\b/i,
+  /\bdiagnos(?:e|is|ing)\b/i,
+  /\btreat(?:ment|ing)?\b/i,
+  /\bcure\b/i,
+  /\bprescrib(?:e|ing)\b/i,
+  /\bdose|dosage|protocol|cycle|stack|pct\b/i,
+  /\binject|injection|mg\b|mcg\b|\biu\b/i,
+  /\bbloodwork|labs?|estradiol|estrogen|fertility|thyroid|insulin|glucose\b/i,
+  /\bside effect|gyno|blood pressure|cholesterol|liver|kidney\b/i,
+];
+
+function getMedicalGuardrailState(query: string) {
+  const active = MEDICAL_GUARDRAIL_PATTERNS.some((pattern) => pattern.test(query));
+  if (!active) {
+    return {
+      active: false,
+      mode: "standard" as const,
+      warning: null,
+      suffix: null,
+    };
+  }
+
+  return {
+    active: true,
+    mode: "medical-educational" as const,
+    warning:
+      "Educational only, not medical advice or a personal dosing, treatment, or diagnostic recommendation.",
+    suffix:
+      " Guardrail: Educational only, not medical advice or a personal dosing, treatment, or diagnostic recommendation.",
+  };
+}
 
 function getCitationOriginLabel(entityType: ChatCitation["entityType"]) {
   if (entityType === "article") return "Article";
@@ -319,6 +352,7 @@ export function retrieveGroundedAnswer(
   input: RetrievalInput,
   options: RetrievalOptions,
 ): RetrievalResult {
+  const medicalGuardrail = getMedicalGuardrailState(options.query);
   const ranked = rankRetrievalChunks(input, options);
   const chunks = ranked.chunks;
   const scopeLabel = ranked.scopeLabel;
@@ -326,11 +360,14 @@ export function retrieveGroundedAnswer(
   const hits = searchChunks(chunks, options.query);
 
   if (!hits.length) {
+    const retrievalWarnings = ["No evidence matched the current query inside this scope."];
+    if (medicalGuardrail.warning) {
+      retrievalWarnings.push(medicalGuardrail.warning);
+    }
     return {
-      answer:
-        "Insufficient evidence in the current scope. Try widening the scope, switching packs or sources, or importing more material before relying on an answer.",
+      answer: `Insufficient evidence in the current scope. Try widening the scope, switching packs or sources, or importing more material before relying on an answer.${medicalGuardrail.suffix ?? ""}`,
       citations: [],
-      confidence: 0.1,
+      confidence: medicalGuardrail.active ? 0.08 : 0.1,
       evidenceStatus: "insufficient",
       hitCount: 0,
       scopeLabel,
@@ -339,9 +376,10 @@ export function retrieveGroundedAnswer(
       selectedPackId: options.selectedPackId,
       selectedSourceIds: options.scope === "selected-sources" ? options.selectedSourceIds : [],
       usedCompanionSynthesis: false,
-      retrievalWarnings: ["No evidence matched the current query inside this scope."],
+      retrievalWarnings,
       citationGroups: [],
       provider: "local-fallback",
+      guardrailMode: medicalGuardrail.mode,
     };
   }
 
@@ -358,6 +396,9 @@ export function retrieveGroundedAnswer(
   }
   if (confidence < WEAK_CONFIDENCE_THRESHOLD) {
     retrievalWarnings.push("The retrieved evidence is only a weak match for this query.");
+  }
+  if (medicalGuardrail.warning) {
+    retrievalWarnings.push(medicalGuardrail.warning);
   }
 
   const citations: ChatCitation[] = hits.map((hit) => ({
@@ -391,13 +432,13 @@ export function retrieveGroundedAnswer(
       : options.answerStyle === "strict-source"
         ? "Treat this as a scoped summary of retrieved passages rather than a definitive conclusion."
         : "This summary blends the highest-similarity passages in the active scope."
-  }`;
+  }${medicalGuardrail.suffix ?? ""}`;
 
   return {
     answer,
     citations,
     citationGroups: buildCitationGroups(citations),
-    confidence,
+    confidence: medicalGuardrail.active ? Math.min(confidence, 0.62) : confidence,
     evidenceStatus,
     hitCount: hits.length,
     scopeLabel,
@@ -408,6 +449,7 @@ export function retrieveGroundedAnswer(
     usedCompanionSynthesis: false,
     retrievalWarnings,
     provider: "local-fallback",
+    guardrailMode: medicalGuardrail.mode,
   };
 }
 
