@@ -1333,6 +1333,14 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad endocrine restoration.",
   },
+  semax: {
+    summarySuffix:
+      "The focus-support framing is plausible, but the practical evidence remains limited enough that peptide-nootropic language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet performance story suggests, so cognition discussion should stay tied to bounded focus and mental-load questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cognitive restoration.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
@@ -11480,6 +11488,26 @@ export const articles: Article[] = [
     relatedPeptideIds: ["pep-hcg", "pep-hmg", "pep-enclomiphene"],
     relatedTopicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-pharmacology"],
     createdAt: iso("2025-06-09"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-semax-selank-pubmed-context",
+    slug: "semax-selank-pubmed-context",
+    title: "PubMed Context: Semax, Selank, and the Limits of Peptide-Nootropic Confidence",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-06-16"),
+    tags: ["pubmed", "semax", "selank", "nootropics", "cognition"],
+    categoryIds: ["cat-cognition"],
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
+    summary: "Maps Semax and Selank into the peptide-nootropic literature while keeping calm-versus-focus narratives grounded in the real limits of the human evidence base.",
+    excerpt: "Peptide nootropic interest tends to outrun practical confidence as soon as mechanism language starts standing in for outcomes.",
+    bodyText: "This literature-map record organizes Semax and Selank around the public-site questions that matter most: how much of the peptide-nootropic story is mechanism-first, where the practical human evidence stays thin, and why a knowledge base should keep calm-focus narratives tied to evidence limits instead of treating them like proven cognitive upgrades.",
+    relatedPeptideIds: ["pep-semax", "pep-selank"],
+    relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
+    createdAt: iso("2025-06-16"),
     updatedAt: iso("2026-04-08"),
   },
   {
