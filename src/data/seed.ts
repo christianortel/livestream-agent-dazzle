@@ -1147,6 +1147,33 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Mitochondrial signaling interest is real, but the practical evidence remains limited and should not be inflated into a broad outcome claim.",
   },
+  bromantane: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The research context is narrower than the productivity story it usually attracts, especially once sleep cost and rebound are counted honestly.",
+    overviewSuffix:
+      "Evidence remains limited enough that calm-focus language should stay inside an educational frame instead of reading like guaranteed practical leverage.",
+    mechanismSuffix:
+      "Its mechanism is interesting, but the practical human evidence stays narrower than the broad focus-and-resilience narrative often attached to it.",
+  },
+  phenibut: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The evidence and dependence-risk context should stay explicit because short-term calm can obscure the real cost of rebound and tolerance.",
+    overviewSuffix:
+      "Published and creator discussion should stay in a limited evidence frame instead of turning acute relief into a broad endorsement.",
+    mechanismSuffix:
+      "Its mechanism can explain the acute effect, but the practical evidence stays bounded by rebound, tolerance, and dependence concerns.",
+  },
+  phenylpiracetam: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The research context is real, but practical evidence remains limited once tolerance drift, sleep cost, and stimulant overlap are accounted for.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet performance story, so alertness language should stay tied to practical tradeoffs instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism helps frame the stimulating effect, but the practical evidence is still limited enough that nootropic claims should stay restrained.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {

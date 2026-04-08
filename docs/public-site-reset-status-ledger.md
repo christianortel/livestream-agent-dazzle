@@ -2180,6 +2180,25 @@ It exists so the original review stays preserved while implementation status is 
     - all four compounds now drop out of the below-standard queue
   - this keeps the completion loop honest by clearing a coherent partial-to-complete lane instead of padding lower-yield shelf entities first
 
+### 121. Structural completion batch for calm-focus and nootropic partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real cognition/nootropics compounds that were already structurally strong and only missing confidence framing plus system relevance mapping
+  - fully completed:
+    - `Bromantane`
+    - `Phenibut`
+    - `Phenylpiracetam`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language around rebound, tolerance, sleep cost, and practical limits
+  - added topic mapping backfills so they now resolve into the correct public systems lanes:
+    - cognition
+    - nootropics
+    - sleep and stress
+    - pharmacology support context
+  - verified against the compiled audit after build:
+    - all three compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of spending time on lower-value blend or shelf noise
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
