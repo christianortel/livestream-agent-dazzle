@@ -98,6 +98,17 @@ function CompoundTable({ items }: { items: CompoundEvidenceAudit[] }) {
               <div>Total readings: <span className="text-white">{item.totalReadingCount}</span></div>
               <div>Vendor coverage: <span className="text-white">{item.hasVendorCoverage ? "Yes" : "No"}</span></div>
               <div>Guide / dose: <span className="text-white">{item.hasGuide ? "Guide" : "No guide"} / {item.hasDoseGuides ? "Dose" : "No dose"}</span></div>
+              <div>PK / use case: <span className="text-white">{item.hasPharmacokinetics ? "PK" : "No PK"} / {item.hasUseCaseDepth ? "Use case" : "Thin use case"}</span></div>
+              <div>Risk / storage: <span className="text-white">{item.hasRiskCoverage ? "Risk" : "No risk"} / {item.hasStorageReconstitution ? "Storage" : "Thin storage"}</span></div>
+              <div>Confidence framing: <span className="text-white">{item.hasEvidenceConfidenceLanguage ? "Present" : "Missing"}</span></div>
+              <div>Systems: <span className="text-white">{[
+                item.hasBloodworkRelevance ? "Bloodwork" : null,
+                item.hasEndocrineRelevance ? "Endocrine" : null,
+                item.hasFertilityRelevance ? "Fertility" : null,
+                item.hasTrainingRelevance ? "Training" : null,
+                item.hasRecoveryRelevance ? "Recovery" : null,
+                item.hasCognitionRelevance ? "Cognition" : null,
+              ].filter(Boolean).join(", ") || "Unmapped"}</span></div>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {item.missing.slice(0, 6).map((missing) => (
@@ -213,8 +224,9 @@ export function InternalEvidencePage() {
             <h1 className="text-4xl font-semibold text-white">Compound, topic, and creator evidence audit</h1>
             <p className="text-sm leading-7 text-slate-300">
               This internal view turns evidence depth into a real operating system: every compound,
-              topic, and creator lane is scored against PubMed, article, transcript, creator, and
-              reading-depth minimums so the next content pass can be driven by gaps instead of guesswork.
+              topic, and creator lane is scored against PubMed, article, transcript, creator,
+              reading-depth, pharmacokinetic, risk, storage, confidence-framing, and system-relevance
+              minimums so the next content pass can be driven by gaps instead of guesswork.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -292,6 +304,23 @@ export function InternalEvidencePage() {
           items={report.queues.compoundsMissingTranscripts}
           renderMeta={(item) => `Transcripts ${item.transcriptCount} | Creator sources ${item.creatorSourceCount} | Total readings ${item.totalReadingCount}`}
           title="Transcript gap queue"
+        />
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-2">
+        <QueueSection
+          description="Compounds still missing PK, use-case, risk, storage/reconstitution, confidence-framing, or other structural depth needed for a truly complete record."
+          hrefPrefix="/peptides"
+          items={report.queues.compoundsMissingStructuralDepth}
+          renderMeta={(item) => `PK ${item.hasPharmacokinetics ? "yes" : "no"} | Risk ${item.hasRiskCoverage ? "yes" : "no"} | Storage ${item.hasStorageReconstitution ? "yes" : "no"}`}
+          title="Structural depth queue"
+        />
+        <QueueSection
+          description="Compounds that still are not mapped cleanly into bloodwork, endocrine, fertility, training, recovery, or cognition relevance lanes."
+          hrefPrefix="/peptides"
+          items={report.queues.compoundsMissingSystemRelevance}
+          renderMeta={(item) => `Bloodwork ${item.hasBloodworkRelevance ? "yes" : "no"} | Endocrine ${item.hasEndocrineRelevance ? "yes" : "no"} | Training ${item.hasTrainingRelevance ? "yes" : "no"}`}
+          title="System relevance queue"
         />
       </section>
 

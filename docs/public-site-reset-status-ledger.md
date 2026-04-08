@@ -2135,6 +2135,31 @@ It exists so the original review stays preserved while implementation status is 
   - assistant chat messages now retain that metadata and surface a `Source-prioritized` badge
   - this keeps the retrieval stack honest and deterministic about why certain sources win when query similarity is close
 
+### 119. Structural audit closure for compound completeness
+
+- Status: `Done`
+- Notes:
+  - the internal evidence operating system now audits the remaining structural compound categories instead of only reading-depth metrics
+  - compound audit rows now explicitly track:
+    - pharmacokinetics coverage
+    - use-case depth
+    - risk coverage
+    - storage / reconstitution completeness
+    - evidence-confidence framing
+    - bloodwork relevance
+    - endocrine relevance
+    - fertility relevance
+    - training relevance
+    - recovery relevance
+    - cognition relevance
+  - the audit queues now include:
+    - structural depth queue
+    - system relevance queue
+  - the internal evidence page now surfaces those signals directly instead of hiding them inside a generic missing-label list
+  - audit status now stays honest:
+    - a row only resolves to `complete` when its missing list is empty
+  - this formally closes the audit-model work for the remaining compound completeness categories so the next content passes can target them directly
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

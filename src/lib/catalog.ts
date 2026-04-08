@@ -278,6 +278,66 @@ const COMPOUND_EVIDENCE_MINIMUMS: EvidenceMinimumStandard = {
   totalReadingCount: 4,
 };
 
+const BLOODWORK_RELEVANCE_SLUGS = new Set([
+  "bloodwork-interpretation",
+  "estrogen-management",
+  "insulin-sensitivity",
+  "thyroid",
+  "endocrine-axis-recovery",
+  "fertility-support",
+  "ped-risk-protocols-harm-reduction",
+]);
+const ENDOCRINE_RELEVANCE_SLUGS = new Set([
+  "endocrine-axis-recovery",
+  "estrogen-management",
+  "sexual-health-libido",
+  "fertility-support",
+  "thyroid",
+]);
+const FERTILITY_RELEVANCE_SLUGS = new Set([
+  "fertility-support",
+  "endocrine-axis-recovery",
+  "sexual-health-libido",
+  "estrogen-management",
+]);
+const TRAINING_RELEVANCE_SLUGS = new Set([
+  "training",
+  "anabolic-signaling-myostatin-igf",
+  "gh-axis-secretagogues",
+  "metabolic-control-and-appetite",
+  "diet-phase-and-cutting",
+]);
+const RECOVERY_RELEVANCE_SLUGS = new Set([
+  "recovery",
+  "gut-inflammation-gi-repair",
+  "immune-support-and-resilience",
+  "sleep-stress-recovery-rhythm",
+  "gh-axis-secretagogues",
+]);
+const COGNITION_RELEVANCE_SLUGS = new Set([
+  "cognition-focus-memory",
+  "nootropics",
+  "sleep-stress-recovery-rhythm",
+]);
+const EVIDENCE_CONFIDENCE_PATTERNS = [
+  /\bresearch\b/i,
+  /\bevidence\b/i,
+  /\blimited\b/i,
+  /\bexperimental\b/i,
+  /\bcontext\b/i,
+  /\buncertain\b/i,
+  /\bnot established\b/i,
+  /\bhuman\b/i,
+  /\banimal\b/i,
+  /\bpractical\b/i,
+];
+const INJECTABLE_ADMINISTRATION_PATTERNS = [
+  /subq/i,
+  /subcutaneous/i,
+  /intramuscular/i,
+  /inject/i,
+];
+
 const TOPIC_EVIDENCE_MINIMUMS: EvidenceMinimumStandard = {
   pubmedCount: 1,
   articleCount: 2,
@@ -1778,8 +1838,8 @@ function hasMeaningfulText(value?: string) {
   return Boolean(value && value.trim().length >= 40);
 }
 
-function getAuditStatus(score: number): EvidenceAuditStatus {
-  if (score >= 0.82) return "complete";
+function getAuditStatus(score: number, missingCount: number): EvidenceAuditStatus {
+  if (missingCount === 0 && score >= 0.82) return "complete";
   if (score >= 0.58) return "partial";
   return "thin";
 }
@@ -1817,10 +1877,45 @@ function getCreatorCoverageRecordCounts(
   return getUniqueCount(records.map((record) => record.sourceId).filter((sourceId) => publicCreatorSourceIdSet.has(sourceId)));
 }
 
+function hasEvidenceConfidenceLanguage(peptide: Pick<PeptideCompound, "summary" | "overview" | "mechanism">) {
+  const combined = `${peptide.summary} ${peptide.overview} ${peptide.mechanism}`;
+  return EVIDENCE_CONFIDENCE_PATTERNS.some((pattern) => pattern.test(combined));
+}
+
+function hasUseCaseDepth(peptide: Pick<PeptideCompound, "researchApplications" | "potentialResearchFields">) {
+  return (
+    peptide.researchApplications.length >= 2 ||
+    Boolean(peptide.potentialResearchFields && peptide.potentialResearchFields.length >= 2)
+  );
+}
+
+function hasRiskCoverage(peptide: Pick<PeptideCompound, "doseGuides" | "medicalDisclaimer">) {
+  const sideEffectCount =
+    peptide.doseGuides?.reduce(
+      (sum, guide) =>
+        sum +
+        guide.dosageOptions.reduce((optionSum, option) => optionSum + option.sideEffects.length, 0),
+      0,
+    ) ?? 0;
+  return Boolean(peptide.medicalDisclaimer) && sideEffectCount > 0;
+}
+
+function hasStorageReconstitutionCoverage(peptide: Pick<PeptideCompound, "compoundGuide" | "doseGuides">) {
+  const hasStorage = Boolean(peptide.compoundGuide?.storage?.length);
+  const hasInjectableGuide = Boolean(
+    peptide.doseGuides?.some((guide) =>
+      INJECTABLE_ADMINISTRATION_PATTERNS.some((pattern) => pattern.test(guide.administrationMethod.name)),
+    ),
+  );
+  const hasReconstitution = Boolean(peptide.compoundGuide?.reconstitutionSteps?.length);
+  return hasStorage && (!hasInjectableGuide || hasReconstitution);
+}
+
 function buildCompoundEvidenceAudit(
-  input: Pick<CatalogInput, "peptides" | "articles" | "documents" | "transcripts" | "vendorProducts" | "sourceCitations" | "sources">,
+  input: Pick<CatalogInput, "peptides" | "topics" | "articles" | "documents" | "transcripts" | "vendorProducts" | "sourceCitations" | "sources">,
 ) {
   const sourceCitations = input.sourceCitations ?? [];
+  const topicSlugById = new Map(input.topics.map((topic) => [topic.id, topic.slug]));
 
   const rows: CompoundEvidenceAudit[] = input.peptides.map((peptide) => {
     const relatedArticles = input.articles.filter((article) => article.relatedPeptideIds.includes(peptide.id));
@@ -1832,6 +1927,23 @@ function buildCompoundEvidenceAudit(
       ...relatedDocuments,
       ...relatedTranscripts,
     ]);
+    const topicSlugs = peptide.topicIds
+      .map((topicId) => topicSlugById.get(topicId))
+      .filter((slug): slug is string => Boolean(slug));
+    const hasBloodworkRelevance = topicSlugs.some((slug) => BLOODWORK_RELEVANCE_SLUGS.has(slug));
+    const hasEndocrineRelevance = topicSlugs.some((slug) => ENDOCRINE_RELEVANCE_SLUGS.has(slug));
+    const hasFertilityRelevance = topicSlugs.some((slug) => FERTILITY_RELEVANCE_SLUGS.has(slug));
+    const hasTrainingRelevance = topicSlugs.some((slug) => TRAINING_RELEVANCE_SLUGS.has(slug));
+    const hasRecoveryRelevance = topicSlugs.some((slug) => RECOVERY_RELEVANCE_SLUGS.has(slug));
+    const hasCognitionRelevance = topicSlugs.some((slug) => COGNITION_RELEVANCE_SLUGS.has(slug));
+    const hasSystemRelevance = [
+      hasBloodworkRelevance,
+      hasEndocrineRelevance,
+      hasFertilityRelevance,
+      hasTrainingRelevance,
+      hasRecoveryRelevance,
+      hasCognitionRelevance,
+    ].some(Boolean);
     const totalReadingCount = relatedArticles.length + relatedDocuments.length + relatedTranscripts.length;
     const vendorCoverageCount = input.vendorProducts.filter((product) => product.peptideId === peptide.id).length;
     const citationCount = sourceCitations.filter(
@@ -1850,10 +1962,16 @@ function buildCompoundEvidenceAudit(
     if (totalReadingCount < COMPOUND_EVIDENCE_MINIMUMS.totalReadingCount) missing.push("Overall reading depth");
     if (!hasMeaningfulText(peptide.overview)) missing.push("Overview depth");
     if (!hasMeaningfulText(peptide.mechanism)) missing.push("Mechanism depth");
+    if (!Boolean(peptide.compoundGuide?.pharmacokinetics)) missing.push("Pharmacokinetics coverage");
+    if (!hasUseCaseDepth(peptide)) missing.push("Use-case depth");
+    if (!hasRiskCoverage(peptide)) missing.push("Risk coverage");
+    if (!hasStorageReconstitutionCoverage(peptide)) missing.push("Storage / reconstitution");
+    if (!hasEvidenceConfidenceLanguage(peptide)) missing.push("Evidence-confidence framing");
     if (!peptide.compoundGuide) missing.push("Guide coverage");
     if (!peptide.doseGuides?.length) missing.push("Dose guide coverage");
     if (!peptide.medicalDisclaimer) missing.push("Medical disclaimer");
     if (!vendorCoverageCount) missing.push("Vendor context");
+    if (!hasSystemRelevance) missing.push("System relevance mapping");
 
     const checks = [
       pubmedCount >= COMPOUND_EVIDENCE_MINIMUMS.pubmedCount,
@@ -1863,10 +1981,16 @@ function buildCompoundEvidenceAudit(
       totalReadingCount >= COMPOUND_EVIDENCE_MINIMUMS.totalReadingCount,
       hasMeaningfulText(peptide.overview),
       hasMeaningfulText(peptide.mechanism),
+      Boolean(peptide.compoundGuide?.pharmacokinetics),
+      hasUseCaseDepth(peptide),
+      hasRiskCoverage(peptide),
+      hasStorageReconstitutionCoverage(peptide),
+      hasEvidenceConfidenceLanguage(peptide),
       Boolean(peptide.compoundGuide),
       Boolean(peptide.doseGuides?.length),
       Boolean(peptide.medicalDisclaimer),
       vendorCoverageCount > 0,
+      hasSystemRelevance,
     ];
 
     const score = getCheckScore(checks);
@@ -1876,7 +2000,7 @@ function buildCompoundEvidenceAudit(
       slug: peptide.slug,
       name: peptide.name,
       featured: peptide.featured,
-      status: getAuditStatus(score),
+      status: getAuditStatus(score, missing.length),
       score,
       minimums: COMPOUND_EVIDENCE_MINIMUMS,
       pubmedCount,
@@ -1887,10 +2011,21 @@ function buildCompoundEvidenceAudit(
       totalReadingCount,
       relatedTopicCount: peptide.topicIds.length,
       citationCount,
+      hasPharmacokinetics: Boolean(peptide.compoundGuide?.pharmacokinetics),
+      hasUseCaseDepth: hasUseCaseDepth(peptide),
+      hasRiskCoverage: hasRiskCoverage(peptide),
+      hasStorageReconstitution: hasStorageReconstitutionCoverage(peptide),
+      hasEvidenceConfidenceLanguage: hasEvidenceConfidenceLanguage(peptide),
       hasGuide: Boolean(peptide.compoundGuide),
       hasDoseGuides: Boolean(peptide.doseGuides?.length),
       hasVendorCoverage: vendorCoverageCount > 0,
       hasMedicalDisclaimer: Boolean(peptide.medicalDisclaimer),
+      hasBloodworkRelevance,
+      hasEndocrineRelevance,
+      hasFertilityRelevance,
+      hasTrainingRelevance,
+      hasRecoveryRelevance,
+      hasCognitionRelevance,
       missing,
     };
   });
@@ -1940,7 +2075,7 @@ function buildTopicEvidenceAudit(
       slug: topic.slug,
       name: topic.name,
       featured: topic.featured,
-      status: getAuditStatus(score),
+      status: getAuditStatus(score, missing.length),
       score,
       minimums: TOPIC_EVIDENCE_MINIMUMS,
       relatedCompoundCount: topic.relatedPeptideIds.length,
@@ -2013,7 +2148,7 @@ function buildCreatorEvidenceAudit(
       sourceId: source.id,
       slug: source.slug,
       name: source.name,
-      status: getAuditStatus(score),
+      status: getAuditStatus(score, missing.length),
       score,
       articleCount: articles.length,
       documentCount: documents.length,
@@ -2064,6 +2199,27 @@ export function getEvidenceAuditReport(
       compoundsMissingTranscripts: compounds.filter((item) => item.transcriptCount < item.minimums.transcriptCount),
       compoundsMissingCreatorCoverage: compounds.filter(
         (item) => item.creatorSourceCount < item.minimums.creatorSourceCount,
+      ),
+      compoundsMissingStructuralDepth: compounds.filter(
+        (item) =>
+          !item.hasPharmacokinetics ||
+          !item.hasUseCaseDepth ||
+          !item.hasRiskCoverage ||
+          !item.hasStorageReconstitution ||
+          !item.hasEvidenceConfidenceLanguage ||
+          !item.hasGuide ||
+          !item.hasDoseGuides ||
+          !item.hasMedicalDisclaimer ||
+          !item.hasVendorCoverage,
+      ),
+      compoundsMissingSystemRelevance: compounds.filter(
+        (item) =>
+          !item.hasBloodworkRelevance &&
+          !item.hasEndocrineRelevance &&
+          !item.hasFertilityRelevance &&
+          !item.hasTrainingRelevance &&
+          !item.hasRecoveryRelevance &&
+          !item.hasCognitionRelevance,
       ),
       compoundsBelowStandard: compounds.filter((item) => item.status !== "complete"),
       topicsBelowStandard: topics.filter((item) => item.status !== "complete"),

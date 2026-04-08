@@ -476,10 +476,21 @@ export interface CompoundEvidenceAudit {
   totalReadingCount: number;
   relatedTopicCount: number;
   citationCount: number;
+  hasPharmacokinetics: boolean;
+  hasUseCaseDepth: boolean;
+  hasRiskCoverage: boolean;
+  hasStorageReconstitution: boolean;
+  hasEvidenceConfidenceLanguage: boolean;
   hasGuide: boolean;
   hasDoseGuides: boolean;
   hasVendorCoverage: boolean;
   hasMedicalDisclaimer: boolean;
+  hasBloodworkRelevance: boolean;
+  hasEndocrineRelevance: boolean;
+  hasFertilityRelevance: boolean;
+  hasTrainingRelevance: boolean;
+  hasRecoveryRelevance: boolean;
+  hasCognitionRelevance: boolean;
   missing: string[];
 }
 
@@ -538,6 +549,8 @@ export interface EvidenceAuditReport {
     compoundsMissingArticles: CompoundEvidenceAudit[];
     compoundsMissingTranscripts: CompoundEvidenceAudit[];
     compoundsMissingCreatorCoverage: CompoundEvidenceAudit[];
+    compoundsMissingStructuralDepth: CompoundEvidenceAudit[];
+    compoundsMissingSystemRelevance: CompoundEvidenceAudit[];
     compoundsBelowStandard: CompoundEvidenceAudit[];
     topicsBelowStandard: TopicEvidenceAudit[];
     creatorsBelowStandard: CreatorEvidenceAudit[];
