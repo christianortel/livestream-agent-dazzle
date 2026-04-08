@@ -151,6 +151,57 @@ function summarizeResponseQuality({ body, providerResult, confidence, usedFallba
   };
 }
 
+function getCitationOriginLabel(entityType) {
+  if (entityType === "article") return "Article";
+  if (entityType === "document") return "Guide";
+  if (entityType === "transcript") return "Transcript";
+  if (entityType === "peptide") return "Compound";
+  if (entityType === "note") return "Note";
+  return entityType;
+}
+
+function buildCitationGroups(citations) {
+  const grouped = new Map();
+
+  for (const citation of Array.isArray(citations) ? citations : []) {
+    const key = [
+      citation.entityType,
+      citation.entityId,
+      citation.label,
+      citation.section ?? "",
+      citation.page ?? "",
+      citation.pageEnd ?? "",
+      citation.timestamp ?? "",
+      citation.provenance ?? "",
+      citation.excerpt,
+    ].join("|");
+    const existing = grouped.get(key);
+    if (existing) {
+      existing.hitCount += 1;
+      continue;
+    }
+
+    grouped.set(key, {
+      id: key,
+      entityType: citation.entityType,
+      entityId: citation.entityId,
+      sourceId: citation.sourceId,
+      label: citation.label,
+      excerpt: citation.excerpt,
+      url: citation.url,
+      section: citation.section,
+      page: citation.page,
+      pageEnd: citation.pageEnd,
+      timestamp: citation.timestamp,
+      provenance: citation.provenance ?? "fallback-chunk",
+      hitCount: 1,
+      originLabel: getCitationOriginLabel(citation.entityType),
+    });
+  }
+
+  return [...grouped.values()];
+}
+
 function uniqueStrings(values) {
   return [...new Set(values.filter((value) => typeof value === "string" && value.trim().length > 0))];
 }
@@ -258,6 +309,7 @@ export default async function handler(req, res) {
       fallbackWarning,
       ...(Array.isArray(body.retrievalWarnings) ? body.retrievalWarnings : []),
     ]);
+    const citationGroups = buildCitationGroups(body.citations ?? []);
     const responseQuality = summarizeResponseQuality({
       body,
       providerResult,
@@ -287,6 +339,7 @@ export default async function handler(req, res) {
       confidence: responseConfidence,
       durationMs,
       fallbackKind: providerResult.fallbackKind ?? null,
+      citationGroupCount: citationGroups.length,
       ...responseQuality,
     });
 
@@ -303,6 +356,7 @@ export default async function handler(req, res) {
       searchedCorpora: body.searchedCorpora ?? [],
       passages: body.passages ?? [],
       retrievalWarnings,
+      citationGroups,
       provider: providerResult.provider,
       providerError: providerResult.error,
       fallbackActive: usedFallback,

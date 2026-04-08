@@ -43,6 +43,57 @@ const MAX_FINAL_HITS = 5;
 const MAX_HITS_PER_ENTITY = 2;
 const WEAK_CONFIDENCE_THRESHOLD = 0.36;
 
+function getCitationOriginLabel(entityType: ChatCitation["entityType"]) {
+  if (entityType === "article") return "Article";
+  if (entityType === "document") return "Guide";
+  if (entityType === "transcript") return "Transcript";
+  if (entityType === "peptide") return "Compound";
+  if (entityType === "note") return "Note";
+  return entityType;
+}
+
+function buildCitationGroups(citations: ChatCitation[]) {
+  const grouped = new Map<string, NonNullable<RetrievalResult["citationGroups"]>[number]>();
+
+  for (const citation of citations) {
+    const key = [
+      citation.entityType,
+      citation.entityId,
+      citation.label,
+      citation.section ?? "",
+      citation.page ?? "",
+      citation.pageEnd ?? "",
+      citation.timestamp ?? "",
+      citation.provenance ?? "",
+      citation.excerpt,
+    ].join("|");
+    const existing = grouped.get(key);
+    if (existing) {
+      existing.hitCount += 1;
+      continue;
+    }
+
+    grouped.set(key, {
+      id: key,
+      entityType: citation.entityType,
+      entityId: citation.entityId,
+      sourceId: citation.sourceId,
+      label: citation.label,
+      excerpt: citation.excerpt,
+      url: citation.url,
+      section: citation.section,
+      page: citation.page,
+      pageEnd: citation.pageEnd,
+      timestamp: citation.timestamp,
+      provenance: citation.provenance ?? "fallback-chunk",
+      hitCount: 1,
+      originLabel: getCitationOriginLabel(citation.entityType),
+    });
+  }
+
+  return [...grouped.values()];
+}
+
 export function buildRetrievalChunks(input: RetrievalInput): RetrievalChunk[] {
   const citationByEntity = new Map<string, SourceCitation[]>();
   for (const citation of input.sourceCitations) {
@@ -255,6 +306,7 @@ export function retrieveGroundedAnswer(
       selectedSourceIds: options.scope === "selected-sources" ? options.selectedSourceIds : [],
       usedCompanionSynthesis: false,
       retrievalWarnings: ["No evidence matched the current query inside this scope."],
+      citationGroups: [],
       provider: "local-fallback",
     };
   }
@@ -310,6 +362,7 @@ export function retrieveGroundedAnswer(
   return {
     answer,
     citations,
+    citationGroups: buildCitationGroups(citations),
     confidence,
     evidenceStatus,
     hitCount: hits.length,

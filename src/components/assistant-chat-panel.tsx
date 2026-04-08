@@ -8,6 +8,7 @@ import { db } from "@/lib/db";
 import { retrieveGroundedAnswer } from "@/lib/retrieval";
 import { formatCitationPageRange, uid } from "@/lib/utils";
 import type {
+  AssistantCitationGroup,
   AnswerStyle,
   Article,
   ChatMessage,
@@ -35,14 +36,8 @@ const STARTER_PROMPTS = [
   "Which compounds show up most for growth hormone support?",
 ];
 
-function groupChatCitations(citations: ChatMessage["citations"]) {
-  const grouped = new Map<
-    string,
-    {
-      citation: ChatMessage["citations"][number];
-      count: number;
-    }
-  >();
+function groupChatCitations(citations: ChatMessage["citations"]): AssistantCitationGroup[] {
+  const grouped = new Map<string, AssistantCitationGroup>();
 
   for (const citation of citations) {
     const key = [
@@ -57,8 +52,24 @@ function groupChatCitations(citations: ChatMessage["citations"]) {
       citation.excerpt,
     ].join("|");
     const existing = grouped.get(key);
-    if (existing) existing.count += 1;
-    else grouped.set(key, { citation, count: 1 });
+    if (existing) existing.hitCount += 1;
+    else
+      grouped.set(key, {
+        id: key,
+        entityType: citation.entityType,
+        entityId: citation.entityId,
+        sourceId: citation.sourceId,
+        label: citation.label,
+        excerpt: citation.excerpt,
+        url: citation.url,
+        section: citation.section,
+        page: citation.page,
+        pageEnd: citation.pageEnd,
+        timestamp: citation.timestamp,
+        provenance: citation.provenance ?? "fallback-chunk",
+        hitCount: 1,
+        originLabel: getCitationOriginLabel(citation.entityType),
+      });
   }
 
   return [...grouped.values()];
@@ -235,6 +246,7 @@ export function AssistantChatPanel({
           result = {
             ...localResult,
             answer: synthesized.answer,
+            citationGroups: synthesized.citationGroups,
             provider: synthesized.provider ?? "companion-synthesis",
             providerError: synthesized.providerError,
             fallbackActive: synthesized.fallbackActive,
@@ -276,6 +288,7 @@ export function AssistantChatPanel({
           retrievalWarnings: result.retrievalWarnings,
           provider: result.provider,
           providerError: result.providerError,
+          citationGroups: result.citationGroups,
         },
         createdAt: new Date().toISOString(),
       });
@@ -565,7 +578,7 @@ export function AssistantChatPanel({
                 ) : null}
                 {message.citations.length ? (
                   <div className="mt-4 grid gap-3 md:grid-cols-2">
-                    {groupChatCitations(message.citations).map(({ citation, count }, index) => (
+                    {(message.meta?.citationGroups?.length ? message.meta.citationGroups : groupChatCitations(message.citations)).map((citation, index) => (
                       <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-3" key={`${citation.entityId}-${index}`}>
                         <div className="text-sm font-semibold text-white">{citation.label}</div>
                         <div className="mt-2 text-sm text-slate-300">{citation.excerpt}</div>
@@ -581,11 +594,11 @@ export function AssistantChatPanel({
                           </div>
                         ) : null}
                         <div className="mt-2 flex flex-wrap gap-2 text-xs uppercase tracking-[0.18em]">
-                          <div className="text-cyan-300">{getCitationOriginLabel(citation.entityType)}</div>
+                          <div className="text-cyan-300">{citation.originLabel}</div>
                           <div className="text-slate-500">
                             {citation.provenance === "fallback-chunk" ? "Fallback passage" : "Citation-backed"}
                           </div>
-                          {count > 1 ? <div className="text-slate-500">{count} similar hits</div> : null}
+                          {citation.hitCount > 1 ? <div className="text-slate-500">{citation.hitCount} similar hits</div> : null}
                         </div>
                       </div>
                     ))}

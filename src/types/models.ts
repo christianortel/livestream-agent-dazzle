@@ -577,6 +577,23 @@ export interface ChatCitation {
   provenance?: "citation" | "fallback-chunk";
 }
 
+export interface AssistantCitationGroup {
+  id: string;
+  entityType: VaultEntityType;
+  entityId: string;
+  sourceId?: string;
+  label: string;
+  excerpt: string;
+  url?: string;
+  section?: string;
+  page?: number;
+  pageEnd?: number;
+  timestamp?: string;
+  provenance: "citation" | "fallback-chunk";
+  hitCount: number;
+  originLabel: string;
+}
+
 export interface ChatSession {
   id: string;
   title: string;
@@ -603,6 +620,7 @@ export interface ChatMessage {
     usedCompanionSynthesis?: boolean;
     retrievalWarnings?: string[];
     providerError?: string;
+    citationGroups?: AssistantCitationGroup[];
   };
   createdAt: string;
 }
@@ -761,6 +779,7 @@ export interface RetrievalResult {
   providerError?: string;
   fallbackActive?: boolean;
   fallbackKind?: "provider-error" | "mock-only";
+  citationGroups?: AssistantCitationGroup[];
 }
 
 export interface CreatorRefreshScheduleItem {

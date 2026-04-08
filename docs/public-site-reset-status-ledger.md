@@ -2056,6 +2056,26 @@ It exists so the original review stays preserved while implementation status is 
   - the client assistant merge path now preserves server-supplied fallback warnings instead of rebuilding that state loosely on the frontend
   - this keeps live failure states honest and safer by making fallback answers visibly different from successful hosted synthesis
 
+### 115. Structured assistant citations
+
+- Status: `Done`
+- Notes:
+  - assistant answers now carry grouped, display-ready citation structure instead of relying on the UI to infer everything from raw citation rows
+  - both local retrieval answers and hosted assistant responses now expose:
+    - `citationGroups`
+  - each citation group now includes:
+    - entity type
+    - entity id
+    - source id
+    - label
+    - excerpt
+    - section/page/timestamp when available
+    - provenance
+    - grouped hit count
+    - normalized origin label for display
+  - the assistant chat UI now uses the structured citation groups when present and only falls back to local regrouping for older stored messages
+  - this keeps citation rendering consistent across grounded local answers and hosted synthesized answers instead of making the frontend rebuild grouped citation structure ad hoc on every render
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
