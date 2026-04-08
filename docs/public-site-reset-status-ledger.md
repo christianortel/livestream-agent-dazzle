@@ -2561,6 +2561,20 @@ It exists so the original review stays preserved while implementation status is 
     - `Cartalax` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by clearing a real singleton with exact local gaps instead of forcing vendor-context work on lower-yield records that still have broader blockers
 
+### 143. Structural completion batch for Pinealon
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Pinealon` as the next clean singleton because vendor context, dose-guide coverage, and narrative depth were already present, leaving only creator coverage, overall reading depth, pharmacokinetics, storage/reconstitution, and guide coverage
+  - fully completed:
+    - `Pinealon`
+  - added one public creator-backed article to close both remaining reading-depth gaps without padding the catalog with redundant filler:
+    - `Pinealon Fit: Slow-Burn Neuroprotection, Resilience Questions, and Why Bioregulator Confidence Should Stay Narrow`
+  - added a full oral bioregulator compound guide block so handling, storage, and timing are expressed directly on the record instead of being implied by adjacent compounds
+  - verified against the compiled audit after build:
+    - `Pinealon` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by clearing a real singleton with exact local gaps instead of jumping into lower-yield thin records that still have much broader blockers
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
