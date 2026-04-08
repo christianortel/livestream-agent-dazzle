@@ -2547,6 +2547,20 @@ It exists so the original review stays preserved while implementation status is 
     - `Tesamorelin` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real singleton with exact local evidence gaps instead of padding lower-yield shelf noise
 
+### 142. Structural completion batch for Cartalax
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Cartalax` as the next clean singleton because vendor context and guide coverage were already present, leaving only creator coverage, overall reading depth, and pharmacokinetics
+  - fully completed:
+    - `Cartalax`
+  - added a bounded oral bioregulator pharmacokinetics snapshot so the record no longer depends on protocol and storage text alone for timing context
+  - added one public creator-backed article to close both remaining reading-depth gaps without padding the catalog with redundant filler:
+    - `Cartalax Fit: Connective-Tissue Questions, Slow-Burn Joint Support, and Why Bioregulator Stories Need Restraint`
+  - verified against the compiled audit after build:
+    - `Cartalax` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by clearing a real singleton with exact local gaps instead of forcing vendor-context work on lower-yield records that still have broader blockers
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
