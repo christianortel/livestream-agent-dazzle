@@ -1212,6 +1212,15 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism can help explain the stimulating racetam profile, but the practical evidence remains limited enough that cognition claims should stay restrained.",
   },
+  "pnc-27": {
+    topicIds: ["topic-longevity", "topic-pharmacology", "topic-immune-support"],
+    summarySuffix:
+      "Its anti-tumor signaling story is mechanistically interesting, but the practical human-confidence level remains far narrower than the label can make it sound.",
+    overviewSuffix:
+      "Evidence remains limited enough that oncology-adjacent language should stay inside a guarded educational frame instead of reading like practical readiness.",
+    mechanismSuffix:
+      "The p53-HDM2 membrane-targeting story is useful context, but the practical evidence remains narrow enough that frontier pharmacology claims should stay restrained.",
+  },
   "vasoactive-intestinal-peptide": {
     topicIds: ["topic-gut-inflammation", "topic-recovery", "topic-immune", "topic-pharmacology"],
     summarySuffix:
@@ -3681,6 +3690,44 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
       { id: "pnc28-step-1", title: "Use BAC water or sterile saline", detail: "Reconstitute gently with an appropriate diluent per the product instructions." },
       { id: "pnc28-step-2", title: "Handle with research-grade care", detail: "This is a highly experimental peptide; treat the preparation with the same rigor as a research compound." },
       { id: "pnc28-step-3", title: "Understand the experimental context", detail: "PNC-28 targets the p53-HDM2 interaction and is discussed almost entirely in preclinical cancer-research literature." },
+    ],
+    pharmacokinetics: {
+      peak: "30-60 min",
+      halfLife: "~1-3 hrs",
+      clearance: "~8-12 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 0.5, relativeLevel: 68 },
+        { hour: 1, relativeLevel: 100 },
+        { hour: 3, relativeLevel: 44 },
+        { hour: 6, relativeLevel: 14 },
+        { hour: 12, relativeLevel: 3 },
+        { hour: 24, relativeLevel: 0 },
+      ],
+      referenceLabel: "Experimental cell-signaling timing snapshot",
+    },
+  },
+  "pnc-27": {
+    storage: [
+      { label: "Storage temp", value: "2-8 C after mixing; -20 C for long-term powder storage" },
+      { label: "Powder handling", value: "Keep lyophilized peptide frozen and protected from light" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Research-protocol only" },
+      { label: "Typical cycle", value: "Short experimental blocks" },
+      { label: "Route", value: "Subcutaneous (research context)" },
+      { label: "Guardrail", value: "Highly experimental; limited human data. p53-HDM2 pathway disruption carries significant theoretical risks." },
+    ],
+    researchIndications: [
+      { label: "Experimental cell-signaling", status: "Primary use case" },
+      { label: "Tumor-suppressor pathway", status: "Core mechanism" },
+      { label: "High-risk pharmacology context", status: "Commonly discussed" },
+    ],
+    reconstitutionSteps: [
+      { id: "pnc27-step-1", title: "Use BAC water or sterile saline", detail: "Reconstitute gently with an appropriate diluent per the product instructions." },
+      { id: "pnc27-step-2", title: "Handle with research-grade care", detail: "This is a highly experimental peptide; treat the preparation with the same rigor as a research compound." },
+      { id: "pnc27-step-3", title: "Understand the experimental context", detail: "PNC-27 targets the p53-HDM2 interaction and is discussed almost entirely in preclinical cancer-research literature." },
     ],
     pharmacokinetics: {
       peak: "30-60 min",
@@ -13079,7 +13126,7 @@ export const articles: Article[] = [
     summary: "Maps a-Klotho MAB, MSC Exosomes, and PNC-28 into the literature around frontier signaling, regenerative narratives, and why specialty-shelf compounds need narrower confidence language than their labels usually imply.",
     excerpt: "Frontier signaling compounds are easiest to oversell precisely because the language sounds more advanced than the practical confidence warrants.",
     bodyText: "This literature-map record groups a-Klotho MAB, MSC Exosomes, and PNC-28 into the questions that matter for a public knowledge base: what the signaling idea is supposed to be, where regenerative or anti-tumor language runs ahead of public confidence, and why a site like this should separate interesting frontier mechanisms from dependable user-facing conclusions.",
-    relatedPeptideIds: ["pepti-a-klotho-mab", "pepti-msc-exosomes", "pepti-pnc-28"],
+    relatedPeptideIds: ["pepti-a-klotho-mab", "pepti-msc-exosomes", "pepti-pnc-27", "pepti-pnc-28"],
     relatedTopicIds: ["topic-longevity", "topic-recovery", "topic-appearance", "topic-pharmacology", "topic-immune-support"],
     createdAt: iso("2025-06-03"),
     updatedAt: iso("2026-04-02"),
@@ -13099,7 +13146,7 @@ export const articles: Article[] = [
     summary: "Frames a-Klotho MAB, MSC Exosomes, and PNC-28 around frontier-fit logic, specialty-shelf novelty, and the discipline to separate interesting mechanisms from compounds that are actually ready for broad practical claims.",
     excerpt: "The more exotic the shelf looks, the more the site has to earn the confidence instead of borrowing it from the label.",
     bodyText: "This creator-backed note keeps a-Klotho MAB, MSC Exosomes, and PNC-28 tied to frontier-fit logic first. It focuses on specialty-shelf novelty, regenerative and longevity language, appearance crossover, pharmacology curiosity, and why a public knowledge base should resist turning hard-to-validate signaling stories into broad claims about performance, recovery, or anti-aging certainty.",
-    relatedPeptideIds: ["pepti-a-klotho-mab", "pepti-msc-exosomes", "pepti-pnc-28"],
+    relatedPeptideIds: ["pepti-a-klotho-mab", "pepti-msc-exosomes", "pepti-pnc-27", "pepti-pnc-28"],
     relatedTopicIds: ["topic-longevity", "topic-recovery", "topic-appearance", "topic-pharmacology", "topic-immune-support"],
     createdAt: iso("2025-07-25"),
     updatedAt: iso("2026-04-02"),
@@ -13834,7 +13881,7 @@ export const articles: Article[] = [
     summary: "Explains why shelf-edge compounds like ATX-304 and PNC-28 need evidence-boundary language first, not hype built on opaque naming and experimental mystique.",
     excerpt: "The more opaque the product, the more discipline the public explanation needs.",
     bodyText: "This practical note organizes ATX-304 and PNC-28 around the real public-site questions: what can actually be said, what remains vendor naming or experimental pharmacology noise, and why specialty-shelf compounds should be framed through evidence limits and explicit uncertainty rather than forced into a normal peptide-performance narrative.",
-    relatedPeptideIds: ["pepti-atx-304", "pepti-pnc-28", "pepti-slu-pp-332", "pepti-5-amino-1mq"],
+    relatedPeptideIds: ["pepti-atx-304", "pepti-pnc-27", "pepti-pnc-28", "pepti-slu-pp-332", "pepti-5-amino-1mq"],
     relatedTopicIds: ["topic-pharmacology", "topic-metabolic", "topic-immune-support"],
     createdAt: iso("2025-07-09"),
     updatedAt: iso("2026-04-02"),
@@ -14850,7 +14897,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on ATX-304, PNC-28, opaque specialty compounds, and evidence-boundary language.",
     tags: ["atx-304", "pnc-28", "pharmacology"],
     topicIds: ["topic-pharmacology", "topic-metabolic", "topic-immune-support"],
-    relatedPeptideIds: ["pepti-atx-304", "pepti-pnc-28", "pepti-slu-pp-332", "pepti-5-amino-1mq"],
+    relatedPeptideIds: ["pepti-atx-304", "pepti-pnc-27", "pepti-pnc-28", "pepti-slu-pp-332", "pepti-5-amino-1mq"],
     createdAt: iso("2025-09-01"),
     updatedAt: iso("2026-04-02"),
   },

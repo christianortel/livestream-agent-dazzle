@@ -2641,6 +2641,19 @@ It exists so the original review stays preserved while implementation status is 
     - `Vasoactive Intestinal Peptide` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by fixing the real alias/import split instead of padding a lower-yield compound with new filler records
 
+### 149. Structural completion batch for PNC-27
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `PNC-27` as the next real thin singleton because vendor context, dose-guide coverage, and disclaimer coverage were already present, while the remaining gaps were concentrated in direct reading depth, guide coverage, pharmacokinetics, storage/reconstitution, evidence-confidence framing, and system mapping
+  - fully completed:
+    - `PNC-27`
+  - extended the existing frontier-pharmacology PNC-28 evidence lane to include PNC-27 instead of inventing a redundant parallel corpus, which closed PubMed, article, transcript, creator, and total-reading depth with real adjacent context
+  - added structural narrative backfills plus a full compound-guide backfill for `PNC-27` so timing, storage, handling, pharmacokinetics, and system mapping are expressed directly on the actual record
+  - verified against the compiled audit after build:
+    - `PNC-27` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by reusing a real neighboring evidence lane where the mechanism and risk frame genuinely overlap, instead of padding the catalog with duplicative filler
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
