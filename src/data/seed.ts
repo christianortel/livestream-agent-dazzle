@@ -1174,6 +1174,42 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism helps frame the stimulating effect, but the practical evidence is still limited enough that nootropic claims should stay restrained.",
   },
+  livagen: {
+    topicIds: ["topic-recovery", "topic-pharmacology", "topic-longevity"],
+    summarySuffix:
+      "The organ-support story is interesting, but the practical evidence remains limited enough that liver-target language should stay inside a cautious educational frame.",
+    overviewSuffix:
+      "Evidence remains narrower than the product identity suggests, so bioregulator discussion should stay tied to slow-burn support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism discussion is useful for context, but the practical evidence remains limited and should not be inflated into broad organ-repair claims.",
+  },
+  testagen: {
+    topicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-pharmacology"],
+    summarySuffix:
+      "The endocrine-support framing should stay restrained because the practical evidence remains narrower than the product name and fertility language often imply.",
+    overviewSuffix:
+      "Published and creator discussion should stay in a limited evidence frame instead of turning reproductive-support curiosity into hormonal certainty.",
+    mechanismSuffix:
+      "Its mechanism is part of the context, but the practical evidence remains limited enough that endocrine and fertility claims should stay cautious.",
+  },
+  thymogen: {
+    topicIds: ["topic-recovery", "topic-pharmacology", "topic-immune"],
+    summarySuffix:
+      "The immune-support story should stay bounded because the practical evidence remains narrower than broad resilience or rejuvenation language suggests.",
+    overviewSuffix:
+      "Evidence remains limited enough that thymic-support discussion should stay educational rather than reading like guaranteed immune repair.",
+    mechanismSuffix:
+      "Its mechanism discussion helps explain the lane, but the practical evidence remains limited and should not be inflated into sweeping immunity claims.",
+  },
+  vesugen: {
+    topicIds: ["topic-recovery", "topic-bloodwork", "topic-pharmacology", "topic-longevity"],
+    summarySuffix:
+      "The vascular-support framing is plausible, but the practical evidence remains limited enough that circulation and longevity language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the product identity suggests, so vascular-repair discussion should stay tied to bounded support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cardiovascular restoration.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
