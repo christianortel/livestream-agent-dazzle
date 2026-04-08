@@ -1640,6 +1640,9 @@ const structuralNarrativeBackfillBySlug: Record<
   "cb-03-01": {
     topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
   },
+  "ptd-bdm": {
+    topicIds: ["topic-appearance", "topic-cognition", "topic-metabolic", "topic-pharmacology"],
+  },
   oxytocin: {
     summarySuffix:
       "The social and sexual-signaling framing is interesting, but the practical evidence remains limited enough that connection or arousal language should stay cautious.",
@@ -4409,6 +4412,43 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 4 },
       ],
       referenceLabel: "Topical appearance-support exposure snapshot",
+    },
+  },
+  "ptd-bdm": {
+    storage: [
+      { label: "Storage temp", value: "2-8 C after mixing for injectable format; room temperature and light-protected for topical preparations" },
+      { label: "Format handling", value: "Topical cream and injectable discussion should stay format-specific; keep compounded topicals sealed and refrigerated vials cold after mixing" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily topical or defined experimental injection windows" },
+      { label: "Typical cycle", value: "8-16 weeks" },
+      { label: "Route", value: "Topical or injectable depending format" },
+      { label: "Guardrail", value: "Hair and Wnt-signaling language should stay narrower than the regrowth certainty often attached to PTD-BDM" },
+    ],
+    researchIndications: [
+      { label: "Hair-support and follicle-signaling context", status: "Primary use case" },
+      { label: "Wnt / beta-catenin comparison", status: "Core mechanism" },
+      { label: "Metabolic and neurogenesis crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "ptdbdm-step-1", title: "Confirm topical vs injectable format", detail: "PTD-BDM is discussed in both topical and injectable contexts, so handling should match the actual preparation instead of assuming every format is reconstituted." },
+      { id: "ptdbdm-step-2", title: "If using a vial, reconstitute gently", detail: "For injectable research formats, add bacteriostatic water slowly and avoid aggressive shaking once the peptide is wet." },
+      { id: "ptdbdm-step-3", title: "Keep the hair question measurable", detail: "Judge the run against shedding, scalp tolerance, and time-to-visible-change instead of letting broad Wnt language define the outcome." },
+    ],
+    pharmacokinetics: {
+      peak: "2-6 hrs topical exposure; 30-90 min injectable discussion",
+      halfLife: "~6-10 hrs local signaling window",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 42 },
+        { hour: 4, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 58 },
+        { hour: 16, relativeLevel: 20 },
+        { hour: 24, relativeLevel: 5 },
+      ],
+      referenceLabel: "Hair-signaling peptide exposure snapshot",
     },
   },
   livagen: {
@@ -13661,6 +13701,75 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-03"),
   },
   {
+    id: "art-ptd-bdm-pubmed-context",
+    slug: "ptd-bdm-pubmed-context",
+    title: "PubMed Context: PTD-BDM, Wnt Hair Signaling, and Why Mechanism Does Not Equal Reliable Regrowth",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-07-18"),
+    tags: ["pubmed", "ptd-bdm", "hair", "wnt", "appearance"],
+    categoryIds: ["cat-appearance", "cat-performance"],
+    topicIds: ["topic-appearance", "topic-cognition", "topic-metabolic", "topic-pharmacology"],
+    summary:
+      "Maps PTD-BDM into the literature around Wnt / beta-catenin hair signaling, route-specific handling, and why mechanistic excitement should stay narrower than strong real-world regrowth confidence.",
+    excerpt:
+      "Hair-regrowth mechanisms sound strongest exactly where the timeline, route effects, and practical confidence usually get messier.",
+    bodyText:
+      "This literature-map record organizes PTD-BDM around the questions that matter for a one-stop knowledge base: what the Wnt-signaling idea can plausibly explain, where topical versus injectable discussion gets blurred, how hair-support claims differ from strong regrowth claims, and why metabolic or neurogenesis crossover language should stay secondary to the much narrower practical evidence.",
+    relatedPeptideIds: ["pepti-ptd-bdm", "pepti-ahk-cu", "pepti-sm-04554", "pepti-ru-58841"],
+    relatedTopicIds: ["topic-appearance", "topic-cognition", "topic-metabolic", "topic-pharmacology"],
+    createdAt: iso("2025-07-18"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-ptd-bdm-fit",
+    slug: "ptd-bdm-fit",
+    title: "PTD-BDM Fit: Hair-Support Signaling, Topical vs Injectable Friction, and Better Questions Than 'Will This Regrow Everything?'",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tanner Tattered",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/ptd-bdm-fit",
+    publishedAt: iso("2025-09-24"),
+    tags: ["ptd-bdm", "hair", "appearance", "wnt"],
+    categoryIds: ["cat-appearance", "cat-performance"],
+    topicIds: ["topic-appearance", "topic-cognition", "topic-metabolic", "topic-pharmacology"],
+    summary:
+      "Frames PTD-BDM around fit first: whether the real question is shedding, scalp tolerance, route practicality, or simply trying to turn an interesting Wnt story into stronger confidence than the evidence supports.",
+    excerpt:
+      "The hair experiment gets less honest the moment a signaling story replaces a measurable cosmetic question.",
+    bodyText:
+      "This creator-backed note treats PTD-BDM as a fit question rather than a default hair-regrowth win. It focuses on route choice, scalp tolerance, expectation drift, and why a public knowledge site should keep PTD-BDM tied to narrow hair-support questions instead of vague promises about broad cosmetic recovery or off-target performance upside.",
+    relatedPeptideIds: ["pepti-ptd-bdm", "pepti-ahk-cu", "pepti-sm-04554", "pepti-ru-58841"],
+    relatedTopicIds: ["topic-appearance", "topic-cognition", "topic-metabolic", "topic-pharmacology"],
+    createdAt: iso("2025-09-24"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-ptd-bdm-escalation",
+    slug: "ptd-bdm-escalation",
+    title: "PTD-BDM Escalation: Wnt Curiosity, Route Creep, and Why Hair Hope Ages Badly Without Better Boundaries",
+    sourceId: "src-mpmd",
+    sourceSite: "More Plates More Dates",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/ptd-bdm-escalation",
+    publishedAt: iso("2025-09-29"),
+    tags: ["ptd-bdm", "hair", "escalation", "appearance"],
+    categoryIds: ["cat-appearance", "cat-performance"],
+    topicIds: ["topic-appearance", "topic-cognition", "topic-metabolic", "topic-pharmacology"],
+    summary:
+      "Keeps PTD-BDM grounded in escalation logic, especially the slide from interesting signaling discussion into stronger claims about dependable regrowth, better metabolism, or broad neuro-support.",
+    excerpt:
+      "The appearance stack usually becomes less honest when every new route or mechanism gets treated like proof the whole system is finally working.",
+    bodyText:
+      "This practical note organizes PTD-BDM around escalation discipline. It focuses on topical versus injectable creep, scalp irritation, expectation drift, and why a public knowledge base should explain what happens after the early hope spike instead of letting mechanistic novelty define the entire cosmetic story.",
+    relatedPeptideIds: ["pepti-ptd-bdm", "pepti-ahk-cu", "pepti-sm-04554", "pepti-ru-58841"],
+    relatedTopicIds: ["topic-appearance", "topic-cognition", "topic-metabolic", "topic-pharmacology"],
+    createdAt: iso("2025-09-29"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "art-organ-bioregulator-pubmed-context",
     slug: "organ-bioregulator-pubmed-context",
     title: "PubMed Context: Livagen, Testagen, Thymogen, and Vesugen Across Organ-Bioregulator Claims",
@@ -14989,6 +15098,25 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-03"),
   },
   {
+    id: "trt-ptd-bdm-boundaries",
+    slug: "ptd-bdm-boundaries",
+    title: "PTD-BDM Boundaries: Wnt Hair Signaling, Route Drift, and Why Regrowth Hope Needs Better Friction",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-ptd-bdm-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-10-03"),
+    transcriptText:
+      "The signaling story is not the whole story. If route changes, irritation, and expectation spikes keep growing while the measurable cosmetic question stays vague, the compound may be buying hope faster than it buys a clean result.",
+    summary:
+      "Transcript placeholder on PTD-BDM, Wnt hair signaling, route-specific handling, and why cosmetic hope needs stronger boundaries than the mechanism story alone can justify.",
+    tags: ["ptd-bdm", "hair", "appearance", "wnt"],
+    topicIds: ["topic-appearance", "topic-cognition", "topic-metabolic", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-ptd-bdm", "pepti-ahk-cu", "pepti-sm-04554", "pepti-ru-58841"],
+    createdAt: iso("2025-10-03"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "trt-organ-bioregulator-boundaries",
     slug: "organ-bioregulator-boundaries",
     title: "Organ-Bioregulator Boundaries: Livagen, Testagen, Thymogen, and Vesugen After the Tissue-Target Hype Kicks In",
@@ -15788,6 +15916,51 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:05:56",
     excerpt: "If the topical stack grows while irritation and expectation drift rise too, the compounds may be buying hope faster than a clean result.",
     createdAt: iso("2026-04-03"),
+  },
+  {
+    id: "cit-ptd-bdm-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-ptd-bdm-pubmed-context",
+    label: "PubMed context for PTD-BDM",
+    excerpt:
+      "Hair-signaling mechanisms are easiest to over-credit exactly where route effects and real-world confidence remain the least clean.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-ptd-bdm-fit",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-ptd-bdm-fit",
+    label: "PTD-BDM fit note",
+    excerpt:
+      "The cosmetic experiment gets less honest when a signaling story replaces a measurable hair-support question.",
+    url: "https://example.local/articles/ptd-bdm-fit",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-ptd-bdm-escalation",
+    sourceId: "src-mpmd",
+    entityType: "article",
+    entityId: "art-ptd-bdm-escalation",
+    label: "PTD-BDM escalation note",
+    excerpt:
+      "Every new route or mechanism is not proof that the cosmetic system is finally working.",
+    url: "https://example.local/articles/ptd-bdm-escalation",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-ptd-bdm-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-ptd-bdm-boundaries",
+    label: "PTD-BDM boundaries",
+    timestamp: "00:09:18",
+    excerpt:
+      "If route changes and expectation spikes keep growing while the measurable question stays vague, the compound may be buying hope faster than a clean result.",
+    url: "https://youtube.com/watch?v=demo-ptd-bdm-boundaries",
+    createdAt: iso("2026-04-08"),
   },
   {
     id: "cit-organ-bioregulator-pubmed-context",
