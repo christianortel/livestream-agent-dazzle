@@ -2368,6 +2368,24 @@ It exists so the original review stays preserved while implementation status is 
     - all three compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane before dropping into thinner records or lower-yield shelf noise
 
+### 131. Structural completion batch for evidence-confidence-only support and cognition partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real compounds that were already structurally complete and only missing evidence-confidence framing
+  - fully completed:
+    - `Curcumin`
+    - `L-Carnitine`
+    - `Methylcobalamin (B12)`
+    - `Methylene Blue`
+    - `Tesofensine`
+    - `Dihexa`
+  - added structural narrative backfills so their summary, overview, and mechanism fields now carry explicit evidence-boundary language instead of letting support, cognition, or diet-phase branding imply more confidence than the evidence supports
+  - kept the compounds inside their existing systems lanes and only patched the missing confidence field instead of inflating the records with unnecessary new mappings or filler
+  - verified against the compiled audit after build:
+    - all six compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent confidence-only lane before moving back into harder partials that still need guide, vendor, or evidence-depth work
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

@@ -1403,6 +1403,54 @@ const structuralNarrativeBackfillBySlug: Record<
   "atx-304": {
     topicIds: ["topic-pharmacology", "topic-training", "topic-metabolic", "topic-diet-phase"],
   },
+  curcumin: {
+    summarySuffix:
+      "The support framing is useful, but the practical evidence remains limited enough that inflammation and gut-comfort language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad wellness story usually attached to curcumin, so recovery discussion should stay tied to bounded support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad gut repair or dependable inflammation resolution.",
+  },
+  "methylene-blue": {
+    summarySuffix:
+      "The mitochondrial and cognition framing is interesting, but the practical evidence remains limited enough that resilience language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet productivity story suggests, so cognition discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cognitive restoration or dependable energy recovery.",
+  },
+  dihexa: {
+    summarySuffix:
+      "The neuroplasticity framing is interesting, but the practical evidence remains limited enough that memory-restoration language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet nootropics story suggests, so cognition discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad cognitive repair or dependable memory enhancement.",
+  },
+  tesofensine: {
+    summarySuffix:
+      "The appetite-control framing is real, but the practical evidence remains limited enough that fat-loss language should stay cautious once sleep, pulse, and tolerance cost are counted honestly.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet cutting story suggests, so diet-phase discussion should stay tied to bounded appetite and adherence questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad metabolic repair or dependable body-composition leverage.",
+  },
+  "l-carnitine": {
+    summarySuffix:
+      "The nutrient-transport framing is useful, but the practical evidence remains limited enough that conditioning and fat-loss language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet conditioning story suggests, so recovery and diet-phase discussion should stay tied to bounded support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad performance restoration or dependable fat-loss leverage.",
+  },
+  methylcobalamin: {
+    summarySuffix:
+      "The deficiency-support framing is useful, but the practical evidence remains limited enough that energy language should stay cautious outside a real bloodwork or intake context.",
+    overviewSuffix:
+      "Evidence remains narrower than generic wellness marketing suggests, so fatigue and recovery discussion should stay tied to bounded support questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad energy restoration or a stand-in for fixing every fatigue problem.",
+  },
 };
 
 function appendNarrativeSuffix(value: string, suffix?: string) {
