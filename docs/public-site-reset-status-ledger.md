@@ -2575,6 +2575,19 @@ It exists so the original review stays preserved while implementation status is 
     - `Pinealon` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by clearing a real singleton with exact local gaps instead of jumping into lower-yield thin records that still have much broader blockers
 
+### 144. Structural completion batch for 5-Amino-1MQ
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `5-Amino-1MQ` as the next clean singleton because evidence depth and vendor context were already strong, leaving only guide coverage, pharmacokinetics, storage/reconstitution, evidence-confidence framing, and system relevance mapping
+  - fully completed:
+    - `5-Amino-1MQ`
+  - added structural narrative backfills so the summary, overview, and mechanism now carry explicit evidence-boundary language instead of letting NNMT and partitioning language imply more certainty than the practical evidence supports
+  - added a full compound-guide backfill so timing, storage, handling, and route assumptions are expressed directly on the record instead of being inferred from nearby metabolic compounds
+  - verified against the compiled audit after build:
+    - `5-Amino-1MQ` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real imported-record singleton through the correct backfill layer instead of patching the merged output or inventing unnecessary new source records
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

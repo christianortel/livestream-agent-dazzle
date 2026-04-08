@@ -1112,6 +1112,15 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix?: string;
   }
 > = {
+  "5-amino-1mq": {
+    topicIds: ["topic-metabolic", "topic-diet-phase", "topic-pharmacology"],
+    summarySuffix:
+      "The mechanistic interest is real, but practical human evidence remains limited enough that body-composition language should stay bounded and educational.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet partitioning story suggests, so metabolic and fat-loss discussion should stay tied to narrow comparison questions instead of certainty.",
+    mechanismSuffix:
+      "NNMT inhibition is useful context, but the practical evidence remains limited and should not be overstated as dependable physique leverage.",
+  },
   "ace-031": {
     topicIds: ["topic-anabolic-signaling", "topic-training", "topic-recovery", "topic-metabolic", "topic-pharmacology"],
   },
@@ -1644,6 +1653,43 @@ function applyStructuralNarrativeBackfill(peptide: PeptideCompound): PeptideComp
 }
 
 const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["compoundGuide"]>> = {
+  "5-amino-1mq": {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Usually sold as oral tablets, capsules, or measured powder; keep sealed between uses and avoid humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily" },
+      { label: "Typical cycle", value: "2-8 weeks" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "NNMT and partitioning language should stay narrower than the broad fat-loss certainty often attached to it" },
+    ],
+    researchIndications: [
+      { label: "Metabolic comparison", status: "Primary use case" },
+      { label: "Diet-phase support framing", status: "Commonly discussed" },
+      { label: "Body-composition research", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "5a1mq-step-1", title: "Treat as a ready oral product", detail: "5-Amino-1MQ is generally handled as an oral tablet, capsule, or pre-measured powder rather than a reconstituted injectable compound." },
+      { id: "5a1mq-step-2", title: "Keep intake conditions consistent", detail: "Hold meal timing, stimulant overlap, and training volume reasonably steady so any appetite or body-composition comparison is not confounded by constant routine changes." },
+      { id: "5a1mq-step-3", title: "Judge the run against narrow questions", detail: "Use a defined comparison window and avoid turning one cleaner-looking diet-phase block into proof of broad metabolic certainty." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~4-6 hrs",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 62 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 46 },
+        { hour: 16, relativeLevel: 16 },
+        { hour: 24, relativeLevel: 4 },
+      ],
+      referenceLabel: "Oral NNMT-inhibition timing snapshot",
+    },
+  },
   "bpc-157": {
     storage: [
       { label: "Storage temp", value: "2-8 C after mixing" },
