@@ -2602,6 +2602,19 @@ It exists so the original review stays preserved while implementation status is 
     - `KPV` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by clearing a real imported-record singleton through the correct backfill layer instead of forcing vendor-context edits on compounds that still have broader blockers
 
+### 146. Structural completion batch for Glutathione
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Glutathione` as the next real thin singleton because vendor context and dose-guide coverage were already present, while the remaining gaps were concentrated in reading depth, guide coverage, pharmacokinetics, storage/reconstitution, and system mapping
+  - fully completed:
+    - `Glutathione`
+  - added one PubMed context article, two practical/creator-backed articles, one transcript, and matching citation coverage so the record now has direct literature, practical framing, and transcript depth instead of relying on adjacent support-compound spillover
+  - added structural narrative backfills plus a full compound-guide backfill so timing, storage, handling, pharmacokinetics, and system mapping are expressed directly on the record instead of being implied by nearby recovery or appearance compounds
+  - verified against the compiled audit after build:
+    - `Glutathione` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real thin singleton with exact local gaps instead of padding lower-yield shelf entities
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
