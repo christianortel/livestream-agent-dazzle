@@ -2985,6 +2985,35 @@ It exists so the original review stays preserved while implementation status is 
     - `Cortexin` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by extending a matching neurorepair lane and fixing the vendor-truthfulness rule instead of inventing fake shelf coverage
 
+### 166. Structural completion batch for ocular bioregulator partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Retinalamin` and `Visoluten` because both rows shared the same honest eye-bioregulator thin pattern:
+    - zero reading depth
+    - no structural guide layer
+    - no system mapping
+    - no honest shelf/vendor path
+  - fully completed:
+    - `Retinalamin`
+    - `Visoluten`
+  - added one shared ocular-bioregulator evidence lane with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added the exact structural backfills needed on both rows:
+    - evidence-confidence framing
+    - recovery / pharmacology system mapping, plus cognition mapping for `Retinalamin`
+    - full compound-guide coverage
+    - bounded pharmacokinetics coverage
+    - storage and handling guidance
+  - treated vendor context honestly by marking both rows optional-vendor in the evidence audit, since forcing peptide-shelf vendor coverage for these non-shelf ocular bioregulators would be misleading
+  - verified against the regenerated compiled audit after build:
+    - `Retinalamin` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Visoluten` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real shared lane through one ocular-support evidence pack and route-specific guide backfills instead of inventing fake shelf coverage or scattering one-off edits
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

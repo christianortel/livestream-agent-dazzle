@@ -345,7 +345,9 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "noopept",
   "phenibut-faa",
   "piracetam",
+  "retinalamin",
   "riociguat",
+  "visoluten",
 ]);
 const INJECTABLE_ADMINISTRATION_PATTERNS = [
   /subq/i,
