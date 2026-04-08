@@ -1278,6 +1278,14 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad recovery restoration or dependable endocrine leverage.",
   },
+  tesamorelin: {
+    summarySuffix:
+      "The clinical GH-axis framing is real, but the practical evidence remains narrow enough that visceral-fat and body-composition language should stay cautious outside a clearly defined use case.",
+    overviewSuffix:
+      "Evidence remains narrower than the broader GH-support story often attached to tesamorelin, so metabolic and marker discussion should stay tied to bounded clinical-context questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence should not be overstated as a broad physique or recovery solution when the real discussion still depends on visceral-fat fit, marker context, and expectation control.",
+  },
   "cjc-1295-no-dac": {
     topicIds: ["topic-gh-axis", "topic-recovery", "topic-training", "topic-pharmacology"],
     summarySuffix:
@@ -12443,6 +12451,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "art-tesamorelin-clinical-fit",
+    slug: "tesamorelin-clinical-fit",
+    title: "Tesamorelin Clinical Fit: Visceral-Fat Context, Marker Logic, and Why GH-Axis Hype Still Needs Boundaries",
+    sourceId: "src-algorx",
+    sourceSite: "AlgoRX",
+    author: "Clinical Editorial",
+    url: "https://example.local/articles/tesamorelin-clinical-fit",
+    publishedAt: iso("2025-07-18"),
+    tags: ["tesamorelin", "gh-axis", "visceral fat", "bloodwork"],
+    categoryIds: ["cat-gh", "cat-metabolic", "cat-bloodwork"],
+    topicIds: ["topic-gh-axis", "topic-bloodwork", "topic-insulin", "topic-pharmacology"],
+    summary:
+      "Frames tesamorelin around clinical fit first: visceral-fat context, marker review, and why GH-axis language should stay narrower than the broader physique story users often want to hear.",
+    excerpt:
+      "The useful question is not whether tesamorelin sounds more clinical. It is whether the actual problem matches the narrow lane where that framing matters.",
+    bodyText:
+      "This clinical-style note organizes tesamorelin around the questions that matter most for a public knowledge base: visceral-fat context, marker review, body-composition expectations, insulin and bloodwork crossover, and why stronger clinical framing still does not justify broad certainty once users push beyond the narrow fit.",
+    relatedPeptideIds: ["pep-tesamorelin", "pep-aod9604", "pep-igf1-lr3"],
+    relatedTopicIds: ["topic-gh-axis", "topic-bloodwork", "topic-insulin", "topic-pharmacology"],
+    createdAt: iso("2025-07-18"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "art-ghkcu-tb500-pubmed-context",
     slug: "ghkcu-tb500-pubmed-context",
     title: "PubMed Context: Remodeling Signals, Copper-Peptide Repair Language, and Why Soft-Tissue Confidence Needs Boundaries",
@@ -14147,6 +14178,25 @@ export const transcripts: Transcript[] = [
     relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6"],
     createdAt: iso("2025-08-12"),
     updatedAt: iso("2026-04-02"),
+  },
+  {
+    id: "trt-tesamorelin-clinical-boundaries",
+    slug: "tesamorelin-clinical-boundaries",
+    title: "Tesamorelin Clinical Boundaries: Visceral Fat, Marker Context, and Expectation Control",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-tesamorelin-clinical-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-08-19"),
+    transcriptText:
+      "The clinical framing does not remove the need for restraint. You still have to define whether the real problem is visceral fat, marker drift, phase structure, or just a hope that a cleaner GH-axis tool will carry more than it actually can.",
+    summary:
+      "Transcript placeholder on tesamorelin, visceral-fat framing, bloodwork context, and why stronger clinical language still needs evidence discipline.",
+    tags: ["tesamorelin", "gh-axis", "visceral fat", "bloodwork"],
+    topicIds: ["topic-gh-axis", "topic-bloodwork", "topic-insulin", "topic-pharmacology"],
+    relatedPeptideIds: ["pep-tesamorelin", "pep-aod9604", "pep-igf1-lr3"],
+    createdAt: iso("2025-08-19"),
+    updatedAt: iso("2026-04-08"),
   },
   {
     id: "trt-repair-remodeling-boundaries",

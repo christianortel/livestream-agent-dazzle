@@ -2532,6 +2532,21 @@ It exists so the original review stays preserved while implementation status is 
     - both compounds now drop out of the below-standard queue
   - this keeps the queue honest by closing a coherent two-record lane with identical remaining gaps instead of forcing lower-yield compounds with larger missing-field sets
 
+### 141. Structural completion batch for Tesamorelin
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Tesamorelin` as a clean singleton because it had no vendor-context blocker and only needed transcript coverage, overall reading depth, and evidence-confidence framing
+  - fully completed:
+    - `Tesamorelin`
+  - added structural narrative backfills so the summary, overview, and mechanism now carry explicit evidence-boundary language instead of letting clinical GH-axis framing imply broader certainty than the evidence supports
+  - added one clinical-style article and one transcript to close the remaining reading-depth gaps:
+    - `Tesamorelin Clinical Fit: Visceral-Fat Context, Marker Logic, and Why GH-Axis Hype Still Needs Boundaries`
+    - `Tesamorelin Clinical Boundaries: Visceral Fat, Marker Context, and Expectation Control`
+  - verified against the compiled audit after build:
+    - `Tesamorelin` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real singleton with exact local evidence gaps instead of padding lower-yield shelf noise
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
