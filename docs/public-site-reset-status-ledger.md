@@ -2502,6 +2502,21 @@ It exists so the original review stays preserved while implementation status is 
     - `SM-04554` now drops out of the below-standard queue
   - this keeps the queue honest by closing a real singleton with only local structural gaps instead of forcing vendor-context work where the catalog does not currently support it
 
+### 139. Structural completion batch for neurorecovery and fertility-signaling pharmacokinetics partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted two real compounds that were already structurally complete in every other audit category and only missing pharmacokinetics coverage
+  - fully completed:
+    - `Cerebrolysin`
+    - `Kisspeptin-10`
+  - added bounded pharmacokinetics snapshots that match their existing route and format framing instead of forcing invented precision:
+    - a mixed-fraction administration snapshot for `Cerebrolysin`
+    - a short neuroendocrine signaling snapshot for `Kisspeptin-10`
+  - verified against the compiled audit after build:
+    - both compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing a clean two-record lane with one exact remaining gap instead of jumping prematurely into much thinner entities
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

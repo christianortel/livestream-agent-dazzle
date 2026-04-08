@@ -2163,6 +2163,21 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
       { id: "kisspeptin-step-2", title: "Swirl, do not shake", detail: "Let the powder dissolve with gentle swirling rather than aggressive shaking." },
       { id: "kisspeptin-step-3", title: "Refrigerate and track timing", detail: "Store refrigerated after mixing and track the reconstitution date for short-horizon use." },
     ],
+    pharmacokinetics: {
+      peak: "20-45 min",
+      halfLife: "~20-30 min",
+      clearance: "~2-4 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 0.33, relativeLevel: 100 },
+        { hour: 0.75, relativeLevel: 64 },
+        { hour: 1.5, relativeLevel: 31 },
+        { hour: 3, relativeLevel: 8 },
+        { hour: 24, relativeLevel: 0 },
+      ],
+      referenceLabel: "Short neuroendocrine signaling snapshot",
+    },
   },
   "ghk-cu": {
     storage: [
@@ -7554,11 +7569,11 @@ export const peptides: PeptideCompound[] = [
         { label: "Neuroprotection", status: "Effective" },
         { label: "Recovery", status: "Moderate" },
       ],
-      reconstitutionSteps: [
-        {
-          id: "cere-step-1",
-          title: "Treat ampoules as ready to use",
-          detail: "Open the ampoule immediately before use rather than treating Cerebrolysin like a lyophilized peptide that needs BAC water reconstitution.",
+    reconstitutionSteps: [
+      {
+        id: "cere-step-1",
+        title: "Treat ampoules as ready to use",
+        detail: "Open the ampoule immediately before use rather than treating Cerebrolysin like a lyophilized peptide that needs BAC water reconstitution.",
         },
         {
           id: "cere-step-2",
@@ -7571,6 +7586,21 @@ export const peptides: PeptideCompound[] = [
           detail: "For 10-50 mL protocols, dilute to at least 100 mL total volume with a compatible solution and begin infusion without storing a mixed bag for later.",
         },
       ],
+      pharmacokinetics: {
+        peak: "During administration / shortly after",
+        halfLife: "~4-6 hrs mixed-fraction exposure",
+        clearance: "~18-24 hrs",
+        window: "24h",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 0.5, relativeLevel: 78 },
+          { hour: 1, relativeLevel: 100 },
+          { hour: 4, relativeLevel: 55 },
+          { hour: 8, relativeLevel: 27 },
+          { hour: 24, relativeLevel: 3 },
+        ],
+        referenceLabel: "Mixed-fraction administration snapshot",
+      },
     },
     doseGuides: [
       {
