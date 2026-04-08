@@ -3171,6 +3171,34 @@ It exists so the original review stays preserved while implementation status is 
     - `ITPP` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing one real experimental-signaling lane through shared evidence and structural backfills instead of inventing fake shelf coverage or fragmented one-off records
 
+### 172. Structural completion batch for Zinc Thymulin
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Zinc Thymulin` because it was the next real non-shelf row in the reduced audit with a fully honest close path:
+    - zero reading depth
+    - no structural guide layer
+    - no system mapping
+    - no honest peptide-shelf vendor path
+  - fully completed:
+    - `Zinc Thymulin`
+  - added one dedicated zinc-thymulin evidence lane with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - added the exact structural backfills needed on the row:
+    - evidence-confidence framing
+    - immune / recovery / longevity / pharmacology system mapping
+    - full topical compound-guide coverage
+    - bounded pharmacokinetics coverage
+    - topical storage and handling guidance
+    - explicit use-case depth
+  - treated vendor context honestly by marking the row optional-vendor in the evidence audit, since forcing peptide-shelf vendor coverage for this non-shelf topical thymic metallopeptide would be misleading
+  - verified against the regenerated compiled audit after build:
+    - `Zinc Thymulin` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing one real specialty row through dedicated evidence and structural backfills instead of inventing fake shelf coverage or leaning on stale alias assumptions
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

@@ -364,6 +364,7 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "ventfort",
   "vesselget",
   "visoluten",
+  "zinc-thymulin",
   "zhenoluten",
 ]);
 const INJECTABLE_ADMINISTRATION_PATTERNS = [

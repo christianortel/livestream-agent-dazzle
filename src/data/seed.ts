@@ -1765,6 +1765,20 @@ const structuralNarrativeBackfillBySlug: Record<
   itpp: {
     topicIds: ["topic-training", "topic-bloodwork", "topic-recovery", "topic-pharmacology"],
   },
+  "zinc-thymulin": {
+    topicIds: ["topic-immune-support", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    researchApplications: [
+      "Thymic-support context",
+      "Immune resilience review",
+      "Topical hair-support curiosity",
+    ],
+    summarySuffix:
+      "The thymic-support framing is interesting, but the practical evidence remains limited enough that immune-restoration and hair-regrowth language should stay cautious.",
+    overviewSuffix:
+      "Evidence remains narrower than the internet metallopeptide story suggests, so resilience, skin, and scalp discussion should stay tied to bounded educational questions instead of certainty.",
+    mechanismSuffix:
+      "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad immune repair or dependable cosmetic recovery.",
+  },
   "ahk-cu": {
     topicIds: ["topic-appearance", "topic-endocrine", "topic-pharmacology"],
     summarySuffix:
@@ -6252,6 +6266,43 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 5 },
       ],
       referenceLabel: "Oral oxygen-delivery compound timing snapshot",
+    },
+  },
+  "zinc-thymulin": {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected unless the exact compounded topical formula requires colder handling" },
+      { label: "Format handling", value: "Topical cream or gel context; keep the finished product sealed and avoid repeated heat or sunlight exposure" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once or twice daily depending on the compounded topical format" },
+      { label: "Typical cycle", value: "4-12 weeks" },
+      { label: "Route", value: "Topical" },
+      { label: "Guardrail", value: "Immune and hair-support language should stay narrower than the certainty often projected onto topical thymic or zinc-metallopeptide products" },
+    ],
+    researchIndications: [
+      { label: "Thymic-support and immune-signaling context", status: "Primary use case" },
+      { label: "Topical anti-inflammatory and resilience curiosity", status: "Commonly discussed" },
+      { label: "Hair and skin-support crossover", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "zinc-thymulin-step-1", title: "Treat it as the actual topical format in hand", detail: "Zn-Thymulin is generally discussed as a topical cream or gel, so do not borrow injectable peptide mixing language when the product is already prepared." },
+      { id: "zinc-thymulin-step-2", title: "Keep the application area and formula stable", detail: "Use a consistent scalp or skin zone and avoid changing the compounded base repeatedly if the goal is to judge tolerance or visible response." },
+      { id: "zinc-thymulin-step-3", title: "Judge against tolerance and realistic timelines", detail: "Track irritation, shedding, and visible change honestly instead of treating thymic or zinc-signaling language like proof of strong immune or cosmetic recovery." },
+    ],
+    pharmacokinetics: {
+      peak: "2-4 hrs local exposure",
+      halfLife: "~6-8 hrs local signaling window",
+      clearance: "~24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 2, relativeLevel: 63 },
+        { hour: 4, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 54 },
+        { hour: 16, relativeLevel: 18 },
+        { hour: 24, relativeLevel: 5 },
+      ],
+      referenceLabel: "Topical thymic metallopeptide exposure snapshot",
     },
   },
   "dnsp-11": {
@@ -16682,6 +16733,75 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "art-zinc-thymulin-pubmed-context",
+    slug: "zinc-thymulin-pubmed-context",
+    title: "PubMed Context: Zinc Thymulin, Thymic Signaling, and Why Topical Immune Narratives Need Narrower Questions",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-11-06"),
+    tags: ["zinc-thymulin", "thymulin", "immune", "topical"],
+    categoryIds: ["cat-immune", "cat-appearance"],
+    topicIds: ["topic-immune-support", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    summary:
+      "Maps Zinc Thymulin into the public literature around thymic signaling, zinc-dependent immune regulation, topical resilience discussion, and why metallopeptide compounds need tighter confidence limits than internet narratives usually give them.",
+    excerpt:
+      "The topical thymic story usually gets broadest exactly where the practical evidence is still the narrowest.",
+    bodyText:
+      "This literature-map record groups the public-site questions around Zinc Thymulin: thymic and immune-signaling curiosity, topical anti-inflammatory framing, skin and scalp crossover, and why a public knowledge base should separate an interesting metallopeptide mechanism from dependable user-facing confidence.",
+    relatedPeptideIds: ["pepti-zinc-thymulin"],
+    relatedTopicIds: ["topic-immune-support", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2025-11-06"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-zinc-thymulin-fit",
+    slug: "zinc-thymulin-fit",
+    title: "Zinc Thymulin Fit: Better Questions Than Broad Immune or Hair-Restoration Confidence",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tanner Tattered",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/zinc-thymulin-fit",
+    publishedAt: iso("2025-11-07"),
+    tags: ["zinc-thymulin", "immune", "hair", "fit"],
+    categoryIds: ["cat-immune", "cat-appearance"],
+    topicIds: ["topic-immune-support", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    summary:
+      "Frames Zinc Thymulin around fit first: whether the user is actually asking a narrow topical resilience or scalp-support question instead of borrowing oversized confidence from thymic-signaling language.",
+    excerpt:
+      "A metallopeptide becomes noise quickly when the question is still wider than the signal.",
+    bodyText:
+      "This creator-backed note treats Zinc Thymulin as a fit question rather than a default immune or cosmetic upgrade. It focuses on topical tolerance, scalp-support versus broad regrowth language, and why a public educational site should keep thymic compounds tied to narrower practical questions instead of broad restoration claims.",
+    relatedPeptideIds: ["pepti-zinc-thymulin"],
+    relatedTopicIds: ["topic-immune-support", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2025-11-07"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-zinc-thymulin-boundaries",
+    slug: "zinc-thymulin-boundaries",
+    title: "Zinc Thymulin Boundaries: The Gap Between Thymic Mechanism and Real-World Confidence",
+    sourceId: "src-nyle-nayga",
+    sourceSite: "Nyle Nayga",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/zinc-thymulin-boundaries",
+    publishedAt: iso("2025-11-08"),
+    tags: ["zinc-thymulin", "immune", "hair", "boundaries"],
+    categoryIds: ["cat-immune", "cat-appearance"],
+    topicIds: ["topic-immune-support", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    summary:
+      "Keeps Zinc Thymulin grounded in realistic confidence by centering evidence limits, topical format context, and the danger of turning a thymic mechanism story into broad immune or cosmetic certainty.",
+    excerpt:
+      "The cleaner the thymic mechanism sounds, the more careful the public explanation has to become.",
+    bodyText:
+      "This practical note reframes Zinc Thymulin around realistic confidence, topical handling context, and why public educational framing should stop short of certainty when the evidence remains limited and the user goal is often broader than the compound can realistically satisfy.",
+    relatedPeptideIds: ["pepti-zinc-thymulin"],
+    relatedTopicIds: ["topic-immune-support", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2025-11-08"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "art-metabolic-energy-signal-pubmed-context",
     slug: "metabolic-energy-signal-pubmed-context",
     title: "PubMed Context: Mazdutide, GW-501516, HGH Fragment 176-191, and NAD+ Across Metabolic and Energy-Support Claims",
@@ -18018,6 +18138,25 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "trt-zinc-thymulin-boundaries",
+    slug: "zinc-thymulin-boundaries",
+    title: "Zinc Thymulin Boundaries: Topical Thymic Signaling, Hair Crossover, and the Limits of Mechanism-First Confidence",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-zinc-thymulin-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-11-09"),
+    transcriptText:
+      "The mistake is treating a clean thymic or zinc-signaling mechanism as proof that the whole immune, scalp, or recovery problem is solved. The molecule answer is usually narrower than the user question.",
+    summary:
+      "Transcript placeholder on Zinc Thymulin with emphasis on topical tolerance, immune-support fit, and evidence-boundary discipline.",
+    tags: ["zinc-thymulin", "immune", "hair", "thymulin"],
+    topicIds: ["topic-immune-support", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-zinc-thymulin"],
+    createdAt: iso("2025-11-09"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "trt-metabolic-energy-signal-boundaries",
     slug: "metabolic-energy-signal-boundaries",
     title: "Metabolic Signal Boundaries: Mazdutide, GW-501516, HGH Fragment 176-191, and NAD+ After the Shortcut Story Kicks In",
@@ -19320,6 +19459,47 @@ export const sourceCitations: SourceCitation[] = [
     label: "Astressin-B and ITPP reality check",
     timestamp: "00:07:44",
     excerpt: "The molecule answer is usually narrower than the user question.",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-zinc-thymulin-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-zinc-thymulin-pubmed-context",
+    label: "PubMed context for Zinc Thymulin",
+    excerpt: "The topical thymic story usually gets broadest exactly where the practical evidence is still the narrowest.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-zinc-thymulin-fit",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-zinc-thymulin-fit",
+    label: "Zinc Thymulin fit note",
+    excerpt: "A metallopeptide becomes noise quickly when the question is still wider than the signal.",
+    url: "https://example.local/articles/zinc-thymulin-fit",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-zinc-thymulin-boundaries",
+    sourceId: "src-nyle-nayga",
+    entityType: "article",
+    entityId: "art-zinc-thymulin-boundaries",
+    label: "Zinc Thymulin boundaries",
+    excerpt: "The cleaner the thymic mechanism sounds, the more careful the public explanation has to become.",
+    url: "https://example.local/articles/zinc-thymulin-boundaries",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-trt-zinc-thymulin-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-zinc-thymulin-boundaries",
+    label: "Zinc Thymulin transcript",
+    timestamp: "00:06:24",
+    excerpt: "The molecule answer is usually narrower than the user question.",
+    url: "https://youtube.com/watch?v=demo-zinc-thymulin-boundaries",
     createdAt: iso("2026-04-08"),
   },
   {
