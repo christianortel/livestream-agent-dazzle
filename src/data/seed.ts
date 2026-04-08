@@ -9338,6 +9338,197 @@ export const peptides: PeptideCompound[] = [
     updatedAt: iso("2026-04-01"),
   },
   {
+    id: "pepti-bacteriostatic-water",
+    slug: "bacteriostatic-water",
+    name: "Bacteriostatic Water",
+    aliases: ["BAC Water", "Bac Water"],
+    summary:
+      "Bacteriostatic Water is a sterile diluent support entity tracked for reconstitution context, handling discipline, and safer multi-dose peptide prep rather than performance claims.",
+    overview:
+      "Useful as a public support-product entity because injectable peptide workflows often fail on mixing discipline, concentration tracking, and contamination control long before the active compound story is settled. The public evidence here is mostly practical handling context, not a direct performance literature lane.",
+    mechanism:
+      "Bacteriostatic Water is not an active peptide or signaling compound. Its role is preservative-supported dilution for multi-dose vial handling, where benzyl-alcohol bacteriostatic action helps reduce contamination risk within a limited use window when the vial is handled correctly.",
+    categoryIds: ["cat-recovery"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    tagIds: ["diluent", "reconstitution", "handling"],
+    researchApplications: [
+      "Injectable preparation context",
+      "Reconstitution discipline",
+      "Concentration and sterility handling",
+    ],
+    relatedPeptideIds: ["pep-bpc157", "pep-cjc1295", "pep-hcg", "pep-ghrp6"],
+    sourceIds: ["src-pubmed", "src-tanner-tattered", "src-mpmd", "src-vigorous-steve"],
+    references: [
+      ref("Sterile handling review", "https://pubmed.ncbi.nlm.nih.gov/"),
+      ref("BAC-water vendor context", "https://staging.kits4less.com/product/bacteriostatic-water-pfizer/"),
+    ],
+    quickFacts: [
+      { label: "Family", value: "Diluent support" },
+      { label: "Topic Fit", value: "Reconstitution / handling" },
+      { label: "Coverage", value: "Low" },
+    ],
+    doseGuides: [
+      {
+        id: "guide-bacwater-injectable",
+        name: "Injectable reconstitution guidance",
+        description:
+          "Public BAC-water discussion should stay focused on dilution accuracy, sterility, and vial-life discipline instead of pretending the diluent itself is the performance variable.",
+        administrationMethod: {
+          id: "admin-injectable-reconstitution",
+          name: "Injectable reconstitution support",
+          description:
+            "Used as the preservative-containing diluent for multi-dose injectable peptide or hormone preparation.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-bacwater-1ml",
+            name: "1 mL mix",
+            amount: 1,
+            unit: "mL",
+            severityLevel: "low",
+            description:
+              "Conservative dilution choice when a higher concentration is needed for small-volume draws.",
+            notes:
+              "Useful when the peptide amount is low and the main goal is keeping injection volume small without confusing the math.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-bacwater-1ml",
+              name: "Per reconstitution event",
+              frequency: "As needed",
+              timing: "At vial preparation",
+              duration: "Single prep session",
+              instructions:
+                "Swab stoppers, inject slowly down the vial wall, and label the final concentration immediately after mixing.",
+            },
+            sideEffects: [
+              {
+                id: "effect-bacwater-concentration-error",
+                name: "Concentration error",
+                severityLevel: "medium",
+                frequency: "occasional",
+                category: "Handling",
+                description:
+                  "The main public risk is miscalculating the final concentration and then dosing the active compound incorrectly.",
+              },
+            ],
+          },
+          {
+            id: "dose-bacwater-2ml",
+            name: "2 mL mix",
+            amount: 2,
+            unit: "mL",
+            severityLevel: "medium",
+            description:
+              "Common middle-ground dilution used when easier math and smoother drawing matter more than ultra-concentrated dosing.",
+            notes:
+              "Higher dilution can reduce measurement friction, but it also increases injected volume if the active compound dose rises.",
+            sortOrder: 2,
+            schedule: {
+              id: "schedule-bacwater-2ml",
+              name: "Per reconstitution event",
+              frequency: "As needed",
+              timing: "At vial preparation",
+              duration: "Single prep session",
+              instructions:
+                "Keep the vial clean, track the puncture date, and discard the solution if sterility or clarity becomes questionable.",
+            },
+            sideEffects: [
+              {
+                id: "effect-bacwater-irritation",
+                name: "Preservative or local irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Benzyl-alcohol-preserved water can increase sting or local irritation in some users, especially if the active compound is already irritating.",
+              },
+              {
+                id: "effect-bacwater-contamination",
+                name: "Contamination risk",
+                severityLevel: "high",
+                frequency: "unknown",
+                category: "Sterility",
+                description:
+                  "Once a multi-dose vial is punctured, sloppy stopper handling and extended use windows create more risk than the diluent label alone can solve.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        {
+          label: "Storage temp",
+          value:
+            "Controlled room temperature before use; protect from heat and light and follow the vial-use window once punctured",
+        },
+        {
+          label: "Format handling",
+          value:
+            "Track puncture date, stopper hygiene, and final concentration because BAC water matters most as a handling variable, not as a standalone active product",
+        },
+      ],
+      protocolFacts: [
+        { label: "Typical role", value: "Diluent for multi-dose injectable preparation" },
+        { label: "Typical volume", value: "1-3 mL depending on target concentration" },
+        { label: "Use window", value: "Short multi-dose handling window after puncture" },
+        {
+          label: "Guardrail",
+          value:
+            "Most mistakes come from poor sterile technique or concentration math, not from choosing a more exciting diluent story",
+        },
+      ],
+      researchIndications: [
+        { label: "Peptide reconstitution support", status: "Primary use case" },
+        { label: "Concentration and syringe-math control", status: "Core handling role" },
+        { label: "Multi-dose vial sterility discipline", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "bacwater-step-1",
+          title: "Confirm the diluent and the target concentration",
+          detail:
+            "Make sure the vial is bacteriostatic water and decide the final mL target before touching the peptide vial so the math does not drift mid-prep.",
+        },
+        {
+          id: "bacwater-step-2",
+          title: "Use sterile stopper handling and a slow vial-wall injection",
+          detail:
+            "Swab both stoppers, draw the planned volume cleanly, and inject slowly down the vial wall to avoid foaming and preserve an accurate final concentration.",
+        },
+        {
+          id: "bacwater-step-3",
+          title: "Label the vial and respect the puncture window",
+          detail:
+            "Write the final concentration and puncture date immediately, then discard the vial if clarity, sterility confidence, or handling discipline breaks down.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "Immediate handling support",
+        halfLife: "Not a human PK tool; preservative support is a vial-use property rather than a signaling curve",
+        clearance: "~28-day puncture window under disciplined multi-dose handling",
+        window: "28d",
+        points: [
+          { hour: 0, relativeLevel: 100 },
+          { hour: 24, relativeLevel: 98 },
+          { hour: 168, relativeLevel: 86 },
+          { hour: 336, relativeLevel: 64 },
+          { hour: 504, relativeLevel: 36 },
+          { hour: 672, relativeLevel: 12 },
+        ],
+        referenceLabel: "Multi-dose vial handling window",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
+    featured: false,
+    createdAt: iso("2025-01-26"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
     id: "pepti-msc-exosomes",
     slug: "msc-exosomes",
     name: "MSC Exosomes",
@@ -14355,6 +14546,75 @@ export const articles: Article[] = [
     createdAt: iso("2025-10-15"),
     updatedAt: iso("2026-04-03"),
   },
+  {
+    id: "art-bacwater-pubmed-context",
+    slug: "bacwater-pubmed-context",
+    title: "PubMed Context: Bacteriostatic Water, Multi-Dose Vial Handling, and Why Reconstitution Errors Travel Into Every Injectable Protocol",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    publishedAt: iso("2025-10-18"),
+    tags: ["bacteriostatic-water", "reconstitution", "sterility", "handling"],
+    categoryIds: ["cat-recovery"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    summary:
+      "Maps bacteriostatic water into the public literature around sterile multi-dose vial handling, preservative use, concentration control, and why injectable protocols fail faster when the prep workflow is sloppy.",
+    excerpt:
+      "The reconstitution variable looks boring right up until it becomes the reason the entire injectable protocol stops being trustworthy.",
+    bodyText:
+      "This literature-map record keeps bacteriostatic water tied to the questions that actually matter: how multi-dose vial handling differs from single-use sterile water, where benzyl-alcohol preservative support helps and where it does not, why concentration math belongs in the public explanation, and why a one-stop knowledge base should treat reconstitution discipline as part of the protocol instead of invisible background noise.",
+    relatedPeptideIds: ["pepti-bacteriostatic-water", "pep-bpc157", "pep-cjc1295", "pep-hcg"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology"],
+    createdAt: iso("2025-10-18"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-bacwater-fit",
+    slug: "bacwater-fit",
+    title: "Bacteriostatic Water Fit: When the Real Problem Is Reconstitution Discipline, Not Another Injectable Compound",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tanner Tattered",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/bacwater-fit",
+    publishedAt: iso("2025-10-22"),
+    tags: ["bacteriostatic-water", "reconstitution", "fit", "injectable"],
+    categoryIds: ["cat-recovery"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    summary:
+      "Frames bacteriostatic water around fit first: whether the bottleneck is actually sterile prep, concentration math, and vial-life discipline rather than buying another peptide and hoping the protocol cleans itself up.",
+    excerpt:
+      "A messy reconstitution workflow can erase the value of a good compound long before the compound itself gets a fair read.",
+    bodyText:
+      "This creator-backed note treats BAC water as a workflow question rather than a product flex. It focuses on stopper hygiene, puncture-date tracking, dilution consistency, and why public educational framing should tell users when their handling system is the weak link instead of pretending every injectable issue is solved by swapping actives.",
+    relatedPeptideIds: ["pepti-bacteriostatic-water", "pep-bpc157", "pep-ghrp6", "pep-cjc1295"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology"],
+    createdAt: iso("2025-10-22"),
+    updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-bacwater-errors",
+    slug: "bacwater-errors",
+    title: "Bacteriostatic Water Errors: Concentration Drift, Sloppy Stopper Handling, and the Preventable Reasons Injectables Get Blamed",
+    sourceId: "src-mpmd",
+    sourceSite: "More Plates More Dates",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/bacwater-errors",
+    publishedAt: iso("2025-10-27"),
+    tags: ["bacteriostatic-water", "reconstitution", "errors", "injectable"],
+    categoryIds: ["cat-recovery"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    summary:
+      "Keeps bacteriostatic water grounded in error-control logic, especially concentration drift, contamination risk, and the habit of blaming the active compound for problems created during prep.",
+    excerpt:
+      "The injectable story gets less honest when concentration math and sterile technique disappear from the explanation.",
+    bodyText:
+      "This practical note organizes BAC water around preventable failure points: wrong dilution assumptions, poor labeling, repeated sloppy punctures, and overextending vial-use windows. The point is not to dramatize the diluent, but to keep a one-stop knowledge base honest about where injectable protocols actually fall apart.",
+    relatedPeptideIds: ["pepti-bacteriostatic-water", "pep-bpc157", "pep-hcg", "pep-sermorelin"],
+    relatedTopicIds: ["topic-recovery", "topic-pharmacology"],
+    createdAt: iso("2025-10-27"),
+    updatedAt: iso("2026-04-08"),
+  },
 ];
 
 export const documents: Document[] = [
@@ -15232,6 +15492,25 @@ export const transcripts: Transcript[] = [
     createdAt: iso("2025-10-17"),
     updatedAt: iso("2026-04-03"),
   },
+  {
+    id: "trt-bacwater-boundaries",
+    slug: "bacwater-boundaries",
+    title: "Bacteriostatic Water Boundaries: Reconstitution Discipline, Concentration Math, and Why Injectables Fail Before the Active Even Gets a Fair Test",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-bacwater-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-10-29"),
+    transcriptText:
+      "The injectable is not the whole story. If the math is loose, the stopper handling is sloppy, and the vial-use window is being stretched anyway, the protocol may be buying uncertainty faster than it buys a clean result.",
+    summary:
+      "Transcript placeholder on bacteriostatic water with emphasis on sterile handling, concentration tracking, preservative-window limits, and why prep discipline belongs in the public explanation.",
+    tags: ["bacteriostatic-water", "reconstitution", "injectable", "handling"],
+    topicIds: ["topic-recovery", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-bacteriostatic-water", "pep-bpc157", "pep-cjc1295", "pep-hcg"],
+    createdAt: iso("2025-10-29"),
+    updatedAt: iso("2026-04-08"),
+  },
 ];
 
 export const sourceCitations: SourceCitation[] = [
@@ -15275,6 +15554,51 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:03:18",
     excerpt: "A single elevated marker without trend data is often noise, not a system-level conclusion.",
     createdAt: iso("2026-02-01"),
+  },
+  {
+    id: "cit-bacwater-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-bacwater-pubmed-context",
+    label: "PubMed context for bacteriostatic water",
+    excerpt:
+      "Reconstitution discipline matters because multi-dose vial handling errors travel into every later interpretation of the active compound.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-bacwater-fit",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-bacwater-fit",
+    label: "BAC-water fit note",
+    excerpt:
+      "A messy reconstitution workflow can erase the value of a good compound long before the compound itself gets a fair read.",
+    url: "https://example.local/articles/bacwater-fit",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-bacwater-errors",
+    sourceId: "src-mpmd",
+    entityType: "article",
+    entityId: "art-bacwater-errors",
+    label: "BAC-water error-control note",
+    excerpt:
+      "The injectable story gets less honest when concentration math and sterile technique disappear from the explanation.",
+    url: "https://example.local/articles/bacwater-errors",
+    createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-bacwater-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-bacwater-boundaries",
+    label: "BAC-water boundaries",
+    timestamp: "00:07:11",
+    excerpt:
+      "If the math is loose and the vial-use window is being stretched anyway, the protocol may be buying uncertainty faster than a clean result.",
+    url: "https://youtube.com/watch?v=demo-bacwater-boundaries",
+    createdAt: iso("2026-04-08"),
   },
   {
     id: "cit-mechanism-guide",

@@ -2667,6 +2667,19 @@ It exists so the original review stays preserved while implementation status is 
     - `PTD-BDM` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing the exact local gaps on a real imported singleton instead of padding lower-yield shelf artifacts
 
+### 151. Structural completion batch for Bacteriostatic Water
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Bacteriostatic Water` as the next real thin support singleton because honest vendor context was already present, while the remaining gaps were concentrated in direct reading depth, guide coverage, pharmacokinetics, risk framing, storage/reconstitution, and system mapping
+  - fully completed:
+    - `Bacteriostatic Water`
+  - added one PubMed context article, two creator-backed practical articles, one transcript, and matching citation coverage so the record now has direct literature, workflow framing, and transcript depth instead of remaining a vendor-only support listing
+  - added a full local merged-record override with dose-guide coverage, risk coverage, storage and reconstitution handling, bounded pharmacokinetics framing, and recovery/pharmacology topic mapping so the actual featured record expresses the prep workflow directly
+  - verified against the compiled audit after build:
+    - `Bacteriostatic Water` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by finishing a real support entity with existing vendor context instead of faking completion through unmapped blend or shelf artifacts
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
