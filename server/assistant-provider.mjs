@@ -125,6 +125,16 @@ function buildMockAnswer(input) {
   };
 }
 
+function buildFallbackResult(input, mode, kind, errorMessage) {
+  return {
+    ...buildMockAnswer(input),
+    provider: mode === "mock" ? "mock" : `${mode}-fallback`,
+    error: errorMessage,
+    fallbackActive: true,
+    fallbackKind: kind,
+  };
+}
+
 async function callOllama(input) {
   const baseUrl = process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434";
   const model = process.env.OLLAMA_MODEL;
@@ -165,6 +175,7 @@ async function callOllama(input) {
   return {
     answer: payload.message?.content?.trim() || buildMockAnswer(input).answer,
     provider: `ollama:${model}`,
+    fallbackActive: false,
   };
 }
 
@@ -211,6 +222,7 @@ async function callOpenAiCompatible(input) {
   return {
     answer: payload.choices?.[0]?.message?.content?.trim() || buildMockAnswer(input).answer,
     provider: `openai-compatible:${model}`,
+    fallbackActive: false,
   };
 }
 
@@ -227,12 +239,8 @@ export async function generateAssistantAnswer(input) {
     }
   } catch (error) {
     const normalizedError = normalizeProviderError(error, getAssistantTimeoutMs());
-    return {
-      ...buildMockAnswer(input),
-      provider: `${mode}-fallback`,
-      error: normalizedError.message,
-    };
+    return buildFallbackResult(input, mode, "provider-error", normalizedError.message);
   }
 
-  return buildMockAnswer(input);
+  return buildFallbackResult(input, "mock", "mock-only", "Hosted provider is not active.");
 }

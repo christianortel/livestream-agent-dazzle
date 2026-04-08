@@ -2037,6 +2037,25 @@ It exists so the original review stays preserved while implementation status is 
     - `assistant.respond.rate_limited`
   - this keeps the first public hosted assistant cut safer against burst misuse instead of letting all requests flow straight to the model provider
 
+### 114. Hosted assistant fallback tightening
+
+- Status: `Done`
+- Notes:
+  - provider fallback behavior is now explicit in the assistant response contract instead of being inferred loosely from provider strings alone
+  - assistant responses now expose:
+    - `fallbackActive`
+    - `fallbackKind`
+    - `retrievalWarnings`
+  - fallback states now distinguish:
+    - provider failure while hosted generation was expected
+    - mock-only mode where no hosted provider is active
+  - fallback responses now also set explicit headers:
+    - `X-Assistant-Fallback`
+    - `X-Assistant-Fallback-Kind`
+  - fallback confidence is now capped lower so provider fallbacks do not look as trustworthy as successful hosted answers
+  - the client assistant merge path now preserves server-supplied fallback warnings instead of rebuilding that state loosely on the frontend
+  - this keeps live failure states honest and safer by making fallback answers visibly different from successful hosted synthesis
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

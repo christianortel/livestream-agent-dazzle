@@ -237,21 +237,21 @@ export function AssistantChatPanel({
             answer: synthesized.answer,
             provider: synthesized.provider ?? "companion-synthesis",
             providerError: synthesized.providerError,
+            fallbackActive: synthesized.fallbackActive,
+            fallbackKind: synthesized.fallbackKind,
             evidenceStatus: canUseCompanionGeneralFallback
               ? "insufficient"
               : localResult.evidenceStatus === "grounded"
                 ? "synthesized-from-grounded"
                 : localResult.evidenceStatus,
             usedCompanionSynthesis: true,
-            retrievalWarnings: [
+            retrievalWarnings: [...new Set([
               ...(localResult.retrievalWarnings ?? []),
-              ...(canUseCompanionGeneralFallback
-                ? ["No matching site evidence was found. This answer comes from the configured model's general knowledge."]
-                : []),
+              ...(synthesized.retrievalWarnings ?? []),
               ...(synthesized.providerError
-                ? [`AI backend fallback: ${synthesized.providerError}`]
+                ? [`AI backend issue: ${synthesized.providerError}`]
                 : []),
-            ],
+            ])],
           };
         } catch {
           result = localResult;

@@ -151,6 +151,40 @@ function summarizeResponseQuality({ body, providerResult, confidence, usedFallba
   };
 }
 
+function uniqueStrings(values) {
+  return [...new Set(values.filter((value) => typeof value === "string" && value.trim().length > 0))];
+}
+
+function buildFallbackWarning(providerResult, groundingMode) {
+  if (!providerResult.fallbackActive) {
+    if (groundingMode === "general-fallback") {
+      return "No matching site evidence was found. This answer comes from the configured model's general knowledge.";
+    }
+    return null;
+  }
+
+  if (providerResult.fallbackKind === "mock-only") {
+    return "Hosted AI provider is not active. Returned a local fallback answer only.";
+  }
+
+  if (groundingMode === "general-fallback") {
+    return "AI provider failed. Returned a local fallback answer instead of a hosted model answer.";
+  }
+
+  return "AI provider failed. Returned a local fallback answer built from retrieved passages.";
+}
+
+function getResponseConfidence(body, providerResult) {
+  const baseConfidence = localConfidence(body.citations);
+  if (providerResult.fallbackActive) {
+    if ((body.groundingMode ?? "grounded") === "general-fallback") {
+      return 0.08;
+    }
+    return Math.min(baseConfidence, 0.18);
+  }
+  return baseConfidence;
+}
+
 function logAssistantEvent(level, event, payload) {
   const line = JSON.stringify({
     event,
@@ -217,8 +251,13 @@ export default async function handler(req, res) {
 
     const providerResult = await generateAssistantAnswer(body);
     const durationMs = Date.now() - startedAt;
-    const usedFallback = typeof providerResult.provider === "string" && providerResult.provider.endsWith("-fallback");
-    const responseConfidence = localConfidence(body.citations);
+    const usedFallback = Boolean(providerResult.fallbackActive);
+    const responseConfidence = getResponseConfidence(body, providerResult);
+    const fallbackWarning = buildFallbackWarning(providerResult, body.groundingMode ?? "grounded");
+    const retrievalWarnings = uniqueStrings([
+      fallbackWarning,
+      ...(Array.isArray(body.retrievalWarnings) ? body.retrievalWarnings : []),
+    ]);
     const responseQuality = summarizeResponseQuality({
       body,
       providerResult,
@@ -235,6 +274,8 @@ export default async function handler(req, res) {
       provider: providerResult.provider ?? "unknown",
       providerError: providerResult.error ?? null,
       usedFallback,
+      fallbackKind: providerResult.fallbackKind ?? null,
+      fallbackWarning,
       confidence: responseConfidence,
       ...requestSummary,
     });
@@ -245,8 +286,14 @@ export default async function handler(req, res) {
       provider: providerResult.provider ?? "unknown",
       confidence: responseConfidence,
       durationMs,
+      fallbackKind: providerResult.fallbackKind ?? null,
       ...responseQuality,
     });
+
+    res.setHeader("X-Assistant-Fallback", usedFallback ? "1" : "0");
+    if (providerResult.fallbackKind) {
+      res.setHeader("X-Assistant-Fallback-Kind", providerResult.fallbackKind);
+    }
 
     return res.status(200).json({
       answer: providerResult.answer,
@@ -255,8 +302,11 @@ export default async function handler(req, res) {
       scopeLabel: body.scopeLabel || "Site scope",
       searchedCorpora: body.searchedCorpora ?? [],
       passages: body.passages ?? [],
+      retrievalWarnings,
       provider: providerResult.provider,
       providerError: providerResult.error,
+      fallbackActive: usedFallback,
+      fallbackKind: providerResult.fallbackKind,
     });
   } catch (error) {
     logAssistantEvent("error", "assistant.respond.failed", {

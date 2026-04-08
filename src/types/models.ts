@@ -759,6 +759,8 @@ export interface RetrievalResult {
   retrievalWarnings?: string[];
   provider?: string;
   providerError?: string;
+  fallbackActive?: boolean;
+  fallbackKind?: "provider-error" | "mock-only";
 }
 
 export interface CreatorRefreshScheduleItem {
