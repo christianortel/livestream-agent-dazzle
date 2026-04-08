@@ -1212,6 +1212,33 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix:
       "Its mechanism can help explain the stimulating racetam profile, but the practical evidence remains limited enough that cognition claims should stay restrained.",
   },
+  noopept: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The mechanistic and anecdotal nootropic story is broader than the practical human-confidence level, so memory and focus language should stay inside a cautious educational frame.",
+    overviewSuffix:
+      "Evidence remains narrower than the aggressive internet productivity story, especially once sleep cost, stack overlap, and baseline instability are accounted for honestly.",
+    mechanismSuffix:
+      "Its glutamatergic and neurotrophic signaling story is useful context, but the practical evidence remains limited enough that cognition claims should stay restrained.",
+  },
+  piracetam: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "The racetam literature is broader than the real practical-confidence level, so memory and performance language should stay bounded and educational.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad classic-nootropic reputation, especially once dose burden, sleep quality, and stack expectations are compared directly.",
+    mechanismSuffix:
+      "Its membrane and glutamatergic signaling context is useful, but the practical evidence remains limited enough that clean cognition claims should stay restrained.",
+  },
+  fladrafinil: {
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress", "topic-pharmacology"],
+    summarySuffix:
+      "Wakefulness language should stay narrower than the internet performance story because practical human evidence remains limited and tradeoffs still matter.",
+    overviewSuffix:
+      "Evidence remains narrower than the broad modafinil-adjacent productivity narrative, especially once sleep disruption, stimulant overlap, and rebound are counted honestly.",
+    mechanismSuffix:
+      "Its wakefulness profile is useful context, but the practical evidence remains limited enough that alertness claims should stay restrained and educational.",
+  },
   "pnc-27": {
     topicIds: ["topic-longevity", "topic-pharmacology", "topic-immune-support"],
     summarySuffix:
@@ -4116,6 +4143,117 @@ const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["c
         { hour: 24, relativeLevel: 4 },
       ],
       referenceLabel: "Stimulating racetam timing snapshot",
+    },
+  },
+  noopept: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral tablet, capsule, or powder format; keep sealed between uses" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once or twice daily earlier in the day" },
+      { label: "Typical cycle", value: "Short focus or study blocks" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Noopept should be compared against sleep quality, stimulant overlap, and baseline cognition before the run gets framed as broad leverage" },
+    ],
+    researchIndications: [
+      { label: "Focus and memory support context", status: "Primary use case" },
+      { label: "Study-density or task-load support", status: "Commonly discussed" },
+      { label: "Stress-heavy cognition support", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "noopept-step-1", title: "Treat as ready-to-use oral product", detail: "Noopept is an oral nootropic and does not require peptide-style vial preparation or mixing." },
+      { id: "noopept-step-2", title: "Keep the comparison narrow", detail: "Use it to compare focus, recall, and task-density support instead of treating it like a blanket substitute for sleep, recovery, or stimulant cleanup." },
+      { id: "noopept-step-3", title: "Track the tradeoffs honestly", detail: "Judge the run against irritability, sleep carryover, and diminishing returns instead of assuming sharper stimulation always means better cognition." },
+    ],
+    pharmacokinetics: {
+      peak: "30-90 min",
+      halfLife: "~0.5-1 hr (parent compound)",
+      clearance: "~12-24 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 0.5, relativeLevel: 72 },
+        { hour: 1, relativeLevel: 100 },
+        { hour: 4, relativeLevel: 42 },
+        { hour: 12, relativeLevel: 12 },
+        { hour: 24, relativeLevel: 2 },
+      ],
+      referenceLabel: "Fast-onset peptide-mimetic nootropic timing snapshot",
+    },
+  },
+  piracetam: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral capsule, tablet, or powder format; keep sealed between uses" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Split oral doses across the day" },
+      { label: "Typical cycle", value: "Short cognition or symptom-comparison blocks" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Classic racetam reputation should still be compared against sleep, dose burden, and stack expectations before broad cognition claims are made" },
+    ],
+    researchIndications: [
+      { label: "Memory and cognition support context", status: "Primary use case" },
+      { label: "Vertigo or neurologic symptom discussion", status: "Commonly discussed" },
+      { label: "Task-density or study support", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "piracetam-step-1", title: "Treat as ready-to-use oral product", detail: "Piracetam is handled as an oral nootropic and does not require peptide-style mixing or vial preparation." },
+      { id: "piracetam-step-2", title: "Respect the dose burden", detail: "Compare it against total daily intake, hydration, and the rest of the stack instead of assuming a classic racetam label guarantees practical benefit." },
+      { id: "piracetam-step-3", title: "Track the outcome honestly", detail: "Judge the run against cognition quality, sleep carryover, irritability, and diminishing returns instead of assuming more capsules means better function." },
+    ],
+    pharmacokinetics: {
+      peak: "30-90 min",
+      halfLife: "~4-5 hrs",
+      clearance: "~24-30 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 84 },
+        { hour: 1.5, relativeLevel: 100 },
+        { hour: 6, relativeLevel: 48 },
+        { hour: 12, relativeLevel: 18 },
+        { hour: 24, relativeLevel: 4 },
+      ],
+      referenceLabel: "Classic racetam timing snapshot",
+    },
+  },
+  fladrafinil: {
+    storage: [
+      { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+      { label: "Format handling", value: "Oral capsule or powder format; keep sealed and away from humidity" },
+    ],
+    protocolFacts: [
+      { label: "Typical frequency", value: "Once daily earlier in the day" },
+      { label: "Typical cycle", value: "Short alertness or workload blocks" },
+      { label: "Route", value: "Oral" },
+      { label: "Guardrail", value: "Wakefulness support should still be compared against sleep debt, stimulant overlap, and rebound instead of being treated like free output" },
+    ],
+    researchIndications: [
+      { label: "Wakefulness support context", status: "Primary use case" },
+      { label: "Task-load and alertness comparison", status: "Commonly discussed" },
+      { label: "Fatigue-heavy output windows", status: "Supportive" },
+    ],
+    reconstitutionSteps: [
+      { id: "flad-step-1", title: "Treat as ready-to-use oral product", detail: "Fladrafinil is handled as an oral wakefulness compound and does not require peptide-style vial preparation or reconstitution." },
+      { id: "flad-step-2", title: "Keep the timing early", detail: "Compare it against workload and sleep pressure with earlier-day use instead of letting long wakefulness spill into an avoidable sleep disruption problem." },
+      { id: "flad-step-3", title: "Track the tradeoffs honestly", detail: "Judge the run against sleep quality, irritability, and next-day rebound instead of assuming cleaner wakefulness always means better cognition." },
+    ],
+    pharmacokinetics: {
+      peak: "1-3 hrs",
+      halfLife: "~12-15 hrs",
+      clearance: "~24-48 hrs",
+      window: "24h",
+      points: [
+        { hour: 0, relativeLevel: 0 },
+        { hour: 1, relativeLevel: 46 },
+        { hour: 3, relativeLevel: 100 },
+        { hour: 8, relativeLevel: 76 },
+        { hour: 16, relativeLevel: 42 },
+        { hour: 24, relativeLevel: 20 },
+      ],
+      referenceLabel: "Longer wakefulness-support timing snapshot",
     },
   },
   "ghrp-2": {

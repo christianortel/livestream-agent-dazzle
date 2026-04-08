@@ -2778,6 +2778,34 @@ It exists so the original review stays preserved while implementation status is 
     - `Metformin` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by fixing a real audit-truthfulness issue instead of fabricating peptide-vendor coverage for a generic metabolic drug
 
+### 158. Structural completion batch for oral nootropic partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Fladrafinil`, `Noopept`, and `Piracetam` because the evidence lane was already there and all three rows shared the same remaining structural gaps:
+    - missing pharmacokinetics coverage
+    - missing storage / reconstitution coverage
+    - missing evidence-confidence framing
+    - missing guide coverage
+    - missing system relevance mapping
+  - fully completed:
+    - `Fladrafinil`
+    - `Noopept`
+    - `Piracetam`
+  - added bounded structural narrative backfills so alertness, memory, and classic nootropic language stays inside an educational evidence frame instead of reading like guaranteed practical leverage
+  - added full oral nootropic guide coverage for all three rows with:
+    - storage handling
+    - protocol facts
+    - use-case framing
+    - oral handling / reconstitution guidance
+    - bounded pharmacokinetics snapshots
+  - added direct cognition, nootropics, sleep-stress, and pharmacology topic mapping so the records now land in the right system lanes instead of staying structurally unmapped
+  - verified against the compiled audit after build:
+    - `Fladrafinil` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Noopept` now returns `status: complete`, `score: 1`, and `missing: []`
+    - `Piracetam` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real partial-to-complete nootropics lane through the shared structural backfill layer instead of padding the repo with duplicate article records
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
