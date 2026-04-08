@@ -1102,6 +1102,75 @@ function applyChemistryBackfill(peptide: PeptideCompound): PeptideCompound {
   };
 }
 
+const structuralNarrativeBackfillBySlug: Record<
+  string,
+  {
+    topicIds?: string[];
+    summarySuffix?: string;
+    overviewSuffix?: string;
+    mechanismSuffix?: string;
+  }
+> = {
+  aicar: {
+    topicIds: ["topic-training", "topic-metabolic", "topic-diet-phase", "topic-pharmacology"],
+    summarySuffix:
+      "The research context is real, but practical human evidence remains limited and should stay tied to narrow conditioning questions.",
+    overviewSuffix:
+      "Evidence remains limited enough that AMPK language should not be treated like proof of dependable real-world endurance leverage.",
+    mechanismSuffix:
+      "Mechanistic interest is stronger than the practical evidence, so the explanation should stay educational rather than overconfident.",
+  },
+  meldonium: {
+    topicIds: ["topic-training", "topic-metabolic", "topic-diet-phase", "topic-pharmacology"],
+    summarySuffix:
+      "The evidence context matters here because cardiometabolic support language often sounds cleaner than the practical human performance data really is.",
+    overviewSuffix:
+      "Published and creator discussion should stay in a limited evidence frame instead of treating Meldonium like guaranteed endurance support.",
+    mechanismSuffix:
+      "Its mechanism is interesting, but the practical evidence remains narrower than the broad conditioning story often attached to it.",
+  },
+  "gw-501516": {
+    topicIds: ["topic-training", "topic-metabolic", "topic-diet-phase", "topic-pharmacology"],
+    summarySuffix:
+      "The research and risk context should stay explicit because evidence quality and safety interpretation are both narrower than the internet performance story suggests.",
+    overviewSuffix:
+      "Evidence remains limited enough that conditioning and metabolic language should stay tied to practical fit rather than certainty.",
+    mechanismSuffix:
+      "PPAR-delta signaling is a mechanism discussion first, not proof of a clean human body-composition or endurance outcome.",
+  },
+  "mots-c": {
+    topicIds: ["topic-metabolic", "topic-diet-phase", "topic-training", "topic-longevity", "topic-pharmacology"],
+    summarySuffix:
+      "Current human evidence remains limited, so mitochondrial and metabolic language should stay inside a cautious research frame.",
+    overviewSuffix:
+      "The evidence context is still narrower than the enthusiasm around MOTS-c, especially once real-world diet-phase and performance questions are asked directly.",
+    mechanismSuffix:
+      "Mitochondrial signaling interest is real, but the practical evidence remains limited and should not be inflated into a broad outcome claim.",
+  },
+};
+
+function appendNarrativeSuffix(value: string, suffix?: string) {
+  if (!suffix) return value;
+  const trimmedValue = value.trim();
+  const trimmedSuffix = suffix.trim();
+  if (!trimmedValue) return trimmedSuffix;
+  if (trimmedValue.includes(trimmedSuffix)) return trimmedValue;
+  return `${trimmedValue} ${trimmedSuffix}`;
+}
+
+function applyStructuralNarrativeBackfill(peptide: PeptideCompound): PeptideCompound {
+  const template = structuralNarrativeBackfillBySlug[peptide.slug];
+  if (!template) return peptide;
+
+  return {
+    ...peptide,
+    summary: appendNarrativeSuffix(peptide.summary, template.summarySuffix),
+    overview: appendNarrativeSuffix(peptide.overview, template.overviewSuffix),
+    mechanism: appendNarrativeSuffix(peptide.mechanism, template.mechanismSuffix),
+    topicIds: uniqueStrings([...(peptide.topicIds ?? []), ...(template.topicIds ?? [])]),
+  };
+}
+
 const compoundGuideBackfillBySlug: Record<string, NonNullable<PeptideCompound["compoundGuide"]>> = {
   "bpc-157": {
     storage: [
@@ -16839,12 +16908,14 @@ function buildSeedData(
   ];
   const mergedPeptidesBase = [
     ...peptides.map((item) =>
-      applyCompoundGuideBackfill(
-        applyChemistryBackfill(
-          applySideEffectBackfill(
-            mergePeptideRecord(
-              item,
-              importedPeptiCatalog.peptides.find((peptide) => peptide.slug === item.slug),
+      applyStructuralNarrativeBackfill(
+        applyCompoundGuideBackfill(
+          applyChemistryBackfill(
+            applySideEffectBackfill(
+              mergePeptideRecord(
+                item,
+                importedPeptiCatalog.peptides.find((peptide) => peptide.slug === item.slug),
+              ),
             ),
           ),
         ),
@@ -16852,7 +16923,11 @@ function buildSeedData(
     ),
     ...importedPeptiCatalog.peptides
       .filter((item) => !peptides.some((peptide) => peptide.slug === item.slug))
-      .map((item) => applyCompoundGuideBackfill(applyChemistryBackfill(applySideEffectBackfill(item)))),
+      .map((item) =>
+        applyStructuralNarrativeBackfill(
+          applyCompoundGuideBackfill(applyChemistryBackfill(applySideEffectBackfill(item))),
+        ),
+      ),
   ];
   const importedPeptideSlugById = new Map(
     importedPeptiCatalog.peptides.map((peptide) => [peptide.id, peptide.slug]),

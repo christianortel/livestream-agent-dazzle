@@ -2160,6 +2160,26 @@ It exists so the original review stays preserved while implementation status is 
     - a row only resolves to `complete` when its missing list is empty
   - this formally closes the audit-model work for the remaining compound completeness categories so the next content passes can target them directly
 
+### 120. Structural completion batch for metabolic and endurance-support partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real compounds that were already close and only missing confidence framing plus system relevance mapping
+  - fully completed:
+    - `AICAR`
+    - `Meldonium`
+    - `GW-501516`
+    - `MOTS-c`
+  - added structural narrative backfills so their summaries, overviews, and mechanism descriptions now carry explicit evidence-boundary language instead of leaving the audit to infer certainty from silence
+  - added topic mapping backfills so they now land inside the appropriate public systems lanes:
+    - training
+    - metabolic / diet-phase
+    - longevity where applicable
+    - pharmacology support context
+  - verified against the compiled audit after build:
+    - all four compounds now drop out of the below-standard queue
+  - this keeps the completion loop honest by clearing a coherent partial-to-complete lane instead of padding lower-yield shelf entities first
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
