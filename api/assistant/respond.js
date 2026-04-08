@@ -1,5 +1,9 @@
 import { generateAssistantAnswer } from "../../server/assistant-provider.mjs";
 
+const DEFAULT_ASSISTANT_RATE_LIMIT_WINDOW_MS = 60_000;
+const DEFAULT_ASSISTANT_RATE_LIMIT_MAX_REQUESTS = 8;
+const assistantRateLimitStore = new Map();
+
 function localConfidence(citations) {
   if (!citations?.length) return 0.12;
   return Math.max(0.22, Math.min(0.88, 0.22 + citations.length * 0.12));
@@ -7,6 +11,85 @@ function localConfidence(citations) {
 
 function buildRequestId() {
   return `assistant-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function getAssistantRateLimitWindowMs() {
+  const parsed = Number(process.env.RV_ASSISTANT_RATE_LIMIT_WINDOW_MS);
+  if (Number.isFinite(parsed) && parsed >= 1000) {
+    return Math.round(parsed);
+  }
+  return DEFAULT_ASSISTANT_RATE_LIMIT_WINDOW_MS;
+}
+
+function getAssistantRateLimitMaxRequests() {
+  const parsed = Number(process.env.RV_ASSISTANT_RATE_LIMIT_MAX_REQUESTS);
+  if (Number.isFinite(parsed) && parsed >= 1) {
+    return Math.round(parsed);
+  }
+  return DEFAULT_ASSISTANT_RATE_LIMIT_MAX_REQUESTS;
+}
+
+function getClientKey(req) {
+  const forwardedFor = req.headers?.["x-forwarded-for"];
+  if (typeof forwardedFor === "string" && forwardedFor.trim()) {
+    return forwardedFor.split(",")[0].trim();
+  }
+
+  const realIp = req.headers?.["x-real-ip"];
+  if (typeof realIp === "string" && realIp.trim()) {
+    return realIp.trim();
+  }
+
+  const socketAddress = req.socket?.remoteAddress;
+  if (typeof socketAddress === "string" && socketAddress.trim()) {
+    return socketAddress.trim();
+  }
+
+  return "unknown-client";
+}
+
+function consumeAssistantRateLimit(key, now = Date.now()) {
+  const windowMs = getAssistantRateLimitWindowMs();
+  const maxRequests = getAssistantRateLimitMaxRequests();
+  const windowStart = now - windowMs;
+  const current = assistantRateLimitStore.get(key);
+  const recentTimestamps = (current?.timestamps ?? []).filter((timestamp) => timestamp > windowStart);
+  const remainingBeforeConsume = Math.max(0, maxRequests - recentTimestamps.length);
+
+  if (recentTimestamps.length >= maxRequests) {
+    const retryAfterMs = Math.max(0, windowMs - (now - recentTimestamps[0]));
+    return {
+      allowed: false,
+      limit: maxRequests,
+      remaining: 0,
+      resetAt: recentTimestamps[0] + windowMs,
+      retryAfterMs,
+      windowMs,
+    };
+  }
+
+  recentTimestamps.push(now);
+  assistantRateLimitStore.set(key, { timestamps: recentTimestamps });
+
+  if (assistantRateLimitStore.size > 5000) {
+    for (const [entryKey, entryValue] of assistantRateLimitStore.entries()) {
+      const nextTimestamps = entryValue.timestamps.filter((timestamp) => timestamp > windowStart);
+      if (!nextTimestamps.length) {
+        assistantRateLimitStore.delete(entryKey);
+      } else if (nextTimestamps.length !== entryValue.timestamps.length) {
+        assistantRateLimitStore.set(entryKey, { timestamps: nextTimestamps });
+      }
+    }
+  }
+
+  return {
+    allowed: true,
+    limit: maxRequests,
+    remaining: Math.max(0, remainingBeforeConsume - 1),
+    resetAt: now + windowMs,
+    retryAfterMs: 0,
+    windowMs,
+  };
 }
 
 function parseBody(body) {
@@ -99,11 +182,36 @@ export default async function handler(req, res) {
   }
 
   try {
+    const clientKey = getClientKey(req);
+    const rateLimit = consumeAssistantRateLimit(clientKey, startedAt);
+    res.setHeader("X-RateLimit-Limit", String(rateLimit.limit));
+    res.setHeader("X-RateLimit-Remaining", String(rateLimit.remaining));
+    res.setHeader("X-RateLimit-Reset", String(Math.ceil(rateLimit.resetAt / 1000)));
+
+    if (!rateLimit.allowed) {
+      const retryAfterSeconds = Math.max(1, Math.ceil(rateLimit.retryAfterMs / 1000));
+      res.setHeader("Retry-After", String(retryAfterSeconds));
+      logAssistantEvent("info", "assistant.respond.rate_limited", {
+        requestId,
+        method: req.method,
+        statusCode: 429,
+        durationMs: Date.now() - startedAt,
+        clientKey,
+        limit: rateLimit.limit,
+        windowMs: rateLimit.windowMs,
+        retryAfterMs: rateLimit.retryAfterMs,
+      });
+      return res.status(429).json({
+        error: "Too many assistant requests. Please wait and try again.",
+      });
+    }
+
     const body = parseBody(req.body);
     const requestSummary = summarizeBody(body);
     logAssistantEvent("info", "assistant.respond.received", {
       requestId,
       method: req.method,
+      clientKey,
       ...requestSummary,
     });
 
@@ -123,6 +231,7 @@ export default async function handler(req, res) {
       method: req.method,
       statusCode: 200,
       durationMs,
+      clientKey,
       provider: providerResult.provider ?? "unknown",
       providerError: providerResult.error ?? null,
       usedFallback,
@@ -132,6 +241,7 @@ export default async function handler(req, res) {
     logAssistantEvent("info", "assistant.respond.quality", {
       requestId,
       method: req.method,
+      clientKey,
       provider: providerResult.provider ?? "unknown",
       confidence: responseConfidence,
       durationMs,
@@ -154,6 +264,7 @@ export default async function handler(req, res) {
       method: req.method,
       statusCode: 500,
       durationMs: Date.now() - startedAt,
+      clientKey: getClientKey(req),
       error: error instanceof Error ? error.message : "Unexpected server error.",
     });
     return res.status(500).json({

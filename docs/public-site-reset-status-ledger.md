@@ -2014,6 +2014,29 @@ It exists so the original review stays preserved while implementation status is 
     - `empty`
   - this gives the first production assistant cut a measurable quality signal without leaking the user's prompt or the model's raw answer text into logs
 
+### 113. Hosted assistant rate limiting
+
+- Status: `Done`
+- Notes:
+  - `/api/assistant/respond` now enforces a real route-level rate limit before provider generation runs
+  - the limiter is:
+    - IP-keyed
+    - window-based
+    - env-configurable through:
+      - `RV_ASSISTANT_RATE_LIMIT_WINDOW_MS`
+      - `RV_ASSISTANT_RATE_LIMIT_MAX_REQUESTS`
+  - the default production behavior is:
+    - `8` assistant requests per `60000 ms` window per client key
+  - rate-limited responses now return:
+    - `429`
+    - `Retry-After`
+    - `X-RateLimit-Limit`
+    - `X-RateLimit-Remaining`
+    - `X-RateLimit-Reset`
+  - rate-limit hits are now logged explicitly as:
+    - `assistant.respond.rate_limited`
+  - this keeps the first public hosted assistant cut safer against burst misuse instead of letting all requests flow straight to the model provider
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
