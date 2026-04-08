@@ -2348,6 +2348,26 @@ It exists so the original review stays preserved while implementation status is 
     - all four compounds now drop out of the below-standard queue
   - this keeps the queue honest by clearing another coherent partial-to-complete lane instead of forcing lower-yield thin entities prematurely
 
+### 130. Structural completion batch for frontier signaling system-mapping partials
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted real frontier signaling compounds that were already structurally strong and only missing system relevance mapping
+  - fully completed:
+    - `ACE-031`
+    - `B7-33`
+    - `ATX-304`
+  - added topic mapping backfills so they now resolve into the correct public systems lanes instead of sitting in an under-mapped pharmacology-only state
+  - aligned the compounds with the systems already reflected by their existing literature, creator notes, and use-case framing:
+    - anabolic signaling
+    - training
+    - recovery
+    - metabolic / diet phase where applicable
+    - pharmacology support context
+  - verified against the compiled audit after build:
+    - all three compounds now drop out of the below-standard queue
+  - this keeps the queue honest by clearing another coherent partial-to-complete lane before dropping into thinner records or lower-yield shelf noise
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

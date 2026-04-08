@@ -1111,6 +1111,12 @@ const structuralNarrativeBackfillBySlug: Record<
     mechanismSuffix?: string;
   }
 > = {
+  "ace-031": {
+    topicIds: ["topic-anabolic-signaling", "topic-training", "topic-recovery", "topic-metabolic", "topic-pharmacology"],
+  },
+  "b7-33": {
+    topicIds: ["topic-anabolic-signaling", "topic-training", "topic-recovery", "topic-metabolic", "topic-pharmacology"],
+  },
   aicar: {
     topicIds: ["topic-training", "topic-metabolic", "topic-diet-phase", "topic-pharmacology"],
     summarySuffix:
@@ -1393,6 +1399,9 @@ const structuralNarrativeBackfillBySlug: Record<
       "Evidence remains narrower than the internet nootropic story suggests, so cognition and stress-load discussion should stay tied to bounded educational questions instead of certainty.",
     mechanismSuffix:
       "Its mechanism is useful for context, but the practical evidence remains limited and should not be overstated as broad mood restoration or dependable cognitive recovery.",
+  },
+  "atx-304": {
+    topicIds: ["topic-pharmacology", "topic-training", "topic-metabolic", "topic-diet-phase"],
   },
 };
 
