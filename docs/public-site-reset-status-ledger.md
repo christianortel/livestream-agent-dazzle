@@ -2117,6 +2117,24 @@ It exists so the original review stays preserved while implementation status is 
   - the assistant chat UI now surfaces an `Educational only` badge for guarded assistant messages
   - this keeps the live assistant visibly useful while making it harder for it to look like a prescriber, diagnostician, or protocol author
 
+### 118. Explicit retrieval source priority
+
+- Status: `Done`
+- Notes:
+  - local retrieval now applies an explicit source-priority order instead of relying only on similarity score after citation-vs-fallback sorting
+  - retrieval ranking now explicitly prefers:
+    - citation-backed literature and educational documents
+    - educational articles
+    - creator transcripts
+    - broader fallback passages
+    - community and commercial sources later unless scope forces them
+  - assistant retrieval results now expose:
+    - `sourcePriorityMode`
+    - `sourcePrioritySummary`
+  - the hosted assistant passthrough now preserves the source-priority metadata instead of dropping it after synthesis
+  - assistant chat messages now retain that metadata and surface a `Source-prioritized` badge
+  - this keeps the retrieval stack honest and deterministic about why certain sources win when query similarity is close
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

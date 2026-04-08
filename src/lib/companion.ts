@@ -15,6 +15,8 @@ interface AssistantRequest {
   citations: ChatCitation[];
   passages: string[];
   groundingMode?: "grounded" | "general-fallback";
+  sourcePriorityMode?: "explicit-source-order";
+  sourcePrioritySummary?: string[];
 }
 
 interface PipelineRunResponse {

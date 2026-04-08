@@ -42,6 +42,44 @@ const MAX_SEARCH_HITS = 16;
 const MAX_FINAL_HITS = 5;
 const MAX_HITS_PER_ENTITY = 2;
 const WEAK_CONFIDENCE_THRESHOLD = 0.36;
+const SOURCE_TYPE_PRIORITY: Record<Source["type"], number> = {
+  "literature-index": 60,
+  "document-library": 54,
+  pdf: 52,
+  "article-library": 48,
+  transcript: 42,
+  website: 38,
+  organization: 38,
+  clinic: 36,
+  faq: 34,
+  "personal-notes": 32,
+  "youtube-channel": 24,
+  community: 16,
+  "research-material-site": 12,
+};
+const EVIDENCE_STYLE_PRIORITY: Record<Source["evidenceStyle"], number> = {
+  educational: 26,
+  editorial: 20,
+  mixed: 16,
+  anecdotal: 8,
+  commercial: 3,
+};
+const ENTITY_TYPE_PRIORITY: Record<RetrievalChunk["entityType"], number> = {
+  document: 12,
+  article: 10,
+  transcript: 6,
+  peptide: 4,
+  note: 2,
+  vendor: 0,
+  category: 0,
+  topic: 0,
+  source: 0,
+};
+const SOURCE_PRIORITY_SUMMARY = [
+  "Citation-backed literature and educational documents rank before broader fallback passages.",
+  "Educational articles rank ahead of creator transcripts when query similarity is close.",
+  "Community and commercial sources rank later unless the active scope forces them.",
+] as const;
 const MEDICAL_GUARDRAIL_PATTERNS = [
   /\bshould i\b/i,
   /\bwhat should i do\b/i,
@@ -74,6 +112,18 @@ function getMedicalGuardrailState(query: string) {
     suffix:
       " Guardrail: Educational only, not medical advice or a personal dosing, treatment, or diagnostic recommendation.",
   };
+}
+
+function getSourcePriorityScore(
+  chunk: RetrievalChunk,
+  sourceById: Map<string, Source>,
+) {
+  const source = chunk.sourceId ? sourceById.get(chunk.sourceId) : undefined;
+  const chunkPriority = chunk.chunkKind === "citation" ? 35 : 0;
+  const sourceTypePriority = source ? SOURCE_TYPE_PRIORITY[source.type] ?? 0 : 0;
+  const evidenceStylePriority = source ? EVIDENCE_STYLE_PRIORITY[source.evidenceStyle] ?? 0 : 0;
+  const entityPriority = ENTITY_TYPE_PRIORITY[chunk.entityType] ?? 0;
+  return chunkPriority + sourceTypePriority + evidenceStylePriority + entityPriority;
 }
 
 function getCitationOriginLabel(entityType: ChatCitation["entityType"]) {
@@ -357,7 +407,7 @@ export function retrieveGroundedAnswer(
   const chunks = ranked.chunks;
   const scopeLabel = ranked.scopeLabel;
   const searchedCorpora = ranked.searchedCorpora;
-  const hits = searchChunks(chunks, options.query);
+  const hits = searchChunks(chunks, options.query, input.sources);
 
   if (!hits.length) {
     const retrievalWarnings = ["No evidence matched the current query inside this scope."];
@@ -380,6 +430,8 @@ export function retrieveGroundedAnswer(
       citationGroups: [],
       provider: "local-fallback",
       guardrailMode: medicalGuardrail.mode,
+      sourcePriorityMode: "explicit-source-order",
+      sourcePrioritySummary: [...SOURCE_PRIORITY_SUMMARY],
     };
   }
 
@@ -450,6 +502,8 @@ export function retrieveGroundedAnswer(
     retrievalWarnings,
     provider: "local-fallback",
     guardrailMode: medicalGuardrail.mode,
+    sourcePriorityMode: "explicit-source-order",
+    sourcePrioritySummary: [...SOURCE_PRIORITY_SUMMARY],
   };
 }
 
@@ -519,7 +573,7 @@ export function rankRetrievalChunks(
   };
 }
 
-function searchChunks(chunks: RetrievalChunk[], query: string) {
+function searchChunks(chunks: RetrievalChunk[], query: string, sources: Source[]) {
   const fuse = new Fuse(chunks, {
     threshold: 0.38,
     includeScore: true,
@@ -530,7 +584,7 @@ function searchChunks(chunks: RetrievalChunk[], query: string) {
     ],
   });
 
-  return normalizeHits(fuse.search(query).slice(0, MAX_SEARCH_HITS));
+  return normalizeHits(fuse.search(query).slice(0, MAX_SEARCH_HITS), sources);
 }
 
 function chunkLongText(base: Omit<RetrievalChunk, "id"> & { id: string }) {
@@ -574,7 +628,9 @@ function chunkLongText(base: Omit<RetrievalChunk, "id"> & { id: string }) {
 
 function normalizeHits(
   hits: FuseResult<RetrievalChunk>[],
+  sources: Source[],
 ): FuseResult<RetrievalChunk>[] {
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
   const entityCounts = new Map<string, number>();
   const deduped = new Map<string, FuseResult<RetrievalChunk>>();
 
@@ -582,6 +638,9 @@ function normalizeHits(
     const citationDelta =
       Number(right.item.chunkKind === "citation") - Number(left.item.chunkKind === "citation");
     if (citationDelta !== 0) return citationDelta;
+    const sourcePriorityDelta =
+      getSourcePriorityScore(right.item, sourceById) - getSourcePriorityScore(left.item, sourceById);
+    if (sourcePriorityDelta !== 0) return sourcePriorityDelta;
     return (left.score ?? 1) - (right.score ?? 1);
   })) {
     const entityKey = `${hit.item.entityType}:${hit.item.entityId}`;

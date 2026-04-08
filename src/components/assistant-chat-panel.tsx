@@ -278,6 +278,8 @@ export function AssistantChatPanel({
             citations: localResult.citations,
             passages: localResult.passages ?? [],
             groundingMode: canUseCompanionGeneralFallback ? "general-fallback" : "grounded",
+            sourcePriorityMode: localResult.sourcePriorityMode,
+            sourcePrioritySummary: localResult.sourcePrioritySummary,
           });
           result = {
             ...localResult,
@@ -288,6 +290,10 @@ export function AssistantChatPanel({
             fallbackActive: synthesized.fallbackActive,
             fallbackKind: synthesized.fallbackKind,
             guardrailMode: synthesized.guardrailMode ?? localResult.guardrailMode,
+            sourcePriorityMode: synthesized.sourcePriorityMode ?? localResult.sourcePriorityMode,
+            sourcePrioritySummary: synthesized.sourcePrioritySummary?.length
+              ? synthesized.sourcePrioritySummary
+              : localResult.sourcePrioritySummary,
             evidenceStatus: canUseCompanionGeneralFallback
               ? "insufficient"
               : localResult.evidenceStatus === "grounded"
@@ -327,6 +333,8 @@ export function AssistantChatPanel({
           providerError: result.providerError,
           citationGroups: result.citationGroups,
           guardrailMode: result.guardrailMode,
+          sourcePriorityMode: result.sourcePriorityMode,
+          sourcePrioritySummary: result.sourcePrioritySummary,
         },
         createdAt: new Date().toISOString(),
       });
@@ -588,6 +596,11 @@ export function AssistantChatPanel({
                       {message.meta.guardrailMode === "medical-educational" ? (
                         <div className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-amber-100">
                           Educational only
+                        </div>
+                      ) : null}
+                      {message.meta.sourcePriorityMode === "explicit-source-order" ? (
+                        <div className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-cyan-100">
+                          Source-prioritized
                         </div>
                       ) : null}
                     </div>

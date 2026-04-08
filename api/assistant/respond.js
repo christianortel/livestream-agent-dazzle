@@ -125,6 +125,7 @@ function summarizeBody(body) {
     searchedCorpora: Array.isArray(body.searchedCorpora) ? body.searchedCorpora : [],
     citationsCount: Array.isArray(body.citations) ? body.citations.length : 0,
     passagesCount: Array.isArray(body.passages) ? body.passages.length : 0,
+    sourcePriorityMode: body.sourcePriorityMode ?? "none",
     queryLength: typeof body.query === "string" ? body.query.trim().length : 0,
   };
 }
@@ -449,6 +450,8 @@ export default async function handler(req, res) {
       passages: body.passages ?? [],
       retrievalWarnings,
       citationGroups,
+      sourcePriorityMode: body.sourcePriorityMode,
+      sourcePrioritySummary: Array.isArray(body.sourcePrioritySummary) ? body.sourcePrioritySummary : [],
       provider: providerResult.provider,
       providerError: providerResult.error,
       fallbackActive: usedFallback,

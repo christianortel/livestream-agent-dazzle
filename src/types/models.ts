@@ -624,6 +624,8 @@ export interface ChatMessage {
     providerError?: string;
     citationGroups?: AssistantCitationGroup[];
     guardrailMode?: "standard" | "medical-educational";
+    sourcePriorityMode?: "explicit-source-order";
+    sourcePrioritySummary?: string[];
   };
   createdAt: string;
 }
@@ -784,6 +786,8 @@ export interface RetrievalResult {
   fallbackKind?: "provider-error" | "mock-only";
   citationGroups?: AssistantCitationGroup[];
   guardrailMode?: "standard" | "medical-educational";
+  sourcePriorityMode?: "explicit-source-order";
+  sourcePrioritySummary?: string[];
 }
 
 export interface CreatorRefreshScheduleItem {
