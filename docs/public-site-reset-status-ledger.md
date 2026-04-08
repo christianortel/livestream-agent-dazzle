@@ -2715,6 +2715,22 @@ It exists so the original review stays preserved while implementation status is 
     - `Thymosin Alpha-1 / Thymulin Complex` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by finishing a real vendor-backed thymic stack through mapped evidence and structural coverage instead of treating it like an unfinishable shelf artifact
 
+### 154. Structural completion batch for VIP alias vendor context
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `VIP` because the row was not truly undercovered anymore; the remaining failure was an audit inconsistency where the evidence audit only counted exact `vendorProducts` and ignored explicit merged `vendorIds`, even though the rest of the catalog already treats either path as valid vendor coverage
+  - fully completed:
+    - `VIP`
+  - fixed the audit inconsistency so vendor context now counts when a peptide has either:
+    - direct vendor products
+    - explicit merged vendor IDs
+  - added explicit vendor IDs to the `VIP` alias record so it now honestly inherits the real vendor context already present on the sibling `Vasoactive Intestinal Peptide` lane
+  - added bounded evidence-confidence framing directly on the `VIP` alias record so the public explanation stays narrower than broad repair language
+  - verified against the compiled audit after build:
+    - `VIP` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by fixing a real alias/vendor-context mismatch instead of duplicating vendor products or marking an obviously split record complete by assertion
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

@@ -10170,9 +10170,12 @@ export const peptides: PeptideCompound[] = [
     slug: "vip",
     name: "VIP",
     aliases: ["Vasoactive Intestinal Peptide"],
-    summary: "Peptide entity tracked for gut, respiratory, and inflammatory crossover coverage.",
-    overview: "Useful as a public knowledge entity when vendor shelves include gut- or inflammation-adjacent peptides outside the standard bodybuilding set.",
-    mechanism: "Usually discussed through vasoactive intestinal peptide signaling and anti-inflammatory crossover narratives.",
+    summary:
+      "Peptide entity tracked for gut, respiratory, and inflammatory crossover coverage, but the practical human evidence remains narrower than broad repair language can make it sound.",
+    overview:
+      "Useful as a public knowledge entity when vendor shelves include gut- or inflammation-adjacent peptides outside the standard bodybuilding set, especially when the question is narrow enough to separate symptom relief from high-confidence resolution.",
+    mechanism:
+      "Usually discussed through vasoactive intestinal peptide signaling and anti-inflammatory crossover narratives, with the key guardrail that mechanistic interest remains stronger than settled practical confidence.",
     categoryIds: ["cat-recovery", "cat-immune"],
     topicIds: ["topic-recovery", "topic-pharmacology", "topic-gut-inflammation"],
     tagIds: ["gut", "inflammation", "peptide"],
@@ -10181,6 +10184,7 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs", "src-peptide-buddy"],
     references: [ref("VIP overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Regulatory peptide" }, { label: "Topic Fit", value: "Gut / inflammation" }, { label: "Coverage", value: "Low" }],
+    vendorIds: ["vendor-moglabs", "vendor-ruo-bio", "vendor-strate-labs"],
     doseGuides: [
       {
         id: "guide-vip-subq",

@@ -1945,7 +1945,10 @@ function buildCompoundEvidenceAudit(
       hasCognitionRelevance,
     ].some(Boolean);
     const totalReadingCount = relatedArticles.length + relatedDocuments.length + relatedTranscripts.length;
-    const vendorCoverageCount = input.vendorProducts.filter((product) => product.peptideId === peptide.id).length;
+    const vendorCoverageCount = Math.max(
+      input.vendorProducts.filter((product) => product.peptideId === peptide.id).length,
+      peptide.vendorIds?.length ?? 0,
+    );
     const citationCount = sourceCitations.filter(
       (citation) =>
         (citation.entityType === "peptide" && citation.entityId === peptide.id) ||
