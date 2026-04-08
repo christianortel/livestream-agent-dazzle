@@ -1988,6 +1988,32 @@ It exists so the original review stays preserved while implementation status is 
     - `assistant.respond.method_not_allowed`
   - this keeps the first production logging layer useful without leaking the raw prompt or retrieved passage text into logs
 
+### 112. Hosted assistant response-quality logging
+
+- Status: `Done`
+- Notes:
+  - the assistant API now emits a dedicated response-quality event in addition to the request lifecycle logs:
+    - `assistant.respond.quality`
+  - the quality log records useful answer-quality signals without logging the raw generated answer:
+    - quality band
+    - answer length
+    - answer word count
+    - answer sentence count
+    - citation count
+    - passage count
+    - confidence
+    - grounding mode
+    - fallback state
+    - provider-error presence
+  - quality bands now distinguish the main response states cleanly:
+    - `grounded-strong`
+    - `grounded-light`
+    - `general-model`
+    - `provider-fallback`
+    - `weak`
+    - `empty`
+  - this gives the first production assistant cut a measurable quality signal without leaking the user's prompt or the model's raw answer text into logs
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
