@@ -36,6 +36,34 @@ const STARTER_PROMPTS = [
   "Which compounds show up most for growth hormone support?",
 ];
 
+function getCitationConfidenceTier(citation: ChatMessage["citations"][number], hitCount: number) {
+  let score = 0;
+
+  if (citation.provenance === "citation") score += 2;
+  if (citation.sourceId) score += 1;
+  if (citation.section || citation.page || citation.timestamp) score += 1;
+  if (hitCount >= 2) score += 1;
+
+  if (score >= 4) {
+    return {
+      tier: "high" as const,
+      label: "High confidence citation",
+    };
+  }
+
+  if (score >= 2) {
+    return {
+      tier: "medium" as const,
+      label: "Moderate confidence citation",
+    };
+  }
+
+  return {
+    tier: "low" as const,
+    label: "Low confidence citation",
+  };
+}
+
 function groupChatCitations(citations: ChatMessage["citations"]): AssistantCitationGroup[] {
   const grouped = new Map<string, AssistantCitationGroup>();
 
@@ -52,8 +80,13 @@ function groupChatCitations(citations: ChatMessage["citations"]): AssistantCitat
       citation.excerpt,
     ].join("|");
     const existing = grouped.get(key);
-    if (existing) existing.hitCount += 1;
-    else
+    if (existing) {
+      existing.hitCount += 1;
+      const confidence = getCitationConfidenceTier(citation, existing.hitCount);
+      existing.confidenceTier = confidence.tier;
+      existing.confidenceLabel = confidence.label;
+    } else {
+      const confidence = getCitationConfidenceTier(citation, 1);
       grouped.set(key, {
         id: key,
         entityType: citation.entityType,
@@ -69,7 +102,10 @@ function groupChatCitations(citations: ChatMessage["citations"]): AssistantCitat
         provenance: citation.provenance ?? "fallback-chunk",
         hitCount: 1,
         originLabel: getCitationOriginLabel(citation.entityType),
+        confidenceTier: confidence.tier,
+        confidenceLabel: confidence.label,
       });
+    }
   }
 
   return [...grouped.values()];
@@ -595,6 +631,18 @@ export function AssistantChatPanel({
                         ) : null}
                         <div className="mt-2 flex flex-wrap gap-2 text-xs uppercase tracking-[0.18em]">
                           <div className="text-cyan-300">{citation.originLabel}</div>
+                          <div
+                            className={
+                              citation.confidenceTier === "high"
+                                ? "text-emerald-300"
+                                : citation.confidenceTier === "medium"
+                                  ? "text-amber-200"
+                                  : "text-rose-200"
+                            }
+                            title={citation.confidenceLabel}
+                          >
+                            {citation.confidenceTier} confidence
+                          </div>
                           <div className="text-slate-500">
                             {citation.provenance === "fallback-chunk" ? "Fallback passage" : "Citation-backed"}
                           </div>

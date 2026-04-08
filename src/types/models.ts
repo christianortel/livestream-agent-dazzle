@@ -592,6 +592,8 @@ export interface AssistantCitationGroup {
   provenance: "citation" | "fallback-chunk";
   hitCount: number;
   originLabel: string;
+  confidenceTier: "high" | "medium" | "low";
+  confidenceLabel: string;
 }
 
 export interface ChatSession {

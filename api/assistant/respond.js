@@ -160,6 +160,34 @@ function getCitationOriginLabel(entityType) {
   return entityType;
 }
 
+function getCitationConfidenceTier(citation, hitCount) {
+  let score = 0;
+
+  if (citation.provenance === "citation") score += 2;
+  if (citation.sourceId) score += 1;
+  if (citation.section || citation.page || citation.timestamp) score += 1;
+  if (hitCount >= 2) score += 1;
+
+  if (score >= 4) {
+    return {
+      tier: "high",
+      label: "High confidence citation",
+    };
+  }
+
+  if (score >= 2) {
+    return {
+      tier: "medium",
+      label: "Moderate confidence citation",
+    };
+  }
+
+  return {
+    tier: "low",
+    label: "Low confidence citation",
+  };
+}
+
 function buildCitationGroups(citations) {
   const grouped = new Map();
 
@@ -178,9 +206,13 @@ function buildCitationGroups(citations) {
     const existing = grouped.get(key);
     if (existing) {
       existing.hitCount += 1;
+      const confidence = getCitationConfidenceTier(citation, existing.hitCount);
+      existing.confidenceTier = confidence.tier;
+      existing.confidenceLabel = confidence.label;
       continue;
     }
 
+    const confidence = getCitationConfidenceTier(citation, 1);
     grouped.set(key, {
       id: key,
       entityType: citation.entityType,
@@ -196,6 +228,8 @@ function buildCitationGroups(citations) {
       provenance: citation.provenance ?? "fallback-chunk",
       hitCount: 1,
       originLabel: getCitationOriginLabel(citation.entityType),
+      confidenceTier: confidence.tier,
+      confidenceLabel: confidence.label,
     });
   }
 

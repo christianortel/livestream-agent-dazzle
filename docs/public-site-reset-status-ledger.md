@@ -2076,6 +2076,26 @@ It exists so the original review stays preserved while implementation status is 
   - the assistant chat UI now uses the structured citation groups when present and only falls back to local regrouping for older stored messages
   - this keeps citation rendering consistent across grounded local answers and hosted synthesized answers instead of making the frontend rebuild grouped citation structure ad hoc on every render
 
+### 116. Assistant citation confidence tiers
+
+- Status: `Done`
+- Notes:
+  - grouped assistant citations now carry explicit confidence tiers instead of leaving citation strength implicit
+  - both local retrieval answers and hosted assistant responses now expose, per citation group:
+    - `confidenceTier`
+    - `confidenceLabel`
+  - the tiering rules now reward stronger citation signals:
+    - direct citation-backed provenance
+    - linked source identity
+    - section/page/timestamp specificity
+    - repeated grouped hits
+  - citation groups now resolve into:
+    - `high`
+    - `medium`
+    - `low`
+  - the assistant chat UI now shows the confidence tier directly alongside citation origin and provenance
+  - this keeps citation quality visible to the user instead of making all grouped citations look equally strong
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
