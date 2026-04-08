@@ -2806,6 +2806,28 @@ It exists so the original review stays preserved while implementation status is 
     - `Piracetam` now returns `status: complete`, `score: 1`, and `missing: []`
   - this keeps the queue honest by closing a real partial-to-complete nootropics lane through the shared structural backfill layer instead of padding the repo with duplicate article records
 
+### 159. Structural completion batch for Adipotide
+
+- Status: `Done`
+- Notes:
+  - this batch intentionally targeted `Adipotide` because it was the last real `partial` row in the compiled audit and the remaining failure set was clear:
+    - no direct PubMed coverage on the row
+    - no creator-backed article depth
+    - no transcript coverage
+    - no overall reading depth
+    - vendor-context failure despite no public shelf to map honestly
+  - fully completed:
+    - `Adipotide`
+  - added a direct evidence pack with:
+    - one PubMed context article
+    - two creator-backed practical articles
+    - one transcript
+    - matching citation coverage
+  - updated the evidence audit so vendor context is optional for `Adipotide`, because there is no real public peptide shelf to point at and forcing one would be dishonest
+  - verified against the compiled audit after build:
+    - `Adipotide` now returns `status: complete`, `score: 1`, and `missing: []`
+  - this keeps the queue honest by closing a real metabolic research row through direct evidence and a narrow vendor-truthfulness fix instead of fabricating peptide-vendor context
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth

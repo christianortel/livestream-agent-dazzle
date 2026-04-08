@@ -333,6 +333,7 @@ const EVIDENCE_CONFIDENCE_PATTERNS = [
 ];
 const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "9-me-bc",
+  "adipotide",
   "amino-tadalafil",
   "canaglifozin",
   "dapoxetine",
