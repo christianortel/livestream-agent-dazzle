@@ -105,6 +105,14 @@ export interface VendorFreshnessRollup {
   stale: number;
 }
 
+export function getTopicLinkedPeptides(data: CatalogInput, topic: Topic) {
+  const linkedIds = new Set(topic.relatedPeptideIds);
+  for (const peptide of data.peptides) {
+    if (peptide.topicIds.includes(topic.id)) linkedIds.add(peptide.id);
+  }
+  return data.peptides.filter((peptide) => linkedIds.has(peptide.id));
+}
+
 export interface QualityReportEntry {
   id: string;
   slug: string;

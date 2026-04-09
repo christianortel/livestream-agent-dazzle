@@ -17,6 +17,7 @@ import {
   getPeptidePresentation,
   getLinkedContentCounts,
   getSourceImportSummary,
+  getTopicLinkedPeptides,
 } from "@/lib/catalog";
 import { getTopicDestinationPath, hasDedicatedTopicDestination } from "@/lib/topic-routes";
 
@@ -102,6 +103,13 @@ export function TopicsPage() {
     () => orderedTopics.filter((topic) => !groupedTopicSlugs.has(topic.slug)),
     [groupedTopicSlugs, orderedTopics],
   );
+  const topicCompoundCounts = useMemo(
+    () =>
+      new Map(
+        orderedTopics.map((topic) => [topic.id, getTopicLinkedPeptides(data, topic).length]),
+      ),
+    [data, orderedTopics],
+  );
 
   return (
     <div className="space-y-6">
@@ -136,7 +144,7 @@ export function TopicsPage() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {coreSystemTopics.map((topic) => (
-            <TopicCard key={topic.id} topic={topic} />
+            <TopicCard key={topic.id} linkedCount={topicCompoundCounts.get(topic.id)} topic={topic} />
           ))}
         </div>
       </section>
@@ -150,7 +158,7 @@ export function TopicsPage() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {deepDiveTopics.map((topic) => (
-            <TopicCard key={topic.id} topic={topic} />
+            <TopicCard key={topic.id} linkedCount={topicCompoundCounts.get(topic.id)} topic={topic} />
           ))}
         </div>
       </section>
@@ -163,7 +171,7 @@ export function TopicsPage() {
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {additionalTopics.map((topic) => (
-              <TopicCard key={topic.id} topic={topic} />
+              <TopicCard key={topic.id} linkedCount={topicCompoundCounts.get(topic.id)} topic={topic} />
             ))}
           </div>
         </section>
@@ -191,7 +199,7 @@ export function TopicDetailPage() {
     );
   }
 
-  const peptides = data.peptides.filter((item) => topic.relatedPeptideIds.includes(item.id));
+  const peptides = getTopicLinkedPeptides(data, topic);
   const articles = data.articles.filter(
     (item) => topic.relatedArticleIds.includes(item.id) || item.topicIds.includes(topic.id),
   );

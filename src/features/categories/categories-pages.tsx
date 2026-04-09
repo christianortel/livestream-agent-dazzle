@@ -21,6 +21,7 @@ import {
   getLinkedContentCounts,
   getPeptidePresentation,
   getSourceImportSummary,
+  getTopicLinkedPeptides,
   getTrendingPeptides,
 } from "@/lib/catalog";
 
@@ -516,7 +517,7 @@ export function CategoriesPage() {
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {adjacentBrowseTopics.map((topic) => (
-              <TopicCard key={topic.id} topic={topic} />
+              <TopicCard key={topic.id} linkedCount={getTopicLinkedPeptides(data, topic).length} topic={topic} />
             ))}
           </div>
         </section>
@@ -1073,7 +1074,7 @@ export function CategoryDetailPage() {
           {topics.length ? (
             <div className="grid gap-4 md:grid-cols-2">
               {topics.slice(0, 6).map((item) => (
-                <TopicCard key={item.id} topic={item} />
+                <TopicCard key={item.id} linkedCount={getTopicLinkedPeptides(data, item).length} topic={item} />
               ))}
             </div>
           ) : (

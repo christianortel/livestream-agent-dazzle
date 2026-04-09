@@ -559,7 +559,13 @@ export function VendorCard({
   );
 }
 
-export function TopicCard({ topic }: { topic: Topic }) {
+export function TopicCard({
+  topic,
+  linkedCount,
+}: {
+  topic: Topic;
+  linkedCount?: number;
+}) {
   return (
     <CardLink
       to={getTopicDestinationPath(topic.slug)}
@@ -567,7 +573,7 @@ export function TopicCard({ topic }: { topic: Topic }) {
       subtitle="Topic"
       description={topic.description}
       chips={topic.tags}
-      footer={`${topic.relatedPeptideIds.length} linked compounds`}
+      footer={`${linkedCount ?? topic.relatedPeptideIds.length} linked compounds`}
       icon={<Radar className="h-4 w-4" />}
       metaLabel="Browse angle"
       variant="topic"

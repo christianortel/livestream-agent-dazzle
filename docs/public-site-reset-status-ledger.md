@@ -814,28 +814,23 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 29. Expand peptide coverage inside categories
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - some category-to-compound coverage improved
-  - Semax and Selank now map into a dedicated cognition/nootropics category lane
-  - AOD-9604 now maps into a dedicated thyroid/diet-phase category lane
-  - Ipamorelin, CJC-1295, Epitalon, Selank, and MK-677 now resolve into a dedicated sleep/stress category-topic lane
-  - Ipamorelin, CJC-1295, Sermorelin, Tesamorelin, MK-677, and IGF-1 LR3 now also resolve into a dedicated GH-axis topic instead of relying only on category browse plus scattered recovery/training links
-  - IGF-1 LR3, Follistatin 344, and MK-677 now also resolve into a dedicated anabolic-signaling topic instead of being split awkwardly between GH-axis, training, and generic pharmacology
-  - BPC-157, VIP, Curcumin, and gut/repair blend entities now also resolve into a dedicated gut/inflammation topic instead of staying buried inside generic recovery/pharmacology
-  - the first missing-compounds batch from PepPedia's public browse surface is now in the catalog:
-    - Survodutide
-    - SS-31
-    - LL-37
-    - DSIP
-    - NA-Semax Amidate
-    - Adipotide
-    - Pinealon
-    - Melanotan I
-    - Cagrilintide
-  - linked public reading for those themes now resolves into the same category lanes
-  - IGF-1 LR3, Follistatin 344, MK-677, Cardarine, and L-Carnitine now resolve more clearly into the upgraded training-output category/topic lane
-  - this still needs broader data work
+  - category-linked compound coverage and topic-linked compound coverage now close from the live runtime instead of relying on a stale manual subset
+  - topic cards now show the full mapped compound count using the union of:
+      - explicit `relatedPeptideIds`
+      - compounds whose `topicIds` already point at that topic
+  - topic detail pages now render the same full mapped compound set, so major public lanes no longer feel selectively deep just because the topic record’s hand-maintained list lagged behind the compound mapping
+  - category pages that surface related topics now also show the same live mapped topic-compound counts
+  - the earlier category/topic mapping work remains in place for:
+      - cognition / nootropics
+      - thyroid / diet phase
+      - sleep / stress
+      - GH-axis
+      - anabolic signaling
+      - gut / inflammation
+      - training output
+      - metabolic, bloodwork, sexual-health, and appearance-adjacent browse lanes
 
 ## Vendors
 
@@ -3320,10 +3315,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 181. Finish peptide and compound coverage inside categories and topic lanes
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining mapping-depth gap acknowledged in `### 29`
-  - keep major public category/topic lanes from feeling selectively deep
+  - closed the remaining mapping-depth gap acknowledged in `### 29`
+  - major public topic lanes now reflect the actual mapped compound coverage already present in the catalog instead of a thinner hand-maintained subset
+  - category-linked topic cards and topic detail pages now stay aligned off the same live mapping logic
 
 ### 182. Finish broad creator ecosystem mapping and freshness depth
 
