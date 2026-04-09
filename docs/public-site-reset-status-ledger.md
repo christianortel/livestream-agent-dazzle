@@ -3432,9 +3432,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 192. Rerun the reduced audit after support and shelf filtering
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - regenerate the backlog from current source after the filter pass so remaining priorities reflect real public gaps
+  - reran the reduced evidence audit from current source after the support and shelf filter pass and locked the refreshed backlog snapshot into the tracker
+  - post-filter snapshot is now `compoundsScopedOut=6`, `compoundsBelowStandard=32`, `topicsBelowStandard=2`, `creatorsBelowStandard=18`
+  - the remaining compound queue is now mostly low-yield blend clutter rather than core public compound gaps, so the real public-priority continuation work is the topic/creator cleanup plus compound-page evidence UX in `193-199`
 
 ### 193. Add compound-page evidence modules for literature links
 
