@@ -12470,6 +12470,15 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs"],
     references: [ref("Alpha BioMed product", "https://alphabiomedlabs.com/products/cu-glow-anti-aging-serum-30ml")],
     quickFacts: [{ label: "Family", value: "Topical support product" }, { label: "Topic Fit", value: "Appearance / hydration" }, { label: "Coverage", value: "Low" }],
+    importMeta: {
+      sourceSite: "alphabiomedlabs.com",
+      fetchedAt: iso("2026-04-09"),
+      attributes: {
+        publicVisibility: "vendor-shelf-only",
+      },
+      notes:
+        "Exact vendor shelf coverage is preserved, but this topical support product is not strong enough for public compound-level treatment.",
+    },
     featured: false,
     createdAt: iso("2025-01-26"),
     updatedAt: iso("2026-03-30"),
@@ -12490,6 +12499,15 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs"],
     references: [ref("Alpha BioMed product", "https://alphabiomedlabs.com/products/cu-glow-eye-rescue-balm-15ml")],
     quickFacts: [{ label: "Family", value: "Topical support product" }, { label: "Topic Fit", value: "Appearance / recovery" }, { label: "Coverage", value: "Low" }],
+    importMeta: {
+      sourceSite: "alphabiomedlabs.com",
+      fetchedAt: iso("2026-04-09"),
+      attributes: {
+        publicVisibility: "vendor-shelf-only",
+      },
+      notes:
+        "Exact vendor shelf coverage is preserved, but this topical support product is not strong enough for public compound-level treatment.",
+    },
     featured: false,
     createdAt: iso("2025-01-26"),
     updatedAt: iso("2026-03-30"),
@@ -12510,6 +12528,15 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs"],
     references: [ref("Alpha BioMed product", "https://alphabiomedlabs.com/products/cu-glow-moisturizing-face-cream-50ml")],
     quickFacts: [{ label: "Family", value: "Topical support product" }, { label: "Topic Fit", value: "Appearance / hydration" }, { label: "Coverage", value: "Low" }],
+    importMeta: {
+      sourceSite: "alphabiomedlabs.com",
+      fetchedAt: iso("2026-04-09"),
+      attributes: {
+        publicVisibility: "vendor-shelf-only",
+      },
+      notes:
+        "Exact vendor shelf coverage is preserved, but this topical support product is not strong enough for public compound-level treatment.",
+    },
     featured: false,
     createdAt: iso("2025-01-26"),
     updatedAt: iso("2026-03-30"),

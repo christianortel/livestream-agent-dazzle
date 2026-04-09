@@ -3200,6 +3200,7 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 173. Structural completion batch for Vosoritide
 
+- Status: `Done`
 - closed `Vosoritide` from the reduced thin queue as the next honest singleton row
 - fully completed:
   - `Vosoritide`
@@ -3222,6 +3223,7 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 174. Structural completion batch for DADA
 
+- Status: `Done`
 - closed `DADA` from the reduced thin queue as the next honest singleton row
 - fully completed:
   - `DADA`
@@ -3416,9 +3418,10 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 190. Triage Cu GLOW and adjacent support-product rows
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - decide which support-product rows are real educational entities versus shelf clutter
+  - kept `GLOW 50`, `GLOW 70`, and `KLOW 80` public because they already resolve to defensible blend entities, while demoting the three Cu GLOW topicals to vendor-shelf-only support rows
+  - extended the shared public-visibility filter so those topical support products stay on the vendor shelf without being treated as public compound entities
 
 ### 191. Run a support and shelf-entity evidence-audit filter pass
 
