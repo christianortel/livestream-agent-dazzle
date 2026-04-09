@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useVaultData } from "@/hooks/use-vault-data";
+import { getTopicLinkedPeptides } from "@/lib/catalog";
 import type { Article, Document, Transcript } from "@/types/models";
 
 type SexualHealthReadingItem = {
@@ -88,6 +89,19 @@ function toReadingItem(record: Article | Document | Transcript, kind: SexualHeal
   };
 }
 
+function isAcuteSexualHealthRow(topicIds: string[], slug: string) {
+  return (
+    topicIds.includes("topic-sexual-health") &&
+    (slug.includes("tadalafil") ||
+      slug.includes("dapoxetine") ||
+      slug.includes("melanotan") ||
+      slug.includes("riociguat") ||
+      slug.includes("fasudil") ||
+      slug.includes("kisspeptin") ||
+      slug.includes("oxytocin"))
+  );
+}
+
 export function SexualHealthPage() {
   const data = useVaultData();
   const sexualHealthTopic = data.topics.find((item) => item.id === "topic-sexual-health");
@@ -103,7 +117,6 @@ export function SexualHealthPage() {
           item.topicIds.includes("topic-fertility") ||
           item.topicIds.includes("topic-estrogen"),
       )
-      .slice(0, 4)
       .map((item) => toReadingItem(item, "Article"));
 
     const documents = data.documents
@@ -113,7 +126,6 @@ export function SexualHealthPage() {
           item.topicIds.includes("topic-endocrine") ||
           item.topicIds.includes("topic-fertility"),
       )
-      .slice(0, 3)
       .map((item) => toReadingItem(item, "Document"));
 
     const transcripts = data.transcripts
@@ -123,23 +135,61 @@ export function SexualHealthPage() {
           item.topicIds.includes("topic-fertility") ||
           item.topicIds.includes("topic-endocrine"),
       )
-      .slice(0, 3)
       .map((item) => toReadingItem(item, "Transcript"));
 
-    return [...articles, ...documents, ...transcripts];
+    const deduped = new Map<string, SexualHealthReadingItem>();
+    for (const item of [...articles, ...documents, ...transcripts]) {
+      deduped.set(`${item.kind}:${item.id}`, item);
+    }
+
+    return [...deduped.values()].sort((left, right) => {
+      if (left.kind !== right.kind) return left.kind.localeCompare(right.kind);
+      return left.title.localeCompare(right.title);
+    });
   }, [data.articles, data.documents, data.transcripts]);
 
-  const linkedPeptides = useMemo(
-    () =>
-      data.peptides.filter(
+  const linkedPeptides = useMemo(() => {
+    const linkedIds = new Set<string>();
+
+    for (const topic of [sexualHealthTopic, fertilityTopic, endocrineTopic, estrogenTopic]) {
+      if (!topic) continue;
+      for (const peptide of getTopicLinkedPeptides(data, topic)) {
+        linkedIds.add(peptide.id);
+      }
+    }
+
+    if (!linkedIds.size) {
+      return data.peptides.filter(
         (item) =>
           item.topicIds.includes("topic-sexual-health") ||
           item.topicIds.includes("topic-fertility") ||
           item.topicIds.includes("topic-endocrine") ||
           item.topicIds.includes("topic-estrogen"),
-      ),
-    [data.peptides],
-  );
+      );
+    }
+
+    return data.peptides.filter((item) => linkedIds.has(item.id));
+  }, [data, endocrineTopic, estrogenTopic, fertilityTopic, sexualHealthTopic]);
+
+  const coreSexualHealthPeptides = useMemo(() => {
+    const coreIds = new Set(sexualHealthTopic?.relatedPeptideIds ?? []);
+    return linkedPeptides.filter((item) => coreIds.has(item.id));
+  }, [linkedPeptides, sexualHealthTopic]);
+
+  const acuteSexualHealthPeptides = useMemo(() => {
+    const coreIds = new Set(coreSexualHealthPeptides.map((item) => item.id));
+    return linkedPeptides.filter(
+      (item) => !coreIds.has(item.id) && isAcuteSexualHealthRow(item.topicIds, item.slug),
+    );
+  }, [coreSexualHealthPeptides, linkedPeptides]);
+
+  const endocrineCrossoverPeptides = useMemo(() => {
+    const excludedIds = new Set([
+      ...coreSexualHealthPeptides.map((item) => item.id),
+      ...acuteSexualHealthPeptides.map((item) => item.id),
+    ]);
+    return linkedPeptides.filter((item) => !excludedIds.has(item.id));
+  }, [acuteSexualHealthPeptides, coreSexualHealthPeptides, linkedPeptides]);
 
   const [selectedId, setSelectedId] = useState("");
   const activeItem = readingItems.find((item) => item.id === selectedId) ?? readingItems[0];
@@ -177,6 +227,12 @@ export function SexualHealthPage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-cyan-100">
+            {linkedPeptides.length} mapped entities
+          </span>
+          <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-slate-300">
+            {readingItems.length} linked reading entries
+          </span>
           {sexualHealthTopic ? (
             <Link
               className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-slate-300"
@@ -238,7 +294,7 @@ export function SexualHealthPage() {
               <h2 className="section-title">Sexual-health reading workspace</h2>
               <p className="max-w-3xl text-sm leading-7 text-slate-300">
                 Libido, fertility, and neuroendocrine reading now lives in one public lane instead of
-                being split across endocrine pages, scattered topic browse, and mixed research lists.
+                stopping at a thin first slice across endocrine pages, scattered topic browse, and mixed research lists.
               </p>
             </div>
 
@@ -343,30 +399,61 @@ export function SexualHealthPage() {
         <Card className="space-y-4 p-5">
           <div className="flex items-center gap-2 text-white">
             <HeartHandshake className="h-4 w-4 text-cyan-300" />
-            <h2 className="text-lg font-semibold">Compounds tied to sexual-health questions</h2>
+            <h2 className="text-lg font-semibold">Full mapped sexual-health lane</h2>
           </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            {linkedPeptides.slice(0, 8).map((peptide) => (
-              <Link
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.06]"
-                key={peptide.id}
-                to={`/peptides/${peptide.slug}`}
-              >
-                <div className="flex items-start justify-between gap-3">
+          <div className="space-y-5">
+            {[
+              {
+                title: "Core sexual-health compounds",
+                description:
+                  "The main educational lane for libido, fertility, melanocortin crossover, and neuroendocrine questions users actually start from.",
+                items: coreSexualHealthPeptides,
+              },
+              {
+                title: "Acute effect and timing rows",
+                description:
+                  "Short-window or acute-effect compounds that belong in the lane, but should stay clearly separated from deeper endocrine repair or fertility planning.",
+                items: acuteSexualHealthPeptides,
+              },
+              {
+                title: "Endocrine and fertility crossover rows",
+                description:
+                  "Broader endocrine and fertility compounds that matter when the real question is system cleanup, preservation, or reproductive planning rather than a narrow short-term effect.",
+                items: endocrineCrossoverPeptides,
+              },
+            ]
+              .filter((section) => section.items.length > 0)
+              .map((section) => (
+                <div className="space-y-3" key={section.title}>
                   <div>
-                    <div className="text-sm font-semibold text-white">{peptide.name}</div>
-                    <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                      {peptide.summary}
-                    </div>
+                    <div className="text-sm font-semibold text-white">{section.title}</div>
+                    <div className="mt-1 text-sm leading-6 text-slate-400">{section.description}</div>
                   </div>
-                  <ArrowRight className="mt-0.5 h-4 w-4 text-slate-500" />
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {section.items.map((peptide) => (
+                      <Link
+                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.06]"
+                        key={peptide.id}
+                        to={`/peptides/${peptide.slug}`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <div className="text-sm font-semibold text-white">{peptide.name}</div>
+                            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
+                              {peptide.summary}
+                            </div>
+                          </div>
+                          <ArrowRight className="mt-0.5 h-4 w-4 text-slate-500" />
+                        </div>
+                        <div className="mt-3 text-sm leading-6 text-slate-300">
+                          {peptide.quickFacts?.slice(0, 2).map((fact) => fact.value).join(" / ") ||
+                            "Linked because this record repeatedly appears in libido, fertility, or neuroendocrine discussions."}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-3 text-sm leading-6 text-slate-300">
-                  {peptide.quickFacts?.slice(0, 2).map((fact) => fact.value).join(" / ") ||
-                    "Linked because this record repeatedly appears in libido, fertility, or neuroendocrine discussions."}
-                </div>
-              </Link>
-            ))}
+              ))}
           </div>
         </Card>
       </section>

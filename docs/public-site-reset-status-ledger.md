@@ -1021,12 +1021,18 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 55. Pickup / dating-related expansion
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
   - reframed into a legitimate educational lane rather than a vague `pickup` feature
   - `Sexual Health & Libido` now exists as a public topic tied to PT-141, Oxytocin, hCG, HMG, Enclomiphene, and existing fertility/mechanism reading
   - the lane now also pulls in estrogen-context reading, endocrine handbook material, and endocrine troubleshooting transcript coverage
-  - broader relationship / social-performance expansion is still not built and should remain secondary
+  - the dedicated sexual-health page now surfaces the full mapped public lane instead of a clipped first slice
+  - the page now separates:
+    - core sexual-health compounds
+    - acute effect and timing rows
+    - endocrine and fertility crossover rows
+  - the reading workspace now surfaces the full linked public reading lane instead of a first-slice subset
+  - broader relationship or social-performance framing remains intentionally secondary to the educational endocrine, fertility, and narrow-fit model
 
 ### 56. Traffic-driven trending
 
@@ -3355,10 +3361,16 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 184. Expand the sexual-health / libido lane beyond the first public slice
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining sexual-health expansion gap acknowledged in `### 55`
-  - keep the lane educational rather than vague or lifestyle-framed
+  - closed the remaining sexual-health expansion gap acknowledged in `### 55`
+  - the live sexual-health page now surfaces the full mapped lane from current source instead of truncating the compound set
+  - the lane now distinguishes:
+    - core sexual-health compounds
+    - acute effect and timing rows
+    - endocrine and fertility crossover rows
+  - linked sexual-health reading now renders the full attached public reading lane instead of a first-slice subset
+  - the expansion stays educational and system-based instead of drifting into vague lifestyle or social-performance framing
 
 ### 185. Run a final vendor and source truthfulness pass across remaining non-shelf rows
 
