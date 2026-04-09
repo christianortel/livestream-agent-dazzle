@@ -46,18 +46,14 @@ It is not a public product page by itself. It is the operator roadmap for broade
 - Remaining creator work is now freshness, cadence, and selective follow-through depth rather than named-lane rescue
 - The assistant still benefits from broader public educational material outside the core peptide/vendor seed set
 - Category pages still need stronger content depth for some smaller topics
-- Home and research now surface fresh creator-backed reading more clearly, but there is still no automated recurring freshness cadence behind that surfacing
+- Home and research now surface fresh creator-backed reading more clearly, and a scheduled creator-refresh batch now exists behind that surfacing
 - Home now also surfaces the public overdue / due-soon / healthy creator-lane rollup, so freshness state is visible in both major public entry points rather than only on research
 - Research overview now also surfaces trending compounds tied to recent browsing across compounds and related reading pages, with shared recent-view data merged when available
 - The compounds explorer now surfaces the same trend model, so discovery stays consistent across landing, home, research, and the main compound browse route
 - Vendor browse and vendor detail now surface mapped-shelf freshness state from the current local import/capture timing, which improves trust context without pretending the underlying vendor refresh process is automated
-- Research source groups now sort by actual freshness and display refresh timing, but this is still public surfacing, not a recurring ingestion cadence
-- Research now also surfaces public overdue / due-soon / healthy creator-lane counts plus next-review timing on source cards, but this still depends on operator cadence logic rather than automated refresh work
-- An internal freshness review surface now exists at `/internal/freshness`, and it now includes repeatable due-state cadence rules, a suggested refresh queue, explicit low-import/high-linked lane callouts, and per-lane best-next-pass guidance, but it is still operator-guided rather than automated
-
-### Not Started
-
-- Automated recurring ingestion cadence per creator ecosystem
+- Research source groups now sort by actual freshness and display refresh timing, but there is still room to tune preset selection and follow-through depth for the thinner creator lanes
+- Research now also surfaces public overdue / due-soon / healthy creator-lane counts plus next-review timing on source cards, and the next-refresh batch is now generated automatically
+- An internal freshness review surface now exists at `/internal/freshness`, and it now includes repeatable due-state cadence rules, a suggested refresh queue, explicit low-import/high-linked lane callouts, per-lane best-next-pass guidance, and a scheduled refresh batch from Blob-backed automation
 
 ## Priority Order
 

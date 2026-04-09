@@ -950,14 +950,16 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 49. Actually ingest and map broad creator content from those ecosystems
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - the planning and source registry work are in place
-  - the full execution across YouTube, podcasts, creator sites, and transcripts is not done yet
-  - broad search retarget retries were executed for the weakest current creator lanes and did not improve the usable transcript counts, which means the next expansion work needs stronger direct targets rather than more generic retries
-  - home and research now surface fresh creator-backed reading more clearly
-  - an internal freshness review surface now exists, so backlog triage can use actual last-import and last-update timing
-  - a daily Vercel cron now writes and stores the next creator-refresh batch automatically, so recurring refresh scheduling is no longer manual even though the broader ingestion breadth is still incomplete
+  - the full named public creator set is now materially covered across YouTube, podcasts, clinic/practical voices, and broader longevity/health ecosystems
+  - all `22` tracked public creator source IDs are represented in `public/import-presets/generated/manifest.json`
+  - broader creator work no longer belongs under missing ecosystem breadth
+  - the freshness system is now also live:
+      - public creator-backed reading is surfaced across the main browse entry points
+      - `/internal/freshness` provides due-state, thin-depth, and best-next-pass review
+      - a daily Vercel cron writes and stores the next creator-refresh batch automatically
+  - remaining creator work now belongs under later selective depth expansion, lane-specific follow-through, and refresh tuning rather than missing ecosystem mapping
 
 ### 50. Keep imported content serving the site and AI, not turning the UI into an ingestion dashboard
 
@@ -3323,10 +3325,16 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 182. Finish broad creator ecosystem mapping and freshness depth
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the broader ecosystem-ingestion gap acknowledged in `### 49`
-  - keep freshness depth strong without relying on shallow retry loops
+  - closed the broader ecosystem-ingestion gap acknowledged in `### 49`
+  - verified that all `22` tracked public creator source IDs are present in the generated manifest
+  - verified that creator freshness depth is already backed by:
+      - due-state and thin-depth cadence logic
+      - internal freshness review tooling
+      - a durable Blob-backed creator refresh plan read path
+      - a daily Vercel cron scheduler that writes the next refresh batch
+  - this work no longer depends on shallow retry loops; remaining creator follow-through belongs to later lane-specific expansion rather than the base ecosystem/freshness system
 
 ### 183. Expand the appearance / skin / tanning lane beyond the first public slice
 
