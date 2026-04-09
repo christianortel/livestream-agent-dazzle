@@ -2,7 +2,7 @@ import { useDeferredValue, useMemo } from "react";
 import { Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { buildSearchIndex } from "@/lib/catalog";
-import { runSearch } from "@/lib/search";
+import { matchesSearchQueryText, runSearch } from "@/lib/search";
 import { cn, truncate } from "@/lib/utils";
 import type { Favorite, RecentView, UserNote } from "@/types/models";
 import type {
@@ -85,7 +85,7 @@ export function GlobalSearch({
       { id: "page-diet-phase", entityType: "workspace" as const, title: "Diet Phase", subtitle: "site page", href: "/diet-phase", matchText: "diet phase cutting fat loss adherence appetite plateau glucose insulin thyroid slowdown metabolic friction", tags: ["page", "diet-phase"], packLabel: undefined, packTags: [] as string[], score: 0 },
       { id: "page-pharmacology", entityType: "workspace" as const, title: "Pharmacology", subtitle: "site page", href: "/pharmacology", matchText: "pharmacology mechanism receptor half-life timing interactions overlap evidence confidence mechanism reading", tags: ["page", "pharmacology"], packLabel: undefined, packTags: [] as string[], score: 0 },
       { id: "page-assistant", entityType: "workspace" as const, title: "Assistant", subtitle: "site page", href: "/assistant", matchText: "assistant chat peptides peds bloodwork training", tags: ["page", "assistant"], packLabel: undefined, packTags: [] as string[], score: 0 },
-    ].filter((item) => `${item.title} ${item.matchText}`.toLowerCase().includes(normalizedQuery));
+    ].filter((item) => matchesSearchQueryText([item.title, item.matchText], normalizedQuery));
 
     return [...routeShortcuts, ...runSearch(searchIndex, deferredQuery)]
       .filter((item) => !hiddenPrefixes.some((prefix) => item.href.startsWith(prefix)))

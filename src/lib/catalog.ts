@@ -1364,6 +1364,25 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
   const cached = searchIndexCache.get(input);
   if (cached) return cached;
 
+  const buildSearchTerms = (values: Array<string | undefined>) => {
+    const terms = new Set<string>();
+    for (const value of values) {
+      if (!value) continue;
+      const trimmed = value.trim();
+      if (!trimmed) continue;
+      terms.add(trimmed);
+      const spaced = trimmed.replace(/[\-_/()+]+/g, " ").replace(/\s+/g, " ").trim();
+      if (spaced) terms.add(spaced);
+      const compact = spaced.toLowerCase().replace(/[^a-z0-9]+/g, "");
+      if (compact) terms.add(compact);
+    }
+    return [...terms];
+  };
+
+  const categoryNameById = new Map(input.categories.map((category) => [category.id, category.name]));
+  const topicNameById = new Map(input.topics.map((topic) => [topic.id, topic.name]));
+  const sourceNameById = new Map(input.sources.map((source) => [source.id, source.name]));
+
   const noteResults = input.notes.map((note) => ({
     id: note.id,
     entityType: "note" as const,
@@ -1372,6 +1391,7 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
     href: "/internal/notes",
     matchText: note.body,
     tags: note.tags,
+    searchTerms: buildSearchTerms([note.title, note.entityType, ...note.tags]),
     score: 0,
   }));
 
@@ -1384,6 +1404,15 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
       href: entityHref("peptide", peptide.slug),
       matchText: `${peptide.summary} ${peptide.overview} ${peptide.mechanism}`,
       tags: peptide.tagIds,
+      searchTerms: buildSearchTerms([
+        peptide.name,
+        peptide.slug,
+        ...peptide.aliases,
+        ...(peptide.peptipediaEnrichment?.matchedAliases ?? []),
+        ...peptide.researchApplications,
+        ...peptide.categoryIds.map((categoryId) => categoryNameById.get(categoryId)),
+        ...peptide.topicIds.map((topicId) => topicNameById.get(topicId)),
+      ]),
       score: 0,
     })),
     ...input.vendors.map((vendor) => ({
@@ -1394,6 +1423,14 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
       href: entityHref("vendor", vendor.slug),
       matchText: `${vendor.description} ${vendor.categories.join(" ")} ${vendor.couponCodes.join(" ")}`,
       tags: vendor.categories,
+      searchTerms: buildSearchTerms([
+        vendor.name,
+        vendor.slug,
+        vendor.shortDescription,
+        vendor.websiteUrl,
+        ...vendor.categories,
+        ...vendor.couponCodes,
+      ]),
       score: 0,
     })),
     ...input.categories.map((category) => ({
@@ -1404,6 +1441,7 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
       href: entityHref("category", category.slug),
       matchText: category.description,
       tags: [],
+      searchTerms: buildSearchTerms([category.name, category.slug]),
       score: 0,
     })),
     ...input.topics.map((topic) => ({
@@ -1414,6 +1452,7 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
       href: entityHref("topic", topic.slug),
       matchText: topic.description,
       tags: topic.tags,
+      searchTerms: buildSearchTerms([topic.name, topic.slug, ...topic.tags]),
       score: 0,
     })),
     ...input.sources.map((source) => {
@@ -1426,6 +1465,15 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
         href: entityHref("source", source.slug),
         matchText: `${source.description} ${source.notes} ${sourceImportSummary.packTags.join(" ")} ${sourceImportSummary.packs.map((item) => item.label).join(" ")}`,
         tags: [...source.tags, ...sourceImportSummary.packTags],
+        searchTerms: buildSearchTerms([
+          source.name,
+          source.slug,
+          source.shortDescription,
+          source.type,
+          ...source.tags,
+          ...sourceImportSummary.packTags,
+          ...sourceImportSummary.packs.map((item) => item.label),
+        ]),
         packTags: sourceImportSummary.packTags,
         score: 0,
       };
@@ -1438,6 +1486,14 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
       href: entityHref("article", article.slug),
       matchText: `${article.summary} ${article.excerpt} ${article.bodyText} ${article.importMeta?.packLabel ?? ""} ${(article.importMeta?.packTags ?? []).join(" ")}`,
       tags: [...article.tags, ...(article.importMeta?.packTags ?? [])],
+      searchTerms: buildSearchTerms([
+        article.title,
+        article.slug,
+        article.sourceSite,
+        sourceNameById.get(article.sourceId),
+        ...(article.importMeta?.packTags ?? []),
+        article.importMeta?.packLabel,
+      ]),
       packLabel: article.importMeta?.packLabel,
       packTags: article.importMeta?.packTags ?? [],
       score: 0,
@@ -1450,6 +1506,14 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
       href: entityHref("document", document.slug),
       matchText: `${document.summary} ${document.extractedText} ${document.importMeta?.packLabel ?? ""} ${(document.importMeta?.packTags ?? []).join(" ")}`,
       tags: [...document.tags, ...(document.importMeta?.packTags ?? [])],
+      searchTerms: buildSearchTerms([
+        document.title,
+        document.slug,
+        document.fileName,
+        sourceNameById.get(document.sourceId),
+        ...(document.importMeta?.packTags ?? []),
+        document.importMeta?.packLabel,
+      ]),
       packLabel: document.importMeta?.packLabel,
       packTags: document.importMeta?.packTags ?? [],
       score: 0,
@@ -1462,6 +1526,14 @@ export function buildSearchIndex(input: CatalogInput): SearchResult[] {
       href: entityHref("transcript", transcript.slug),
       matchText: `${transcript.summary} ${transcript.transcriptText} ${transcript.importMeta?.packLabel ?? ""} ${(transcript.importMeta?.packTags ?? []).join(" ")}`,
       tags: [...transcript.tags, ...(transcript.importMeta?.packTags ?? [])],
+      searchTerms: buildSearchTerms([
+        transcript.title,
+        transcript.slug,
+        transcript.channelName,
+        sourceNameById.get(transcript.sourceId),
+        ...(transcript.importMeta?.packTags ?? []),
+        transcript.importMeta?.packLabel,
+      ]),
       packLabel: transcript.importMeta?.packLabel,
       packTags: transcript.importMeta?.packTags ?? [],
       score: 0,

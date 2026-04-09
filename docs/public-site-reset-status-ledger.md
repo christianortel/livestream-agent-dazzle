@@ -3470,9 +3470,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 197. Finish search slang, synonym, and alias normalization
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - improve search resilience for real user phrasing and alternate naming
+  - global search, command palette shortcuts, and the public compound explorer now all use the same shared normalized matcher instead of drifting across separate literal-search rules
+  - the shared search index now carries stronger identity terms for compounds, sources, transcripts, articles, vendors, and topics, including slugs, aliases, pack labels, creator names, and mapped category/topic names where applicable
+  - shorthand and alternate-name searches such as `pt141`, `ghkcu`, `tb500`, `ghrp6`, `bac water`, `cjc1295`, `triz`, and `reta` now resolve through a bounded synonym-expansion path that prefers real compound identity matches over noisier body-text or generic category hits
 
 ### 198. Finish reading UX ordering and starting-point guidance
 

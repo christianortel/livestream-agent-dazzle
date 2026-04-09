@@ -763,6 +763,7 @@ export interface SearchResult {
   href: string;
   matchText: string;
   tags: string[];
+  searchTerms?: string[];
   packLabel?: string;
   packTags?: string[];
   score: number;

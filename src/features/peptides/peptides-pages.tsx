@@ -30,6 +30,7 @@ import {
   productDetailRouteIsGated,
   productHasTestingHubEvidence,
 } from "@/lib/catalog";
+import { matchesSearchQueryText } from "@/lib/search";
 import {
   cleanDisplayText,
   cleanVendorProductName,
@@ -389,18 +390,27 @@ export function PeptidesPage() {
       ]);
       const matchesQuery =
         !query ||
-        [
-          item.name,
-          ...item.aliases,
-          item.summary,
-          item.overview,
-          item.mechanism,
-          ...(item.potentialResearchFields ?? []),
-          ...(item.tagIds ?? []),
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(query.toLowerCase());
+        matchesSearchQueryText(
+          [
+            item.name,
+            item.slug,
+            ...item.aliases,
+            ...(item.peptipediaEnrichment?.matchedAliases ?? []),
+            item.summary,
+            item.overview,
+            item.mechanism,
+            ...(item.potentialResearchFields ?? []),
+            ...(item.researchApplications ?? []),
+            ...(item.tagIds ?? []),
+            ...item.categoryIds
+              .map((categoryId) => data.categories.find((entry) => entry.id === categoryId)?.name)
+              .filter(Boolean),
+            ...item.topicIds
+              .map((topicId) => data.topics.find((entry) => entry.id === topicId)?.name)
+              .filter(Boolean),
+          ],
+          query,
+        );
       const matchesCategory = !category || item.categoryIds.includes(category);
       const matchesVendor = !vendor || itemVendorIds.has(vendor);
       const isFavorite = data.favorites.some(

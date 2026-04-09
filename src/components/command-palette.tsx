@@ -2,7 +2,7 @@ import { Search, X } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { buildSearchIndex } from "@/lib/catalog";
-import { runSearch } from "@/lib/search";
+import { matchesSearchQueryText, runSearch } from "@/lib/search";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { useUiStore } from "@/store/use-ui-store";
 import type { SearchResult } from "@/types/models";
@@ -27,9 +27,8 @@ export function CommandPalette() {
 
   const routeShortcuts = useMemo(() => {
     if (!hasQuery) return [];
-    const normalizedQuery = deferredQuery.trim().toLowerCase();
     return quickLinks
-      .filter((item) => item.label.toLowerCase().includes(normalizedQuery))
+      .filter((item) => matchesSearchQueryText([item.label], deferredQuery))
       .map<SearchResult>((item) => ({
         id: `page-${item.href}`,
         entityType: "workspace",
