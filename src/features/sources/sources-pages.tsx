@@ -122,9 +122,9 @@ export function SourcesPage() {
   return (
     <div className="space-y-6">
       <ResearchWorkbenchHeader
-        description="Deep provenance view for checking where research came from, how much content is linked to each source, and which reading lanes reuse it. Most users can stay in Research unless they need origin-level inspection."
-        eyebrow="Source provenance"
-        title="Sources"
+        description="Internal provenance view for checking where research came from, how much content is linked to each origin, and which reading lanes reuse it. Public users should stay in Research unless they need provenance-level inspection."
+        eyebrow="Origin inspection"
+        title="Origins"
       />
       <div className="grid gap-6 xl:grid-cols-[0.8fr_2fr]">
         <div className="panel sticky top-24 h-fit space-y-4 p-5">
@@ -136,7 +136,7 @@ export function SourcesPage() {
                 return current;
               })
             }
-            placeholder="Search sources"
+            placeholder="Search origins"
             value={query}
           />
           <select
@@ -346,7 +346,7 @@ export function SourceDetailPage() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Sources", href: "/internal/sources" }, { label: source.name }]} />
+      <Breadcrumbs items={[{ label: "Origins", href: "/internal/sources" }, { label: source.name }]} />
       <section className="panel p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>

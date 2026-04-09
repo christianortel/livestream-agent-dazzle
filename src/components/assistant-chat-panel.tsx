@@ -399,13 +399,13 @@ export function AssistantChatPanel({
 
           {showAdvancedControls && sourceSelectionNeedsScope ? (
             <div className="mt-4 rounded-2xl border border-amber-400/20 bg-amber-400/10 p-3 text-sm text-amber-100">
-              Source filters are selected but not active right now.
+              Origin filters are selected but not active right now.
               <button
                 className="ml-2 font-medium text-white underline underline-offset-4"
                 onClick={() => setScope("selected-sources")}
                 type="button"
               >
-                Switch to selected sources
+                Switch to selected origins
               </button>
             </div>
           ) : null}
@@ -452,7 +452,7 @@ export function AssistantChatPanel({
                   <div className="eyebrow">Refine retrieval</div>
                   <h3 className="text-lg font-semibold text-white">Use tighter retrieval controls only when needed</h3>
                   <p className="mt-2 text-sm leading-7 text-slate-300">
-                    The default mode searches broadly across the site. Only open these controls when you want one source group, one narrower reading lane, or stricter answer behavior.
+                    The default mode searches broadly across the site. Only open these controls when you want one origin group, one narrower reading lane, or stricter answer behavior.
                   </p>
                 </div>
 
@@ -470,7 +470,7 @@ export function AssistantChatPanel({
                       <option value="documents">Guides only</option>
                       <option value="transcripts">Transcripts only</option>
                       <option value="notes">Notes only</option>
-                      <option value="selected-sources">Selected sources only</option>
+                      <option value="selected-sources">Selected origins only</option>
                     </select>
                   </div>
                   <div className="space-y-2">
@@ -507,7 +507,7 @@ export function AssistantChatPanel({
                 </div>
 
                 <div className="space-y-2 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
-                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Selected sources</div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Selected origins</div>
                   <div className="max-h-48 space-y-2 overflow-y-auto">
                     {sources.map((source) => {
                       const checked = selectedSourceIds.includes(source.id);

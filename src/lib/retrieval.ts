@@ -540,8 +540,8 @@ export function rankRetrievalChunks(
     const selectedNames = input.sources
       .filter((source) => options.selectedSourceIds.includes(source.id))
       .map((source) => source.name);
-    scopeLabel = selectedNames.length ? selectedNames.join(", ") : "Selected sources";
-    searchedCorpora = ["filtered sources"];
+    scopeLabel = selectedNames.length ? selectedNames.join(", ") : "Selected origins";
+    searchedCorpora = ["filtered origins"];
   }
 
   if (options.answerStyle === "my-notes-only") {

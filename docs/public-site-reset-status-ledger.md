@@ -736,11 +736,12 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 20. Sources should not be a public-first browsing concept
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - public emphasis was removed and research/topic/category flows now treat sources as background provenance rather than the main destination
+  - public emphasis was removed and research/topic/category/assistant flows now treat sources as background provenance rather than the main destination
   - article, document, and transcript detail pages now use public-facing origin/context wording instead of operator-style source-detail language
-  - the route still exists for internal/provenance use
+  - the public assistant now frames source narrowing as origin filtering rather than source-first browsing
+  - `/sources` remains a legacy redirect while provenance inspection lives only on the internal route
 
 ## Assistant
 
@@ -950,11 +951,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 47. Sources should become provenance / origin inspection, not public-first browsing
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - direction is set, and legacy public `/sources` routes now hand users back to `/research`
-  - provenance/source inspection remains available only under the internal/operator route
-  - ongoing reframing is still open if a deeper provenance-specific internal UX is desired
+  - legacy public `/sources` routes now hand users back to `/research`
+  - provenance inspection remains available only under the internal/operator route
+  - the internal route now presents itself as `Origins` / provenance inspection rather than as a competing public browse surface
 
 ## Content Expansion
 
@@ -3306,10 +3307,12 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 178. Remove sources as a public-first browsing concept end-to-end
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining public-source leakage still acknowledged in `### 20` and `### 47`
-  - keep provenance visible without treating sources as a public browse destination
+  - closed the remaining public-source leakage still acknowledged in `### 20` and `### 47`
+  - the public assistant now uses `origin` language for provenance narrowing instead of inviting source-first browsing
+  - the internal provenance route now presents itself as `Origins` while public `/sources` still redirects back into `/research`
+  - provenance stays visible without treating sources as a public browse destination
 
 ### 179. Finish compound card and detail-page consistency
 
