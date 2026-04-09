@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
 import {
+  getPeptidePresentation,
   getLinkedContentCounts,
   getSourceImportSummary,
 } from "@/lib/catalog";
@@ -378,7 +379,7 @@ export function TopicDetailPage() {
           <h2 className="section-title">Related compounds</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {peptides.map((item) => (
-              <PeptideCard key={item.id} peptide={item} />
+              <PeptideCard key={item.id} peptide={item} preview={getPeptidePresentation(data, item)} />
             ))}
           </div>
         </div>

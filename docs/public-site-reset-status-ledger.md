@@ -775,11 +775,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 25. Finish compound card/detail consistency
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - public mess was reduced significantly
-  - compound detail pages now have stronger dedicated sections for indications, protocol/reconstitution guidance, PK timing, and storage
-  - further polish is still possible across detail layout, comparison flow, and broader data population
+  - public compound cards and detail pages now use the same enriched preview model across the main public surfaces
+  - compound detail pages now have stronger dedicated sections for indications, protocol/reconstitution guidance, PK timing, storage, and only show section-nav links when the corresponding section actually exists
+  - comparison flow now starts cleanly from the compound detail page with the current compound preselected
 
 ## Categories
 
@@ -3316,9 +3316,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 179. Finish compound card and detail-page consistency
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining layout, comparison-flow, and content-consistency gaps acknowledged in `### 25`
+  - closed the remaining layout, comparison-flow, and content-consistency gaps acknowledged in `### 25`
+  - related-compound cards across public article, document, transcript, topic, source, favorites, and peptide-detail surfaces now render with the same preview enrichment as the main compound explorer
+  - the compound detail page now offers a direct compare entry point and no longer advertises dead section anchors
 
 ### 180. Finish category architecture expansion where public browse is still thin
 

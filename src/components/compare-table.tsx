@@ -1,10 +1,22 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PeptideCompound } from "@/types/models";
 
-export function CompareTable({ peptides }: { peptides: PeptideCompound[] }) {
+export function CompareTable({
+  initialSelectedIds,
+  peptides,
+}: {
+  initialSelectedIds?: string[];
+  peptides: PeptideCompound[];
+}) {
   const [selectedIds, setSelectedIds] = useState<string[]>(
-    peptides.filter((item) => item.featured).slice(0, 3).map((item) => item.id),
+    initialSelectedIds?.length
+      ? initialSelectedIds
+      : peptides.filter((item) => item.featured).slice(0, 3).map((item) => item.id),
   );
+  useEffect(() => {
+    if (!initialSelectedIds?.length) return;
+    setSelectedIds(initialSelectedIds);
+  }, [initialSelectedIds]);
   const selectedPeptides = useMemo(
     () => peptides.filter((item) => selectedIds.includes(item.id)).slice(0, 4),
     [peptides, selectedIds],

@@ -628,6 +628,23 @@ export function PeptideDetailPage() {
     reconstitutionSummary ? { label: "Reconstitution", value: reconstitutionSummary } : null,
     pharmacokineticsSummary ? { label: "PK", value: pharmacokineticsSummary } : null,
   ].filter(Boolean) as Array<{ label: string; value: string }>;
+  const sectionLinks = [
+    ["Overview", "#overview"] as const,
+    ["Chemical info", "#chemical-info"] as const,
+    ...(peptipediaEnrichment ? [["Sequence metadata", "#sequence-metadata"] as const] : []),
+    ["Mechanism", "#mechanism"] as const,
+    ...(item.potentialResearchFields?.length ? [["Research", "#research"] as const] : []),
+    ...(compoundGuide?.researchIndications?.length ? [["Indications", "#indications"] as const] : []),
+    ...(compoundGuide?.protocolFacts?.length || compoundGuide?.reconstitutionSteps?.length
+      ? [["Protocols", "#protocols"] as const]
+      : []),
+    ...(compoundGuide?.pharmacokinetics ? [["PK", "#pharmacokinetics"] as const] : []),
+    ...(vendorProducts.length ? [["Product", "#product"] as const] : []),
+    ...(relatedPeptides.length ? [["Related compounds", "#related"] as const] : []),
+    ...(relatedArticles.length ? [["Articles", "#related-articles"] as const] : []),
+    ...(relatedDocuments.length ? [["Documents", "#related-documents"] as const] : []),
+    ...(relatedTranscripts.length ? [["Transcripts", "#related-transcripts"] as const] : []),
+  ];
 
   return (
     <div className="space-y-6">
@@ -654,6 +671,14 @@ export function PeptideDetailPage() {
               ))}
               {vendors.length ? <Badge variant="muted">{vendors.length} vendors</Badge> : null}
             </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link to={`/compare?selected=${item.id}`}>
+              <Button variant="secondary">Compare this compound</Button>
+            </Link>
+            <Link to="/assistant">
+              <Button variant="ghost">Ask assistant</Button>
+            </Link>
           </div>
         </div>
         <p className="max-w-5xl text-base leading-8 text-slate-200">{item.summary}</p>
@@ -683,7 +708,7 @@ export function PeptideDetailPage() {
 
           <div className="panel space-y-4 p-6">
             <div className="eyebrow">Companion actions</div>
-            <h2 className="text-2xl font-semibold text-white">Review sources without losing your place</h2>
+            <h2 className="text-2xl font-semibold text-white">Review research without losing your place</h2>
             <p className="text-sm leading-7 text-slate-300">
               Keep the assistant open in a second tab while you review the compound guide, vendor shelf,
               and linked studies on this page.
@@ -1236,7 +1261,7 @@ export function PeptideDetailPage() {
               <h2 className="section-title">Related peptides</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {relatedPeptides.map((entry) => (
-                  <PeptideCard key={entry.id} peptide={entry} />
+                  <PeptideCard key={entry.id} peptide={entry} preview={getPeptidePresentation(data, entry)} />
                 ))}
               </div>
             </div>
@@ -1500,20 +1525,7 @@ export function PeptideDetailPage() {
 
           <DetailSection eyebrow="Navigate" title="Compound sections">
             <div className="space-y-2">
-                {[
-                  ["Overview", "#overview"],
-                  ["Chemical info", "#chemical-info"],
-                  ...(peptipediaEnrichment ? [["Sequence metadata", "#sequence-metadata"] as const] : []),
-                  ["Mechanism", "#mechanism"],
-                  ["Research", "#research"],
-                  ...(compoundGuide?.researchIndications?.length ? [["Indications", "#indications"] as const] : []),
-                  ...(compoundGuide?.protocolFacts?.length || compoundGuide?.reconstitutionSteps?.length
-                    ? [["Protocols", "#protocols"] as const]
-                    : []),
-                  ...(compoundGuide?.pharmacokinetics ? [["PK", "#pharmacokinetics"] as const] : []),
-                  ["Product", "#product"],
-                  ["Related", "#related"],
-                ].map(([label, href]) => (
+              {sectionLinks.map(([label, href]) => (
                 <a
                   className="block rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white"
                   href={href}

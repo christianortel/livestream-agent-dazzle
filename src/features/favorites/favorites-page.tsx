@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArticleCard, DocumentCard, PeptideCard, SourceCard, TranscriptCard, VendorCard } from "@/components/cards";
 import { EmptyState } from "@/components/empty-state";
 import { useVaultData } from "@/hooks/use-vault-data";
-import { getLinkedContentCounts, getSourceImportSummary } from "@/lib/catalog";
+import { getLinkedContentCounts, getPeptidePresentation, getSourceImportSummary } from "@/lib/catalog";
 
 export function FavoritesPage() {
   const data = useVaultData();
@@ -102,7 +102,7 @@ export function FavoritesPage() {
         </div>
       </div>
       {!hasFavorites ? <EmptyState description="Star compounds, documents, or sources to keep a fast recall board here." title="No favorites yet" /> : null}
-      {favoritePeptides.length ? <div className="space-y-4"><h2 className="section-title">Compounds</h2><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{favoritePeptides.map((item) => <PeptideCard key={item.id} peptide={item} />)}</div></div> : null}
+      {favoritePeptides.length ? <div className="space-y-4"><h2 className="section-title">Compounds</h2><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{favoritePeptides.map((item) => <PeptideCard key={item.id} peptide={item} preview={getPeptidePresentation(data, item)} />)}</div></div> : null}
       {favoriteVendors.length ? <div className="space-y-4"><h2 className="section-title">Vendors</h2><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{favoriteVendors.map((item) => <VendorCard key={item.id} vendor={item} />)}</div></div> : null}
       {filteredFavoriteSources.length ? <div className="space-y-4"><h2 className="section-title">Sources</h2><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filteredFavoriteSources.map((item) => <SourceCard counts={{ ...getLinkedContentCounts(data, item.id), importedRecords: sourceImportSummaries.get(item.id)?.importedRecords ?? 0, citationChunks: sourceImportSummaries.get(item.id)?.citationChunks ?? 0, importedPacks: sourceImportSummaries.get(item.id)?.packs.length ?? 0, packThemes: sourceImportSummaries.get(item.id)?.packTags.length ?? 0 }} key={item.id} source={item} />)}</div></div> : null}
       {filteredFavoriteArticles.length ? <div className="space-y-4"><h2 className="section-title">Articles</h2><div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{filteredFavoriteArticles.map((item) => <ArticleCard article={item} key={item.id} />)}</div></div> : null}

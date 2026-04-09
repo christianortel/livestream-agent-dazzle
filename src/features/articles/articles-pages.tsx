@@ -7,6 +7,7 @@ import { ResearchWorkbenchHeader } from "@/components/research-workbench-header"
 import { SourceCitationCard } from "@/components/source-citation-card";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
+import { getPeptidePresentation } from "@/lib/catalog";
 import { formatCitationPageRange } from "@/lib/utils";
 
 const INITIAL_VISIBLE_ARTICLES = 18;
@@ -450,7 +451,7 @@ export function ArticleDetailPage() {
             </div>
           ) : null}
           {topics.length ? <div className="space-y-4"><h2 className="section-title">Topics</h2><div className="grid gap-4">{topics.map((topic) => <TopicCard key={topic.id} topic={topic} />)}</div></div> : null}
-          {peptides.length ? <div className="space-y-4"><h2 className="section-title">Related compounds</h2><div className="grid gap-4">{peptides.map((peptide) => <PeptideCard key={peptide.id} peptide={peptide} />)}</div></div> : null}
+          {peptides.length ? <div className="space-y-4"><h2 className="section-title">Related compounds</h2><div className="grid gap-4">{peptides.map((peptide) => <PeptideCard key={peptide.id} peptide={peptide} preview={getPeptidePresentation(data, peptide)} />)}</div></div> : null}
         </div>
       </div>
     </div>
