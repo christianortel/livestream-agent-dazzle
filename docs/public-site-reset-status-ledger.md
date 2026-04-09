@@ -798,31 +798,19 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 28. Expand categories if needed
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - the structure is better, and the category index now surfaces reading-rich lanes where research depth is ahead of shelf breadth
-  - additional public lanes are now in place:
-      - `Cognition & Nootropics`
-      - `Thyroid & Diet Phase`
-      - `Sleep, Stress & Recovery Rhythm`
-      - `Bloodwork & Marker Review`
-      - `Training Output & Hypertrophy`
-      - `Longevity, Immune & Bioregulators`
-  - the flagship metabolic lane now has a matching umbrella topic:
-      - `Metabolic Control & Appetite`
-  - the flagship PED lane now has a matching umbrella topic:
-      - `PED Risk, Protocols & Harm Reduction`
-  - the flagship immune lane now has a matching umbrella topic:
-      - `Immune Support & Resilience`
-  - the flagship gut / GI-support lane now has a matching umbrella topic:
+  - the category explorer now renders the richer public browse architecture instead of a thin featured/all-only shell
+  - goal-map spotlight rows are back in the live public category index, so endocrine, fertility, libido, metabolic, bloodwork, recovery, longevity, cognition, appearance, and performance lanes are grouped by outcome instead of left as a flat list
+  - adjacent dedicated public pages are now surfaced directly from `/categories` where creating another full category would add taxonomy bloat:
+      - `Insulin Sensitivity`
+      - `Fertility Support`
+      - `Estrogen Management`
+      - `Sexual Health & Libido`
       - `Gut, Inflammation & GI Repair`
-  - the flagship dieting/cutting lane now has a matching umbrella topic:
-      - `Diet Phase & Cutting`
-  - the flagship anabolic / hypertrophy-signaling lane now has a matching umbrella topic:
       - `Anabolic Signaling, Myostatin & IGF`
-  - the existing performance lane has also been widened into a clearer `Training Output & Hypertrophy` lane
-  - endocrine/fertility/libido now has stronger browse visibility through its own spotlight lane and home prioritization
-  - category breadth still has room to expand further
+      - `Pharmacology`
+  - specialty and reading-rich category sections are again visible in the live public browse flow, so thinner lanes still have a clear place in public navigation
 
 ### 29. Expand peptide coverage inside categories
 
@@ -3324,10 +3312,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 180. Finish category architecture expansion where public browse is still thin
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining category-breadth gap acknowledged in `### 28`
-  - add or merge lanes only where public browse still has real knowledge holes
+  - closed the remaining category-breadth gap acknowledged in `### 28`
+  - restored the richer live category explorer architecture instead of leaving it behind an earlier return path
+  - added adjacent topic-backed outcome lanes only where they closed real public browse holes without creating taxonomy bloat
 
 ### 181. Finish peptide and compound coverage inside categories and topic lanes
 
