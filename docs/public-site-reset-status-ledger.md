@@ -3612,3 +3612,26 @@ It exists so the original review stays preserved while implementation status is 
   - `crytagen`
   - `jxl069`
   - `adamax`
+
+### 2026-04-09. RUO.bio residual cleanup pass
+
+- reran the RUO.bio lane strictly in sequence (`normalize` then `emit`) after catching a real race where the emitted bundle could lag behind the patched alias table
+- recovered one more safe public product identity from the existing RUO.bio sitemap capture:
+  - `5aminopowder` -> `5-Amino-1MQ`
+- the current-source RUO.bio bundle now improves from:
+  - `87` mapped / `10` unresolved
+  - to `88` mapped / `9` unresolved
+- the remaining unresolved RUO.bio rows now carry an honest residual split instead of one undifferentiated bucket:
+  - `1` supply row (`ice-pack`)
+  - `2` opaque rows (`bulkpeptides-com-access-code`, `jxl069`)
+  - `6` readable named extras still lacking a safe canonical compound identity:
+    - `emoxypine-succinate`
+    - `prostamax`
+    - `p-21-5mg`
+    - `cortagen`
+    - `crytagen`
+    - `adamax`
+- this keeps the public RUO.bio shelf broader and more honest at the same time:
+  - one more real product is now mapped
+  - support and opaque rows are de-emphasized correctly
+  - the remaining named extras stay inspectable without being guessed into public compound cards

@@ -44,6 +44,24 @@ function titleFromSlug(slug) {
     .join(" ");
 }
 
+function unresolvedClassificationForRuoBio({ slug, title }) {
+  const combined = `${title} ${slug}`.toLowerCase();
+  if (/\bice\s*pack\b/.test(combined)) return "supply";
+  if (/\baccess\s*code\b/.test(combined)) return "opaque";
+  if (/^[a-z]+\d+[a-z0-9-]*$/i.test(slug)) return "opaque";
+  return undefined;
+}
+
+function unresolvedNotesForRuoBio(classification) {
+  if (classification === "supply") {
+    return "Tracked support/supply row kept on the vendor shelf, but not treated as a peptide compound entity.";
+  }
+  if (classification === "opaque") {
+    return "Tracked RUO.bio row still lacks a safe public compound identity, so it remains outside mapped compound cards.";
+  }
+  return "No safe peptide mapping found in the RUO.bio alias table.";
+}
+
 function extractSitemapEntries(xml) {
   const blocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/gi)];
   return blocks
@@ -168,6 +186,7 @@ export async function normalize(args) {
       "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.";
 
     if (!peptideId) {
+      const classification = unresolvedClassificationForRuoBio({ slug: page.slug, title: name });
       unresolvedProducts.push({
         vendorId: VENDOR_ID,
         slug: page.slug,
@@ -175,7 +194,8 @@ export async function normalize(args) {
         productUrl: page.productUrl,
         imageUrl: page.imageUrl,
         aliasHints: aliasHintsFromTitle(name),
-        notes: `${notes} No safe peptide mapping found in the RUO.bio alias table.`,
+        classification,
+        notes: `${notes} ${unresolvedNotesForRuoBio(classification)}`,
         capturedAt: new Date().toISOString(),
       });
       continue;

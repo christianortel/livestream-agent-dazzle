@@ -167,6 +167,8 @@ export const VENDOR_ALIAS_MAP = {
     phenylpiracetam: "pepti-phenylpiracetam",
     phenibuthcl: "pepti-phenibut",
     "acetic acid": "pepti-acetic-acid",
+    "5aminopowder": "pepti-5-amino-1mq",
+    "5 amino powder": "pepti-5-amino-1mq",
     testagen: "pepti-testagen",
     bronchogen: "pepti-bronchogen",
     chonluten: "pepti-chonluten",
