@@ -151,6 +151,19 @@ const mergeVendors = (base: Vendor[], incoming: Vendor[]) => {
   return [...merged.values()];
 };
 
+const isPrivateLabelVendorImportProduct = (vendorSlug: string, product: VendorImportBundle["unresolvedProducts"][number]) => {
+  const combined = `${product.name} ${product.slug}`;
+  if (vendorSlug === "activepharm") {
+    return /^[a-z]?[a-f0-9]{9,}$/i.test(product.slug) || /^activepharm product\b/i.test(combined);
+  }
+  return false;
+};
+
+const isOpaqueVendorImportProduct = (vendorSlug: string, product: VendorImportBundle["unresolvedProducts"][number]) => {
+  if (isPrivateLabelVendorImportProduct(vendorSlug, product)) return false;
+  return /^[a-z]?[a-f0-9]{9,}$/i.test(product.slug);
+};
+
 const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
   const unresolvedProducts = bundle.unresolvedProducts ?? [];
   const blendProducts = unresolvedProducts.filter((product) =>
@@ -162,12 +175,18 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
   const supportProducts = unresolvedProducts.filter((product) =>
     /\b(b12|methylcobal|cream|serum|water|needle|pen|vitamin)\b/i.test(`${product.name} ${product.slug}`),
   );
-  const opaqueProducts = unresolvedProducts.filter((product) => {
-    if (/^[a-z]?[a-f0-9]{9,}$/i.test(product.slug)) return true;
-    return /^activepharm product\b/i.test(product.name);
-  });
+  const privateLabelProducts = unresolvedProducts.filter((product) =>
+    isPrivateLabelVendorImportProduct(bundle.vendor, product),
+  );
+  const opaqueProducts = unresolvedProducts.filter((product) =>
+    isOpaqueVendorImportProduct(bundle.vendor, product),
+  );
   const readableSamples = unresolvedProducts
-    .filter((product) => !opaqueProducts.some((opaque) => opaque.slug === product.slug))
+    .filter(
+      (product) =>
+        !opaqueProducts.some((opaque) => opaque.slug === product.slug) &&
+        !privateLabelProducts.some((privateLabel) => privateLabel.slug === product.slug),
+    )
     .map((product) => product.name)
     .filter(Boolean)
     .slice(0, 6);
@@ -178,8 +197,12 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
     blendProducts: blendProducts.length,
     exosomeProducts: exosomeProducts.length,
     supportProducts: supportProducts.length,
+    privateLabelProducts: privateLabelProducts.length,
     opaqueProducts: opaqueProducts.length,
-    readableUnresolvedProducts: Math.max(unresolvedProducts.length - opaqueProducts.length, 0),
+    readableUnresolvedProducts: Math.max(
+      unresolvedProducts.length - opaqueProducts.length - privateLabelProducts.length,
+      0,
+    ),
     readableSamples,
   };
 };
@@ -206,9 +229,14 @@ const mergeGeneratedVendorImportMeta = (
     summary.blendProducts
       ? `${summary.blendProducts} blend-heavy listings remain intentionally unresolved instead of being forced into single-peptide mappings.`
       : null,
+    summary.privateLabelProducts
+      ? vendor.slug === "activepharm"
+        ? `${summary.privateLabelProducts} remaining store entries are provider-only private-label shells with opaque identifiers, so they stay counted separately instead of being guessed into named compound rows.`
+        : `${summary.privateLabelProducts} private-label store entries still need stronger identity resolution before they can be mapped safely.`
+      : null,
     summary.opaqueProducts
       ? vendor.slug === "activepharm"
-        ? `${summary.opaqueProducts} remaining store entries resolve to auth-gated ActivePharm store shells and still need stronger identification before they can be mapped safely.`
+        ? `${summary.opaqueProducts} remaining store entries are still opaque beyond the current private-label and exact-match rules.`
         : `${summary.opaqueProducts} opaque/private-label store entries still need stronger identification.`
       : null,
   ]
@@ -228,6 +256,7 @@ const mergeGeneratedVendorImportMeta = (
         importedBlendProducts: String(summary.blendProducts),
         importedExosomeProducts: String(summary.exosomeProducts),
         importedSupportProducts: String(summary.supportProducts),
+        importedPrivateLabelProducts: String(summary.privateLabelProducts),
         importedOpaqueProducts: String(summary.opaqueProducts),
         importedReadableUnresolvedProducts: String(summary.readableUnresolvedProducts),
         importedUnresolvedSamples: summary.readableSamples.join(" | "),

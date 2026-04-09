@@ -65,7 +65,7 @@ const workstreams = [
     type: "Public catalog",
     metrics: [
       "33 mapped products in the current emitted bundle",
-      "26 unresolved auth-gated opaque store entries remain",
+      "26 unresolved provider-only private-label store entries remain",
       "Exact product URLs were recovered from the Zoho sitemap",
     ],
     nextMove: "Do not guess at the remaining hash-like/private-label entries until stronger source access or clearer metadata exists.",
@@ -125,7 +125,11 @@ export function InternalIngestionPage() {
       value: Number(activePharmAttributes.importedSupportProducts ?? 0),
     },
     {
-      label: "Opaque auth-gated entries",
+      label: "Private-label auth-gated entries",
+      value: Number(activePharmAttributes.importedPrivateLabelProducts ?? 0),
+    },
+    {
+      label: "Opaque unresolved entries",
       value: Number(activePharmAttributes.importedOpaqueProducts ?? 0),
     },
     {
@@ -182,12 +186,20 @@ export function InternalIngestionPage() {
             "These can stay secondary while peptide normalization moves first. Clean them up when the naming or product detail is good enough to improve adjacent-shelf browse quality.",
         }
       : null,
-    Number(activePharmAttributes.importedOpaqueProducts ?? 0) > 0
+    Number(activePharmAttributes.importedPrivateLabelProducts ?? 0) > 0
       ? {
-          title: "Opaque auth-gated entries",
+          title: "Private-label auth-gated entries",
           status: "Blocked pending stronger access",
           detail:
-            "These resolve to the Zoho sign-in shell with no safe public identity. The right move is to stop guessing and wait for better store access or clearer upstream metadata.",
+            "These are provider-only ActivePharm shells with opaque identifiers rather than honest public product names. They should stay outside named compound normalization until stronger public metadata exists.",
+        }
+      : null,
+    Number(activePharmAttributes.importedOpaqueProducts ?? 0) > 0
+      ? {
+          title: "Opaque unresolved entries",
+          status: "Blocked pending stronger access",
+          detail:
+            "These remain opaque even after the private-label shell pass. The right move is still to stop guessing and wait for better store access or clearer upstream metadata.",
         }
       : null,
   ].filter((item): item is NonNullable<typeof item> => Boolean(item));
@@ -344,7 +356,7 @@ export function InternalIngestionPage() {
                 ) : null}
                 {activePharmOpaqueUrlSamples.length ? (
                   <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-4">
-                    <div className="text-sm font-semibold text-white">Opaque auth-gated URL samples</div>
+                    <div className="text-sm font-semibold text-white">Private-label auth-gated URL samples</div>
                     <div className="mt-3 space-y-3">
                       {activePharmOpaqueUrlSamples.map((sample) => (
                         <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3" key={sample.productUrl}>
@@ -429,7 +441,7 @@ export function InternalIngestionPage() {
         <div className="space-y-3 text-sm leading-7 text-slate-300">
           <p>Alpha Bio Med Labs now has a real imported shelf in place, using a manifest-recovery fallback so partial rate-limited captures can still normalize cleanly.</p>
           <p>OmegAmino remains the strongest authenticated vendor lane and is already live in the generated vendor-import flow.</p>
-          <p>ActivePharm now has a recovered exact-url shelf from its gated Zoho store sitemap, and the real remaining blocker is the auth-gated opaque metadata layer rather than basic discovery.</p>
+          <p>ActivePharm now has a recovered exact-url shelf from its gated Zoho store sitemap, and the real remaining blocker is the provider-only private-label metadata layer rather than basic discovery.</p>
         </div>
       </section>
     </div>

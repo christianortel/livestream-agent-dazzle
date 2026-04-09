@@ -608,19 +608,34 @@ export function VendorDetailPage() {
   const importedBlendProducts = Number(vendor.importMeta?.attributes?.importedBlendProducts ?? 0);
   const importedExosomeProducts = Number(vendor.importMeta?.attributes?.importedExosomeProducts ?? 0);
   const importedSupportProducts = Number(vendor.importMeta?.attributes?.importedSupportProducts ?? 0);
+  const importedPrivateLabelProducts = Number(vendor.importMeta?.attributes?.importedPrivateLabelProducts ?? 0);
   const importedOpaqueProducts = Number(vendor.importMeta?.attributes?.importedOpaqueProducts ?? 0);
   const adjacentExtras = getVendorAdjacentExtras(vendor);
   const opaqueEntriesLabel =
-    vendor.slug === "activepharm" ? "auth-gated opaque store entries" : "opaque store entries";
+    vendor.slug === "activepharm" ? "opaque unresolved store entries" : "opaque store entries";
   const importedReadableUnresolvedProducts = Number(
     vendor.importMeta?.attributes?.importedReadableUnresolvedProducts ??
-      Math.max(importedUnresolvedProducts - importedOpaqueProducts, 0),
+      Math.max(importedUnresolvedProducts - importedOpaqueProducts - importedPrivateLabelProducts, 0),
   );
   const importedUnresolvedSamples = (vendor.importMeta?.attributes?.importedUnresolvedSamples ?? "")
     .split("|")
     .map((item) => item.trim())
     .filter(Boolean)
     .slice(0, 6);
+  const unresolvedBadgeParts = [
+    importedReadableUnresolvedProducts ? `${importedReadableUnresolvedProducts} named extras` : null,
+    importedPrivateLabelProducts ? `${importedPrivateLabelProducts} private-label entries` : null,
+    importedOpaqueProducts ? `${importedOpaqueProducts} opaque entries` : null,
+  ].filter(Boolean) as string[];
+  const unresolvedSummaryParts = [
+    importedReadableUnresolvedProducts ? `${importedReadableUnresolvedProducts} named tracked extras` : null,
+    importedPrivateLabelProducts
+      ? `${importedPrivateLabelProducts} ${
+          vendor.slug === "activepharm" ? "private-label auth-gated shells" : "private-label listings"
+        }`
+      : null,
+    importedOpaqueProducts ? `${importedOpaqueProducts} ${opaqueEntriesLabel}` : null,
+  ].filter(Boolean) as string[];
   const vendorCoverage = getVendorCoverageSummary(data, vendor);
   const publicExactSlugProducts = Number(
     vendor.importMeta?.attributes?.publicExactSlugProducts ?? vendorCoverage.exactProducts,
@@ -670,8 +685,7 @@ export function VendorDetailPage() {
               ))}
               {importedUnresolvedProducts ? (
                 <Badge variant="muted">
-                  {importedReadableUnresolvedProducts} named extras
-                  {importedOpaqueProducts ? ` + ${importedOpaqueProducts} opaque entries` : ""}
+                  {unresolvedBadgeParts.join(" + ")}
                 </Badge>
               ) : null}
               {adjacentExtras ? <Badge variant="muted">{adjacentExtras} support / adjacent</Badge> : null}
@@ -779,10 +793,9 @@ export function VendorDetailPage() {
             </div>
             {importedUnresolvedProducts ? (
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
-                This vendor currently has {importedMappedProducts} mapped product cards,{" "}
-                {importedReadableUnresolvedProducts} named tracked extras, and {importedOpaqueProducts}{" "}
-                {opaqueEntriesLabel} that stay outside the public shelf because they are blend-heavy,
-                adjacent/support-oriented, auth-gated, or still too unclear for a safe peptide mapping.
+                This vendor currently has {importedMappedProducts} mapped product cards, with{" "}
+                {unresolvedSummaryParts.join(", ")} that stay outside the public shelf because they are
+                blend-heavy, adjacent/support-oriented, auth-gated, or still too unclear for a safe peptide mapping.
               </div>
             ) : null}
           </DetailSection>
@@ -1163,6 +1176,14 @@ export function VendorDetailPage() {
                     {importedReadableUnresolvedProducts}
                   </div>
                 </div>
+                {importedPrivateLabelProducts ? (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                      Private-label entries
+                    </div>
+                    <div className="mt-2 text-2xl font-semibold text-white">{importedPrivateLabelProducts}</div>
+                  </div>
+                ) : null}
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4">
                   <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-200">
                     Purity listed
@@ -1204,12 +1225,12 @@ export function VendorDetailPage() {
                   <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Normalization status</div>
                   <div className="mt-2 text-sm leading-7 text-slate-300">
                     {importedBlendProducts} blend-heavy listings, {importedExosomeProducts} exosome-focused entries,{" "}
-                    {importedSupportProducts} support or adjacent items, and {importedOpaqueProducts}{" "}
-                    {vendor.slug === "activepharm"
-                      ? "auth-gated opaque store records"
-                      : "opaque/private-label listings"}{" "}
+                    {importedSupportProducts} support or adjacent items, {importedPrivateLabelProducts}{" "}
+                    {vendor.slug === "activepharm" ? "provider-only private-label shells" : "private-label listings"},
+                    {" "}and {importedOpaqueProducts}{" "}
+                    {vendor.slug === "activepharm" ? "other opaque unresolved records" : "opaque unresolved listings"}{" "}
                     are still tracked separately while safe product normalization catches up. The readable extras are
-                    surfaced here first; the opaque slug-only entries stay counted but de-emphasized until they can be
+                    surfaced first; private-label and opaque entries stay counted but de-emphasized until they can be
                     identified safely.
                   </div>
                   {importedUnresolvedSamples.length ? (

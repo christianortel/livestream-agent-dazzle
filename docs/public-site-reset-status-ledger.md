@@ -3395,10 +3395,10 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 187. Improve ActivePharm normalization beyond the recovered exact-URL shelf
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - classify opaque and private-label ActivePharm rows more cleanly
-  - reduce false positives and unmapped shelf noise
+  - classified the remaining unresolved ActivePharm rows as provider-only private-label shells instead of flattening them into generic opaque extras
+  - reduced false positives by separating private-label shells from other opaque unresolved records across vendor and internal normalization surfaces
 
 ### 188. Tighten Injectify public handling where metadata is gated or not defensible
 
