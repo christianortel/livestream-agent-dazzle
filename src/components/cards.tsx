@@ -649,7 +649,7 @@ export function SourceCard({
     ...source.contentModes.slice(0, 2),
     source.evidenceStyle,
     ...(counts.importedRecords ? [`${counts.importedRecords} imported`] : []),
-    ...(counts.importedPacks ? [`${counts.importedPacks} collections`] : []),
+    ...(counts.importedPacks ? [`${counts.importedPacks} reading lanes`] : []),
     ...(counts.citationChunks ? [`${counts.citationChunks} citations`] : []),
   ].slice(0, 5);
 
@@ -662,7 +662,7 @@ export function SourceCard({
       chips={chips}
       footer={
         counts.packThemes
-          ? `${linkedRecords} linked records / ${counts.compounds} compounds / ${counts.packThemes} collection themes`
+          ? `${linkedRecords} linked records / ${counts.compounds} compounds / ${counts.packThemes} lane themes`
           : `${linkedRecords} linked records / ${counts.compounds} compounds`
       }
       icon={<Database className="h-4 w-4" />}

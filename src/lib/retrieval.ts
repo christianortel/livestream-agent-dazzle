@@ -415,7 +415,7 @@ export function retrieveGroundedAnswer(
       retrievalWarnings.push(medicalGuardrail.warning);
     }
     return {
-      answer: `Insufficient evidence in the current scope. Try widening the scope, switching packs or sources, or importing more material before relying on an answer.${medicalGuardrail.suffix ?? ""}`,
+      answer: `Insufficient evidence in the current scope. Try widening the scope, switching reading lanes or sources, or importing more material before relying on an answer.${medicalGuardrail.suffix ?? ""}`,
       citations: [],
       confidence: medicalGuardrail.active ? 0.08 : 0.1,
       evidenceStatus: "insufficient",
@@ -562,7 +562,7 @@ export function rankRetrievalChunks(
       input.transcripts.find((item) => item.importMeta?.packId === options.selectedPackId)?.importMeta?.packLabel;
 
     chunks = chunks.filter((chunk) => chunk.packId === options.selectedPackId);
-    scopeLabel = packLabel ? `${scopeLabel} / ${packLabel}` : `${scopeLabel} / selected pack`;
+    scopeLabel = packLabel ? `${scopeLabel} / ${packLabel}` : `${scopeLabel} / selected reading lane`;
     searchedCorpora = [...searchedCorpora, "pack-filtered"];
   }
 

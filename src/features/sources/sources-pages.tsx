@@ -122,7 +122,7 @@ export function SourcesPage() {
   return (
     <div className="space-y-6">
       <ResearchWorkbenchHeader
-        description="Deep provenance view for checking where research came from, how much content is linked to each source, and which collections pull from it. Most users can stay in Research unless they need origin-level inspection."
+        description="Deep provenance view for checking where research came from, how much content is linked to each source, and which reading lanes reuse it. Most users can stay in Research unless they need origin-level inspection."
         eyebrow="Source provenance"
         title="Sources"
       />
@@ -190,7 +190,7 @@ export function SourcesPage() {
             <option value="coverage">Sort by linked coverage</option>
             <option value="citations">Sort by citation chunks</option>
             <option value="imported">Sort by imported records</option>
-            <option value="packs">Sort by curated collections</option>
+            <option value="packs">Sort by reading-lane reuse</option>
           </select>
           <select
             className="h-11 w-full rounded-2xl border border-white/10 bg-slate-950/50 px-4 text-sm text-white"
@@ -203,7 +203,7 @@ export function SourcesPage() {
             }
             value={packTag}
           >
-            <option value="">All collection themes</option>
+            <option value="">All reading-lane themes</option>
             {packTagOptions.map((item) => (
               <option key={item} value={item}>
                 {item}
@@ -250,7 +250,7 @@ export function SourcesPage() {
               }
               type="checkbox"
             />
-            Collection mapped only
+            Reading-lane mapped only
           </label>
           <label className="flex items-center gap-3 text-sm text-slate-300">
             <input
@@ -442,13 +442,13 @@ export function SourceDetailPage() {
                 Imported records: <span className="text-white">{importedArticles.length + importedDocuments.length + importedTranscripts.length}</span>
               </div>
               <div>
-                Curated collections: <span className="text-white">{importSummary.packs.length}</span>
+                Reading lanes: <span className="text-white">{importSummary.packs.length}</span>
               </div>
             </div>
           </div>
           {importSummary.packs.length ? (
             <div className="panel space-y-4 p-5">
-              <div className="eyebrow">Curated collection coverage</div>
+              <div className="eyebrow">Reading-lane coverage</div>
               {importSummary.packTags.length ? (
                 <div className="flex flex-wrap gap-2">
                   {importSummary.packTags.map((tag) => (
@@ -468,16 +468,13 @@ export function SourceDetailPage() {
                           {pack.count} imported records from this source
                         </div>
                       </div>
-                      <Link className="text-sm text-cyan-300" to={`/internal/collections/${pack.id}`}>
-                        Open
-                      </Link>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-3">
                       <Link className="text-sm text-cyan-300" to={`/assistant?pack=${pack.id}`}>
-                        Ask assistant
+                        Ask assistant with this lane
                       </Link>
                       <Link className="text-sm text-cyan-300" to={`/articles?pack=${pack.id}&source=${source.id}`}>
-                        Collection articles
+                        Lane articles
                       </Link>
                     </div>
                   </div>

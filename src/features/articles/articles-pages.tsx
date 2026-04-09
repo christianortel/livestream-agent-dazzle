@@ -396,7 +396,7 @@ export function ArticleDetailPage() {
               <div className="text-sm text-slate-300">{item.importMeta?.sourceSite ?? item.sourceSite}</div>
               {importedPackLabel ? (
                 <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-3">
-                  <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-100">Reading-set context</div>
+                  <div className="text-[11px] uppercase tracking-[0.18em] text-cyan-100">Research lane</div>
                   <div className="mt-2 text-sm text-white">{importedPackLabel}</div>
                   {importedPackTags.length ? (
                     <div className="mt-2 text-xs uppercase tracking-[0.18em] text-cyan-200">

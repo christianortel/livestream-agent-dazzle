@@ -728,10 +728,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 19. Packs should not be a public mental model
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - packs are no longer public-first and public topic/category flows now use research-set language instead of pack-explorer language
-  - they still exist internally and have not been fundamentally redesigned
+  - packs are no longer public-first and public topic/category/source/article/transcript flows now use public research-lane language instead of pack or collection-explorer language
+  - public source views no longer advertise curated collections as a user-facing browse model
+  - internal collection tooling still exists for operator workflows only
 
 ### 20. Sources should not be a public-first browsing concept
 
@@ -940,12 +941,12 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 46. Packs should stop being a public-first concept
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - public emphasis was reduced
+  - public emphasis was removed end-to-end
   - legacy public `/packs` routes now hand users back to `/research` instead of presenting collections as a competing public browse surface
   - collection inspection remains available only under the internal/operator route
-  - deeper conceptual rethink is still open if desired
+  - remaining public pack-shaped wording on source and reading detail pages was replaced with public research-lane wording
 
 ### 47. Sources should become provenance / origin inspection, not public-first browsing
 
@@ -3295,10 +3296,13 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 177. Remove packs as a public mental model end-to-end
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining public-pack leakage still acknowledged in `### 19` and `### 46`
-  - preserve internal collection utility without making packs a public browse model
+  - closed the remaining public-pack leakage still acknowledged in `### 19` and `### 46`
+  - public source pages now describe pack-derived grouping as reading-lane reuse rather than curated collections
+  - public article and transcript detail pages now show `Research lane` instead of `Reading-set context`
+  - public source pages no longer link users into internal collection inspection as part of the public browsing experience
+  - internal collection utility remains intact under `/internal/collections`
 
 ### 178. Remove sources as a public-first browsing concept end-to-end
 
