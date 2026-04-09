@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-04-09T22:55:20.303Z",
+  "generatedAt": "2026-04-09T23:03:07.565Z",
   "bundles": [
     {
       "vendor": "activepharm",
@@ -4642,7 +4642,7 @@
     {
       "vendor": "omegamino",
       "sourceSite": "omegamino.net",
-      "fetchedAt": "2026-03-24T22:02:13.535Z",
+      "fetchedAt": "2026-04-09T23:02:48.430Z",
       "runNotes": [
         "Authenticated using a local cookie export file.",
         "Products without safe alias resolution were kept in unresolvedProducts."
@@ -4672,8 +4672,8 @@
           "sourceId": "src-omegamino",
           "couponCodes": [],
           "featured": false,
-          "createdAt": "2026-03-24T22:02:13.535Z",
-          "updatedAt": "2026-03-24T22:02:13.535Z"
+          "createdAt": "2026-04-09T23:02:48.430Z",
+          "updatedAt": "2026-04-09T23:02:48.430Z"
         }
       ],
       "vendorProducts": [
@@ -4697,7 +4697,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.385Z",
+            "fetchedAt": "2026-04-09T23:02:48.230Z",
             "detailUrl": "https://omegamino.net/product/l-carnitine/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4709,8 +4709,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.385Z",
-          "updatedAt": "2026-03-24T22:02:13.385Z"
+          "createdAt": "2026-04-09T23:02:48.230Z",
+          "updatedAt": "2026-04-09T23:02:48.230Z"
         },
         {
           "id": "product-omegamino-5amino-1mq-10mg",
@@ -4733,7 +4733,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.434Z",
+            "fetchedAt": "2026-04-09T23:02:48.285Z",
             "detailUrl": "https://omegamino.net/product/5amino-1mq-10mg/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4745,8 +4745,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.434Z",
-          "updatedAt": "2026-03-24T22:02:13.434Z"
+          "createdAt": "2026-04-09T23:02:48.285Z",
+          "updatedAt": "2026-04-09T23:02:48.285Z"
         },
         {
           "id": "product-omegamino-nad",
@@ -4768,7 +4768,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.439Z",
+            "fetchedAt": "2026-04-09T23:02:48.292Z",
             "detailUrl": "https://omegamino.net/product/nad/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4780,8 +4780,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.439Z",
-          "updatedAt": "2026-03-24T22:02:13.439Z"
+          "createdAt": "2026-04-09T23:02:48.292Z",
+          "updatedAt": "2026-04-09T23:02:48.292Z"
         },
         {
           "id": "product-omegamino-tesofensine",
@@ -4803,7 +4803,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.449Z",
+            "fetchedAt": "2026-04-09T23:02:48.304Z",
             "detailUrl": "https://omegamino.net/product/tesofensine/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4815,8 +4815,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.449Z",
-          "updatedAt": "2026-03-24T22:02:13.449Z"
+          "createdAt": "2026-04-09T23:02:48.304Z",
+          "updatedAt": "2026-04-09T23:02:48.304Z"
         },
         {
           "id": "product-omegamino-bpc-157",
@@ -4839,7 +4839,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.454Z",
+            "fetchedAt": "2026-04-09T23:02:48.320Z",
             "detailUrl": "https://omegamino.net/product/bpc-157/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4851,8 +4851,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.454Z",
-          "updatedAt": "2026-03-24T22:02:13.454Z"
+          "createdAt": "2026-04-09T23:02:48.320Z",
+          "updatedAt": "2026-04-09T23:02:48.320Z"
         },
         {
           "id": "product-omegamino-tb-500",
@@ -4874,7 +4874,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.459Z",
+            "fetchedAt": "2026-04-09T23:02:48.328Z",
             "detailUrl": "https://omegamino.net/product/tb-500/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4886,8 +4886,43 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.459Z",
-          "updatedAt": "2026-03-24T22:02:13.459Z"
+          "createdAt": "2026-04-09T23:02:48.328Z",
+          "updatedAt": "2026-04-09T23:02:48.328Z"
+        },
+        {
+          "id": "product-omegamino-glow",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pepti-ghkcu-bpc157-tb500-blend",
+          "slug": "omegamino-glow",
+          "name": "OmA – Glow – OmegAmino",
+          "productUrl": "https://omegamino.net/product/glow/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/05/glow_product.png",
+          "price": "$120.99",
+          "weight": "50mg/10mg",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma glow omegamino",
+            "oma",
+            "glow",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-04-09T23:02:48.342Z",
+            "detailUrl": "https://omegamino.net/product/glow/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:02:48.342Z",
+          "updatedAt": "2026-04-09T23:02:48.342Z"
         },
         {
           "id": "product-omegamino-kpv",
@@ -4909,7 +4944,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.472Z",
+            "fetchedAt": "2026-04-09T23:02:48.350Z",
             "detailUrl": "https://omegamino.net/product/kpv/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4921,8 +4956,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.472Z",
-          "updatedAt": "2026-03-24T22:02:13.472Z"
+          "createdAt": "2026-04-09T23:02:48.350Z",
+          "updatedAt": "2026-04-09T23:02:48.350Z"
         },
         {
           "id": "product-omegamino-tesamorelin",
@@ -4944,7 +4979,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.477Z",
+            "fetchedAt": "2026-04-09T23:02:48.356Z",
             "detailUrl": "https://omegamino.net/product/tesamorelin/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4956,8 +4991,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.477Z",
-          "updatedAt": "2026-03-24T22:02:13.477Z"
+          "createdAt": "2026-04-09T23:02:48.356Z",
+          "updatedAt": "2026-04-09T23:02:48.356Z"
         },
         {
           "id": "product-omegamino-ipamorelin",
@@ -4979,7 +5014,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.483Z",
+            "fetchedAt": "2026-04-09T23:02:48.362Z",
             "detailUrl": "https://omegamino.net/product/ipamorelin/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -4991,8 +5026,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.483Z",
-          "updatedAt": "2026-03-24T22:02:13.483Z"
+          "createdAt": "2026-04-09T23:02:48.362Z",
+          "updatedAt": "2026-04-09T23:02:48.362Z"
         },
         {
           "id": "product-omegamino-cjc-1295-no-dac",
@@ -5015,7 +5050,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.487Z",
+            "fetchedAt": "2026-04-09T23:02:48.368Z",
             "detailUrl": "https://omegamino.net/product/cjc-1295-no-dac/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -5027,8 +5062,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.487Z",
-          "updatedAt": "2026-03-24T22:02:13.487Z"
+          "createdAt": "2026-04-09T23:02:48.368Z",
+          "updatedAt": "2026-04-09T23:02:48.368Z"
         },
         {
           "id": "product-omegamino-mt2",
@@ -5050,7 +5085,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.493Z",
+            "fetchedAt": "2026-04-09T23:02:48.379Z",
             "detailUrl": "https://omegamino.net/product/mt2/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -5062,8 +5097,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.493Z",
-          "updatedAt": "2026-03-24T22:02:13.493Z"
+          "createdAt": "2026-04-09T23:02:48.379Z",
+          "updatedAt": "2026-04-09T23:02:48.379Z"
         },
         {
           "id": "product-omegamino-aod-9604",
@@ -5085,7 +5120,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.498Z",
+            "fetchedAt": "2026-04-09T23:02:48.387Z",
             "detailUrl": "https://omegamino.net/product/aod-9604/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -5097,8 +5132,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.498Z",
-          "updatedAt": "2026-03-24T22:02:13.498Z"
+          "createdAt": "2026-04-09T23:02:48.387Z",
+          "updatedAt": "2026-04-09T23:02:48.387Z"
         },
         {
           "id": "product-omegamino-mots-c",
@@ -5120,7 +5155,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.503Z",
+            "fetchedAt": "2026-04-09T23:02:48.395Z",
             "detailUrl": "https://omegamino.net/product/mots-c/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -5132,8 +5167,45 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.503Z",
-          "updatedAt": "2026-03-24T22:02:13.503Z"
+          "createdAt": "2026-04-09T23:02:48.395Z",
+          "updatedAt": "2026-04-09T23:02:48.395Z"
+        },
+        {
+          "id": "product-omegamino-slu-pp-322-tabs",
+          "vendorId": "vendor-omegamino",
+          "peptideId": "pepti-slu-pp-332",
+          "slug": "omegamino-slu-pp-322-tabs",
+          "name": "OmA – SLU-PP-332 Tablets – OmegAmino",
+          "productUrl": "https://omegamino.net/product/slu-pp-322-tabs/",
+          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/06/slu-pp-332_product.png",
+          "price": "$124.99",
+          "weight": "332 Tablets",
+          "stockStatus": "In stock",
+          "aliasHints": [
+            "oma slu pp 332 tablets omegamino",
+            "oma",
+            "slu",
+            "332",
+            "tablets",
+            "omegamino"
+          ],
+          "certificateUrl": "https://omegamino.net/coas/",
+          "importMeta": {
+            "sourceSite": "omegamino.net",
+            "fetchedAt": "2026-04-09T23:02:48.400Z",
+            "detailUrl": "https://omegamino.net/product/slu-pp-322-tabs/",
+            "notes": "Imported from authenticated OmegAmino catalog capture.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion",
+              "stockStatus": "vendor-ingestion",
+              "certificateUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:02:48.400Z",
+          "updatedAt": "2026-04-09T23:02:48.400Z"
         },
         {
           "id": "product-omegamino-cardarine",
@@ -5155,7 +5227,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.513Z",
+            "fetchedAt": "2026-04-09T23:02:48.407Z",
             "detailUrl": "https://omegamino.net/product/cardarine/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -5166,8 +5238,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.513Z",
-          "updatedAt": "2026-03-24T22:02:13.513Z"
+          "createdAt": "2026-04-09T23:02:48.407Z",
+          "updatedAt": "2026-04-09T23:02:48.407Z"
         },
         {
           "id": "product-omegamino-bacteriostatic-water",
@@ -5189,7 +5261,7 @@
           "certificateUrl": "https://omegamino.net/coas/",
           "importMeta": {
             "sourceSite": "omegamino.net",
-            "fetchedAt": "2026-03-24T22:02:13.520Z",
+            "fetchedAt": "2026-04-09T23:02:48.413Z",
             "detailUrl": "https://omegamino.net/product/bacteriostatic-water/",
             "notes": "Imported from authenticated OmegAmino catalog capture.",
             "fieldOrigins": {
@@ -5200,8 +5272,8 @@
               "certificateUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-24T22:02:13.520Z",
-          "updatedAt": "2026-03-24T22:02:13.520Z"
+          "createdAt": "2026-04-09T23:02:48.413Z",
+          "updatedAt": "2026-04-09T23:02:48.413Z"
         }
       ],
       "unresolvedProducts": [
@@ -5220,7 +5292,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.391Z"
+          "capturedAt": "2026-04-09T23:02:48.238Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5237,7 +5309,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.397Z"
+          "capturedAt": "2026-04-09T23:02:48.244Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5254,7 +5326,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.402Z"
+          "capturedAt": "2026-04-09T23:02:48.251Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5271,7 +5343,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.408Z"
+          "capturedAt": "2026-04-09T23:02:48.257Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5288,7 +5360,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.413Z"
+          "capturedAt": "2026-04-09T23:02:48.261Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5305,7 +5377,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.418Z"
+          "capturedAt": "2026-04-09T23:02:48.267Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5322,7 +5394,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.423Z"
+          "capturedAt": "2026-04-09T23:02:48.273Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5339,7 +5411,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.429Z"
+          "capturedAt": "2026-04-09T23:02:48.278Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5356,45 +5428,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.444Z"
-        },
-        {
-          "vendorId": "vendor-omegamino",
-          "slug": "glow",
-          "name": "OmA – Glow – OmegAmino",
-          "productUrl": "https://omegamino.net/product/glow/",
-          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/05/glow_product.png",
-          "price": "$120.99",
-          "weight": "50mg/10mg",
-          "stockStatus": "In stock",
-          "aliasHints": [
-            "oma glow omegamino",
-            "oma",
-            "glow",
-            "omegamino"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.465Z"
-        },
-        {
-          "vendorId": "vendor-omegamino",
-          "slug": "slu-pp-322-tabs",
-          "name": "OmA – SLU-PP-332 Tablets – OmegAmino",
-          "productUrl": "https://omegamino.net/product/slu-pp-322-tabs/",
-          "imageUrl": "https://omegamino.net/wp-content/uploads/2025/06/slu-pp-332_product.png",
-          "price": "$124.99",
-          "weight": "332 Tablets",
-          "stockStatus": "In stock",
-          "aliasHints": [
-            "oma slu pp 332 tablets omegamino",
-            "oma",
-            "slu",
-            "332",
-            "tablets",
-            "omegamino"
-          ],
-          "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.508Z"
+          "capturedAt": "2026-04-09T23:02:48.298Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5413,7 +5447,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.524Z"
+          "capturedAt": "2026-04-09T23:02:48.419Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5432,7 +5466,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.529Z"
+          "capturedAt": "2026-04-09T23:02:48.424Z"
         },
         {
           "vendorId": "vendor-omegamino",
@@ -5449,7 +5483,7 @@
             "omegamino"
           ],
           "notes": "No safe peptide mapping found in the manual alias table.",
-          "capturedAt": "2026-03-24T22:02:13.535Z"
+          "capturedAt": "2026-04-09T23:02:48.430Z"
         }
       ]
     }

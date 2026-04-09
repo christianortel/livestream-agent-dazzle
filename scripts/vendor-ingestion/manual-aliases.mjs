@@ -139,6 +139,7 @@ export const GLOBAL_ALIAS_MAP = {
 export const VENDOR_ALIAS_MAP = {
   omegamino: {
     ...GLOBAL_ALIAS_MAP,
+    glow: "pepti-ghkcu-bpc157-tb500-blend",
   },
   "alpha-biomed-labs": {
     ...GLOBAL_ALIAS_MAP,

@@ -3564,3 +3564,17 @@ It exists so the original review stays preserved while implementation status is 
   - a normalized name in the form `Provider-only private-label shell (<slug>)`
   - notes that explain these rows come from the gated Zoho sitemap and should not be guessed into public compound identities
 - the internal ingestion surface now reads those rows through the typed generated bundle and shows the provider-only shell state honestly instead of relying on brittle slug-regex inference
+
+### 2026-04-09. OmegAmino existing-capture remap pass
+
+- reused the already stored authenticated `OmegAmino` raw capture instead of pretending a fresh login was available in the current environment
+- reran normalization from that local authenticated capture with the current alias map and recovered two safe named products that had been left unresolved in the generated bundle:
+  - `OmA – Glow – OmegAmino`
+  - `OmA – SLU-PP-332 Tablets – OmegAmino`
+- the current-source `OmegAmino` bundle now improves from:
+  - `15` mapped / `14` unresolved
+  - to `17` mapped / `12` unresolved
+- the remaining `12` unresolved rows are now a tighter honest set:
+  - `9` formula-coded `OmA` rows with no safe canonical compound identity exposed by the current capture
+  - `3` supply rows (`Empty Disposable Pen`, `1ml Insulin Needle`, `10 pen needles`)
+- this pass improves the public shelf directly without inventing names for the remaining formula-coded rows or pretending the support supplies are compounds
