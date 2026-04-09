@@ -89,6 +89,8 @@ export type PeptideVendorContextMode =
   | "missing"
   | "not-applicable";
 
+export type VendorDetailAccessMode = "public-detail" | "register-gated" | "provider-only";
+
 export interface VendorCoverageSummary {
   totalProducts: number;
   exactProducts: number;
@@ -406,6 +408,57 @@ export function getPeptideVendorContextLabel(mode: PeptideVendorContextMode) {
   if (mode === "inherited-context") return "Vendor context";
   if (mode === "not-applicable") return "No public shelf";
   return "No vendor";
+}
+
+export function getVendorDetailAccessMode(
+  vendor: Pick<Vendor, "slug" | "importMeta">,
+): VendorDetailAccessMode {
+  const gate = vendor.importMeta?.attributes?.detailShellGate;
+  if (gate === "register") return "register-gated";
+  if (gate === "provider-access" || vendor.slug === "activepharm") return "provider-only";
+  return "public-detail";
+}
+
+export function getVendorDetailAccessLabel(
+  vendor: Pick<Vendor, "slug" | "importMeta">,
+) {
+  const mode = getVendorDetailAccessMode(vendor);
+  if (mode === "register-gated") return "Register-gated detail shell";
+  if (mode === "provider-only") return "Provider-only detail shell";
+  return "Public detail pages";
+}
+
+export function getVendorDetailAccessSummary(
+  vendor: Pick<Vendor, "slug" | "importMeta">,
+) {
+  const mode = getVendorDetailAccessMode(vendor);
+  if (mode === "register-gated") {
+    return "Exact product routes are public, but direct detail fetches currently resolve through the register shell.";
+  }
+  if (mode === "provider-only") {
+    return "Public marketing and trust messaging are visible, but deeper product detail still sits behind provider access.";
+  }
+  return "Mapped product detail is publicly reachable from the current vendor surface.";
+}
+
+export function productHasTestingHubEvidence(
+  product: Pick<VendorProduct, "importMeta">,
+  testingHubUrl?: string,
+) {
+  return Boolean(product.importMeta?.attributes?.publicTestingEvidence && testingHubUrl);
+}
+
+export function productDetailRouteIsGated(
+  product: Pick<VendorProduct, "importMeta">,
+  vendor: Pick<Vendor, "slug" | "importMeta">,
+) {
+  const mode = getVendorDetailAccessMode(vendor);
+  return Boolean(
+    product.importMeta?.notes?.toLowerCase().includes("register shell") ||
+      (mode === "provider-only" && product.importMeta?.notes?.toLowerCase().includes("provider")) ||
+      mode === "register-gated" ||
+      mode === "provider-only",
+  );
 }
 const INJECTABLE_ADMINISTRATION_PATTERNS = [
   /subq/i,

@@ -3402,9 +3402,10 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 188. Tighten Injectify public handling where metadata is gated or not defensible
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - keep Injectify-derived public data honest where details are gated or weakly sourced
+  - tightened public product handling so Injectify register-gated detail routes are labeled and surfaced as gated detail instead of plain public product opens
+  - kept the honest public path visible by promoting testing-page evidence where it exists and separating it from weaker gated detail metadata
 
 ### 189. Triage Alpha Bio Med specialty support rows
 

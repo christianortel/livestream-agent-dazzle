@@ -13,7 +13,11 @@ import {
   formatVendorFreshnessDate,
   getPeptidePresentation,
   getVendorCoverageSummary,
+  getVendorDetailAccessLabel,
+  getVendorDetailAccessSummary,
   getVendorFreshnessSummary,
+  productDetailRouteIsGated,
+  productHasTestingHubEvidence,
 } from "@/lib/catalog";
 import {
   cleanDisplayText,
@@ -95,49 +99,6 @@ function getVendorTestingHubUrl(
   return vendor.contact.find((item) => /testing/i.test(item.label))?.url;
 }
 
-function getVendorDetailAccessLabel(
-  vendor: ReturnType<typeof useVaultData>["vendors"][number],
-) {
-  const gate = vendor.importMeta?.attributes?.detailShellGate;
-  if (gate === "register") return "Register-gated detail shell";
-  if (gate === "provider-access") return "Provider-only detail shell";
-  if (vendor.slug === "activepharm") return "Provider-only detail shell";
-  return "Public detail pages";
-}
-
-function getVendorDetailAccessSummary(
-  vendor: ReturnType<typeof useVaultData>["vendors"][number],
-) {
-  const gate = vendor.importMeta?.attributes?.detailShellGate;
-  if (gate === "register") {
-    return "Exact product routes are public, but direct detail fetches currently resolve through the register shell.";
-  }
-  if (gate === "provider-access" || vendor.slug === "activepharm") {
-    return "Public marketing and trust messaging are visible, but deeper product detail still sits behind provider access.";
-  }
-  return "Mapped product detail is publicly reachable from the current vendor surface.";
-}
-
-function productHasTestingHubEvidence(
-  product: ReturnType<typeof useVaultData>["vendorProducts"][number],
-  testingHubUrl?: string,
-) {
-  return Boolean(product.importMeta?.attributes?.publicTestingEvidence && testingHubUrl);
-}
-
-function productDetailRouteIsGated(
-  product: ReturnType<typeof useVaultData>["vendorProducts"][number],
-  vendor: ReturnType<typeof useVaultData>["vendors"][number],
-) {
-  return Boolean(
-    product.importMeta?.notes?.toLowerCase().includes("register shell") ||
-      (vendor.slug === "activepharm" &&
-        product.importMeta?.notes?.toLowerCase().includes("provider")) ||
-      vendor.importMeta?.attributes?.detailShellGate === "register" ||
-      vendor.importMeta?.attributes?.detailShellGate === "provider-access",
-  );
-}
-
 function getVendorProductEvidenceModel(
   product: ReturnType<typeof useVaultData>["vendorProducts"][number],
   vendor: ReturnType<typeof useVaultData>["vendors"][number],
@@ -196,6 +157,31 @@ function getVendorProductEvidenceModel(
   return {
     label: "Mapped vendor shelf",
     summary: "This product is represented through the mapped public shelf even though the source page is thinner.",
+  };
+}
+
+function getVendorProductPrimaryAction(
+  product: ReturnType<typeof useVaultData>["vendorProducts"][number],
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+  testingHubUrl?: string,
+) {
+  const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
+  const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
+  if (detailRouteIsGated && hasTestingHubEvidence) {
+    return {
+      href: testingHubUrl ?? product.importMeta?.listUrl ?? product.productUrl,
+      label: "Open testing evidence",
+    };
+  }
+  if (detailRouteIsGated) {
+    return {
+      href: product.productUrl,
+      label: "Open gated detail",
+    };
+  }
+  return {
+    href: product.productUrl,
+    label: "Open product",
   };
 }
 
@@ -814,6 +800,7 @@ export function VendorDetailPage() {
                 const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
                 const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
                 const evidenceModel = getVendorProductEvidenceModel(product, vendor, testingHubUrl);
+                const primaryAction = getVendorProductPrimaryAction(product, vendor, testingHubUrl);
 
                 return (
                   <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={product.id}>
@@ -916,12 +903,19 @@ export function VendorDetailPage() {
                               </Button>
                             </Link>
                           ) : null}
-                          <a href={product.productUrl} rel="noreferrer" target="_blank">
+                          <a href={primaryAction.href} rel="noreferrer" target="_blank">
                             <Button size="sm" variant="secondary">
-                              Open product
+                              {primaryAction.label}
                               <ExternalLink className="ml-2 h-4 w-4" />
                             </Button>
                           </a>
+                          {detailRouteIsGated && hasTestingHubEvidence ? (
+                            <a href={product.productUrl} rel="noreferrer" target="_blank">
+                              <Button size="sm" variant="ghost">
+                                Open gated detail
+                              </Button>
+                            </a>
+                          ) : null}
                           {product.certificateUrl ? (
                             <a href={product.certificateUrl} rel="noreferrer" target="_blank">
                               <Button size="sm" variant="ghost">
@@ -929,7 +923,7 @@ export function VendorDetailPage() {
                               </Button>
                             </a>
                           ) : null}
-                          {hasTestingHubEvidence ? (
+                          {hasTestingHubEvidence && !detailRouteIsGated ? (
                             <a href={testingHubUrl ?? product.importMeta?.listUrl ?? product.productUrl} rel="noreferrer" target="_blank">
                               <Button size="sm" variant="ghost">
                                 Open testing evidence
@@ -952,6 +946,8 @@ export function VendorDetailPage() {
                   const peptide = data.peptides.find((item) => item.id === product.peptideId);
                   const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
                   const evidenceModel = getVendorProductEvidenceModel(product, vendor, testingHubUrl);
+                  const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
+                  const primaryAction = getVendorProductPrimaryAction(product, vendor, testingHubUrl);
 
                   return (
                     <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={`testing-${product.id}`}>
@@ -960,22 +956,29 @@ export function VendorDetailPage() {
                         <div className="flex flex-wrap gap-2">
                           <Badge variant="muted">{evidenceModel.label}</Badge>
                           {peptide ? <Badge variant="muted">{peptide.name}</Badge> : null}
-                          {productDetailRouteIsGated(product, vendor) ? (
+                          {detailRouteIsGated ? (
                             <Badge variant="muted">{detailAccessLabel}</Badge>
                           ) : null}
                         </div>
                         <div className="text-sm leading-6 text-slate-400">{evidenceModel.summary}</div>
                       </div>
                       <div className="mt-4 flex flex-wrap gap-2">
-                        <a href={product.productUrl} rel="noreferrer" target="_blank">
+                        <a href={primaryAction.href} rel="noreferrer" target="_blank">
                           <Button size="sm" variant="secondary">
-                            Open product
+                            {primaryAction.label}
                             <ExternalLink className="ml-2 h-4 w-4" />
                           </Button>
                         </a>
-                        <a href={testingHubUrl ?? product.importMeta?.listUrl ?? product.productUrl} rel="noreferrer" target="_blank">
-                          <Button size="sm" variant="ghost">Open testing evidence</Button>
-                        </a>
+                        {detailRouteIsGated ? (
+                          <a href={product.productUrl} rel="noreferrer" target="_blank">
+                            <Button size="sm" variant="ghost">Open gated detail</Button>
+                          </a>
+                        ) : null}
+                        {!detailRouteIsGated ? (
+                          <a href={testingHubUrl ?? product.importMeta?.listUrl ?? product.productUrl} rel="noreferrer" target="_blank">
+                            <Button size="sm" variant="ghost">Open testing evidence</Button>
+                          </a>
+                        ) : null}
                         {product.certificateUrl ? (
                           <a href={product.certificateUrl} rel="noreferrer" target="_blank">
                             <Button size="sm" variant="ghost">Open COA</Button>
@@ -996,6 +999,7 @@ export function VendorDetailPage() {
                   const peptide = data.peptides.find((item) => item.id === product.peptideId);
                   const productLabel = cleanVendorProductName(product.name, vendor.name, peptide?.name);
                   const evidenceModel = getVendorProductEvidenceModel(product, vendor, testingHubUrl);
+                  const primaryAction = getVendorProductPrimaryAction(product, vendor, testingHubUrl);
 
                   return (
                     <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={`coa-${product.id}`}>
@@ -1011,9 +1015,9 @@ export function VendorDetailPage() {
                         <div className="text-sm leading-6 text-slate-400">{evidenceModel.summary}</div>
                       </div>
                       <div className="mt-4 flex flex-wrap gap-2">
-                        <a href={product.productUrl} rel="noreferrer" target="_blank">
+                        <a href={primaryAction.href} rel="noreferrer" target="_blank">
                           <Button size="sm" variant="secondary">
-                            Open product
+                            {primaryAction.label}
                             <ExternalLink className="ml-2 h-4 w-4" />
                           </Button>
                         </a>

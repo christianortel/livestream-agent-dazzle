@@ -23,9 +23,12 @@ import {
   getPeptidePresentation,
   getPeptideVendorContextLabel,
   getPeptideVendorContextMode,
+  getVendorDetailAccessLabel,
   isChemistryReady,
   isPeptideFullyReady,
   isProtocolReady,
+  productDetailRouteIsGated,
+  productHasTestingHubEvidence,
 } from "@/lib/catalog";
 import {
   cleanDisplayText,
@@ -192,6 +195,37 @@ function PharmacokineticsCard({
       ) : null}
     </div>
   );
+}
+
+function getVendorProductPrimaryAction(
+  product: NonNullable<ReturnType<typeof useVaultData>["vendorProducts"][number]>,
+  vendor?: ReturnType<typeof useVaultData>["vendors"][number],
+) {
+  const testingHubUrl = vendor?.contact.find((item) => /testing/i.test(item.label))?.url;
+  const detailRouteIsGated = vendor ? productDetailRouteIsGated(product, vendor) : false;
+  const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
+  if (detailRouteIsGated && hasTestingHubEvidence) {
+    return {
+      href: testingHubUrl ?? product.importMeta?.listUrl ?? product.productUrl,
+      label: "Open testing evidence",
+      detailRouteIsGated,
+      hasTestingHubEvidence,
+    };
+  }
+  if (detailRouteIsGated) {
+    return {
+      href: product.productUrl,
+      label: "Open gated detail",
+      detailRouteIsGated,
+      hasTestingHubEvidence,
+    };
+  }
+  return {
+    href: product.productUrl,
+    label: "Open product",
+    detailRouteIsGated,
+    hasTestingHubEvidence,
+  };
 }
 
 export function PeptidesPage() {
@@ -602,6 +636,15 @@ export function PeptideDetailPage() {
   const selectedProductLabel = selectedProduct
     ? cleanVendorProductName(selectedProduct.name, selectedVendor?.name, item.name)
     : undefined;
+  const selectedProductAction = selectedProduct
+    ? getVendorProductPrimaryAction(selectedProduct, selectedVendor)
+    : undefined;
+  const selectedProductDetailGated = selectedProductAction?.detailRouteIsGated ?? false;
+  const selectedProductHasTestingEvidence = selectedProductAction?.hasTestingHubEvidence ?? false;
+  const selectedVendorTestingHubUrl = selectedVendor?.contact.find((entry) => /testing/i.test(entry.label))?.url;
+  const selectedVendorDetailAccessLabel = selectedVendor
+    ? getVendorDetailAccessLabel(selectedVendor)
+    : "Gated detail";
   const productsWithCertificateCount = vendorProducts.filter((product) => Boolean(product.certificateUrl)).length;
   const productsWithPurityCount = vendorProducts.filter((product) => hasPurityValue(product.purity)).length;
   const selectedGuide =
@@ -1182,6 +1225,12 @@ export function PeptideDetailPage() {
                           {selectedProduct.importMeta?.sourceSite ? (
                             <Badge variant="muted">{selectedProduct.importMeta.sourceSite}</Badge>
                           ) : null}
+                          {selectedProductHasTestingEvidence ? (
+                            <Badge variant="muted">Public testing evidence</Badge>
+                          ) : null}
+                          {selectedProductDetailGated ? (
+                            <Badge variant="muted">{selectedVendorDetailAccessLabel}</Badge>
+                          ) : null}
                           {selectedProduct.certificateUrl ? (
                             <Badge variant="muted">
                               <ShieldCheck className="mr-1 h-3 w-3" />
@@ -1224,6 +1273,16 @@ export function PeptideDetailPage() {
                             {selectedProduct.importMeta.sourceSite}
                           </div>
                         ) : null}
+                        {selectedProductDetailGated ? (
+                          <div>
+                            <span className="text-slate-500">Detail access:</span> {selectedVendorDetailAccessLabel}
+                          </div>
+                        ) : null}
+                        {selectedProductHasTestingEvidence ? (
+                          <div>
+                            <span className="text-slate-500">Public evidence:</span> Testing-page evidence is public even though fuller product detail is gated
+                          </div>
+                        ) : null}
                         {selectedProduct.certificateUrl ? (
                           <div>
                             <span className="text-slate-500">COA:</span> Public certificate link available
@@ -1239,12 +1298,26 @@ export function PeptideDetailPage() {
                             </Button>
                           </Link>
                         ) : null}
-                        <a href={selectedProduct.productUrl} rel="noreferrer" target="_blank">
+                        <a href={selectedProductAction?.href ?? selectedProduct.productUrl} rel="noreferrer" target="_blank">
                           <Button size="sm" variant="secondary">
-                            Open product
+                            {selectedProductAction?.label ?? "Open product"}
                             <ExternalLink className="ml-2 h-4 w-4" />
                           </Button>
                         </a>
+                        {selectedProductDetailGated && selectedProductHasTestingEvidence ? (
+                          <a href={selectedProduct.productUrl} rel="noreferrer" target="_blank">
+                            <Button size="sm" variant="ghost">
+                              Open gated detail
+                            </Button>
+                          </a>
+                        ) : null}
+                        {selectedProductHasTestingEvidence && !selectedProductDetailGated ? (
+                          <a href={selectedVendorTestingHubUrl ?? selectedProduct.importMeta?.listUrl ?? selectedProduct.productUrl} rel="noreferrer" target="_blank">
+                            <Button size="sm" variant="ghost">
+                              Open testing evidence
+                            </Button>
+                          </a>
+                        ) : null}
                         {selectedProduct.certificateUrl ? (
                           <a href={selectedProduct.certificateUrl} rel="noreferrer" target="_blank">
                             <Button size="sm" variant="ghost">
