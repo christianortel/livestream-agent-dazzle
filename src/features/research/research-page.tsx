@@ -296,6 +296,7 @@ export function ResearchPage() {
   const data = useVaultData();
   const [params] = useSearchParams();
   const requestedView = params.get("view") ?? "overview";
+  const activeSectionId = sectionIdByView[requestedView] ?? "overview-reading";
   const sourceMap = useMemo(
     () => new Map(data.sources.map((source) => [source.id, source])),
     [data.sources],
@@ -529,20 +530,31 @@ export function ResearchPage() {
             </Card>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="space-y-3">
+          <div className="text-sm text-slate-300">
+            Jump straight to the lane you want: overview first, then studies, creator insights, guides, and AI synthesis.
+          </div>
+          <div className="flex flex-wrap gap-2">
           {sectionConfig.map((item) => {
             const Icon = item.icon;
+            const isActive = item.sectionId === activeSectionId;
             return (
-              <a
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
-                href={`#${item.sectionId}`}
+              <Link
+                className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm transition ${
+                  isActive
+                    ? "border-cyan-300/40 bg-cyan-400/10 text-cyan-50"
+                    : "border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                }`}
                 key={item.id}
+                to={`/research?view=${item.id}#${item.sectionId}`}
+                title={item.description}
               >
                 <Icon className="h-4 w-4" />
-                {item.label}
-              </a>
+                <span>{item.label}</span>
+              </Link>
             );
           })}
+        </div>
         </div>
       </section>
 

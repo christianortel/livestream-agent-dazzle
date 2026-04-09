@@ -3635,3 +3635,15 @@ It exists so the original review stays preserved while implementation status is 
   - one more real product is now mapped
   - support and opaque rows are de-emphasized correctly
   - the remaining named extras stay inspectable without being guessed into public compound cards
+
+### 2026-04-09. Research and compound-flow clarity pass
+
+- tightened the public research hub so `Overview`, `Studies`, `Creator insights`, `Guides`, and `AI research` now behave like explicit top-of-page switches instead of passive lower-page anchors
+- the research hub top rail now reflects the active lane and routes through `?view=` links, so users can jump between sections with a clearer mental model
+- compound detail pages now expose a top-of-page `Research flow` strip instead of making users scroll down to the sidebar `Navigate` section before they can find the right lane
+- normalized compound-page wording so the main public reading lanes now match the research hub mental model more closely:
+  - `Studies`
+  - `Creator insights`
+  - `Guides`
+  - `Transcripts`
+- the old mixed wording around `Practical reading`, `Documents`, and lower-page-only navigation is reduced, so the public flow starts with the main overview and then branches into the right evidence lane more clearly

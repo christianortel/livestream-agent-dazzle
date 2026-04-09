@@ -799,6 +799,31 @@ export function PeptideDetailPage() {
     reconstitutionSummary ? { label: "Reconstitution", value: reconstitutionSummary } : null,
     pharmacokineticsSummary ? { label: "PK", value: pharmacokineticsSummary } : null,
   ].filter(Boolean) as Array<{ label: string; value: string }>;
+  const guideJumpHref =
+    compoundGuide?.protocolFacts?.length || compoundGuide?.reconstitutionSteps?.length
+      ? "#protocols"
+      : relatedDocuments.length
+        ? "#related-documents"
+        : undefined;
+  const researchFlowLinks = [
+    { label: "Overview", href: "#overview", meta: "Start here" },
+    ...(literatureArticles.length
+      ? [{ label: "Studies", href: "#literature-links", meta: `${literatureArticles.length} linked` }]
+      : []),
+    ...(generalArticles.length
+      ? [{ label: "Creator insights", href: "#creator-insights", meta: `${generalArticles.length} linked` }]
+      : []),
+    ...(guideJumpHref ? [{ label: "Guides", href: guideJumpHref, meta: "Protocols and docs" }] : []),
+    ...(relatedTranscripts.length
+      ? [{ label: "Transcripts", href: "#transcript-links", meta: `${relatedTranscripts.length} linked` }]
+      : []),
+    ...(vendorProducts.length
+      ? [{ label: "Vendor options", href: "#product", meta: `${vendorProducts.length} options` }]
+      : []),
+    ...(!vendorProducts.length && vendors.length
+      ? [{ label: "Vendor context", href: "#vendor-context", meta: `${vendors.length} profiles` }]
+      : []),
+  ];
   const sectionLinks = [
     ["Overview", "#overview"] as const,
     ...(evidenceFitReady ? [["Fit & guardrails", "#evidence-fit"] as const] : []),
@@ -807,18 +832,16 @@ export function PeptideDetailPage() {
     ["Mechanism", "#mechanism"] as const,
     ...(item.potentialResearchFields?.length ? [["Research", "#research"] as const] : []),
     ...(compoundGuide?.researchIndications?.length ? [["Indications", "#indications"] as const] : []),
-    ...(literatureArticles.length ? [["Literature", "#literature-links"] as const] : []),
-    ...(generalArticles.length ? [["Practical reading", "#practical-articles"] as const] : []),
-    ...(relatedTranscripts.length ? [["Transcript reading", "#transcript-links"] as const] : []),
-    ...(compoundGuide?.protocolFacts?.length || compoundGuide?.reconstitutionSteps?.length
-      ? [["Protocols", "#protocols"] as const]
-      : []),
+    ...(literatureArticles.length ? [["Studies", "#literature-links"] as const] : []),
+    ...(generalArticles.length ? [["Creator insights", "#creator-insights"] as const] : []),
+    ...(relatedTranscripts.length ? [["Transcripts", "#transcript-links"] as const] : []),
+    ...(guideJumpHref ? [["Guides", guideJumpHref] as const] : []),
     ...(compoundGuide?.pharmacokinetics ? [["PK", "#pharmacokinetics"] as const] : []),
-    ...(vendorProducts.length ? [["Product", "#product"] as const] : []),
+    ...(vendorProducts.length ? [["Vendor options", "#product"] as const] : []),
     ...(!vendorProducts.length && vendors.length ? [["Vendor context", "#vendor-context"] as const] : []),
     ...(relatedPeptides.length ? [["Related compounds", "#related"] as const] : []),
-    ...(remainingPracticalArticles.length ? [["More articles", "#related-articles"] as const] : []),
-    ...(relatedDocuments.length ? [["Documents", "#related-documents"] as const] : []),
+    ...(remainingPracticalArticles.length ? [["More creator reads", "#related-articles"] as const] : []),
+    ...(relatedDocuments.length ? [["More guides", "#related-documents"] as const] : []),
     ...(remainingTranscripts.length ? [["More transcripts", "#related-transcripts"] as const] : []),
   ];
 
@@ -864,6 +887,26 @@ export function PeptideDetailPage() {
           </div>
         </div>
         <p className="max-w-5xl text-base leading-8 text-slate-200">{item.summary}</p>
+        {researchFlowLinks.length ? (
+          <div className="space-y-3">
+            <div className="eyebrow">Research flow</div>
+            <div className="text-sm text-slate-300">
+              Start with the overview, then move through studies, creator insights, guides, and vendor context without hunting through the page.
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {researchFlowLinks.map((entry) => (
+                <a
+                  className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+                  href={entry.href}
+                  key={entry.href}
+                >
+                  <span>{entry.label}</span>
+                  <span className="text-[11px] uppercase tracking-[0.16em] text-slate-500">{entry.meta}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </section>
 
       {evidenceFitReady ? (
@@ -989,22 +1032,22 @@ export function PeptideDetailPage() {
                   </a>
                 ) : null}
                 {generalArticles.length ? (
-                  <a className="rounded-[1.35rem] border border-emerald-400/20 bg-emerald-400/10 p-4 transition hover:bg-emerald-400/15" href="#practical-articles">
-                    <div className="text-xs uppercase tracking-[0.18em] text-emerald-100/80">Practical reading</div>
+                  <a className="rounded-[1.35rem] border border-emerald-400/20 bg-emerald-400/10 p-4 transition hover:bg-emerald-400/15" href="#creator-insights">
+                    <div className="text-xs uppercase tracking-[0.18em] text-emerald-100/80">Creator insights</div>
                     <div className="mt-2 text-lg font-semibold text-white">{generalArticles.length}</div>
                     <div className="mt-1 text-sm text-slate-200">Open creator and practical reads</div>
                   </a>
                 ) : null}
                 {relatedDocuments.length ? (
                   <a className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/10" href="#related-documents">
-                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Documents</div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Guides</div>
                     <div className="mt-2 text-lg font-semibold text-white">{relatedDocuments.length}</div>
                     <div className="mt-1 text-sm text-slate-300">Open guides and notes</div>
                   </a>
                 ) : null}
                 {relatedTranscripts.length ? (
                   <a className="rounded-[1.35rem] border border-fuchsia-400/20 bg-fuchsia-400/10 p-4 transition hover:bg-fuchsia-400/15" href="#transcript-links">
-                    <div className="text-xs uppercase tracking-[0.18em] text-fuchsia-100/80">Transcript reading</div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-fuchsia-100/80">Transcripts</div>
                     <div className="mt-2 text-lg font-semibold text-white">{relatedTranscripts.length}</div>
                     <div className="mt-1 text-sm text-slate-200">Open creator transcript context</div>
                   </a>
@@ -1292,8 +1335,8 @@ export function PeptideDetailPage() {
           ) : null}
 
           {generalArticles.length ? (
-            <DetailSection eyebrow="Practical reading" title="Creator and practical article links">
-              <div className="space-y-5" id="practical-articles">
+            <DetailSection eyebrow="Creator insights" title="Creator and practical article links">
+              <div className="space-y-5" id="creator-insights">
                 <div className="rounded-[1.5rem] border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm leading-7 text-slate-200">
                   This section surfaces the strongest creator-backed and practical article reads for {item.name}
                   without mixing them into the literature module. Use it when you want applied framing, implementation
@@ -1301,7 +1344,7 @@ export function PeptideDetailPage() {
                 </div>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
-                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Practical reads</div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Creator reads</div>
                     <div className="mt-2 text-lg font-semibold text-white">{generalArticles.length}</div>
                   </div>
                   <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
@@ -1653,7 +1696,7 @@ export function PeptideDetailPage() {
 
           {remainingPracticalArticles.length ? (
             <div className="space-y-4" id="related-articles">
-              <h2 className="section-title">More article reading</h2>
+              <h2 className="section-title">More creator and practical reads</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {remainingPracticalArticles.map((entry) => (
                   <ArticleCard article={entry} key={entry.id} />
@@ -1664,7 +1707,7 @@ export function PeptideDetailPage() {
 
           {relatedDocuments.length ? (
             <div className="space-y-4" id="related-documents">
-              <h2 className="section-title">Related documents</h2>
+              <h2 className="section-title">Guides and documents</h2>
               <div className="grid gap-4 md:grid-cols-2">
                 {relatedDocuments.map((entry) => (
                   <DocumentCard document={entry} key={entry.id} />
@@ -1919,7 +1962,7 @@ export function PeptideDetailPage() {
             </DetailSection>
           ) : null}
 
-          <DetailSection eyebrow="Navigate" title="Compound sections">
+          <DetailSection eyebrow="All section jumps" title="Everything on this page">
             <div className="space-y-2">
               {sectionLinks.map(([label, href]) => (
                 <a
