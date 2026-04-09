@@ -3440,9 +3440,10 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 193. Add compound-page evidence modules for literature links
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - surface direct literature reading on compound pages without forcing source browsing
+  - added a dedicated literature module on compound detail pages so the strongest study-linked reads are surfaced directly on the compound page instead of being buried in the generic article list
+  - split compound-page article handling into literature-backed reads versus general writeups, and wired the navigator plus companion jump cards to the new literature section
 
 ### 194. Add compound-page evidence modules for creator and practical article links
 
