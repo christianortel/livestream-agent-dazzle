@@ -153,6 +153,7 @@ const mergeVendors = (base: Vendor[], incoming: Vendor[]) => {
 
 const isPrivateLabelVendorImportProduct = (vendorSlug: string, product: VendorImportBundle["unresolvedProducts"][number]) => {
   const combined = `${product.name} ${product.slug}`;
+  if (product.classification === "provider-only-private-label") return true;
   if (vendorSlug === "activepharm") {
     return /^[a-z]?[a-f0-9]{9,}$/i.test(product.slug) || /^activepharm product\b/i.test(combined);
   }
@@ -161,6 +162,7 @@ const isPrivateLabelVendorImportProduct = (vendorSlug: string, product: VendorIm
 
 const isOpaqueVendorImportProduct = (vendorSlug: string, product: VendorImportBundle["unresolvedProducts"][number]) => {
   if (isPrivateLabelVendorImportProduct(vendorSlug, product)) return false;
+  if (product.classification === "opaque") return true;
   return /^[a-z]?[a-f0-9]{9,}$/i.test(product.slug);
 };
 

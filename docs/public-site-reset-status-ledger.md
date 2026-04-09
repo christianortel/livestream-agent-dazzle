@@ -3551,3 +3551,16 @@ It exists so the original review stays preserved while implementation status is 
   - `GHRP-6`
   - `CJC-1295 / Ipamorelin Blend`
 - the current public Injectify shelf is still register-gated at the product-detail level, but it is now captured through one generated bundle instead of a drifting manual shelf snapshot
+
+### 2026-04-09. ActivePharm provider-only shell classification pass
+
+- verified the local authenticated `OmegAmino` recapture path is still blocked in the current environment because no cookie/export path is available, so the next honest vendor-depth move stayed on `ActivePharm`
+- rebuilt the current `ActivePharm` bundle from source and kept the exact recovered shelf counts stable:
+  - `33` mapped products
+  - `26` unresolved products
+- upgraded the unresolved `ActivePharm` rows from a vague opaque bucket to an explicit provider-only private-label classification
+- all `26` unresolved rows now carry:
+  - `classification: provider-only-private-label`
+  - a normalized name in the form `Provider-only private-label shell (<slug>)`
+  - notes that explain these rows come from the gated Zoho sitemap and should not be guessed into public compound identities
+- the internal ingestion surface now reads those rows through the typed generated bundle and shows the provider-only shell state honestly instead of relying on brittle slug-regex inference

@@ -9,6 +9,7 @@ import {
   getVendorCoverageSummary,
   getVendorFreshnessSummary,
 } from "@/lib/catalog";
+import type { VendorImportBundle, VendorImportUnresolvedProduct } from "@/types/models";
 
 const workstreams = [
   {
@@ -142,9 +143,12 @@ export function InternalIngestionPage() {
     .map((item) => item.trim())
     .filter(Boolean)
     .slice(0, 8);
-  const activePharmBundle = vendorImportData.bundles.find((bundle) => bundle.vendor === "activepharm");
-  const activePharmOpaqueUrlSamples = (activePharmBundle?.unresolvedProducts ?? [])
+  const activePharmBundle = (vendorImportData.bundles as VendorImportBundle[]).find(
+    (bundle) => bundle.vendor === "activepharm",
+  );
+  const activePharmOpaqueUrlSamples = ((activePharmBundle?.unresolvedProducts ?? []) as VendorImportUnresolvedProduct[])
     .filter((product) => {
+      if (product.classification === "provider-only-private-label") return true;
       const combined = `${product.name} ${product.slug}`;
       return /^[a-z]?[a-f0-9]{9,}$/i.test(product.slug) || /^activepharm product\b/i.test(combined);
     })

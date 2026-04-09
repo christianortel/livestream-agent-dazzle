@@ -374,6 +374,7 @@ export interface VendorImportUnresolvedProduct {
   weight?: string;
   stockStatus?: string;
   aliasHints: string[];
+  classification?: string;
   notes?: string;
   capturedAt: string;
 }

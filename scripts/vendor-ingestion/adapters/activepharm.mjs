@@ -99,6 +99,18 @@ function matchedPeptideIds(title, aliasMap) {
   return [...matched];
 }
 
+function isProviderOnlyPrivateLabelSlug(slug) {
+  return /^[a-z]?[a-f0-9]{9,}$/i.test(slug);
+}
+
+function unresolvedClassificationForActivePharm({ slug, title, looksLikeBlend }) {
+  if (looksLikeBlend) return "blend-heavy";
+  if (isProviderOnlyPrivateLabelSlug(slug) || /^activepharm product\b/i.test(title)) {
+    return "provider-only-private-label";
+  }
+  return "opaque";
+}
+
 function vendorRecord() {
   const now = new Date().toISOString();
   return {
@@ -258,10 +270,15 @@ export async function normalize(args) {
       "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.";
 
     if (!peptideId) {
+      const classification = unresolvedClassificationForActivePharm({ slug, title, looksLikeBlend });
+      const normalizedName =
+        classification === "provider-only-private-label"
+          ? `Provider-only private-label shell (${slug})`
+          : title;
       unresolvedProducts.push({
         vendorId: VENDOR_ID,
         slug,
-        name: title,
+        name: normalizedName,
         productUrl: page.url,
         imageUrl,
         price,
@@ -269,11 +286,15 @@ export async function normalize(args) {
         weight,
         stockStatus,
         aliasHints,
-        notes: looksLikeBlend
-          ? `Multiple actives or blend naming detected. ${gatedMetadataNote}`
-          : page.fileName
-            ? "No safe peptide mapping found in the manual alias table."
-            : `No safe peptide mapping found in the manual alias table. ${gatedMetadataNote}`,
+        classification,
+        notes:
+          classification === "blend-heavy"
+            ? `Multiple actives or blend naming detected. ${gatedMetadataNote}`
+            : classification === "provider-only-private-label"
+              ? `Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. ${gatedMetadataNote}`
+              : page.fileName
+                ? "No safe peptide mapping found in the manual alias table."
+                : `No safe peptide mapping found in the manual alias table. ${gatedMetadataNote}`,
         capturedAt: new Date().toISOString(),
       });
       continue;

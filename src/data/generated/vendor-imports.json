@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-04-09T22:51:01.186Z",
+  "generatedAt": "2026-04-09T22:55:20.303Z",
   "bundles": [
     {
       "vendor": "activepharm",
       "sourceSite": "theactivepharm.com",
-      "fetchedAt": "2026-03-30T23:29:47.631Z",
+      "fetchedAt": "2026-04-09T22:55:11.966Z",
       "runNotes": [
         "Imported from public marketing pages and the gated Zoho store sitemap."
       ],
@@ -30,8 +30,8 @@
           ],
           "couponCodes": [],
           "featured": false,
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         }
       ],
       "vendorProducts": [
@@ -47,15 +47,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.629Z",
+            "fetchedAt": "2026-04-09T22:55:11.965Z",
             "detailUrl": "https://store.theactivepharm.com/products/hcg/5975680000000425330",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.629Z",
-          "updatedAt": "2026-03-30T23:29:47.629Z"
+          "createdAt": "2026-04-09T22:55:11.965Z",
+          "updatedAt": "2026-04-09T22:55:11.965Z"
         },
         {
           "id": "product-activepharm-bpc-157-tb-500-blend",
@@ -73,15 +73,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "fetchedAt": "2026-04-09T22:55:11.965Z",
             "detailUrl": "https://store.theactivepharm.com/products/bpc-157-tb-500-blend/5975680000000553005",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.630Z",
-          "updatedAt": "2026-03-30T23:29:47.630Z"
+          "createdAt": "2026-04-09T22:55:11.965Z",
+          "updatedAt": "2026-04-09T22:55:11.965Z"
         },
         {
           "id": "product-activepharm-semaglutide-12-5mg",
@@ -97,15 +97,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "fetchedAt": "2026-04-09T22:55:11.965Z",
             "detailUrl": "https://store.theactivepharm.com/products/semaglutide-12-5mg/5975680000000611063",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.630Z",
-          "updatedAt": "2026-03-30T23:29:47.630Z"
+          "createdAt": "2026-04-09T22:55:11.965Z",
+          "updatedAt": "2026-04-09T22:55:11.965Z"
         },
         {
           "id": "product-activepharm-tirzepatide-60mg",
@@ -121,15 +121,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "fetchedAt": "2026-04-09T22:55:11.965Z",
             "detailUrl": "https://store.theactivepharm.com/products/tirzepatide-60mg/5975680000000613105",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.630Z",
-          "updatedAt": "2026-03-30T23:29:47.630Z"
+          "createdAt": "2026-04-09T22:55:11.965Z",
+          "updatedAt": "2026-04-09T22:55:11.965Z"
         },
         {
           "id": "product-activepharm-semaglutide-25mg",
@@ -145,15 +145,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "fetchedAt": "2026-04-09T22:55:11.965Z",
             "detailUrl": "https://store.theactivepharm.com/products/semaglutide-25mg/5975680000000613149",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.630Z",
-          "updatedAt": "2026-03-30T23:29:47.630Z"
+          "createdAt": "2026-04-09T22:55:11.965Z",
+          "updatedAt": "2026-04-09T22:55:11.965Z"
         },
         {
           "id": "product-activepharm-ghk-cu-bpc-157-tb500-epitalon-blend",
@@ -173,15 +173,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "fetchedAt": "2026-04-09T22:55:11.965Z",
             "detailUrl": "https://store.theactivepharm.com/products/ghk-cu-bpc-157-tb500-epitalon-blend/5975680000000804226",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.630Z",
-          "updatedAt": "2026-03-30T23:29:47.630Z"
+          "createdAt": "2026-04-09T22:55:11.965Z",
+          "updatedAt": "2026-04-09T22:55:11.965Z"
         },
         {
           "id": "product-activepharm-semax-selank-blend",
@@ -198,15 +198,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "fetchedAt": "2026-04-09T22:55:11.965Z",
             "detailUrl": "https://store.theactivepharm.com/products/semax-selank-blend/5975680000000804242",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.630Z",
-          "updatedAt": "2026-03-30T23:29:47.630Z"
+          "createdAt": "2026-04-09T22:55:11.965Z",
+          "updatedAt": "2026-04-09T22:55:11.965Z"
         },
         {
           "id": "product-activepharm-apex-blend",
@@ -222,15 +222,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/apex-blend/5975680000000813193",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.630Z",
-          "updatedAt": "2026-03-30T23:29:47.630Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-adonix-blend",
@@ -246,15 +246,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.630Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/adonix-blend/5975680000000969684",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.630Z",
-          "updatedAt": "2026-03-30T23:29:47.630Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-samson-delilah-blend",
@@ -271,15 +271,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/samson-delilah-blend/5975680000000969700",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-empress-blend",
@@ -295,15 +295,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/empress-blend/5975680000000969716",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-inferno-blend",
@@ -319,15 +319,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/inferno-blend/5975680000000969732",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-lucid-blend",
@@ -343,15 +343,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/lucid-blend/5975680000000969748",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-love-happiness-blend",
@@ -368,15 +368,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/love-happiness-blend/5975680000000969764",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-kpv",
@@ -390,15 +390,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/kpv/5975680000001318313",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-kisspeptin-10",
@@ -413,15 +413,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/kisspeptin-10/5975680000001415338",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-sentinel-blend",
@@ -437,15 +437,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/sentinel-blend/5975680000001565147",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-atlas-blend",
@@ -461,15 +461,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/atlas-blend/5975680000001565129",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-dsip",
@@ -483,15 +483,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/dsip/5975680000001565277",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-hypnos-blend",
@@ -507,15 +507,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/hypnos-blend/5975680000001565165",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-ipamorelin",
@@ -529,15 +529,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/ipamorelin/5975680000001995177",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-bodhi-blend",
@@ -553,15 +553,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/bodhi-blend/5975680000002738503",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-selene-blend",
@@ -577,15 +577,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/selene-blend/5975680000002745468",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-tirzepatide-90mg",
@@ -601,15 +601,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/tirzepatide-90mg/5975680000002058339",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-msc-exosomes",
@@ -625,15 +625,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/msc-exosomes/5975680000003202972",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-muse-exosomes",
@@ -649,15 +649,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/muse-exosomes/5975680000003202988",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-hyperion-blend",
@@ -673,15 +673,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/hyperion-blend/5975680000003607766",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-crave-blend",
@@ -697,15 +697,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/crave-blend/5975680000003755449",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-exosome-face-cream",
@@ -722,15 +722,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/exosome-face-cream/5975680000003844140",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-exosome-face-serum",
@@ -747,15 +747,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/exosome-face-serum/5975680000003844160",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-kali-blend",
@@ -771,15 +771,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/kali-blend/5975680000004442357",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-5-amino-1mq",
@@ -795,15 +795,15 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/5-amino-1mq/5975680000004450078",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         },
         {
           "id": "product-activepharm-b12-methylcobalmine",
@@ -819,22 +819,22 @@
           ],
           "importMeta": {
             "sourceSite": "theactivepharm.com",
-            "fetchedAt": "2026-03-30T23:29:47.631Z",
+            "fetchedAt": "2026-04-09T22:55:11.966Z",
             "detailUrl": "https://store.theactivepharm.com/products/b12-methylcobalmine/5975680000004474274",
             "notes": "Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
             "fieldOrigins": {
               "productUrl": "vendor-ingestion"
             }
           },
-          "createdAt": "2026-03-30T23:29:47.631Z",
-          "updatedAt": "2026-03-30T23:29:47.631Z"
+          "createdAt": "2026-04-09T22:55:11.966Z",
+          "updatedAt": "2026-04-09T22:55:11.966Z"
         }
       ],
       "unresolvedProducts": [
         {
           "vendorId": "vendor-activepharm",
           "slug": "d3e333960e",
-          "name": "ActivePharm product d3e333960e",
+          "name": "Provider-only private-label shell (d3e333960e)",
           "productUrl": "https://store.theactivepharm.com/products/d3e333960e/5975680000000387536",
           "aliasHints": [
             "activepharm product d3e333960e",
@@ -842,13 +842,14 @@
             "product",
             "d3e333960e"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.626Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.961Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "c2a72071f9",
-          "name": "ActivePharm product c2a72071f9",
+          "name": "Provider-only private-label shell (c2a72071f9)",
           "productUrl": "https://store.theactivepharm.com/products/c2a72071f9/5975680000000400083",
           "aliasHints": [
             "activepharm product c2a72071f9",
@@ -856,24 +857,26 @@
             "product",
             "c2a72071f9"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.627Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.962Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "j9ffcc94ce",
-          "name": "J9ffcc94ce",
+          "name": "Provider-only private-label shell (j9ffcc94ce)",
           "productUrl": "https://store.theactivepharm.com/products/j9ffcc94ce/5975680000000400123",
           "aliasHints": [
             "j9ffcc94ce"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.627Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.963Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "c589ebb991",
-          "name": "ActivePharm product c589ebb991",
+          "name": "Provider-only private-label shell (c589ebb991)",
           "productUrl": "https://store.theactivepharm.com/products/c589ebb991/5975680000000400163",
           "aliasHints": [
             "activepharm product c589ebb991",
@@ -881,13 +884,14 @@
             "product",
             "c589ebb991"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.627Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.963Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "c267c7dc92",
-          "name": "ActivePharm product c267c7dc92",
+          "name": "Provider-only private-label shell (c267c7dc92)",
           "productUrl": "https://store.theactivepharm.com/products/c267c7dc92/5975680000000400363",
           "aliasHints": [
             "activepharm product c267c7dc92",
@@ -895,13 +899,14 @@
             "product",
             "c267c7dc92"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.627Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.963Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "d31aadee73",
-          "name": "ActivePharm product d31aadee73",
+          "name": "Provider-only private-label shell (d31aadee73)",
           "productUrl": "https://store.theactivepharm.com/products/d31aadee73/5975680000000400403",
           "aliasHints": [
             "activepharm product d31aadee73",
@@ -909,13 +914,14 @@
             "product",
             "d31aadee73"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.627Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.963Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "e5808ac845",
-          "name": "ActivePharm product e5808ac845",
+          "name": "Provider-only private-label shell (e5808ac845)",
           "productUrl": "https://store.theactivepharm.com/products/e5808ac845/5975680000000400603",
           "aliasHints": [
             "activepharm product e5808ac845",
@@ -923,24 +929,26 @@
             "product",
             "e5808ac845"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.627Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.963Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "h7e93e1b00",
-          "name": "H7e93e1b00",
+          "name": "Provider-only private-label shell (h7e93e1b00)",
           "productUrl": "https://store.theactivepharm.com/products/h7e93e1b00/5975680000000400645",
           "aliasHints": [
             "h7e93e1b00"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.628Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.963Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "e413e0a5f5",
-          "name": "ActivePharm product e413e0a5f5",
+          "name": "Provider-only private-label shell (e413e0a5f5)",
           "productUrl": "https://store.theactivepharm.com/products/e413e0a5f5/5975680000000400673",
           "aliasHints": [
             "activepharm product e413e0a5f5",
@@ -948,13 +956,14 @@
             "product",
             "e413e0a5f5"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.628Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "b7b96562e8",
-          "name": "ActivePharm product b7b96562e8",
+          "name": "Provider-only private-label shell (b7b96562e8)",
           "productUrl": "https://store.theactivepharm.com/products/b7b96562e8/5975680000000400713",
           "aliasHints": [
             "activepharm product b7b96562e8",
@@ -962,13 +971,14 @@
             "product",
             "b7b96562e8"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.628Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "c23e6ff79e",
-          "name": "ActivePharm product c23e6ff79e",
+          "name": "Provider-only private-label shell (c23e6ff79e)",
           "productUrl": "https://store.theactivepharm.com/products/c23e6ff79e/5975680000000400833",
           "aliasHints": [
             "activepharm product c23e6ff79e",
@@ -976,13 +986,14 @@
             "product",
             "c23e6ff79e"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.628Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "f89b28cdb2",
-          "name": "ActivePharm product f89b28cdb2",
+          "name": "Provider-only private-label shell (f89b28cdb2)",
           "productUrl": "https://store.theactivepharm.com/products/f89b28cdb2/5975680000000400873",
           "aliasHints": [
             "activepharm product f89b28cdb2",
@@ -990,13 +1001,14 @@
             "product",
             "f89b28cdb2"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.628Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "ca83d14e5c",
-          "name": "ActivePharm product ca83d14e5c",
+          "name": "Provider-only private-label shell (ca83d14e5c)",
           "productUrl": "https://store.theactivepharm.com/products/ca83d14e5c/5975680000000400953",
           "aliasHints": [
             "activepharm product ca83d14e5c",
@@ -1004,13 +1016,14 @@
             "product",
             "ca83d14e5c"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.628Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "d3e6298583",
-          "name": "ActivePharm product d3e6298583",
+          "name": "Provider-only private-label shell (d3e6298583)",
           "productUrl": "https://store.theactivepharm.com/products/d3e6298583/5975680000000400993",
           "aliasHints": [
             "activepharm product d3e6298583",
@@ -1018,24 +1031,26 @@
             "product",
             "d3e6298583"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.628Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "g68ec5b3a6",
-          "name": "G68ec5b3a6",
+          "name": "Provider-only private-label shell (g68ec5b3a6)",
           "productUrl": "https://store.theactivepharm.com/products/g68ec5b3a6/5975680000000402033",
           "aliasHints": [
             "g68ec5b3a6"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "a0ba7fb9d1",
-          "name": "ActivePharm product a0ba7fb9d1",
+          "name": "Provider-only private-label shell (a0ba7fb9d1)",
           "productUrl": "https://store.theactivepharm.com/products/a0ba7fb9d1/5975680000000402113",
           "aliasHints": [
             "activepharm product a0ba7fb9d1",
@@ -1043,13 +1058,14 @@
             "product",
             "a0ba7fb9d1"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "a049cf75c6",
-          "name": "ActivePharm product a049cf75c6",
+          "name": "Provider-only private-label shell (a049cf75c6)",
           "productUrl": "https://store.theactivepharm.com/products/a049cf75c6/5975680000000402153",
           "aliasHints": [
             "activepharm product a049cf75c6",
@@ -1057,35 +1073,38 @@
             "product",
             "a049cf75c6"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "h755f30eb4",
-          "name": "H755f30eb4",
+          "name": "Provider-only private-label shell (h755f30eb4)",
           "productUrl": "https://store.theactivepharm.com/products/h755f30eb4/5975680000000402233",
           "aliasHints": [
             "h755f30eb4"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "j994c53c0a",
-          "name": "J994c53c0a",
+          "name": "Provider-only private-label shell (j994c53c0a)",
           "productUrl": "https://store.theactivepharm.com/products/j994c53c0a/5975680000000402322",
           "aliasHints": [
             "j994c53c0a"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "b3df84915a",
-          "name": "ActivePharm product b3df84915a",
+          "name": "Provider-only private-label shell (b3df84915a)",
           "productUrl": "https://store.theactivepharm.com/products/b3df84915a/5975680000000402340",
           "aliasHints": [
             "activepharm product b3df84915a",
@@ -1093,13 +1112,14 @@
             "product",
             "b3df84915a"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "d35491a97d",
-          "name": "ActivePharm product d35491a97d",
+          "name": "Provider-only private-label shell (d35491a97d)",
           "productUrl": "https://store.theactivepharm.com/products/d35491a97d/5975680000000402402",
           "aliasHints": [
             "activepharm product d35491a97d",
@@ -1107,13 +1127,14 @@
             "product",
             "d35491a97d"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "e4bcada5f7",
-          "name": "ActivePharm product e4bcada5f7",
+          "name": "Provider-only private-label shell (e4bcada5f7)",
           "productUrl": "https://store.theactivepharm.com/products/e4bcada5f7/5975680000000402441",
           "aliasHints": [
             "activepharm product e4bcada5f7",
@@ -1121,13 +1142,14 @@
             "product",
             "e4bcada5f7"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "e480b01d62",
-          "name": "ActivePharm product e480b01d62",
+          "name": "Provider-only private-label shell (e480b01d62)",
           "productUrl": "https://store.theactivepharm.com/products/e480b01d62/5975680000000402459",
           "aliasHints": [
             "activepharm product e480b01d62",
@@ -1135,24 +1157,26 @@
             "product",
             "e480b01d62"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "g6886285ee",
-          "name": "G6886285ee",
+          "name": "Provider-only private-label shell (g6886285ee)",
           "productUrl": "https://store.theactivepharm.com/products/g6886285ee/5975680000000402477",
           "aliasHints": [
             "g6886285ee"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "d6cf33ff98",
-          "name": "ActivePharm product d6cf33ff98",
+          "name": "Provider-only private-label shell (d6cf33ff98)",
           "productUrl": "https://store.theactivepharm.com/products/d6cf33ff98/5975680000000415137",
           "aliasHints": [
             "activepharm product d6cf33ff98",
@@ -1160,13 +1184,14 @@
             "product",
             "d6cf33ff98"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.629Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.964Z"
         },
         {
           "vendorId": "vendor-activepharm",
           "slug": "d349a144dd",
-          "name": "ActivePharm product d349a144dd",
+          "name": "Provider-only private-label shell (d349a144dd)",
           "productUrl": "https://store.theactivepharm.com/products/d349a144dd/5975680000000530755",
           "aliasHints": [
             "activepharm product d349a144dd",
@@ -1174,8 +1199,9 @@
             "product",
             "d349a144dd"
           ],
-          "notes": "No safe peptide mapping found in the manual alias table. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
-          "capturedAt": "2026-03-30T23:29:47.630Z"
+          "classification": "provider-only-private-label",
+          "notes": "Provider-only private-label shell recovered from the gated ActivePharm Zoho sitemap. Exact product URL recovered from the gated ActivePharm Zoho store sitemap. Product metadata remains unavailable without store access.",
+          "capturedAt": "2026-04-09T22:55:11.965Z"
         }
       ]
     },
