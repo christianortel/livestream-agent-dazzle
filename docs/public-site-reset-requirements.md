@@ -466,3 +466,135 @@ Every direct user note below must remain accounted for during implementation.
 If an implementation choice would preserve internal operator convenience at the expense of public clarity, public clarity should win.
 
 The system architecture can remain rich internally, but the public experience should feel like one coherent peptide/PED/bodybuilding knowledge product rather than a toolbox of adjacent admin features.
+
+## Numbered Continuation Board
+
+### 175. Finish shared trending / traffic-based ranking honestly
+
+- close the remaining partial state from the earlier local-only trending work
+- either ship a shared public ranking path or make the public product explicitly non-shared-ranking by design
+
+### 176. Finish broad multi-format creator ingestion across the named ecosystems
+
+- extend beyond the current partial creator/transcript breadth
+- prioritize direct creator sites, podcasts, transcripts, and non-YouTube supporting material
+
+### 177. Remove packs as a public mental model end-to-end
+
+- finish the remaining public pack-language and pack-shaped browse leakage
+- preserve internal/operator collection utility without making packs a public concept
+
+### 178. Remove sources as a public-first browsing concept end-to-end
+
+- keep provenance available
+- stop letting source browsing compete with the public research and compound flow
+
+### 179. Finish compound card and detail-page consistency
+
+- close the remaining public layout, comparison-flow, and content-consistency gaps
+- make compound detail presentation feel intentionally uniform across the main catalog
+
+### 180. Finish category architecture expansion where public browse is still thin
+
+- add or merge categories only where the public browse flow still has real knowledge gaps
+- avoid taxonomy bloat
+
+### 181. Finish peptide and compound coverage inside categories and topic lanes
+
+- close the remaining category-to-compound and topic-to-compound mapping gaps
+- make the major public browse lanes feel complete rather than selectively deep
+
+### 182. Finish broad creator ecosystem mapping and freshness depth
+
+- keep expanding real mapped creator coverage
+- improve freshness depth so the research system and assistant stay current without relying on shallow retries
+
+### 183. Expand the appearance / skin / tanning lane beyond the first public slice
+
+- keep the current appearance lane honest
+- deepen the public looksmaxing-adjacent coverage only where the knowledge entity is real and defensible
+
+### 184. Expand the sexual-health / libido lane beyond the first public slice
+
+- keep the lane educational and evidence-bound
+- extend real endocrine, fertility, and sexual-health coverage without slipping into vague lifestyle framing
+
+### 185. Run a final vendor and source truthfulness pass across remaining non-shelf rows
+
+- keep vendor expectations honest where no real public shelf exists
+- stop the audit from pressuring fake coverage on non-shelf compounds
+
+### 186. Run a final generic-pharma and alias/import audit truthfulness pass
+
+- normalize remaining generic-drug, alias, and imported-record edge cases
+- distinguish true undercoverage from merge/runtime inconsistencies
+
+### 187. Improve ActivePharm normalization beyond the recovered exact-URL shelf
+
+- expand beyond the currently recovered exact matches
+- classify opaque and private-label rows more cleanly
+
+### 188. Tighten Injectify public handling where metadata is gated or not defensible
+
+- keep the public product honest where Injectify data is partial, gated, or weakly sourced
+- avoid implying coverage that cannot be defended publicly
+
+### 189. Triage Alpha Bio Med specialty support rows
+
+- separate real knowledge entities from shelf noise
+- keep only the rows that deserve public compound-level treatment
+
+### 190. Triage Cu GLOW and adjacent support-product rows
+
+- decide which support products are real educational entities versus shelf clutter
+- map or demote them accordingly
+
+### 191. Run a support and shelf-entity evidence-audit filter pass
+
+- reduce false urgency from low-value support rows
+- keep the reduced audit focused on real user-value entities
+
+### 192. Rerun the reduced audit after support and shelf filtering
+
+- regenerate the post-filter queue from current source
+- make the remaining backlog reflect actual public-priority gaps
+
+### 193. Add compound-page evidence modules for literature links
+
+- surface the strongest direct literature reads on compound pages
+- keep evidence browsing tighter and less hidden
+
+### 194. Add compound-page evidence modules for creator and practical article links
+
+- expose the best practical or creator-backed reading directly on compound pages
+- separate those links cleanly from literature links
+
+### 195. Add compound-page evidence modules for transcript links
+
+- expose the best transcript-backed reads directly on compound pages
+- keep transcript evidence visible without forcing users into source browsing
+
+### 196. Add compound-page evidence summaries, misconceptions, fit, and overlap warnings
+
+- make the public pages better at surfacing what matters first
+- keep overlaps, limitations, and misuse risks visible
+
+### 197. Finish search slang, synonym, and alias normalization
+
+- improve search resilience for real user phrasing
+- reduce misses caused by slang, alternate naming, or alias variation
+
+### 198. Finish reading UX ordering and starting-point guidance
+
+- surface the best starting reading and most important reading more consistently
+- improve guidance without turning the site into a raw corpus explorer
+
+### 199. Run a broken-link and open-original consistency sweep
+
+- fix broken source links
+- keep original-open behavior consistent across the public reading experience
+
+### 200. Run the final 1-200 closure audit and publish-ready signoff
+
+- verify the full numbered board honestly
+- confirm the public product is ready for the next phase without inflating completion claims

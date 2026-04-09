@@ -3242,6 +3242,198 @@ It exists so the original review stays preserved while implementation status is 
   - `DADA` now returns `status: complete`, `score: 1`, and `missing: []`
 - this keeps the queue honest by closing a real pharma-edge row through direct evidence and structural backfills instead of inventing shelf coverage or broad detox certainty
 
+## Board Verification - 2026-04-08
+
+- verified the numbered execution board source of truth directly in this ledger
+- verified the ledger contains every numbered section from `1` through `174` with no numbering gaps
+- verified `1-174` are not all fully complete yet:
+  - `162` sections are currently closed/shipped
+  - `12` sections remain explicitly `Partial`
+  - remaining partial sections:
+    - `15`
+    - `18`
+    - `19`
+    - `20`
+    - `25`
+    - `28`
+    - `29`
+    - `46`
+    - `47`
+    - `49`
+    - `54`
+    - `55`
+- locked the next numbered continuation block as `175-200` so the remaining real work is now explicit instead of implied by the old recommended-priority notes
+
+### 175. Finish shared trending / traffic-based ranking honestly
+
+- Status: `Not started`
+- Notes:
+  - close the remaining `Partial` state from `### 15`
+  - either ship a shared public ranking path or make the public product explicitly non-shared-ranking by design
+
+### 176. Finish broad multi-format creator ingestion across the named ecosystems
+
+- Status: `Not started`
+- Notes:
+  - close the remaining ingestion-breadth gap from `### 18`
+  - extend direct creator-site, podcast, transcript, and non-YouTube depth
+
+### 177. Remove packs as a public mental model end-to-end
+
+- Status: `Not started`
+- Notes:
+  - close the remaining public-pack leakage still acknowledged in `### 19` and `### 46`
+  - preserve internal collection utility without making packs a public browse model
+
+### 178. Remove sources as a public-first browsing concept end-to-end
+
+- Status: `Not started`
+- Notes:
+  - close the remaining public-source leakage still acknowledged in `### 20` and `### 47`
+  - keep provenance visible without treating sources as a public browse destination
+
+### 179. Finish compound card and detail-page consistency
+
+- Status: `Not started`
+- Notes:
+  - close the remaining layout, comparison-flow, and content-consistency gaps acknowledged in `### 25`
+
+### 180. Finish category architecture expansion where public browse is still thin
+
+- Status: `Not started`
+- Notes:
+  - close the remaining category-breadth gap acknowledged in `### 28`
+  - add or merge lanes only where public browse still has real knowledge holes
+
+### 181. Finish peptide and compound coverage inside categories and topic lanes
+
+- Status: `Not started`
+- Notes:
+  - close the remaining mapping-depth gap acknowledged in `### 29`
+  - keep major public category/topic lanes from feeling selectively deep
+
+### 182. Finish broad creator ecosystem mapping and freshness depth
+
+- Status: `Not started`
+- Notes:
+  - close the broader ecosystem-ingestion gap acknowledged in `### 49`
+  - keep freshness depth strong without relying on shallow retry loops
+
+### 183. Expand the appearance / skin / tanning lane beyond the first public slice
+
+- Status: `Not started`
+- Notes:
+  - close the remaining appearance-lane expansion gap acknowledged in `### 54`
+  - keep the lane honest and evidence-bound
+
+### 184. Expand the sexual-health / libido lane beyond the first public slice
+
+- Status: `Not started`
+- Notes:
+  - close the remaining sexual-health expansion gap acknowledged in `### 55`
+  - keep the lane educational rather than vague or lifestyle-framed
+
+### 185. Run a final vendor and source truthfulness pass across remaining non-shelf rows
+
+- Status: `Not started`
+- Notes:
+  - keep the audit from pressuring fake shelf coverage on non-shelf entities
+  - normalize remaining public vendor/source expectations honestly
+
+### 186. Run a final generic-pharma and alias/import audit truthfulness pass
+
+- Status: `Not started`
+- Notes:
+  - separate true undercoverage from merge/runtime inconsistencies on generic-drug and alias/import rows
+
+### 187. Improve ActivePharm normalization beyond the recovered exact-URL shelf
+
+- Status: `Not started`
+- Notes:
+  - classify opaque and private-label ActivePharm rows more cleanly
+  - reduce false positives and unmapped shelf noise
+
+### 188. Tighten Injectify public handling where metadata is gated or not defensible
+
+- Status: `Not started`
+- Notes:
+  - keep Injectify-derived public data honest where details are gated or weakly sourced
+
+### 189. Triage Alpha Bio Med specialty support rows
+
+- Status: `Not started`
+- Notes:
+  - separate real knowledge entities from shelf noise
+  - keep only the rows that deserve public compound-level treatment
+
+### 190. Triage Cu GLOW and adjacent support-product rows
+
+- Status: `Not started`
+- Notes:
+  - decide which support-product rows are real educational entities versus shelf clutter
+
+### 191. Run a support and shelf-entity evidence-audit filter pass
+
+- Status: `Not started`
+- Notes:
+  - reduce false urgency from low-value support and shelf rows
+  - keep the reduced audit focused on real user-value entities
+
+### 192. Rerun the reduced audit after support and shelf filtering
+
+- Status: `Not started`
+- Notes:
+  - regenerate the backlog from current source after the filter pass so remaining priorities reflect real public gaps
+
+### 193. Add compound-page evidence modules for literature links
+
+- Status: `Not started`
+- Notes:
+  - surface direct literature reading on compound pages without forcing source browsing
+
+### 194. Add compound-page evidence modules for creator and practical article links
+
+- Status: `Not started`
+- Notes:
+  - surface practical and creator-backed reading directly on compound pages in a separate public module
+
+### 195. Add compound-page evidence modules for transcript links
+
+- Status: `Not started`
+- Notes:
+  - expose the strongest transcript-backed reading directly on compound pages
+
+### 196. Add compound-page evidence summaries, misconceptions, fit, and overlap warnings
+
+- Status: `Not started`
+- Notes:
+  - make the public pages better at showing what matters first, where evidence is thin, and where overlaps or misuse risks matter
+
+### 197. Finish search slang, synonym, and alias normalization
+
+- Status: `Not started`
+- Notes:
+  - improve search resilience for real user phrasing and alternate naming
+
+### 198. Finish reading UX ordering and starting-point guidance
+
+- Status: `Not started`
+- Notes:
+  - make best-starting-reading and most-important-reading guidance more consistent across the public research flow
+
+### 199. Run a broken-link and open-original consistency sweep
+
+- Status: `Not started`
+- Notes:
+  - fix broken source links and normalize original-open behavior across the public reading experience
+
+### 200. Run the final 1-200 closure audit and publish-ready signoff
+
+- Status: `Not started`
+- Notes:
+  - verify the full numbered board honestly
+  - confirm the public product is ready for the next phase without inflated completion claims
+
 ## Recommended Next Priorities
 
 1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
