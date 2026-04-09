@@ -131,6 +131,12 @@ export function isPublicPeptideEntity(
   return peptide.importMeta?.attributes?.publicVisibility !== "vendor-shelf-only";
 }
 
+function isEvidenceAuditCompoundEntity(
+  peptide: Pick<PeptideCompound, "importMeta">,
+) {
+  return isPublicPeptideEntity(peptide);
+}
+
 export interface QualityReportEntry {
   id: string;
   slug: string;
@@ -2062,8 +2068,9 @@ function buildCompoundEvidenceAudit(
 ) {
   const sourceCitations = input.sourceCitations ?? [];
   const topicSlugById = new Map(input.topics.map((topic) => [topic.id, topic.slug]));
+  const auditPeptides = input.peptides.filter(isEvidenceAuditCompoundEntity);
 
-  const rows: CompoundEvidenceAudit[] = input.peptides.map((peptide) => {
+  const rows: CompoundEvidenceAudit[] = auditPeptides.map((peptide) => {
     const relatedArticles = input.articles.filter((article) => article.relatedPeptideIds.includes(peptide.id));
     const relatedDocuments = input.documents.filter((document) => document.relatedEntityIds.includes(peptide.id));
     const relatedTranscripts = input.transcripts.filter((transcript) => transcript.relatedPeptideIds.includes(peptide.id));
@@ -2332,6 +2339,7 @@ export function getEvidenceAuditReport(
     topics,
     creators,
     summary: {
+      compoundsScopedOut: input.peptides.length - compounds.length,
       compoundsComplete: compounds.filter((item) => item.status === "complete").length,
       compoundsPartial: compounds.filter((item) => item.status === "partial").length,
       compoundsThin: compounds.filter((item) => item.status === "thin").length,

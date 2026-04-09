@@ -218,7 +218,10 @@ function CreatorTable({ items }: { items: CreatorEvidenceAudit[] }) {
 
 export function InternalEvidencePage() {
   const data = useVaultData();
-  const report = getEvidenceAuditReport(data);
+  const report = getEvidenceAuditReport({
+    ...data,
+    peptides: data.allPeptides,
+  });
 
   return (
     <div className="space-y-8">
@@ -233,7 +236,9 @@ export function InternalEvidencePage() {
               This internal view turns evidence depth into a real operating system: every compound,
               topic, and creator lane is scored against PubMed, article, transcript, creator,
               reading-depth, pharmacokinetic, risk, storage, confidence-framing, and system-relevance
-              minimums so the next content pass can be driven by gaps instead of guesswork.
+              minimums so the next content pass can be driven by gaps instead of guesswork. The
+              reduced compound queue now excludes vendor-shelf-only support and shelf clutter so
+              urgency stays focused on real public entities.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -248,6 +253,11 @@ export function InternalEvidencePage() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
+        <Card className="space-y-2 p-4">
+          <div className="eyebrow">Compounds scoped out</div>
+          <div className="text-2xl font-semibold text-white">{report.summary.compoundsScopedOut}</div>
+          <div className="text-sm text-slate-400">Vendor-shelf-only rows excluded from the reduced compound queue</div>
+        </Card>
         <Card className="space-y-2 p-4">
           <div className="eyebrow">Compounds complete</div>
           <div className="text-2xl font-semibold text-white">{report.summary.compoundsComplete}</div>

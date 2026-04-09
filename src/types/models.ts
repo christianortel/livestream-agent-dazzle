@@ -535,6 +535,7 @@ export interface EvidenceAuditReport {
   topics: TopicEvidenceAudit[];
   creators: CreatorEvidenceAudit[];
   summary: {
+    compoundsScopedOut: number;
     compoundsComplete: number;
     compoundsPartial: number;
     compoundsThin: number;

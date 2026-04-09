@@ -91,6 +91,12 @@ export function useVaultData() {
     sourceCitations: [],
   };
 
+  const allPeptides = mergeByKey(
+    baseData.peptides,
+    dynamic?.importedPeptides ?? [],
+    (item) => item.slug,
+  );
+
   return useMemo(
     () => ({
       categories: mergeByKey(
@@ -110,11 +116,8 @@ export function useVaultData() {
         dynamic?.importedVendorProducts ?? [],
         (item) => item.slug,
       ),
-      peptides: mergeByKey(
-        baseData.peptides,
-        dynamic?.importedPeptides ?? [],
-        (item) => item.slug,
-      ).filter(isPublicPeptideEntity),
+      allPeptides,
+      peptides: allPeptides.filter(isPublicPeptideEntity),
       articles: [...baseData.articles, ...(dynamic?.importedArticles ?? [])],
       documents: [...baseData.documents, ...(dynamic?.importedDocuments ?? [])],
       transcripts: [...baseData.transcripts, ...(dynamic?.importedTranscripts ?? [])],
@@ -140,6 +143,6 @@ export function useVaultData() {
       settings: dynamic?.settings ?? [],
       isReady: Boolean(dynamic) && isSeedReady,
     }),
-    [baseData, dynamic, isSeedReady, sharedRecentViews.recentViews],
+    [allPeptides, baseData, dynamic, isSeedReady, sharedRecentViews.recentViews],
   );
 }

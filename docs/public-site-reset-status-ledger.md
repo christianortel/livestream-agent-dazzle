@@ -3425,10 +3425,10 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 191. Run a support and shelf-entity evidence-audit filter pass
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - reduce false urgency from low-value support and shelf rows
-  - keep the reduced audit focused on real user-value entities
+  - wired the reduced compound evidence audit to the same public-entity cutoff already used on public browse surfaces, so vendor-shelf-only support clutter no longer inflates internal urgency queues
+  - added explicit scoped-out counts and internal copy so the reduced audit stays transparent instead of silently dropping rows
 
 ### 192. Rerun the reduced audit after support and shelf filtering
 
