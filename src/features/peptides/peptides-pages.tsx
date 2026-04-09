@@ -21,10 +21,11 @@ import { recordRecentView } from "@/lib/actions";
 import {
   getPeptideCoverageSnapshot,
   getPeptidePresentation,
+  getPeptideVendorContextLabel,
+  getPeptideVendorContextMode,
   isChemistryReady,
   isPeptideFullyReady,
   isProtocolReady,
-  requiresVendorContextForPeptideSlug,
 } from "@/lib/catalog";
 import {
   cleanDisplayText,
@@ -273,9 +274,16 @@ export function PeptidesPage() {
       return filtered.sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
     }
     if (sort === "vendors") {
-      return filtered.sort(
-        (left, right) => (right.vendorIds?.length ?? 0) - (left.vendorIds?.length ?? 0),
-      );
+      return filtered.sort((left, right) => {
+        const leftCoverage = getPeptideCoverageSnapshot(data, left);
+        const rightCoverage = getPeptideCoverageSnapshot(data, right);
+        const directDelta =
+          Number(rightCoverage.hasDirectVendorProducts) - Number(leftCoverage.hasDirectVendorProducts);
+        if (directDelta !== 0) return directDelta;
+        const contextDelta = (right.vendorIds?.length ?? 0) - (left.vendorIds?.length ?? 0);
+        if (contextDelta !== 0) return contextDelta;
+        return Number(rightCoverage.hasVendorCoverage) - Number(leftCoverage.hasVendorCoverage);
+      });
     }
     return filtered.sort((left, right) => Number(right.featured) - Number(left.featured));
   }, [audit, category, data, favoritesOnly, query, sort, vendor]);
@@ -537,12 +545,9 @@ export function PeptideDetailPage() {
       return rightImage - leftImage;
     },
   );
-  const vendors = data.vendors
-    .filter(
-    (vendor) =>
-      item.vendorIds?.includes(vendor.id) ||
-      vendorProducts.some((product) => product.vendorId === vendor.id),
-    )
+  const directVendorIds = new Set(vendorProducts.map((product) => product.vendorId));
+  const directVendors = data.vendors
+    .filter((vendor) => directVendorIds.has(vendor.id))
     .sort((left, right) => {
       const leftProduct = vendorProducts.find((product) => product.vendorId === left.id);
       const rightProduct = vendorProducts.find((product) => product.vendorId === right.id);
@@ -556,9 +561,12 @@ export function PeptideDetailPage() {
       );
       if (leftExact !== rightExact) return rightExact - leftExact;
       const leftImage = Number(Boolean(leftProduct?.imageUrl));
-      const rightImage = Number(Boolean(rightProduct?.imageUrl));
-      return rightImage - leftImage;
-    });
+        const rightImage = Number(Boolean(rightProduct?.imageUrl));
+        return rightImage - leftImage;
+      });
+  const inheritedVendorContextVendors = data.vendors
+    .filter((vendor) => item.vendorIds?.includes(vendor.id) && !directVendorIds.has(vendor.id))
+    .sort((left, right) => left.name.localeCompare(right.name));
 
   useEffect(() => {
     if (!vendorProducts.length) {
@@ -585,8 +593,12 @@ export function PeptideDetailPage() {
 
   const selectedProduct =
     vendorProducts.find((product) => product.vendorId === selectedVendorId) ?? vendorProducts[0];
+  const vendorCoverage = getPeptideCoverageSnapshot(data, item);
+  const vendorContextMode = getPeptideVendorContextMode(item, vendorCoverage);
+  const hasDirectVendorOptions = vendorProducts.length > 0;
+  const hasInheritedVendorContext = vendorContextMode === "inherited-context";
+  const vendors = hasDirectVendorOptions ? directVendors : inheritedVendorContextVendors;
   const selectedVendor = vendors.find((vendor) => vendor.id === selectedProduct?.vendorId);
-  const requiresVendorContext = requiresVendorContextForPeptideSlug(item.slug);
   const selectedProductLabel = selectedProduct
     ? cleanVendorProductName(selectedProduct.name, selectedVendor?.name, item.name)
     : undefined;
@@ -642,6 +654,7 @@ export function PeptideDetailPage() {
       : []),
     ...(compoundGuide?.pharmacokinetics ? [["PK", "#pharmacokinetics"] as const] : []),
     ...(vendorProducts.length ? [["Product", "#product"] as const] : []),
+    ...(!vendorProducts.length && vendors.length ? [["Vendor context", "#vendor-context"] as const] : []),
     ...(relatedPeptides.length ? [["Related compounds", "#related"] as const] : []),
     ...(relatedArticles.length ? [["Articles", "#related-articles"] as const] : []),
     ...(relatedDocuments.length ? [["Documents", "#related-documents"] as const] : []),
@@ -671,9 +684,12 @@ export function PeptideDetailPage() {
                   {method}
                 </Badge>
               ))}
-              {vendors.length ? <Badge variant="muted">{vendors.length} vendors</Badge> : null}
-              {!vendors.length && !requiresVendorContext ? (
-                <Badge variant="muted">No public shelf</Badge>
+              {hasDirectVendorOptions ? <Badge variant="muted">{vendors.length} vendor profiles</Badge> : null}
+              {!hasDirectVendorOptions && vendors.length ? (
+                <Badge variant="muted">{vendors.length} vendor context profiles</Badge>
+              ) : null}
+              {!vendors.length && vendorContextMode === "not-applicable" ? (
+                <Badge variant="muted">{getPeptideVendorContextLabel(vendorContextMode)}</Badge>
               ) : null}
             </div>
           </div>
@@ -1242,7 +1258,7 @@ export function PeptideDetailPage() {
                 ) : null}
               </div>
             </div>
-          ) : !requiresVendorContext ? (
+          ) : vendorContextMode === "not-applicable" ? (
             <DetailSection eyebrow="Public shelf" title="No honest public vendor shelf">
               <div className="rounded-[1.6rem] border border-amber-400/20 bg-amber-400/10 p-5 text-sm leading-7 text-amber-50">
                 This compound is tracked as a real educational entity, but not as a peptide-shelf shopping result.
@@ -1336,7 +1352,19 @@ export function PeptideDetailPage() {
           ) : null}
 
           {vendors.length ? (
-            <DetailSection eyebrow="Vendors" title="Vendor profiles">
+            <DetailSection
+              eyebrow={hasDirectVendorOptions ? "Vendors" : "Vendor context"}
+              title={hasDirectVendorOptions ? "Vendor profiles" : "Related vendor profiles"}
+            >
+              {!hasDirectVendorOptions && hasInheritedVendorContext ? (
+                <div
+                  className="mb-4 rounded-[1.5rem] border border-sky-400/20 bg-sky-400/10 p-4 text-sm leading-7 text-sky-50"
+                  id="vendor-context"
+                >
+                  This record carries public vendor context through alias, sibling, or imported-record mapping, but no
+                  direct product listing for this exact public slug is exposed here.
+                </div>
+              ) : null}
               <div className="grid gap-4 md:grid-cols-2">
                 {vendors.map((vendor) => (
                   <Link

@@ -57,6 +57,8 @@ export interface CatalogInput {
 export interface PeptideCoverageSnapshot {
   hasDoseGuides: boolean;
   hasVendorCoverage: boolean;
+  hasDirectVendorProducts: boolean;
+  hasInheritedVendorContext: boolean;
   hasExactVendorCoverage: boolean;
   hasDirectExactVendorCoverage: boolean;
   hasLegacyVendorCoverage: boolean;
@@ -71,13 +73,21 @@ export interface PeptideCoverageSnapshot {
 export interface PeptidePresentation {
   primaryProduct?: VendorProduct;
   primaryVendor?: Vendor;
+  primaryContextVendor?: Vendor;
   primaryProductUsesFallbackLink: boolean;
   displayImageUrl?: string;
   displayImageKind: "product" | "structure" | "none";
   administrationLabel?: string;
   categoryName?: string;
+  vendorContextCount: number;
   coverage: PeptideCoverageSnapshot;
 }
+
+export type PeptideVendorContextMode =
+  | "direct-product"
+  | "inherited-context"
+  | "missing"
+  | "not-applicable";
 
 export interface VendorCoverageSummary {
   totalProducts: number;
@@ -381,6 +391,22 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
 export function requiresVendorContextForPeptideSlug(slug: string) {
   return !OPTIONAL_VENDOR_CONTEXT_SLUGS.has(slug);
 }
+
+export function getPeptideVendorContextMode(
+  peptide: Pick<PeptideCompound, "slug">,
+  coverage: Pick<PeptideCoverageSnapshot, "hasVendorCoverage" | "hasDirectVendorProducts">,
+): PeptideVendorContextMode {
+  if (coverage.hasDirectVendorProducts) return "direct-product";
+  if (coverage.hasVendorCoverage) return "inherited-context";
+  return requiresVendorContextForPeptideSlug(peptide.slug) ? "missing" : "not-applicable";
+}
+
+export function getPeptideVendorContextLabel(mode: PeptideVendorContextMode) {
+  if (mode === "direct-product") return "Vendor listed";
+  if (mode === "inherited-context") return "Vendor context";
+  if (mode === "not-applicable") return "No public shelf";
+  return "No vendor";
+}
 const INJECTABLE_ADMINISTRATION_PATTERNS = [
   /subq/i,
   /subcutaneous/i,
@@ -478,7 +504,9 @@ export function getPeptideCoverageSnapshot(
 ): PeptideCoverageSnapshot {
   const peptideProducts = input.vendorProducts.filter((product) => product.peptideId === peptide.id);
   const hasDoseGuides = Boolean(peptide.doseGuides?.length);
-  const hasVendorCoverage = Boolean(peptide.vendorIds?.length || peptideProducts.length);
+  const hasDirectVendorProducts = peptideProducts.length > 0;
+  const hasInheritedVendorContext = Boolean(peptide.vendorIds?.length) && !hasDirectVendorProducts;
+  const hasVendorCoverage = hasDirectVendorProducts || hasInheritedVendorContext;
   const hasDirectExactVendorCoverage = peptideProducts.some(
     (product) => getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl) === "exact",
   );
@@ -490,9 +518,8 @@ export function getPeptideCoverageSnapshot(
     return tier === "exact" || tier === "legacy-exact";
   });
   const hasLegacyOnlyVendorCoverage =
-    hasVendorCoverage && hasLegacyVendorCoverage && !hasDirectExactVendorCoverage;
-  const hasFallbackOnlyVendorCoverage =
-    hasVendorCoverage && !hasExactVendorCoverage;
+    hasDirectVendorProducts && hasLegacyVendorCoverage && !hasDirectExactVendorCoverage;
+  const hasFallbackOnlyVendorCoverage = hasDirectVendorProducts && !hasExactVendorCoverage;
   const hasProductImage = peptideProducts.some((product) => Boolean(product.imageUrl));
   const hasStructureImage = Boolean(peptide.chemicalProfile?.structureImageUrl);
   const hasSideEffects = Boolean(
@@ -510,6 +537,8 @@ export function getPeptideCoverageSnapshot(
   return {
     hasDoseGuides,
     hasVendorCoverage,
+    hasDirectVendorProducts,
+    hasInheritedVendorContext,
     hasExactVendorCoverage,
     hasDirectExactVendorCoverage,
     hasLegacyVendorCoverage,
@@ -542,9 +571,10 @@ export function getPeptidePresentation(
       return rightScore - leftScore;
     });
   const primaryProduct = peptideProducts[0];
-  const primaryVendor =
-    input.vendors.find((vendor) => vendor.id === primaryProduct?.vendorId) ??
-    input.vendors.find((vendor) => peptide.vendorIds?.includes(vendor.id));
+  const primaryVendor = input.vendors.find((vendor) => vendor.id === primaryProduct?.vendorId);
+  const directVendorIds = new Set(peptideProducts.map((product) => product.vendorId));
+  const vendorContextIds = new Set([...(peptide.vendorIds ?? []), ...directVendorIds]);
+  const primaryContextVendor = primaryVendor ?? input.vendors.find((vendor) => vendorContextIds.has(vendor.id));
   const categoryName = input.categories.find((category) => peptide.categoryIds.includes(category.id))?.name;
   const administrationLabel =
     peptide.doseGuides?.find((guide) => guide.recommended)?.administrationMethod.name ??
@@ -554,6 +584,7 @@ export function getPeptidePresentation(
   return {
     primaryProduct,
     primaryVendor,
+    primaryContextVendor,
     primaryProductUsesFallbackLink: primaryProduct
       ? isFallbackVendorProduct(primaryProduct.importMeta?.sourceSite, primaryProduct.productUrl)
       : false,
@@ -565,6 +596,7 @@ export function getPeptidePresentation(
         : "none",
     administrationLabel,
     categoryName,
+    vendorContextCount: vendorContextIds.size,
     coverage,
   };
 }
@@ -573,8 +605,9 @@ function getPeptideTrendingFallbackScore(input: CatalogInput, peptide: PeptideCo
   const coverage = getPeptidePresentation(input, peptide).coverage;
   return (
     Number(coverage.hasExactVendorCoverage) * 100 +
+    Number(coverage.hasDirectVendorProducts) * 25 +
     coverage.completenessScore * 10 +
-    (peptide.vendorIds?.length ?? 0)
+    Number(coverage.hasVendorCoverage) * 5
   );
 }
 
@@ -1390,7 +1423,11 @@ export function getFeaturedCollections(input: CatalogInput) {
       if (featuredDelta !== 0) return featuredDelta;
       const coverageDelta = right.preview.coverage.completenessScore - left.preview.coverage.completenessScore;
       if (coverageDelta !== 0) return coverageDelta;
-      return (right.item.vendorIds?.length ?? 0) - (left.item.vendorIds?.length ?? 0);
+      const directVendorDelta =
+        Number(right.preview.coverage.hasDirectVendorProducts) -
+        Number(left.preview.coverage.hasDirectVendorProducts);
+      if (directVendorDelta !== 0) return directVendorDelta;
+      return right.preview.vendorContextCount - left.preview.vendorContextCount;
     })
     .slice(0, 6)
     .map((entry) => entry.item);
@@ -1995,11 +2032,9 @@ function buildCompoundEvidenceAudit(
       hasCognitionRelevance,
     ].some(Boolean);
     const totalReadingCount = relatedArticles.length + relatedDocuments.length + relatedTranscripts.length;
-    const vendorCoverageCount = Math.max(
-      input.vendorProducts.filter((product) => product.peptideId === peptide.id).length,
-      peptide.vendorIds?.length ?? 0,
-    );
-    const requiresVendorContext = !OPTIONAL_VENDOR_CONTEXT_SLUGS.has(peptide.slug);
+    const coverage = getPeptideCoverageSnapshot(input, peptide);
+    const vendorContextMode = getPeptideVendorContextMode(peptide, coverage);
+    const requiresVendorContext = vendorContextMode !== "not-applicable";
     const citationCount = sourceCitations.filter(
       (citation) =>
         (citation.entityType === "peptide" && citation.entityId === peptide.id) ||
@@ -2024,7 +2059,7 @@ function buildCompoundEvidenceAudit(
     if (!peptide.compoundGuide) missing.push("Guide coverage");
     if (!peptide.doseGuides?.length) missing.push("Dose guide coverage");
     if (!peptide.medicalDisclaimer) missing.push("Medical disclaimer");
-    if (requiresVendorContext && !vendorCoverageCount) missing.push("Vendor context");
+    if (vendorContextMode === "missing") missing.push("Vendor context");
     if (!hasSystemRelevance) missing.push("System relevance mapping");
 
     const checks = [
@@ -2043,7 +2078,7 @@ function buildCompoundEvidenceAudit(
       Boolean(peptide.compoundGuide),
       Boolean(peptide.doseGuides?.length),
       Boolean(peptide.medicalDisclaimer),
-      !requiresVendorContext || vendorCoverageCount > 0,
+      vendorContextMode !== "missing",
       hasSystemRelevance,
     ];
 
@@ -2072,7 +2107,8 @@ function buildCompoundEvidenceAudit(
       hasEvidenceConfidenceLanguage: hasEvidenceConfidenceLanguage(peptide),
       hasGuide: Boolean(peptide.compoundGuide),
       hasDoseGuides: Boolean(peptide.doseGuides?.length),
-      hasVendorCoverage: vendorCoverageCount > 0,
+      hasVendorCoverage: coverage.hasVendorCoverage,
+      vendorContextMode,
       hasMedicalDisclaimer: Boolean(peptide.medicalDisclaimer),
       hasBloodworkRelevance,
       hasEndocrineRelevance,

@@ -70,6 +70,13 @@ function QueueSection({
 }
 
 function CompoundTable({ items }: { items: CompoundEvidenceAudit[] }) {
+  const getVendorContextLabel = (mode: CompoundEvidenceAudit["vendorContextMode"]) => {
+    if (mode === "direct-product") return "Direct product";
+    if (mode === "inherited-context") return "Inherited context";
+    if (mode === "not-applicable") return "Not applicable";
+    return "Missing";
+  };
+
   return (
     <Card className="space-y-4 p-5">
       <div>
@@ -96,7 +103,7 @@ function CompoundTable({ items }: { items: CompoundEvidenceAudit[] }) {
               <div>Creator sources: <span className="text-white">{item.creatorSourceCount}</span></div>
               <div>Documents: <span className="text-white">{item.documentCount}</span></div>
               <div>Total readings: <span className="text-white">{item.totalReadingCount}</span></div>
-              <div>Vendor coverage: <span className="text-white">{item.hasVendorCoverage ? "Yes" : "No"}</span></div>
+              <div>Vendor context: <span className="text-white">{getVendorContextLabel(item.vendorContextMode)}</span></div>
               <div>Guide / dose: <span className="text-white">{item.hasGuide ? "Guide" : "No guide"} / {item.hasDoseGuides ? "Dose" : "No dose"}</span></div>
               <div>PK / use case: <span className="text-white">{item.hasPharmacokinetics ? "PK" : "No PK"} / {item.hasUseCaseDepth ? "Use case" : "Thin use case"}</span></div>
               <div>Risk / storage: <span className="text-white">{item.hasRiskCoverage ? "Risk" : "No risk"} / {item.hasStorageReconstitution ? "Storage" : "Thin storage"}</span></div>

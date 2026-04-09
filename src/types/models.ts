@@ -484,6 +484,7 @@ export interface CompoundEvidenceAudit {
   hasGuide: boolean;
   hasDoseGuides: boolean;
   hasVendorCoverage: boolean;
+  vendorContextMode: "direct-product" | "inherited-context" | "missing" | "not-applicable";
   hasMedicalDisclaimer: boolean;
   hasBloodworkRelevance: boolean;
   hasEndocrineRelevance: boolean;

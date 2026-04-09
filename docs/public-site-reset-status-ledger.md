@@ -3388,9 +3388,10 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 186. Run a final generic-pharma and alias/import audit truthfulness pass
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - separate true undercoverage from merge/runtime inconsistencies on generic-drug and alias/import rows
+  - separated direct product coverage from inherited alias/import vendor context in the shared runtime model
+  - closed the public and internal truthfulness leak where merged `vendorIds` could look like direct shelf coverage
 
 ### 187. Improve ActivePharm normalization beyond the recovered exact-URL shelf
 

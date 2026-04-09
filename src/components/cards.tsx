@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import {
   formatVendorFreshnessDate,
+  getPeptideVendorContextLabel,
+  getPeptideVendorContextMode,
   getVendorFreshnessSummary,
   requiresVendorContextForPeptideSlug,
 } from "@/lib/catalog";
@@ -321,6 +323,11 @@ export function PeptideCard({
   const molecularMass = peptide.chemicalProfile?.molecularMass;
   const chemicalFormula = peptide.chemicalProfile?.chemicalFormula;
   const requiresVendorContext = requiresVendorContextForPeptideSlug(peptide.slug);
+  const vendorContextMode = preview?.coverage
+    ? getPeptideVendorContextMode(peptide, preview.coverage)
+    : requiresVendorContext
+      ? "missing"
+      : "not-applicable";
   const footer =
     preview?.primaryVendor || molecularMass || chemicalFormula
       ? [
@@ -330,6 +337,8 @@ export function PeptideCard({
         ]
           .filter(Boolean)
           .join(" / ")
+      : vendorContextMode === "inherited-context" && preview?.vendorContextCount
+        ? `${preview.vendorContextCount} vendor-context profiles / ${peptide.sourceIds.length} linked origins`
       : `${peptide.sourceIds.length} linked origins`;
   const imageUrl = preview?.displayImageUrl;
   const coverage = preview?.coverage;
@@ -342,7 +351,7 @@ export function PeptideCard({
   const chips = [
     ...(category ? [category] : []),
     ...(administration ? [administration] : []),
-    ...(preview?.primaryVendor ? [preview.primaryVendor.name] : []),
+    ...(coverage?.hasDirectVendorProducts && preview?.primaryVendor ? [preview.primaryVendor.name] : []),
   ].slice(0, 3);
 
   return (
@@ -411,21 +420,19 @@ export function PeptideCard({
               <div
                 className={cn(
                   "rounded-2xl border px-3 py-2",
-                  coverage.hasVendorCoverage
+                  vendorContextMode === "direct-product"
                     ? coverage.hasDirectExactVendorCoverage
                       ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
                       : "border-cyan-400/20 bg-cyan-400/10 text-cyan-100"
-                    : !requiresVendorContext
-                      ? "border-amber-400/20 bg-amber-400/10 text-amber-100"
-                    : "border-white/10 bg-white/[0.03] text-slate-400",
+                    : vendorContextMode === "inherited-context"
+                      ? "border-sky-400/20 bg-sky-400/10 text-sky-100"
+                      : vendorContextMode === "not-applicable"
+                        ? "border-amber-400/20 bg-amber-400/10 text-amber-100"
+                        : "border-white/10 bg-white/[0.03] text-slate-400",
                 )}
               >
                 <PackageCheck className="mb-1 h-3.5 w-3.5" />
-                {coverage.hasVendorCoverage
-                  ? "Vendor listed"
-                  : !requiresVendorContext
-                    ? "No public shelf"
-                    : "No vendor"}
+                {getPeptideVendorContextLabel(vendorContextMode)}
               </div>
               <div
                 className={cn(
