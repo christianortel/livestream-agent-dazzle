@@ -3647,3 +3647,25 @@ It exists so the original review stays preserved while implementation status is 
   - `Guides`
   - `Transcripts`
 - the old mixed wording around `Practical reading`, `Documents`, and lower-page-only navigation is reduced, so the public flow starts with the main overview and then branches into the right evidence lane more clearly
+
+### 2026-04-09. RUO.bio alias recovery pass for existing catalog compounds
+
+- recovered two more safe public RUO.bio shelf items by reconnecting them to compounds that already exist in current source:
+  - `crytagen` -> `Crystagen`
+  - `p-21-5mg` -> `P21`
+- kept the fix narrow to the RUO.bio alias table so this pass improves vendor depth without guessing new generic identities across the rest of the catalog
+- reran the RUO.bio lane strictly in sequence (`normalize` then `emit`) and verified the generated bundle from current source
+- the current-source RUO.bio bundle now improves from:
+  - `88` mapped / `9` unresolved
+  - to `90` mapped / `7` unresolved
+- the remaining unresolved RUO.bio rows are now the tighter honest residual set:
+  - `1` supply row (`ice-pack`)
+  - `2` opaque rows (`bulkpeptides-com-access-code`, `jxl069`)
+  - `4` readable named extras still lacking a safe canonical compound identity:
+    - `emoxypine-succinate`
+    - `prostamax`
+    - `cortagen`
+    - `adamax`
+- this keeps the public RUO.bio shelf broader and more honest at the same time:
+  - two real catalog compounds are now publicly mapped instead of sitting in unresolved extras
+  - the remaining readable names stay visible without being forced into unsupported compound identities
