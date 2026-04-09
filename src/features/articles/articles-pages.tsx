@@ -471,12 +471,12 @@ export function ArticleDetailPage() {
                 <div className="flex flex-wrap gap-2">
                   {originalSourceUrl ? (
                     <a className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300" href={originalSourceUrl} rel="noreferrer" target="_blank">
-                      Open original source
+                      Open original
                     </a>
                   ) : null}
                   {sourceListingUrl && sourceListingUrl !== originalSourceUrl ? (
                     <a className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-cyan-300" href={sourceListingUrl} rel="noreferrer" target="_blank">
-                      Open source listing
+                      Open listing
                     </a>
                   ) : null}
                   {pmidUrl ? (

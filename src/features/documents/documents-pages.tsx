@@ -340,7 +340,7 @@ export function DocumentDetailPage() {
                       rel="noreferrer"
                       target="_blank"
                     >
-                      Open original source
+                      Open original
                     </a>
                   ) : null}
                   {sourceListingUrl ? (
@@ -350,7 +350,7 @@ export function DocumentDetailPage() {
                       rel="noreferrer"
                       target="_blank"
                     >
-                      Open source listing
+                      Open listing
                     </a>
                   ) : null}
                   {localFileUrl ? (
@@ -360,7 +360,7 @@ export function DocumentDetailPage() {
                       rel="noreferrer"
                       target="_blank"
                     >
-                      Open local file
+                      Open file
                     </a>
                   ) : null}
                   <Link

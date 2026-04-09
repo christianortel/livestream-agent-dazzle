@@ -1,6 +1,6 @@
 # Public Site Reset Status Ledger
 
-Date updated: 2026-04-01 -04:00  
+Date updated: 2026-04-09 -04:00  
 Primary source of truth: [public-site-reset-requirements.md](C:\Users\chris\Peptide-Wiki\docs\public-site-reset-requirements.md)
 
 This document is the execution ledger for the reset plan.  
@@ -1003,21 +1003,21 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 54. Looksmaxing expansion
 
-  - Status: `Done`
-  - Notes:
-    - the public appearance lane is now live as `Appearance, Skin & Tanning`
-    - home and category browse now surface that lane intentionally
-    - the lane is now featured in the category system instead of staying buried in the taxonomy
-    - a browsable appearance topic exists for GHK-Cu, Melanotan I, Melanotan II, and PT-141
-    - home and the topics index now prioritize that appearance topic in the public browse flow
-    - the lane now has a full linked reading workspace instead of stopping at a first-pass subset
-    - the lane now has a second crossover reading branch through existing GHK-Cu recovery material
-    - the dedicated appearance page now surfaces the full mapped lane instead of clipping it to a partial subset
-    - the page now separates:
-      - core appearance compounds
-      - adjacent appearance compounds
-      - support and topical rows
-    - the lane stays evidence-bound by keeping support-product rows visible but clearly separated from the core compound path
+- Status: `Done`
+- Notes:
+  - the public appearance lane is now live as `Appearance, Skin & Tanning`
+  - home and category browse now surface that lane intentionally
+  - the lane is now featured in the category system instead of staying buried in the taxonomy
+  - a browsable appearance topic exists for GHK-Cu, Melanotan I, Melanotan II, and PT-141
+  - home and the topics index now prioritize that appearance topic in the public browse flow
+  - the lane now has a full linked reading workspace instead of stopping at a first-pass subset
+  - the lane now has a second crossover reading branch through existing GHK-Cu recovery material
+  - the dedicated appearance page now surfaces the full mapped lane instead of clipping it to a partial subset
+  - the page now separates:
+    - core appearance compounds
+    - adjacent appearance compounds
+    - support and topical rows
+  - the lane stays evidence-bound by keeping support-product rows visible but clearly separated from the core compound path
 
 ### 55. Pickup / dating-related expansion
 
@@ -3486,20 +3486,44 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 199. Run a broken-link and open-original consistency sweep
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - fix broken source links and normalize original-open behavior across the public reading experience
+  - fixed the dead-end `Open full overview` behavior by making `/research` itself the real full overview page instead of a tab shell with a self-linking overview action
+  - the public research hub now renders one clear stacked reading flow with anchored sections for:
+    - overview
+    - studies
+    - creator insights
+    - guides
+    - AI research
+  - legacy `?view=` links now scroll to the right section instead of depending on a brittle single-view toggle
+  - normalized public reading actions across research, article, document, and transcript surfaces to the same labels:
+    - `Open original`
+    - `Open listing`
+    - `Open file`
+  - stale public strings for `Open full overview`, `Stay on the overview`, `Open original source`, `Open source listing`, and `Open local file` now return zero matches in the patched public reading files
 
 ### 200. Run the final 1-200 closure audit and publish-ready signoff
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - verify the full numbered board honestly
-  - confirm the public product is ready for the next phase without inflated completion claims
+  - reran the board audit from current source after the `199` research-flow and link-consistency fixes
+  - the numbered tracker is now machine-clean:
+    - `200` numbered items
+    - `200` explicit status lines
+    - `0` partial numbered items
+    - `0` numbered items still marked `Not started`
+  - `npm run build` passes on the final tree
+  - publish-ready signoff for the next phase is intentionally not granted yet, because the user-reported vendor-ingestion complaint is real:
+    - the generated vendor-import bundle still only covers `3` emitted vendor bundles from current source
+    - `ActivePharm` remains `33` mapped / `26` unresolved
+    - `OmegAmino` remains `15` mapped / `14` unresolved
+    - `Injectify` still relies on testing-backed evidence plus register-gated detail handling rather than full public product metadata
+    - the current public vendor shelves are still materially thinner than the actual vendor sites
+  - the public research flow is materially clearer after `199`, but the next real product phase should start with deeper vendor and product ingestion rather than pretending the shelf problem is solved
 
 ## Recommended Next Priorities
 
-1. Use the internal evidence audit again and run the next structural completion batch across the remaining lowest-scoring real compounds that still lack guide, vendor-context, or disclaimer depth
-2. Improve ActivePharm normalization beyond the recovered exact-URL shelf, especially for the remaining opaque/private-label SKUs
-3. Keep broadening creator/content freshness and non-YouTube depth so research and assistant context stay strong as public coverage expands
+1. Deepen vendor and product ingestion so the public shelves stop lagging the real vendor sites, starting with the vendors that still have large unresolved or gated catalogs.
+2. Keep simplifying the public research and vendor flow through real browser QA, especially after the full-overview research hub change and future shelf expansions.
+3. Expand direct research visibility on compound and vendor pages only after the shelf-ingestion gap is materially reduced, so users can move from products to evidence without hitting thin or broken lanes.
 4. Add the next honest compound-page evidence and thin-record completion slice instead of letting the remaining queue get dominated by unmapped shelf noise
