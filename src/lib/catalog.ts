@@ -377,6 +377,10 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "zinc-thymulin",
   "zhenoluten",
 ]);
+
+export function requiresVendorContextForPeptideSlug(slug: string) {
+  return !OPTIONAL_VENDOR_CONTEXT_SLUGS.has(slug);
+}
 const INJECTABLE_ADMINISTRATION_PATTERNS = [
   /subq/i,
   /subcutaneous/i,

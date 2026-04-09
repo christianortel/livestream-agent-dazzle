@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import {
   formatVendorFreshnessDate,
   getVendorFreshnessSummary,
+  requiresVendorContextForPeptideSlug,
 } from "@/lib/catalog";
 import { getTopicDestinationPath } from "@/lib/topic-routes";
 import type {
@@ -319,6 +320,7 @@ export function PeptideCard({
     peptide.doseGuides?.[0]?.administrationMethod.name;
   const molecularMass = peptide.chemicalProfile?.molecularMass;
   const chemicalFormula = peptide.chemicalProfile?.chemicalFormula;
+  const requiresVendorContext = requiresVendorContextForPeptideSlug(peptide.slug);
   const footer =
     preview?.primaryVendor || molecularMass || chemicalFormula
       ? [
@@ -328,7 +330,7 @@ export function PeptideCard({
         ]
           .filter(Boolean)
           .join(" / ")
-      : `${peptide.sourceIds.length} linked sources`;
+      : `${peptide.sourceIds.length} linked origins`;
   const imageUrl = preview?.displayImageUrl;
   const coverage = preview?.coverage;
   const sourceTier = preview?.primaryProduct
@@ -413,11 +415,17 @@ export function PeptideCard({
                     ? coverage.hasDirectExactVendorCoverage
                       ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
                       : "border-cyan-400/20 bg-cyan-400/10 text-cyan-100"
+                    : !requiresVendorContext
+                      ? "border-amber-400/20 bg-amber-400/10 text-amber-100"
                     : "border-white/10 bg-white/[0.03] text-slate-400",
                 )}
               >
                 <PackageCheck className="mb-1 h-3.5 w-3.5" />
-                {coverage.hasVendorCoverage ? "Vendor listed" : "No vendor"}
+                {coverage.hasVendorCoverage
+                  ? "Vendor listed"
+                  : !requiresVendorContext
+                    ? "No public shelf"
+                    : "No vendor"}
               </div>
               <div
                 className={cn(

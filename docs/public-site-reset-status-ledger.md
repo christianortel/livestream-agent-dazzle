@@ -3374,10 +3374,17 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 185. Run a final vendor and source truthfulness pass across remaining non-shelf rows
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - keep the audit from pressuring fake shelf coverage on non-shelf entities
-  - normalize remaining public vendor/source expectations honestly
+  - closed the remaining vendor and source truthfulness gap for non-shelf compounds
+  - added a shared vendor-context applicability helper so the public product surfaces use the same non-shelf logic as the evidence audit
+  - public compound cards now distinguish:
+    - `Vendor listed`
+    - `No public shelf`
+    - `No vendor`
+    instead of flattening every vendor-free compound into one misleading missing-data state
+  - non-shelf compound detail pages now explicitly explain when no honest public vendor shelf exists instead of implying the page is simply missing a vendor block
+  - public fallback card wording now uses `linked origins` instead of stale `linked sources` wording on compounds without vendor-backed or chemistry-backed footer data
 
 ### 186. Run a final generic-pharma and alias/import audit truthfulness pass
 

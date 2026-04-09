@@ -24,6 +24,7 @@ import {
   isChemistryReady,
   isPeptideFullyReady,
   isProtocolReady,
+  requiresVendorContextForPeptideSlug,
 } from "@/lib/catalog";
 import {
   cleanDisplayText,
@@ -585,6 +586,7 @@ export function PeptideDetailPage() {
   const selectedProduct =
     vendorProducts.find((product) => product.vendorId === selectedVendorId) ?? vendorProducts[0];
   const selectedVendor = vendors.find((vendor) => vendor.id === selectedProduct?.vendorId);
+  const requiresVendorContext = requiresVendorContextForPeptideSlug(item.slug);
   const selectedProductLabel = selectedProduct
     ? cleanVendorProductName(selectedProduct.name, selectedVendor?.name, item.name)
     : undefined;
@@ -670,6 +672,9 @@ export function PeptideDetailPage() {
                 </Badge>
               ))}
               {vendors.length ? <Badge variant="muted">{vendors.length} vendors</Badge> : null}
+              {!vendors.length && !requiresVendorContext ? (
+                <Badge variant="muted">No public shelf</Badge>
+              ) : null}
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -710,8 +715,8 @@ export function PeptideDetailPage() {
             <div className="eyebrow">Companion actions</div>
             <h2 className="text-2xl font-semibold text-white">Review research without losing your place</h2>
             <p className="text-sm leading-7 text-slate-300">
-              Keep the assistant open in a second tab while you review the compound guide, vendor shelf,
-              and linked studies on this page.
+              Keep the assistant open in a second tab while you review the compound guide, public product context
+              when it exists, and linked studies on this page.
             </p>
             <div className="flex flex-wrap gap-2">
               <Link rel="noreferrer" target="_blank" to="/assistant">
@@ -1237,6 +1242,14 @@ export function PeptideDetailPage() {
                 ) : null}
               </div>
             </div>
+          ) : !requiresVendorContext ? (
+            <DetailSection eyebrow="Public shelf" title="No honest public vendor shelf">
+              <div className="rounded-[1.6rem] border border-amber-400/20 bg-amber-400/10 p-5 text-sm leading-7 text-amber-50">
+                This compound is tracked as a real educational entity, but not as a peptide-shelf shopping result.
+                No vendor options are shown here because forcing public shelf context where no honest shelf exists
+                would be misleading.
+              </div>
+            </DetailSection>
           ) : null}
 
           {relatedTopics.length ? (
