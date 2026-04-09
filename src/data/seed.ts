@@ -187,9 +187,16 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
         !opaqueProducts.some((opaque) => opaque.slug === product.slug) &&
         !privateLabelProducts.some((privateLabel) => privateLabel.slug === product.slug),
     )
-    .map((product) => product.name)
-    .filter(Boolean)
-    .slice(0, 6);
+    .slice(0, 12);
+  const readableSampleEntries = readableSamples.map((product) => ({
+    name: product.name,
+    productUrl: product.productUrl,
+    price: product.price,
+    purity: product.purity,
+    weight: product.weight,
+    notes: product.notes,
+  }));
+  const readableSampleNames = readableSamples.map((product) => product.name).filter(Boolean).slice(0, 6);
 
   return {
     mappedProducts: bundle.vendorProducts.length,
@@ -203,7 +210,8 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
       unresolvedProducts.length - opaqueProducts.length - privateLabelProducts.length,
       0,
     ),
-    readableSamples,
+    readableSamples: readableSampleNames,
+    readableSampleEntries,
   };
 };
 
@@ -260,6 +268,7 @@ const mergeGeneratedVendorImportMeta = (
         importedOpaqueProducts: String(summary.opaqueProducts),
         importedReadableUnresolvedProducts: String(summary.readableUnresolvedProducts),
         importedUnresolvedSamples: summary.readableSamples.join(" | "),
+        importedUnresolvedEntriesJson: JSON.stringify(summary.readableSampleEntries),
       },
       notes: [existingNotes, generatedNotes].filter(Boolean).join(" ").trim() || undefined,
     },

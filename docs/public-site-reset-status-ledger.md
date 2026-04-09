@@ -3527,3 +3527,11 @@ It exists so the original review stays preserved while implementation status is 
 2. Keep simplifying the public research and vendor flow through real browser QA, especially after the full-overview research hub change and future shelf expansions.
 3. Expand direct research visibility on compound and vendor pages only after the shelf-ingestion gap is materially reduced, so users can move from products to evidence without hitting thin or broken lanes.
 4. Add the next honest compound-page evidence and thin-record completion slice instead of letting the remaining queue get dominated by unmapped shelf noise
+
+## Post-200 Follow-Through
+
+### 2026-04-09. Vendor tracked-extras visibility pass
+
+- surfaced readable unresolved vendor-import rows as direct public links on vendor detail pages instead of hiding them behind counts and badges alone
+- this keeps opaque/private-label rows de-emphasized, but gives users honest access to extra public shelf items we already know about
+- the immediate gain is strongest on vendors like `OmegAmino`, where named extra shelf items existed in the import bundle but were not browseable from the public vendor profile

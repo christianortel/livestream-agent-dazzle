@@ -185,6 +185,43 @@ function getVendorProductPrimaryAction(
   };
 }
 
+type VendorTrackedExtraEntry = {
+  name: string;
+  productUrl: string;
+  price?: string;
+  purity?: string;
+  weight?: string;
+  notes?: string;
+};
+
+function parseVendorTrackedExtraEntries(
+  vendor: ReturnType<typeof useVaultData>["vendors"][number],
+): VendorTrackedExtraEntry[] {
+  const raw = vendor.importMeta?.attributes?.importedUnresolvedEntriesJson;
+  if (!raw) return [];
+
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed
+      .filter(
+        (item): item is VendorTrackedExtraEntry =>
+          Boolean(
+            item &&
+              typeof item === "object" &&
+              typeof item.name === "string" &&
+              item.name &&
+              typeof item.productUrl === "string" &&
+              item.productUrl,
+          ),
+      )
+      .slice(0, 12);
+  } catch {
+    return [];
+  }
+}
+
 export function VendorsPage() {
   const data = useVaultData();
   const [params, setParams] = useSearchParams();
@@ -608,6 +645,7 @@ export function VendorDetailPage() {
     .map((item) => item.trim())
     .filter(Boolean)
     .slice(0, 6);
+  const importedTrackedExtraEntries = parseVendorTrackedExtraEntries(vendor);
   const unresolvedBadgeParts = [
     importedReadableUnresolvedProducts ? `${importedReadableUnresolvedProducts} named extras` : null,
     importedPrivateLabelProducts ? `${importedPrivateLabelProducts} private-label entries` : null,
@@ -782,9 +820,44 @@ export function VendorDetailPage() {
                 This vendor currently has {importedMappedProducts} mapped product cards, with{" "}
                 {unresolvedSummaryParts.join(", ")} that stay outside the public shelf because they are
                 blend-heavy, adjacent/support-oriented, auth-gated, or still too unclear for a safe peptide mapping.
+                Readable tracked extras are surfaced below when they can be linked honestly.
               </div>
             ) : null}
           </DetailSection>
+
+          {importedTrackedExtraEntries.length ? (
+            <DetailSection eyebrow="Tracked shelf items" title="Additional vendor offerings we can already link">
+              <div className="grid gap-4 md:grid-cols-2">
+                {importedTrackedExtraEntries.map((entry) => (
+                  <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={entry.productUrl}>
+                    <div className="space-y-2">
+                      <div className="text-lg font-semibold text-white">{entry.name}</div>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge variant="muted">Tracked shelf item</Badge>
+                        {entry.price ? <Badge variant="muted">{entry.price}</Badge> : null}
+                        {entry.weight ? <Badge variant="muted">{cleanDisplayText(entry.weight)}</Badge> : null}
+                        {hasPurityValue(entry.purity) ? (
+                          <Badge variant="muted">{cleanDisplayText(entry.purity)}</Badge>
+                        ) : null}
+                      </div>
+                      <div className="text-sm leading-6 text-slate-400">
+                        {entry.notes ??
+                          "This offering is publicly linkable on the vendor shelf, but it still sits outside the mapped compound cards until its identity can be normalized safely."}
+                      </div>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <a href={entry.productUrl} rel="noreferrer" target="_blank">
+                        <Button size="sm" variant="secondary">
+                          Open vendor item
+                          <ExternalLink className="ml-2 h-4 w-4" />
+                        </Button>
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </DetailSection>
+          ) : null}
 
           <DetailSection eyebrow="Product shelf" title={`${vendorProducts.length} mapped products`}>
             <div className="grid gap-4 md:grid-cols-2">
