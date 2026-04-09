@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useSharedRecentViews } from "@/hooks/use-shared-recent-views";
 import { db } from "@/lib/db";
+import { isPublicPeptideEntity } from "@/lib/catalog";
 import { useSeedData } from "@/hooks/use-seed-data";
 
 function mergeByKey<T>(base: T[], incoming: T[], keySelector: (item: T) => string) {
@@ -113,7 +114,7 @@ export function useVaultData() {
         baseData.peptides,
         dynamic?.importedPeptides ?? [],
         (item) => item.slug,
-      ),
+      ).filter(isPublicPeptideEntity),
       articles: [...baseData.articles, ...(dynamic?.importedArticles ?? [])],
       documents: [...baseData.documents, ...(dynamic?.importedDocuments ?? [])],
       transcripts: [...baseData.transcripts, ...(dynamic?.importedTranscripts ?? [])],

@@ -3409,10 +3409,10 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 189. Triage Alpha Bio Med specialty support rows
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - separate real knowledge entities from shelf noise
-  - keep only the rows that deserve public compound-level treatment
+  - marked the opaque Alpha Bio Med regulator shelf rows as vendor-shelf-only so exact vendor coverage stays intact without presenting them as public compound entities
+  - pushed the shelf-only filter into the shared vault data layer so public peptide, category, compare, search, and vendor-mapped compound surfaces all inherit the same triage rule
 
 ### 190. Triage Cu GLOW and adjacent support-product rows
 

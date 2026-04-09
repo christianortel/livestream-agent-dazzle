@@ -12383,6 +12383,15 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs"],
     references: [ref("Alpha BioMed product", "https://alphabiomedlabs.com/products/single-regulator-sia-31-c18")],
     quickFacts: [{ label: "Family", value: "Named specialty regulator" }, { label: "Topic Fit", value: "Opaque pharmacology" }, { label: "Coverage", value: "Low" }],
+    importMeta: {
+      sourceSite: "alphabiomedlabs.com",
+      fetchedAt: iso("2026-04-09"),
+      attributes: {
+        publicVisibility: "vendor-shelf-only",
+      },
+      notes:
+        "Exact vendor shelf coverage is preserved, but the opaque regulator naming is not strong enough for public compound-level treatment.",
+    },
     featured: false,
     createdAt: iso("2025-01-26"),
     updatedAt: iso("2026-03-30"),
@@ -12403,6 +12412,15 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs"],
     references: [ref("Alpha BioMed product", "https://alphabiomedlabs.com/products/dual-regulator")],
     quickFacts: [{ label: "Family", value: "Named specialty regulator" }, { label: "Topic Fit", value: "Opaque pharmacology" }, { label: "Coverage", value: "Low" }],
+    importMeta: {
+      sourceSite: "alphabiomedlabs.com",
+      fetchedAt: iso("2026-04-09"),
+      attributes: {
+        publicVisibility: "vendor-shelf-only",
+      },
+      notes:
+        "Exact vendor shelf coverage is preserved, but the opaque regulator naming is not strong enough for public compound-level treatment.",
+    },
     featured: false,
     createdAt: iso("2025-01-26"),
     updatedAt: iso("2026-03-30"),
@@ -12423,6 +12441,15 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs"],
     references: [ref("Alpha BioMed product", "https://alphabiomedlabs.com/products/triple-regulator")],
     quickFacts: [{ label: "Family", value: "Named specialty regulator" }, { label: "Topic Fit", value: "Opaque pharmacology" }, { label: "Coverage", value: "Low" }],
+    importMeta: {
+      sourceSite: "alphabiomedlabs.com",
+      fetchedAt: iso("2026-04-09"),
+      attributes: {
+        publicVisibility: "vendor-shelf-only",
+      },
+      notes:
+        "Exact vendor shelf coverage is preserved, but the opaque regulator naming is not strong enough for public compound-level treatment.",
+    },
     featured: false,
     createdAt: iso("2025-01-26"),
     updatedAt: iso("2026-03-30"),

@@ -125,6 +125,12 @@ export function getTopicLinkedPeptides(data: CatalogInput, topic: Topic) {
   return data.peptides.filter((peptide) => linkedIds.has(peptide.id));
 }
 
+export function isPublicPeptideEntity(
+  peptide: Pick<PeptideCompound, "importMeta">,
+) {
+  return peptide.importMeta?.attributes?.publicVisibility !== "vendor-shelf-only";
+}
+
 export interface QualityReportEntry {
   id: string;
   slug: string;
