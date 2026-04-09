@@ -3578,3 +3578,17 @@ It exists so the original review stays preserved while implementation status is 
   - `9` formula-coded `OmA` rows with no safe canonical compound identity exposed by the current capture
   - `3` supply rows (`Empty Disposable Pen`, `1ml Insulin Needle`, `10 pen needles`)
 - this pass improves the public shelf directly without inventing names for the remaining formula-coded rows or pretending the support supplies are compounds
+
+### 2026-04-09. OmegAmino unresolved-bucket clarity pass
+
+- upgraded the OmegAmino adapter so unresolved authenticated shelf rows now classify themselves at normalization time instead of landing in one vague tracked-extras bucket
+- the current-source OmegAmino bundle now carries the honest remaining split directly on each unresolved row:
+  - `9` rows with `classification: formula-coded`
+  - `3` rows with `classification: supply`
+- pushed that classification through the shared vendor summary layer so the public vendor flow now exposes:
+  - formula-coded row counts
+  - supply row counts
+  - classification badges on the linked tracked shelf items
+- this keeps the shelf broader and more honest at the same time:
+  - users can see that the missing public cards are not "forgotten" products
+  - the remaining rows are either OmA-coded formulas without safe canonical identities or supply items that should not masquerade as compounds

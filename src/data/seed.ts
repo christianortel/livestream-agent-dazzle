@@ -168,6 +168,10 @@ const isOpaqueVendorImportProduct = (vendorSlug: string, product: VendorImportBu
 
 const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
   const unresolvedProducts = bundle.unresolvedProducts ?? [];
+  const formulaCodedProducts = unresolvedProducts.filter(
+    (product) => product.classification === "formula-coded",
+  );
+  const supplyProducts = unresolvedProducts.filter((product) => product.classification === "supply");
   const blendProducts = unresolvedProducts.filter((product) =>
     /\bblend\b/i.test(`${product.name} ${product.slug}`),
   );
@@ -175,6 +179,7 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
     /\bexosome\b/i.test(`${product.name} ${product.slug}`),
   );
   const supportProducts = unresolvedProducts.filter((product) =>
+    product.classification !== "supply" &&
     /\b(b12|methylcobal|cream|serum|water|needle|pen|vitamin)\b/i.test(`${product.name} ${product.slug}`),
   );
   const privateLabelProducts = unresolvedProducts.filter((product) =>
@@ -196,6 +201,7 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
     price: product.price,
     purity: product.purity,
     weight: product.weight,
+    classification: product.classification,
     notes: product.notes,
   }));
   const readableSampleNames = readableSamples.map((product) => product.name).filter(Boolean).slice(0, 6);
@@ -203,6 +209,8 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
   return {
     mappedProducts: bundle.vendorProducts.length,
     unresolvedProducts: unresolvedProducts.length,
+    formulaCodedProducts: formulaCodedProducts.length,
+    supplyProducts: supplyProducts.length,
     blendProducts: blendProducts.length,
     exosomeProducts: exosomeProducts.length,
     supportProducts: supportProducts.length,
@@ -236,6 +244,12 @@ const mergeGeneratedVendorImportMeta = (
     summary.unresolvedProducts
       ? `${summary.unresolvedProducts} additional store offerings are still tracked separately while safe product normalization catches up.`
       : null,
+    summary.formulaCodedProducts
+      ? `${summary.formulaCodedProducts} remaining store entries are formula-coded rows that still do not expose a safe canonical compound identity.`
+      : null,
+    summary.supplyProducts
+      ? `${summary.supplyProducts} remaining store entries are supply rows, so they stay visible on the shelf but outside mapped compound cards.`
+      : null,
     summary.blendProducts
       ? `${summary.blendProducts} blend-heavy listings remain intentionally unresolved instead of being forced into single-peptide mappings.`
       : null,
@@ -263,6 +277,8 @@ const mergeGeneratedVendorImportMeta = (
         ...existingAttributes,
         importedMappedProducts: String(summary.mappedProducts),
         importedUnresolvedProducts: String(summary.unresolvedProducts),
+        importedFormulaCodedProducts: String(summary.formulaCodedProducts),
+        importedSupplyProducts: String(summary.supplyProducts),
         importedBlendProducts: String(summary.blendProducts),
         importedExosomeProducts: String(summary.exosomeProducts),
         importedSupportProducts: String(summary.supportProducts),

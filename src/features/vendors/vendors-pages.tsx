@@ -191,6 +191,7 @@ type VendorTrackedExtraEntry = {
   price?: string;
   purity?: string;
   weight?: string;
+  classification?: string;
   notes?: string;
 };
 
@@ -628,6 +629,8 @@ export function VendorDetailPage() {
   );
   const importedMappedProducts = Number(vendor.importMeta?.attributes?.importedMappedProducts ?? vendorProducts.length);
   const importedUnresolvedProducts = Number(vendor.importMeta?.attributes?.importedUnresolvedProducts ?? 0);
+  const importedFormulaCodedProducts = Number(vendor.importMeta?.attributes?.importedFormulaCodedProducts ?? 0);
+  const importedSupplyProducts = Number(vendor.importMeta?.attributes?.importedSupplyProducts ?? 0);
   const importedBlendProducts = Number(vendor.importMeta?.attributes?.importedBlendProducts ?? 0);
   const importedExosomeProducts = Number(vendor.importMeta?.attributes?.importedExosomeProducts ?? 0);
   const importedSupportProducts = Number(vendor.importMeta?.attributes?.importedSupportProducts ?? 0);
@@ -647,12 +650,20 @@ export function VendorDetailPage() {
     .slice(0, 6);
   const importedTrackedExtraEntries = parseVendorTrackedExtraEntries(vendor);
   const unresolvedBadgeParts = [
-    importedReadableUnresolvedProducts ? `${importedReadableUnresolvedProducts} named extras` : null,
+    importedFormulaCodedProducts ? `${importedFormulaCodedProducts} formula-coded rows` : null,
+    importedSupplyProducts ? `${importedSupplyProducts} supply rows` : null,
+    importedReadableUnresolvedProducts && !importedFormulaCodedProducts && !importedSupplyProducts
+      ? `${importedReadableUnresolvedProducts} named extras`
+      : null,
     importedPrivateLabelProducts ? `${importedPrivateLabelProducts} private-label entries` : null,
     importedOpaqueProducts ? `${importedOpaqueProducts} opaque entries` : null,
   ].filter(Boolean) as string[];
   const unresolvedSummaryParts = [
-    importedReadableUnresolvedProducts ? `${importedReadableUnresolvedProducts} named tracked extras` : null,
+    importedFormulaCodedProducts ? `${importedFormulaCodedProducts} formula-coded OmA rows` : null,
+    importedSupplyProducts ? `${importedSupplyProducts} supply rows` : null,
+    importedReadableUnresolvedProducts && !importedFormulaCodedProducts && !importedSupplyProducts
+      ? `${importedReadableUnresolvedProducts} named tracked extras`
+      : null,
     importedPrivateLabelProducts
       ? `${importedPrivateLabelProducts} ${
           vendor.slug === "activepharm" ? "private-label auth-gated shells" : "private-label listings"
@@ -660,6 +671,10 @@ export function VendorDetailPage() {
       : null,
     importedOpaqueProducts ? `${importedOpaqueProducts} ${opaqueEntriesLabel}` : null,
   ].filter(Boolean) as string[];
+  const trackedExtrasDescription =
+    vendor.slug === "omegamino" && importedUnresolvedProducts
+      ? "Authenticated shelf rows still tracked outside mapped cards because the remaining unresolved set is formula-coded or supply-only."
+      : "Additional offerings tracked but not yet safe to show as mapped product cards";
   const vendorCoverage = getVendorCoverageSummary(data, vendor);
   const publicExactSlugProducts = Number(
     vendor.importMeta?.attributes?.publicExactSlugProducts ?? vendorCoverage.exactProducts,
@@ -776,11 +791,11 @@ export function VendorDetailPage() {
                 <div className="mt-3 text-2xl font-semibold text-white">{publicTestingEvidenceCount}</div>
                 <div className="mt-1 text-sm text-slate-400">Mapped products with separate public testing-page evidence</div>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                <div className="eyebrow">Tracked extras</div>
-                <div className="mt-3 text-2xl font-semibold text-white">{importedUnresolvedProducts}</div>
-                <div className="mt-1 text-sm text-slate-400">Additional offerings tracked but not yet safe to show as mapped product cards</div>
-              </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div className="eyebrow">Tracked extras</div>
+                  <div className="mt-3 text-2xl font-semibold text-white">{importedUnresolvedProducts}</div>
+                  <div className="mt-1 text-sm text-slate-400">{trackedExtrasDescription}</div>
+                </div>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="eyebrow">Purity listed</div>
                 <div className="mt-3 text-2xl font-semibold text-white">{vendorCoverage.productsWithPurity}</div>
@@ -815,15 +830,15 @@ export function VendorDetailPage() {
             <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm leading-7 text-cyan-50">
               Purity and COA visibility are shown here as public research signals. They help users compare transparency across suppliers, but they are not substitutes for independent testing or medical guidance.
             </div>
-            {importedUnresolvedProducts ? (
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
-                This vendor currently has {importedMappedProducts} mapped product cards, with{" "}
-                {unresolvedSummaryParts.join(", ")} that stay outside the public shelf because they are
-                blend-heavy, adjacent/support-oriented, auth-gated, or still too unclear for a safe peptide mapping.
-                Readable tracked extras are surfaced below when they can be linked honestly.
-              </div>
-            ) : null}
-          </DetailSection>
+              {importedUnresolvedProducts ? (
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
+                  This vendor currently has {importedMappedProducts} mapped product cards, with{" "}
+                  {unresolvedSummaryParts.join(", ")} that stay outside the public shelf because they are
+                  blend-heavy, adjacent/support-oriented, auth-gated, formula-coded, supply-only, or still too unclear
+                  for a safe peptide mapping. Readable tracked extras are surfaced below when they can be linked honestly.
+                </div>
+              ) : null}
+            </DetailSection>
 
           {importedTrackedExtraEntries.length ? (
             <DetailSection eyebrow="Tracked shelf items" title="Additional vendor offerings we can already link">
@@ -831,12 +846,18 @@ export function VendorDetailPage() {
                 {importedTrackedExtraEntries.map((entry) => (
                   <div className="rounded-[1.6rem] border border-white/10 bg-white/[0.03] p-5" key={entry.productUrl}>
                     <div className="space-y-2">
-                      <div className="text-lg font-semibold text-white">{entry.name}</div>
-                      <div className="flex flex-wrap gap-2">
-                        <Badge variant="muted">Tracked shelf item</Badge>
-                        {entry.price ? <Badge variant="muted">{entry.price}</Badge> : null}
-                        {entry.weight ? <Badge variant="muted">{cleanDisplayText(entry.weight)}</Badge> : null}
-                        {hasPurityValue(entry.purity) ? (
+                        <div className="text-lg font-semibold text-white">{entry.name}</div>
+                        <div className="flex flex-wrap gap-2">
+                          <Badge variant="muted">Tracked shelf item</Badge>
+                          {entry.classification === "formula-coded" ? (
+                            <Badge variant="muted">Formula-coded</Badge>
+                          ) : null}
+                          {entry.classification === "supply" ? (
+                            <Badge variant="muted">Supply</Badge>
+                          ) : null}
+                          {entry.price ? <Badge variant="muted">{entry.price}</Badge> : null}
+                          {entry.weight ? <Badge variant="muted">{cleanDisplayText(entry.weight)}</Badge> : null}
+                          {hasPurityValue(entry.purity) ? (
                           <Badge variant="muted">{cleanDisplayText(entry.purity)}</Badge>
                         ) : null}
                       </div>
@@ -1253,6 +1274,20 @@ export function VendorDetailPage() {
                     {importedReadableUnresolvedProducts}
                   </div>
                 </div>
+                {importedFormulaCodedProducts ? (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                      Formula-coded rows
+                    </div>
+                    <div className="mt-2 text-2xl font-semibold text-white">{importedFormulaCodedProducts}</div>
+                  </div>
+                ) : null}
+                {importedSupplyProducts ? (
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Supply rows</div>
+                    <div className="mt-2 text-2xl font-semibold text-white">{importedSupplyProducts}</div>
+                  </div>
+                ) : null}
                 {importedPrivateLabelProducts ? (
                   <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                     <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">
@@ -1297,19 +1332,20 @@ export function VendorDetailPage() {
                 </div>
               </div>
 
-              {importedUnresolvedProducts ? (
-                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
-                  <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Normalization status</div>
-                  <div className="mt-2 text-sm leading-7 text-slate-300">
-                    {importedBlendProducts} blend-heavy listings, {importedExosomeProducts} exosome-focused entries,{" "}
-                    {importedSupportProducts} support or adjacent items, {importedPrivateLabelProducts}{" "}
-                    {vendor.slug === "activepharm" ? "provider-only private-label shells" : "private-label listings"},
-                    {" "}and {importedOpaqueProducts}{" "}
-                    {vendor.slug === "activepharm" ? "other opaque unresolved records" : "opaque unresolved listings"}{" "}
-                    are still tracked separately while safe product normalization catches up. The readable extras are
-                    surfaced first; private-label and opaque entries stay counted but de-emphasized until they can be
-                    identified safely.
-                  </div>
+                {importedUnresolvedProducts ? (
+                  <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                    <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Normalization status</div>
+                    <div className="mt-2 text-sm leading-7 text-slate-300">
+                      {importedBlendProducts} blend-heavy listings, {importedExosomeProducts} exosome-focused entries,{" "}
+                      {importedFormulaCodedProducts} formula-coded rows, {importedSupplyProducts} supply rows,{" "}
+                      {importedSupportProducts} support or adjacent items, {importedPrivateLabelProducts}{" "}
+                      {vendor.slug === "activepharm" ? "provider-only private-label shells" : "private-label listings"},
+                      {" "}and {importedOpaqueProducts}{" "}
+                      {vendor.slug === "activepharm" ? "other opaque unresolved records" : "opaque unresolved listings"}{" "}
+                      are still tracked separately while safe product normalization catches up. The readable extras are
+                      surfaced first; formula-coded rows and supply items stay explicit, while private-label and opaque
+                      entries stay counted but de-emphasized until they can be identified safely.
+                    </div>
                   {importedUnresolvedSamples.length ? (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {importedUnresolvedSamples.map((sample) => (

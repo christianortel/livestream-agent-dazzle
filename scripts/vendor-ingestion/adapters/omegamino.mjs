@@ -71,6 +71,23 @@ function vendorRecord() {
   };
 }
 
+function unresolvedClassificationForOmegAmino({ slug, title }) {
+  const combined = `${title} ${slug}`.toLowerCase();
+  if (/\b(needle|needles|insulin|pen)\b/.test(combined)) return "supply";
+  if (/^oma[\s-]/i.test(title) || /^oma-/.test(slug)) return "formula-coded";
+  return undefined;
+}
+
+function unresolvedNotesForOmegAmino(classification) {
+  if (classification === "formula-coded") {
+    return "Authenticated shelf row uses an OmA formula code without enough public identity detail to map it safely into a named compound.";
+  }
+  if (classification === "supply") {
+    return "Tracked supply row kept on the vendor shelf, but not treated as a peptide compound entity.";
+  }
+  return "No safe peptide mapping found in the manual alias table.";
+}
+
 export async function capture(args) {
   const rawVendorDir = path.join(RAW_BASE_DIR, VENDOR);
   const runStamp = args.run ?? timestampStamp();
@@ -167,6 +184,7 @@ export async function normalize(args) {
     const peptideId = resolvePeptideId(`${title} ${slug}`, aliasMap);
 
     if (!peptideId) {
+      const classification = unresolvedClassificationForOmegAmino({ slug, title });
       unresolvedProducts.push({
         vendorId: VENDOR_ID,
         slug,
@@ -178,7 +196,8 @@ export async function normalize(args) {
         weight,
         stockStatus,
         aliasHints,
-        notes: "No safe peptide mapping found in the manual alias table.",
+        classification,
+        notes: unresolvedNotesForOmegAmino(classification),
         capturedAt: new Date().toISOString(),
       });
       continue;
