@@ -1,6 +1,6 @@
 # Content Expansion Roadmap
 
-Date updated: 2026-03-31
+Date updated: 2026-04-08
 
 This document tracks the next content-ingestion phase for the public site and the assistant.
 It is intentionally focused on useful public educational material:
@@ -29,6 +29,12 @@ It is not a public product page by itself. It is the operator roadmap for broade
 ### Done
 
 - Named creator/source lanes already exist on the public research surface
+- Every explicitly named creator ecosystem now has at least one generated import bundle in `public/import-presets/generated`
+- Named creator breadth is now materially covered across:
+  - bodybuilding / PED voices
+  - peptide-first voices
+  - longevity / health voices
+  - clinic / practical voices
 - Research is already grouped into:
   - bodybuilding / PED voices
   - peptide-first voices
@@ -37,13 +43,13 @@ It is not a public product page by itself. It is the operator roadmap for broade
 
 ### Needs Improvement
 
-- Several creator lanes now have real Phase 1 transcript imports, but some are still thin and need broader follow-through
+- Remaining creator work is now freshness, cadence, and selective follow-through depth rather than named-lane rescue
 - The assistant still benefits from broader public educational material outside the core peptide/vendor seed set
 - Category pages still need stronger content depth for some smaller topics
 - Home and research now surface fresh creator-backed reading more clearly, but there is still no automated recurring freshness cadence behind that surfacing
 - Home now also surfaces the public overdue / due-soon / healthy creator-lane rollup, so freshness state is visible in both major public entry points rather than only on research
-- Research overview now also surfaces locally trending compounds tied to recent browsing across compounds and related reading pages, which improves discovery but is still not shared production analytics
-- The compounds explorer now surfaces the same local trend model, so discovery stays consistent across landing, home, research, and the main compound browse route even though the signal is still local-only
+- Research overview now also surfaces trending compounds tied to recent browsing across compounds and related reading pages, with shared recent-view data merged when available
+- The compounds explorer now surfaces the same trend model, so discovery stays consistent across landing, home, research, and the main compound browse route
 - Vendor browse and vendor detail now surface mapped-shelf freshness state from the current local import/capture timing, which improves trust context without pretending the underlying vendor refresh process is automated
 - Research source groups now sort by actual freshness and display refresh timing, but this is still public surfacing, not a recurring ingestion cadence
 - Research now also surfaces public overdue / due-soon / healthy creator-lane counts plus next-review timing on source cards, but this still depends on operator cadence logic rather than automated refresh work

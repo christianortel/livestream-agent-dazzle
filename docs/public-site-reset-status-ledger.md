@@ -720,10 +720,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 18. Continue importing multi-format content for sitewide use and AI background knowledge
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
-  - the system supports this and creator/source planning is in place
-  - actual ingestion breadth across the named creator set is not complete yet
+  - creator/source planning is in place and the named creator/source set now has real generated import coverage
+  - the public named creator ecosystems are now materially represented across creator sites, transcript-backed bundles, and supporting direct-target follow-up bundles
+  - the remaining creator work is now freshness/cadence and selective depth expansion rather than missing named-lane breadth
 
 ### 19. Packs should not be a public mental model
 
@@ -3248,11 +3249,9 @@ It exists so the original review stays preserved while implementation status is 
 - verified the numbered execution board source of truth directly in this ledger
 - verified the ledger contains every numbered section from `1` through `174` with no numbering gaps
 - verified `1-174` are not all fully complete yet:
-  - `162` sections are currently closed/shipped
-  - `12` sections remain explicitly `Partial`
+  - `164` sections are currently closed/shipped
+  - `10` sections remain explicitly `Partial`
   - remaining partial sections:
-    - `15`
-    - `18`
     - `19`
     - `20`
     - `25`
@@ -3281,10 +3280,18 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 176. Finish broad multi-format creator ingestion across the named ecosystems
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining ingestion-breadth gap from `### 18`
-  - extend direct creator-site, podcast, transcript, and non-YouTube depth
+  - closed the remaining ingestion-breadth gap from `### 18`
+  - verified the full named public creator set is materially covered in the generated import manifest:
+    - all `22` public creator source IDs now have generated bundles
+    - none are missing from `public/import-presets/generated/manifest.json`
+  - the named creator/source list now has real represented lanes across:
+    - PED/bodybuilding voices
+    - peptide-first voices
+    - longevity/health voices
+    - clinic/practical voices
+  - the remaining creator work belongs later under freshness/cadence and selective follow-through depth, not under missing named-ecosystem breadth
 
 ### 177. Remove packs as a public mental model end-to-end
 
