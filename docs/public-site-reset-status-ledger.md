@@ -3454,9 +3454,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 195. Add compound-page evidence modules for transcript links
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
   - expose the strongest transcript-backed reading directly on compound pages
+  - added a dedicated transcript-reading module on compound detail pages so transcript-backed evidence now surfaces directly on the compound page instead of being buried in a generic transcript list
+  - split transcript handling into featured transcript reads and overflow transcript reading, and wired compound section navigation plus companion jump cards to the new transcript-reading section
 
 ### 196. Add compound-page evidence summaries, misconceptions, fit, and overlap warnings
 

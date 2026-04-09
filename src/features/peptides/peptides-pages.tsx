@@ -47,6 +47,7 @@ import type {
   PeptideResearchIndication,
   PeptideSideEffect,
   Source,
+  Transcript,
 } from "@/types/models";
 
 const INITIAL_VISIBLE_PEPTIDES = 24;
@@ -175,6 +176,49 @@ function sortPracticalArticles(
   return [...articles].sort((left, right) => {
     const leftPriority = getPracticalArticlePriority(left, sources);
     const rightPriority = getPracticalArticlePriority(right, sources);
+    if (leftPriority !== rightPriority) return rightPriority - leftPriority;
+    return (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "");
+  });
+}
+
+function getTranscriptPriority(transcript: Transcript, sources: Source[]) {
+  const source = sources.find((entry) => entry.id === transcript.sourceId);
+  const sourceTypePriority: Record<NonNullable<Source["type"]>, number> = {
+    "youtube-channel": 40,
+    clinic: 36,
+    transcript: 34,
+    website: 28,
+    organization: 24,
+    "article-library": 22,
+    "document-library": 18,
+    faq: 16,
+    "research-material-site": 14,
+    community: 10,
+    pdf: 8,
+    "literature-index": 0,
+    "personal-notes": 4,
+  };
+  const evidenceStylePriority: Record<NonNullable<Source["evidenceStyle"]>, number> = {
+    educational: 28,
+    mixed: 20,
+    editorial: 18,
+    anecdotal: 10,
+    commercial: 4,
+  };
+  return (
+    (source ? sourceTypePriority[source.type] ?? 0 : 0) +
+    (source ? evidenceStylePriority[source.evidenceStyle] ?? 0 : 0) +
+    (transcript.importMeta ? 2 : 0)
+  );
+}
+
+function sortTranscripts(
+  transcripts: Transcript[],
+  sources: Source[],
+) {
+  return [...transcripts].sort((left, right) => {
+    const leftPriority = getTranscriptPriority(left, sources);
+    const rightPriority = getTranscriptPriority(right, sources);
     if (leftPriority !== rightPriority) return rightPriority - leftPriority;
     return (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "");
   });
@@ -644,9 +688,14 @@ export function PeptideDetailPage() {
   const relatedDocuments = data.documents.filter((document) =>
     document.relatedEntityIds.includes(item.id),
   );
-  const relatedTranscripts = data.transcripts.filter((transcript) =>
-    transcript.relatedPeptideIds.includes(item.id),
+  const relatedTranscripts = sortTranscripts(
+    data.transcripts.filter((transcript) =>
+      transcript.relatedPeptideIds.includes(item.id),
+    ),
+    data.sources,
   );
+  const featuredTranscripts = relatedTranscripts.slice(0, 4);
+  const remainingTranscripts = relatedTranscripts.slice(featuredTranscripts.length);
   const relatedTopics = data.topics.filter((topic) => item.topicIds.includes(topic.id));
   const relatedPeptides = data.peptides.filter((entry) => item.relatedPeptideIds.includes(entry.id));
   const categoryBadges = data.categories.filter((category) => item.categoryIds.includes(category.id));
@@ -779,6 +828,7 @@ export function PeptideDetailPage() {
     ...(compoundGuide?.researchIndications?.length ? [["Indications", "#indications"] as const] : []),
     ...(literatureArticles.length ? [["Literature", "#literature-links"] as const] : []),
     ...(generalArticles.length ? [["Practical reading", "#practical-articles"] as const] : []),
+    ...(relatedTranscripts.length ? [["Transcript reading", "#transcript-links"] as const] : []),
     ...(compoundGuide?.protocolFacts?.length || compoundGuide?.reconstitutionSteps?.length
       ? [["Protocols", "#protocols"] as const]
       : []),
@@ -788,7 +838,7 @@ export function PeptideDetailPage() {
     ...(relatedPeptides.length ? [["Related compounds", "#related"] as const] : []),
     ...(remainingPracticalArticles.length ? [["More articles", "#related-articles"] as const] : []),
     ...(relatedDocuments.length ? [["Documents", "#related-documents"] as const] : []),
-    ...(relatedTranscripts.length ? [["Transcripts", "#related-transcripts"] as const] : []),
+    ...(remainingTranscripts.length ? [["More transcripts", "#related-transcripts"] as const] : []),
   ];
 
   return (
@@ -908,10 +958,10 @@ export function PeptideDetailPage() {
                   </a>
                 ) : null}
                 {relatedTranscripts.length ? (
-                  <a className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/10" href="#related-transcripts">
-                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Transcripts</div>
+                  <a className="rounded-[1.35rem] border border-fuchsia-400/20 bg-fuchsia-400/10 p-4 transition hover:bg-fuchsia-400/15" href="#transcript-links">
+                    <div className="text-xs uppercase tracking-[0.18em] text-fuchsia-100/80">Transcript reading</div>
                     <div className="mt-2 text-lg font-semibold text-white">{relatedTranscripts.length}</div>
-                    <div className="mt-1 text-sm text-slate-300">Open creator/source context</div>
+                    <div className="mt-1 text-sm text-slate-200">Open creator transcript context</div>
                   </a>
                 ) : null}
               </div>
@@ -1221,6 +1271,37 @@ export function PeptideDetailPage() {
                 <div className="grid gap-4 md:grid-cols-2">
                   {featuredPracticalArticles.map((entry) => (
                     <ArticleCard article={entry} key={entry.id} />
+                  ))}
+                </div>
+              </div>
+            </DetailSection>
+          ) : null}
+
+          {relatedTranscripts.length ? (
+            <DetailSection eyebrow="Transcript reading" title="Creator transcript links">
+              <div className="space-y-5" id="transcript-links">
+                <div className="rounded-[1.5rem] border border-fuchsia-400/20 bg-fuchsia-400/10 p-4 text-sm leading-7 text-slate-200">
+                  This section surfaces the strongest transcript-backed reads for {item.name} so
+                  creator and interview context is visible directly on the compound page instead of
+                  being hidden in broader source browsing.
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Transcript reads</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{relatedTranscripts.length}</div>
+                  </div>
+                  <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Shown here</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{featuredTranscripts.length}</div>
+                  </div>
+                  <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Additional reads</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{remainingTranscripts.length}</div>
+                  </div>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {featuredTranscripts.map((entry) => (
+                    <TranscriptCard key={entry.id} transcript={entry} />
                   ))}
                 </div>
               </div>
@@ -1547,11 +1628,11 @@ export function PeptideDetailPage() {
             </div>
           ) : null}
 
-          {relatedTranscripts.length ? (
+          {remainingTranscripts.length ? (
             <div className="space-y-4" id="related-transcripts">
-              <h2 className="section-title">Related transcripts</h2>
+              <h2 className="section-title">More transcript reading</h2>
               <div className="grid gap-4 md:grid-cols-2">
-                {relatedTranscripts.map((entry) => (
+                {remainingTranscripts.map((entry) => (
                   <TranscriptCard key={entry.id} transcript={entry} />
                 ))}
               </div>
