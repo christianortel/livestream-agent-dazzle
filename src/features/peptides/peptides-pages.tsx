@@ -30,6 +30,12 @@ import {
   productDetailRouteIsGated,
   productHasTestingHubEvidence,
 } from "@/lib/catalog";
+import {
+  isLiteratureArticle,
+  sortLiteratureArticles,
+  sortPracticalArticles,
+  sortTranscripts,
+} from "@/lib/reading";
 import { matchesSearchQueryText } from "@/lib/search";
 import {
   cleanDisplayText,
@@ -41,14 +47,11 @@ import {
   isLegacyVendorProduct,
 } from "@/lib/utils";
 import type {
-  Article,
   PeptideCompoundGuide,
   PeptideDoseGuide,
   PeptidePharmacokineticProfile,
   PeptideResearchIndication,
   PeptideSideEffect,
-  Source,
-  Transcript,
 } from "@/types/models";
 
 const INITIAL_VISIBLE_PEPTIDES = 24;
@@ -128,122 +131,6 @@ function indicationTone(status: string) {
     return "border-amber-400/20 bg-amber-400/10 text-amber-100";
   }
   return "border-white/10 bg-white/[0.03] text-slate-300";
-}
-
-function getArticleImportAttributes(article: Article) {
-  return article.importMeta?.attributes ?? {};
-}
-
-function isLiteratureArticle(article: Article, sources: Source[]) {
-  const attributes = getArticleImportAttributes(article);
-  if (attributes.PMID || attributes.DOI) return true;
-  if (article.sourceId === "src-pubmed") return true;
-  if (article.sourceSite?.toLowerCase().includes("pubmed")) return true;
-  const source = sources.find((entry) => entry.id === article.sourceId);
-  return source?.type === "literature-index";
-}
-
-function sortLiteratureArticles(
-  articles: Article[],
-  sources: Source[],
-) {
-  return [...articles].sort((left, right) => {
-    const leftAttributes = getArticleImportAttributes(left);
-    const rightAttributes = getArticleImportAttributes(right);
-    const leftPubmed = Number(isLiteratureArticle(left, sources));
-    const rightPubmed = Number(isLiteratureArticle(right, sources));
-    if (leftPubmed !== rightPubmed) return rightPubmed - leftPubmed;
-    const leftIdentifiers = Number(Boolean(leftAttributes.PMID)) + Number(Boolean(leftAttributes.DOI));
-    const rightIdentifiers = Number(Boolean(rightAttributes.PMID)) + Number(Boolean(rightAttributes.DOI));
-    if (leftIdentifiers !== rightIdentifiers) return rightIdentifiers - leftIdentifiers;
-    return (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "");
-  });
-}
-
-function getPracticalArticlePriority(article: Article, sources: Source[]) {
-  const source = sources.find((entry) => entry.id === article.sourceId);
-  const sourceTypePriority: Record<NonNullable<Source["type"]>, number> = {
-    "article-library": 50,
-    faq: 45,
-    clinic: 40,
-    website: 36,
-    organization: 34,
-    "research-material-site": 32,
-    "youtube-channel": 30,
-    "document-library": 26,
-    pdf: 20,
-    "literature-index": 0,
-    community: 12,
-    transcript: 8,
-    "personal-notes": 4,
-  };
-  const evidenceStylePriority: Record<NonNullable<Source["evidenceStyle"]>, number> = {
-    educational: 30,
-    editorial: 26,
-    mixed: 18,
-    anecdotal: 10,
-    commercial: 4,
-  };
-  return (
-    (source ? sourceTypePriority[source.type] ?? 0 : 0) +
-    (source ? evidenceStylePriority[source.evidenceStyle] ?? 0 : 0) +
-    (article.importMeta ? 2 : 0)
-  );
-}
-
-function sortPracticalArticles(
-  articles: Article[],
-  sources: Source[],
-) {
-  return [...articles].sort((left, right) => {
-    const leftPriority = getPracticalArticlePriority(left, sources);
-    const rightPriority = getPracticalArticlePriority(right, sources);
-    if (leftPriority !== rightPriority) return rightPriority - leftPriority;
-    return (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "");
-  });
-}
-
-function getTranscriptPriority(transcript: Transcript, sources: Source[]) {
-  const source = sources.find((entry) => entry.id === transcript.sourceId);
-  const sourceTypePriority: Record<NonNullable<Source["type"]>, number> = {
-    "youtube-channel": 40,
-    clinic: 36,
-    transcript: 34,
-    website: 28,
-    organization: 24,
-    "article-library": 22,
-    "document-library": 18,
-    faq: 16,
-    "research-material-site": 14,
-    community: 10,
-    pdf: 8,
-    "literature-index": 0,
-    "personal-notes": 4,
-  };
-  const evidenceStylePriority: Record<NonNullable<Source["evidenceStyle"]>, number> = {
-    educational: 28,
-    mixed: 20,
-    editorial: 18,
-    anecdotal: 10,
-    commercial: 4,
-  };
-  return (
-    (source ? sourceTypePriority[source.type] ?? 0 : 0) +
-    (source ? evidenceStylePriority[source.evidenceStyle] ?? 0 : 0) +
-    (transcript.importMeta ? 2 : 0)
-  );
-}
-
-function sortTranscripts(
-  transcripts: Transcript[],
-  sources: Source[],
-) {
-  return [...transcripts].sort((left, right) => {
-    const leftPriority = getTranscriptPriority(left, sources);
-    const rightPriority = getTranscriptPriority(right, sources);
-    if (leftPriority !== rightPriority) return rightPriority - leftPriority;
-    return (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "");
-  });
 }
 
 function buildPkCurvePath(profile: PeptidePharmacokineticProfile) {

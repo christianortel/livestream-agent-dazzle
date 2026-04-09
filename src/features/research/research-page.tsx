@@ -12,6 +12,12 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { isPublicCreatorSourceId } from "@/lib/catalog";
+import {
+  sortDocumentsForReadingGuidance,
+  sortLiteratureArticles,
+  sortPracticalArticles,
+  sortTranscripts,
+} from "@/lib/reading";
 import type { Article, Document, Transcript } from "@/types/models";
 
 type ResearchView = "overview" | "studies" | "creator-insights" | "guides" | "ai-research";
@@ -266,35 +272,65 @@ export function ResearchPage() {
     () => new Map(data.sources.map((source) => [source.id, source])),
     [data.sources],
   );
+  const articleCitationCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const citation of data.sourceCitations) {
+      if (citation.entityType !== "article") continue;
+      counts.set(citation.entityId, (counts.get(citation.entityId) ?? 0) + 1);
+    }
+    return counts;
+  }, [data.sourceCitations]);
+  const documentCitationCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const citation of data.sourceCitations) {
+      if (citation.entityType !== "document") continue;
+      counts.set(citation.entityId, (counts.get(citation.entityId) ?? 0) + 1);
+    }
+    return counts;
+  }, [data.sourceCitations]);
+  const transcriptCitationCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const citation of data.sourceCitations) {
+      if (citation.entityType !== "transcript") continue;
+      counts.set(citation.entityId, (counts.get(citation.entityId) ?? 0) + 1);
+    }
+    return counts;
+  }, [data.sourceCitations]);
 
   const studies = useMemo(
-    () => data.articles.filter((item) => item.sourceId === "src-pubmed").slice(0, 8),
-    [data.articles],
+    () =>
+      sortLiteratureArticles(
+        data.articles.filter((item) => item.sourceId === "src-pubmed"),
+        data.sources,
+        articleCitationCounts,
+      ).slice(0, 8),
+    [articleCitationCounts, data.articles, data.sources],
   );
 
   const creatorArticles = useMemo(
     () =>
-      data.articles
-        .filter((item) => isPublicCreatorSourceId(item.sourceId))
-        .sort((left, right) =>
-          (right.publishedAt ?? right.updatedAt).localeCompare(left.publishedAt ?? left.updatedAt),
-        )
-        .slice(0, 5),
-    [data.articles],
+      sortPracticalArticles(
+        data.articles.filter((item) => isPublicCreatorSourceId(item.sourceId)),
+        data.sources,
+        articleCitationCounts,
+      ).slice(0, 5),
+    [articleCitationCounts, data.articles, data.sources],
   );
 
   const creatorTranscripts = useMemo(
     () =>
-      data.transcripts
-        .filter((item) => isPublicCreatorSourceId(item.sourceId))
-        .sort((left, right) =>
-          (right.publishedAt ?? right.updatedAt).localeCompare(left.publishedAt ?? left.updatedAt),
-        )
-        .slice(0, 5),
-    [data.transcripts],
+      sortTranscripts(
+        data.transcripts.filter((item) => isPublicCreatorSourceId(item.sourceId)),
+        data.sources,
+        transcriptCitationCounts,
+      ).slice(0, 5),
+    [data.sources, data.transcripts, transcriptCitationCounts],
   );
 
-  const guides = useMemo(() => data.documents.slice(0, 8), [data.documents]);
+  const guides = useMemo(
+    () => sortDocumentsForReadingGuidance(data.documents, data.sources, documentCitationCounts).slice(0, 8),
+    [data.documents, data.sources, documentCitationCounts],
+  );
 
   const studyReaderItems = useMemo<ReaderItem[]>(
     () =>

@@ -3478,9 +3478,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 198. Finish reading UX ordering and starting-point guidance
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - make best-starting-reading and most-important-reading guidance more consistent across the public research flow
+  - article, document, and transcript catalogs now surface a consistent `Start here` panel instead of leaving users in a flat corpus-style grid with no first-read guidance
+  - the public research hub, compound reading modules, and public reading catalogs now share the same reading-priority layer for literature, practical articles, transcripts, and long-form guides instead of drifting across separate sorting rules
+  - public reading flow now consistently tells users what to open first and what matters next without turning the site into a raw source dump
 
 ### 199. Run a broken-link and open-original consistency sweep
 

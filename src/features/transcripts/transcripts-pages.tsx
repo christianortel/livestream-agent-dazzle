@@ -3,14 +3,20 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PeptideCard, TopicCard, TranscriptCard } from "@/components/cards";
 import { EmptyState } from "@/components/empty-state";
+import { ReadingPriorityPanel } from "@/components/reading-priority-panel";
 import { ResearchWorkbenchHeader } from "@/components/research-workbench-header";
 import { SourceCitationCard } from "@/components/source-citation-card";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
 import { getPeptidePresentation } from "@/lib/catalog";
+import { sortTranscripts } from "@/lib/reading";
 
 const INITIAL_VISIBLE_TRANSCRIPTS = 18;
 const LOAD_MORE_TRANSCRIPTS = 18;
+
+function pluralize(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
 
 export function TranscriptsPage() {
   const data = useVaultData();
@@ -89,6 +95,33 @@ export function TranscriptsPage() {
     const sourced = items.filter((item) => item.importMeta || item.sourceId).length;
     return { sourced, linked, citations };
   }, [citationCounts, items]);
+  const recommendedItems = useMemo(
+    () =>
+      sortTranscripts(items, data.sources, citationCounts)
+        .slice(0, 4)
+        .map((item) => ({
+          id: item.id,
+          title: item.title,
+          summary: item.summary,
+          href: `/transcripts/${item.slug}`,
+          kindLabel: "Transcript",
+          metaLabel: item.channelName ? `${item.channelName} transcript` : "Transcript reading",
+          reason: [
+            (citationCounts.get(item.id) ?? 0) > 0
+              ? `${pluralize(citationCounts.get(item.id) ?? 0, "supporting passage")}`
+              : null,
+            item.relatedPeptideIds.length > 0
+              ? `${pluralize(item.relatedPeptideIds.length, "linked compound")}`
+              : null,
+            data.sources.find((entry) => entry.id === item.sourceId)?.name ?? item.channelName,
+          ]
+            .filter(Boolean)
+            .slice(0, 3)
+            .join(" • "),
+          chips: [...item.tags.slice(0, 2)],
+        })),
+    [citationCounts, data.sources, items],
+  );
 
   const trackOptions = [
     { value: "", label: "All tracks" },
@@ -146,6 +179,18 @@ export function TranscriptsPage() {
           <label className="flex items-center gap-3 text-sm text-slate-300"><input checked={citationsOnly} onChange={(event) => setParams((current) => { if (event.target.checked) current.set("citations", "true"); else current.delete("citations"); return current; })} type="checkbox" />Supporting passages only</label>
         </div>
         <div>
+          {recommendedItems.length ? (
+            <div className="mb-6">
+              <ReadingPriorityPanel
+                browseHref="/research?view=creator-insights"
+                browseLabel="Open creator-insights hub"
+                description="Start with the transcript that carries the strongest public signal first, then move through the next creator reads in order instead of treating the catalog like a flat dump."
+                eyebrow="Start here"
+                items={recommendedItems}
+                title="Best starting reading in this transcript view"
+              />
+            </div>
+          ) : null}
           <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <div className="panel space-y-2 p-4">
               <div className="eyebrow">Visible results</div>

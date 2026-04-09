@@ -3,15 +3,21 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DocumentCard, PeptideCard, TopicCard } from "@/components/cards";
 import { EmptyState } from "@/components/empty-state";
+import { ReadingPriorityPanel } from "@/components/reading-priority-panel";
 import { ResearchWorkbenchHeader } from "@/components/research-workbench-header";
 import { SourceCitationCard } from "@/components/source-citation-card";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
 import { getPeptidePresentation } from "@/lib/catalog";
+import { sortDocumentsForReadingGuidance } from "@/lib/reading";
 import { formatCitationPageRange } from "@/lib/utils";
 
 const INITIAL_VISIBLE_DOCUMENTS = 18;
 const LOAD_MORE_DOCUMENTS = 18;
+
+function pluralize(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
 
 function toFileUrl(localPath: string) {
   if (/^file:\/\//i.test(localPath)) return localPath;
@@ -42,6 +48,45 @@ export function DocumentsPage() {
   const visibleCitationCount = data.sourceCitations.filter((citation) =>
     items.some((item) => citation.entityType === "document" && citation.entityId === item.id),
   ).length;
+  const citationCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const citation of data.sourceCitations) {
+      if (citation.entityType !== "document") continue;
+      counts.set(citation.entityId, (counts.get(citation.entityId) ?? 0) + 1);
+    }
+    return counts;
+  }, [data.sourceCitations]);
+  const recommendedItems = useMemo(
+    () =>
+      sortDocumentsForReadingGuidance(items, data.sources, citationCounts)
+        .slice(0, 4)
+        .map((item) => ({
+          id: item.id,
+          title: item.title,
+          summary: item.summary,
+          href: `/documents/${item.slug}`,
+          kindLabel: "Guide",
+          metaLabel: item.pageCount ? `${item.pageCount} page document` : "Reference document",
+          reason: [
+            item.pageCount ? `${pluralize(item.pageCount, "page")}` : null,
+            (citationCounts.get(item.id) ?? 0) > 0
+              ? `${pluralize(citationCounts.get(item.id) ?? 0, "supporting passage")}`
+              : null,
+            item.relatedEntityIds.length > 0
+              ? `${pluralize(item.relatedEntityIds.length, "linked entity")}`
+              : null,
+            data.sources.find((entry) => entry.id === item.sourceId)?.name ?? item.fileName,
+          ]
+            .filter(Boolean)
+            .slice(0, 3)
+            .join(" • "),
+          chips: [
+            ...(item.importMeta?.packLabel ? [item.importMeta.packLabel] : []),
+            ...item.tags.slice(0, 2),
+          ],
+        })),
+    [citationCounts, data.sources, items],
+  );
 
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE_DOCUMENTS);
@@ -97,6 +142,18 @@ export function DocumentsPage() {
           </button>
         </div>
         <div>
+          {recommendedItems.length ? (
+            <div className="mb-6">
+              <ReadingPriorityPanel
+                browseHref="/research?view=guides"
+                browseLabel="Open research guides view"
+                description="Start with the strongest guide or long-form reference first, then expand into the next documents only after you have the main frame."
+                eyebrow="Start here"
+                items={recommendedItems}
+                title="Best starting reading in this document view"
+              />
+            </div>
+          ) : null}
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-300">
               Showing {visibleItems.length} of {items.length}

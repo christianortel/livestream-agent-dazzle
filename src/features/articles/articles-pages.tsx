@@ -3,15 +3,21 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ArticleCard, PeptideCard, TopicCard } from "@/components/cards";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EmptyState } from "@/components/empty-state";
+import { ReadingPriorityPanel } from "@/components/reading-priority-panel";
 import { ResearchWorkbenchHeader } from "@/components/research-workbench-header";
 import { SourceCitationCard } from "@/components/source-citation-card";
 import { useVaultData } from "@/hooks/use-vault-data";
 import { recordRecentView } from "@/lib/actions";
 import { getPeptidePresentation } from "@/lib/catalog";
+import { sortArticlesForReadingGuidance, sortLiteratureArticles, sortPracticalArticles } from "@/lib/reading";
 import { formatCitationPageRange } from "@/lib/utils";
 
 const INITIAL_VISIBLE_ARTICLES = 18;
 const LOAD_MORE_ARTICLES = 18;
+
+function pluralize(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
 
 export function ArticlesPage() {
   const data = useVaultData();
@@ -108,6 +114,49 @@ export function ArticlesPage() {
     const literature = items.filter((item) => item.sourceId === "src-pubmed").length;
     return { pmids, linked, citations, literature };
   }, [citationCounts, items]);
+  const recommendedItems = useMemo(() => {
+    const literature = sortLiteratureArticles(
+      items.filter((item) => item.sourceId === "src-pubmed" || Boolean(item.importMeta?.attributes?.PMID)),
+      data.sources,
+      citationCounts,
+    );
+    const practical = sortPracticalArticles(
+      items.filter((item) => item.sourceId !== "src-pubmed" && !item.importMeta?.attributes?.PMID),
+      data.sources,
+      citationCounts,
+    );
+    return sortArticlesForReadingGuidance(items, data.sources, citationCounts)
+      .slice(0, 4)
+      .map((item) => {
+        const sourceRecord = data.sources.find((entry) => entry.id === item.sourceId);
+        const reasons = [
+          item.importMeta?.attributes?.PMID ? "PMID-linked literature" : null,
+          item.importMeta?.attributes?.DOI ? "DOI-linked source" : null,
+          (citationCounts.get(item.id) ?? 0) > 0
+            ? `${pluralize(citationCounts.get(item.id) ?? 0, "supporting passage")}`
+            : null,
+          item.relatedPeptideIds.length > 0
+            ? `${pluralize(item.relatedPeptideIds.length, "linked compound")}`
+            : null,
+          sourceRecord?.name ?? item.sourceSite,
+        ].filter(Boolean) as string[];
+        return {
+          id: item.id,
+          title: item.title,
+          summary: item.summary,
+          href: `/articles/${item.slug}`,
+          kindLabel: item.importMeta?.attributes?.PMID ? "Study" : "Article",
+          metaLabel:
+            literature.some((entry) => entry.id === item.id)
+              ? "Study-backed reading"
+              : practical.some((entry) => entry.id === item.id)
+                ? "Creator or practical reading"
+                : "Article reading",
+          reason: reasons.slice(0, 3).join(" • "),
+          chips: [item.sourceSite, ...item.tags.slice(0, 2)].filter(Boolean),
+        };
+      });
+  }, [citationCounts, data.sources, items]);
 
   const trackOptions = [
     { value: "", label: "All tracks" },
@@ -171,6 +220,18 @@ export function ArticlesPage() {
           <label className="flex items-center gap-3 text-sm text-slate-300"><input checked={hasDoiOnly} onChange={(event) => setParams((current) => { if (event.target.checked) current.set("doi", "true"); else current.delete("doi"); return current; })} type="checkbox" />Has DOI</label>
         </div>
         <div>
+          {recommendedItems.length ? (
+            <div className="mb-6">
+              <ReadingPriorityPanel
+                browseHref="/research"
+                browseLabel="Back to research hub"
+                description="Use one consistent sequence here: open the strongest study-backed or compound-linked article first, then branch into the next highest-signal reads."
+                eyebrow="Start here"
+                items={recommendedItems}
+                title="Best starting reading in this article view"
+              />
+            </div>
+          ) : null}
           <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <div className="panel space-y-2 p-4">
               <div className="eyebrow">Visible results</div>
