@@ -3447,9 +3447,10 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 194. Add compound-page evidence modules for creator and practical article links
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - surface practical and creator-backed reading directly on compound pages in a separate public module
+  - added a dedicated creator and practical article module on compound detail pages so non-literature reading is surfaced directly instead of being mixed into a generic article dump
+  - split general article handling into featured practical reads versus overflow reading, and wired the navigator plus companion jump cards to the new practical-reading section
 
 ### 195. Add compound-page evidence modules for transcript links
 

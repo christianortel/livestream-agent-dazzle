@@ -137,6 +137,49 @@ function sortLiteratureArticles(
   });
 }
 
+function getPracticalArticlePriority(article: Article, sources: Source[]) {
+  const source = sources.find((entry) => entry.id === article.sourceId);
+  const sourceTypePriority: Record<NonNullable<Source["type"]>, number> = {
+    "article-library": 50,
+    faq: 45,
+    clinic: 40,
+    website: 36,
+    organization: 34,
+    "research-material-site": 32,
+    "youtube-channel": 30,
+    "document-library": 26,
+    pdf: 20,
+    "literature-index": 0,
+    community: 12,
+    transcript: 8,
+    "personal-notes": 4,
+  };
+  const evidenceStylePriority: Record<NonNullable<Source["evidenceStyle"]>, number> = {
+    educational: 30,
+    editorial: 26,
+    mixed: 18,
+    anecdotal: 10,
+    commercial: 4,
+  };
+  return (
+    (source ? sourceTypePriority[source.type] ?? 0 : 0) +
+    (source ? evidenceStylePriority[source.evidenceStyle] ?? 0 : 0) +
+    (article.importMeta ? 2 : 0)
+  );
+}
+
+function sortPracticalArticles(
+  articles: Article[],
+  sources: Source[],
+) {
+  return [...articles].sort((left, right) => {
+    const leftPriority = getPracticalArticlePriority(left, sources);
+    const rightPriority = getPracticalArticlePriority(right, sources);
+    if (leftPriority !== rightPriority) return rightPriority - leftPriority;
+    return (right.publishedAt ?? "").localeCompare(left.publishedAt ?? "");
+  });
+}
+
 function buildPkCurvePath(profile: PeptidePharmacokineticProfile) {
   const width = 560;
   const height = 220;
@@ -592,10 +635,12 @@ export function PeptideDetailPage() {
     relatedArticles.filter((article) => isLiteratureArticle(article, data.sources)),
     data.sources,
   );
-  const generalArticles = relatedArticles.filter(
+  const generalArticles = sortPracticalArticles(relatedArticles.filter(
     (article) => !literatureArticles.some((entry) => entry.id === article.id),
-  );
+  ), data.sources);
   const featuredLiteratureArticles = literatureArticles.slice(0, 4);
+  const featuredPracticalArticles = generalArticles.slice(0, 4);
+  const remainingPracticalArticles = generalArticles.slice(featuredPracticalArticles.length);
   const relatedDocuments = data.documents.filter((document) =>
     document.relatedEntityIds.includes(item.id),
   );
@@ -733,6 +778,7 @@ export function PeptideDetailPage() {
     ...(item.potentialResearchFields?.length ? [["Research", "#research"] as const] : []),
     ...(compoundGuide?.researchIndications?.length ? [["Indications", "#indications"] as const] : []),
     ...(literatureArticles.length ? [["Literature", "#literature-links"] as const] : []),
+    ...(generalArticles.length ? [["Practical reading", "#practical-articles"] as const] : []),
     ...(compoundGuide?.protocolFacts?.length || compoundGuide?.reconstitutionSteps?.length
       ? [["Protocols", "#protocols"] as const]
       : []),
@@ -740,7 +786,7 @@ export function PeptideDetailPage() {
     ...(vendorProducts.length ? [["Product", "#product"] as const] : []),
     ...(!vendorProducts.length && vendors.length ? [["Vendor context", "#vendor-context"] as const] : []),
     ...(relatedPeptides.length ? [["Related compounds", "#related"] as const] : []),
-    ...(generalArticles.length ? [["Articles", "#related-articles"] as const] : []),
+    ...(remainingPracticalArticles.length ? [["More articles", "#related-articles"] as const] : []),
     ...(relatedDocuments.length ? [["Documents", "#related-documents"] as const] : []),
     ...(relatedTranscripts.length ? [["Transcripts", "#related-transcripts"] as const] : []),
   ];
@@ -848,10 +894,10 @@ export function PeptideDetailPage() {
                   </a>
                 ) : null}
                 {generalArticles.length ? (
-                  <a className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/10" href="#related-articles">
-                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Articles</div>
+                  <a className="rounded-[1.35rem] border border-emerald-400/20 bg-emerald-400/10 p-4 transition hover:bg-emerald-400/15" href="#practical-articles">
+                    <div className="text-xs uppercase tracking-[0.18em] text-emerald-100/80">Practical reading</div>
                     <div className="mt-2 text-lg font-semibold text-white">{generalArticles.length}</div>
-                    <div className="mt-1 text-sm text-slate-300">Open practical writeups</div>
+                    <div className="mt-1 text-sm text-slate-200">Open creator and practical reads</div>
                   </a>
                 ) : null}
                 {relatedDocuments.length ? (
@@ -1143,6 +1189,37 @@ export function PeptideDetailPage() {
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
                   {featuredLiteratureArticles.map((entry) => (
+                    <ArticleCard article={entry} key={entry.id} />
+                  ))}
+                </div>
+              </div>
+            </DetailSection>
+          ) : null}
+
+          {generalArticles.length ? (
+            <DetailSection eyebrow="Practical reading" title="Creator and practical article links">
+              <div className="space-y-5" id="practical-articles">
+                <div className="rounded-[1.5rem] border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm leading-7 text-slate-200">
+                  This section surfaces the strongest creator-backed and practical article reads for {item.name}
+                  without mixing them into the literature module. Use it when you want applied framing, implementation
+                  context, or public educational walkthroughs after checking the direct literature backbone.
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Practical reads</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{generalArticles.length}</div>
+                  </div>
+                  <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Shown here</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{featuredPracticalArticles.length}</div>
+                  </div>
+                  <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4">
+                    <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Additional reads</div>
+                    <div className="mt-2 text-lg font-semibold text-white">{remainingPracticalArticles.length}</div>
+                  </div>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {featuredPracticalArticles.map((entry) => (
                     <ArticleCard article={entry} key={entry.id} />
                   ))}
                 </div>
@@ -1448,11 +1525,11 @@ export function PeptideDetailPage() {
             </div>
           ) : null}
 
-          {generalArticles.length ? (
+          {remainingPracticalArticles.length ? (
             <div className="space-y-4" id="related-articles">
-              <h2 className="section-title">Related articles</h2>
+              <h2 className="section-title">More article reading</h2>
               <div className="grid gap-4 md:grid-cols-2">
-                {generalArticles.map((entry) => (
+                {remainingPracticalArticles.map((entry) => (
                   <ArticleCard article={entry} key={entry.id} />
                 ))}
               </div>
