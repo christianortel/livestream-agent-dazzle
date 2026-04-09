@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useVaultData } from "@/hooks/use-vault-data";
+import { getTopicLinkedPeptides } from "@/lib/catalog";
 import type { Article, Document, Transcript } from "@/types/models";
 
 type AppearanceReadingItem = {
@@ -88,6 +89,18 @@ function toReadingItem(record: Article | Document | Transcript, kind: Appearance
   };
 }
 
+function isAppearanceSupportRow(slug: string, name: string) {
+  const normalizedName = name.toLowerCase();
+  return (
+    slug.includes("blend") ||
+    slug.includes("cu-glow") ||
+    normalizedName.includes("blend") ||
+    normalizedName.includes("serum") ||
+    normalizedName.includes("cream") ||
+    normalizedName.includes("balm")
+  );
+}
+
 export function AppearancePage() {
   const data = useVaultData();
   const appearanceTopic = data.topics.find((item) => item.id === "topic-appearance");
@@ -103,7 +116,6 @@ export function AppearancePage() {
           item.categoryIds.includes("cat-cosmetic") ||
           item.topicIds.includes("topic-sexual-health"),
       )
-      .slice(0, 4)
       .map((item) => toReadingItem(item, "Article"));
 
     const documents = data.documents
@@ -113,7 +125,6 @@ export function AppearancePage() {
           item.categoryIds.includes("cat-cosmetic") ||
           item.topicIds.includes("topic-recovery"),
       )
-      .slice(0, 3)
       .map((item) => toReadingItem(item, "Document"));
 
     const transcripts = data.transcripts
@@ -123,23 +134,52 @@ export function AppearancePage() {
           item.topicIds.includes("topic-sexual-health") ||
           item.topicIds.includes("topic-recovery"),
       )
-      .slice(0, 3)
       .map((item) => toReadingItem(item, "Transcript"));
 
-    return [...articles, ...documents, ...transcripts];
+    const deduped = new Map<string, AppearanceReadingItem>();
+    for (const item of [...articles, ...documents, ...transcripts]) {
+      deduped.set(`${item.kind}:${item.id}`, item);
+    }
+
+    return [...deduped.values()].sort((left, right) => {
+      if (left.kind !== right.kind) return left.kind.localeCompare(right.kind);
+      return left.title.localeCompare(right.title);
+    });
   }, [data.articles, data.documents, data.transcripts]);
 
-  const linkedPeptides = useMemo(
-    () =>
-      data.peptides.filter(
-        (item) =>
-          item.topicIds.includes("topic-appearance") ||
-          item.topicIds.includes("topic-sexual-health") ||
-          item.topicIds.includes("topic-recovery") ||
-          item.categoryIds.includes("cat-cosmetic"),
-      ),
-    [data.peptides],
-  );
+  const appearanceLinkedPeptides = useMemo(() => {
+    if (appearanceTopic) {
+      return getTopicLinkedPeptides(data, appearanceTopic);
+    }
+
+    return data.peptides.filter(
+      (item) =>
+        item.topicIds.includes("topic-appearance") ||
+        item.topicIds.includes("topic-sexual-health") ||
+        item.topicIds.includes("topic-recovery") ||
+        item.categoryIds.includes("cat-cosmetic"),
+    );
+  }, [appearanceTopic, data]);
+
+  const coreAppearancePeptides = useMemo(() => {
+    const coreIds = new Set(appearanceTopic?.relatedPeptideIds ?? []);
+    return appearanceLinkedPeptides.filter((item) => coreIds.has(item.id));
+  }, [appearanceLinkedPeptides, appearanceTopic]);
+
+  const supportAppearancePeptides = useMemo(() => {
+    const coreIds = new Set(coreAppearancePeptides.map((item) => item.id));
+    return appearanceLinkedPeptides.filter(
+      (item) => !coreIds.has(item.id) && isAppearanceSupportRow(item.slug, item.name),
+    );
+  }, [appearanceLinkedPeptides, coreAppearancePeptides]);
+
+  const adjacentAppearancePeptides = useMemo(() => {
+    const excludedIds = new Set([
+      ...coreAppearancePeptides.map((item) => item.id),
+      ...supportAppearancePeptides.map((item) => item.id),
+    ]);
+    return appearanceLinkedPeptides.filter((item) => !excludedIds.has(item.id));
+  }, [appearanceLinkedPeptides, coreAppearancePeptides, supportAppearancePeptides]);
 
   const [selectedId, setSelectedId] = useState("");
   const activeItem = readingItems.find((item) => item.id === selectedId) ?? readingItems[0];
@@ -174,6 +214,12 @@ export function AppearancePage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-cyan-100">
+            {appearanceLinkedPeptides.length} mapped entities
+          </span>
+          <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-slate-300">
+            {readingItems.length} linked reading entries
+          </span>
           {appearanceCategory ? (
             <Link
               className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-slate-300"
@@ -235,7 +281,7 @@ export function AppearancePage() {
               <h2 className="section-title">Appearance reading workspace</h2>
               <p className="max-w-3xl text-sm leading-7 text-slate-300">
                 Appearance, tanning, and repair-to-aesthetics reading now lives in one public lane
-                instead of being scattered across topic pages, recovery notes, and mixed research browse.
+                instead of stopping at a thin first slice across topic pages, recovery notes, and mixed research browse.
               </p>
             </div>
 
@@ -340,30 +386,61 @@ export function AppearancePage() {
         <Card className="space-y-4 p-5">
           <div className="flex items-center gap-2 text-white">
             <SunMedium className="h-4 w-4 text-cyan-300" />
-            <h2 className="text-lg font-semibold">Compounds tied to appearance questions</h2>
+            <h2 className="text-lg font-semibold">Full mapped appearance lane</h2>
           </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            {linkedPeptides.slice(0, 8).map((peptide) => (
-              <Link
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.06]"
-                key={peptide.id}
-                to={`/peptides/${peptide.slug}`}
-              >
-                <div className="flex items-start justify-between gap-3">
+          <div className="space-y-5">
+            {[
+              {
+                title: "Core appearance compounds",
+                description:
+                  "The flagship appearance lane: tanning, melanocortin crossover, copper-peptide repair crossover, and the main compounds users actually start from.",
+                items: coreAppearancePeptides,
+              },
+              {
+                title: "Adjacent appearance compounds",
+                description:
+                  "Real appearance-adjacent compounds that belong in the lane without being treated like the main tanning or cosmetic anchors.",
+                items: adjacentAppearancePeptides,
+              },
+              {
+                title: "Support and topical rows",
+                description:
+                  "Support-product and blend rows that should stay visible, but clearly separated from the core compound lane so shelf clutter does not masquerade as core evidence.",
+                items: supportAppearancePeptides,
+              },
+            ]
+              .filter((section) => section.items.length > 0)
+              .map((section) => (
+                <div className="space-y-3" key={section.title}>
                   <div>
-                    <div className="text-sm font-semibold text-white">{peptide.name}</div>
-                    <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
-                      {peptide.summary}
-                    </div>
+                    <div className="text-sm font-semibold text-white">{section.title}</div>
+                    <div className="mt-1 text-sm leading-6 text-slate-400">{section.description}</div>
                   </div>
-                  <ArrowRight className="mt-0.5 h-4 w-4 text-slate-500" />
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {section.items.map((peptide) => (
+                      <Link
+                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/[0.06]"
+                        key={peptide.id}
+                        to={`/peptides/${peptide.slug}`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <div className="text-sm font-semibold text-white">{peptide.name}</div>
+                            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-slate-500">
+                              {peptide.summary}
+                            </div>
+                          </div>
+                          <ArrowRight className="mt-0.5 h-4 w-4 text-slate-500" />
+                        </div>
+                        <div className="mt-3 text-sm leading-6 text-slate-300">
+                          {peptide.quickFacts?.slice(0, 2).map((fact) => fact.value).join(" / ") ||
+                            "Linked because this record repeatedly appears in appearance, tanning, or repair-to-aesthetics discussions."}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-3 text-sm leading-6 text-slate-300">
-                  {peptide.quickFacts?.slice(0, 2).map((fact) => fact.value).join(" / ") ||
-                    "Linked because this record repeatedly appears in appearance, tanning, or repair-to-aesthetics discussions."}
-                </div>
-              </Link>
-            ))}
+              ))}
           </div>
         </Card>
       </section>

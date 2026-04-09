@@ -1003,17 +1003,21 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 54. Looksmaxing expansion
 
-  - Status: `Partial`
+  - Status: `Done`
   - Notes:
-    - the first public appearance slice is now live as `Appearance, Skin & Tanning`
+    - the public appearance lane is now live as `Appearance, Skin & Tanning`
     - home and category browse now surface that lane intentionally
     - the lane is now featured in the category system instead of staying buried in the taxonomy
-    - a first browsable appearance topic now exists for GHK-Cu, Melanotan II, and PT-141
+    - a browsable appearance topic exists for GHK-Cu, Melanotan I, Melanotan II, and PT-141
     - home and the topics index now prioritize that appearance topic in the public browse flow
-    - the lane now has first-pass attached reading context through the existing mechanism/pharmacology article, document, and transcript
+    - the lane now has a full linked reading workspace instead of stopping at a first-pass subset
     - the lane now has a second crossover reading branch through existing GHK-Cu recovery material
-    - this lane is intentionally deferred to the end while the remaining non-appearance backlog is closed
-    - broader looksmaxing depth is still not built out yet
+    - the dedicated appearance page now surfaces the full mapped lane instead of clipping it to a partial subset
+    - the page now separates:
+      - core appearance compounds
+      - adjacent appearance compounds
+      - support and topical rows
+    - the lane stays evidence-bound by keeping support-product rows visible but clearly separated from the core compound path
 
 ### 55. Pickup / dating-related expansion
 
@@ -3338,10 +3342,16 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 183. Expand the appearance / skin / tanning lane beyond the first public slice
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining appearance-lane expansion gap acknowledged in `### 54`
-  - keep the lane honest and evidence-bound
+  - closed the remaining appearance-lane expansion gap acknowledged in `### 54`
+  - the live appearance page now surfaces the full mapped lane from current source instead of truncating the compound set
+  - the lane now distinguishes:
+    - flagship appearance compounds
+    - adjacent appearance compounds
+    - support and topical rows
+  - linked appearance reading now renders the full attached public reading lane instead of a first-slice subset
+  - the expansion stays honest by separating support-product rows from the core compound lane instead of treating them as equivalent evidence anchors
 
 ### 184. Expand the sexual-health / libido lane beyond the first public slice
 
