@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-04-09T23:18:54.227Z",
+  "generatedAt": "2026-04-09T23:31:47.412Z",
   "bundles": [
     {
       "vendor": "activepharm",
@@ -5496,6 +5496,2552 @@
           "classification": "supply",
           "notes": "Tracked supply row kept on the vendor shelf, but not treated as a peptide compound entity.",
           "capturedAt": "2026-04-09T23:18:44.329Z"
+        }
+      ]
+    },
+    {
+      "vendor": "ruo-bio",
+      "sourceSite": "ruo.bio",
+      "fetchedAt": "2026-04-09T23:31:21.484Z",
+      "runNotes": [
+        "Imported from the public RUO.bio product sitemap.",
+        "Exact product routes are visible, but direct product detail currently resolves through the registration shell."
+      ],
+      "vendors": [
+        {
+          "id": "vendor-ruo-bio",
+          "slug": "ruo-bio",
+          "name": "RUO.bio",
+          "description": "Public sitemap-backed peptide catalog vendor with exact product routes exposed while richer product detail currently resolves through the registration shell.",
+          "shortDescription": "Public exact product routes with register-gated detail.",
+          "websiteUrl": "https://ruo.bio/",
+          "peptideCount": 0,
+          "categories": [
+            "Peptides",
+            "Bioregulators",
+            "Support"
+          ],
+          "ratings": {},
+          "contact": [
+            {
+              "label": "Website",
+              "value": "https://ruo.bio/",
+              "url": "https://ruo.bio/"
+            },
+            {
+              "label": "Shop",
+              "value": "https://ruo.bio/shop/",
+              "url": "https://ruo.bio/shop/"
+            }
+          ],
+          "couponCodes": [
+            "TAT"
+          ],
+          "featured": false,
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "listUrl": "https://ruo.bio/shop/",
+            "detailUrl": "https://ruo.bio/product-sitemap.xml",
+            "notes": "Exact RUO.bio product routes are recoverable from the public product sitemap, but direct product detail currently resolves through the registration shell.",
+            "attributes": {
+              "detailShellGate": "register",
+              "publicExactSlugProducts": "97"
+            },
+            "fieldOrigins": {
+              "description": "vendor-ingestion",
+              "contact": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        }
+      ],
+      "vendorProducts": [
+        {
+          "id": "product-ruo-bio-cerebroprotein-hydrolysate-215mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-cerebrolysin",
+          "slug": "ruo-bio-cerebroprotein-hydrolysate-215mg",
+          "name": "Cerebroprotein Hydrolysate 215MG",
+          "productUrl": "https://ruo.bio/product/cerebroprotein-hydrolysate-215mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/cerebro.png",
+          "weight": "215MG",
+          "aliasHints": [
+            "cerebroprotein hydrolysate 215mg",
+            "cerebroprotein",
+            "hydrolysate",
+            "215mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.480Z",
+            "detailUrl": "https://ruo.bio/product/cerebroprotein-hydrolysate-215mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.480Z",
+          "updatedAt": "2026-04-09T23:31:21.480Z"
+        },
+        {
+          "id": "product-ruo-bio-ghrp-2-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ghrp-2",
+          "slug": "ruo-bio-ghrp-2-5mg",
+          "name": "Ghrp 2 5MG",
+          "productUrl": "https://ruo.bio/product/ghrp-2-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ghrp2.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "ghrp 2 5mg",
+            "ghrp",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.480Z",
+            "detailUrl": "https://ruo.bio/product/ghrp-2-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.480Z",
+          "updatedAt": "2026-04-09T23:31:21.480Z"
+        },
+        {
+          "id": "product-ruo-bio-ghrp-6-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ghrp-6",
+          "slug": "ruo-bio-ghrp-6-5mg",
+          "name": "Ghrp 6 5MG",
+          "productUrl": "https://ruo.bio/product/ghrp-6-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ghrp6.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "ghrp 6 5mg",
+            "ghrp",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.480Z",
+            "detailUrl": "https://ruo.bio/product/ghrp-6-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.480Z",
+          "updatedAt": "2026-04-09T23:31:21.480Z"
+        },
+        {
+          "id": "product-ruo-bio-fgl",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-fgl",
+          "slug": "ruo-bio-fgl",
+          "name": "Fgl",
+          "productUrl": "https://ruo.bio/product/fgl/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/fgl-1.png",
+          "aliasHints": [
+            "fgl"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.480Z",
+            "detailUrl": "https://ruo.bio/product/fgl/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.480Z",
+          "updatedAt": "2026-04-09T23:31:21.480Z"
+        },
+        {
+          "id": "product-ruo-bio-peg-mgf-2mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-peg-mgf",
+          "slug": "ruo-bio-peg-mgf-2mg",
+          "name": "Peg Mgf 2MG",
+          "productUrl": "https://ruo.bio/product/peg-mgf-2mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/pegmgf.png",
+          "weight": "2MG",
+          "aliasHints": [
+            "peg mgf 2mg",
+            "peg",
+            "mgf",
+            "2mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/peg-mgf-2mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-thymosin-alpha-1-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-thymosin-alpha-1",
+          "slug": "ruo-bio-thymosin-alpha-1-5mg",
+          "name": "Thymosin Alpha 1 5MG",
+          "productUrl": "https://ruo.bio/product/thymosin-alpha-1-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ta1.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "thymosin alpha 1 5mg",
+            "thymosin",
+            "alpha",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/thymosin-alpha-1-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-dnsp-11-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-dnsp-11",
+          "slug": "ruo-bio-dnsp-11-10mg",
+          "name": "Dnsp 11 10MG",
+          "productUrl": "https://ruo.bio/product/dnsp-11-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/dnsp11.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "dnsp 11 10mg",
+            "dnsp",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/dnsp-11-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-oxytocin-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-oxytocin",
+          "slug": "ruo-bio-oxytocin-5mg",
+          "name": "Oxytocin 5MG",
+          "productUrl": "https://ruo.bio/product/oxytocin-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/oxy.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "oxytocin 5mg",
+            "oxytocin",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/oxytocin-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-selank-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-selank",
+          "slug": "ruo-bio-selank-5mg",
+          "name": "Selank 5MG",
+          "productUrl": "https://ruo.bio/product/selank-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/selank.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "selank 5mg",
+            "selank",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/selank-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-semax-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-semax",
+          "slug": "ruo-bio-semax-5mg",
+          "name": "Semax 5MG",
+          "productUrl": "https://ruo.bio/product/semax-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/semax.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "semax 5mg",
+            "semax",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/semax-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-bpc-157",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-bpc157",
+          "slug": "ruo-bio-bpc-157",
+          "name": "Bpc 157",
+          "productUrl": "https://ruo.bio/product/bpc-157/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/bpc1575mg.png",
+          "aliasHints": [
+            "bpc 157",
+            "bpc",
+            "157"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/bpc-157/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-b7-33-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-b7-33",
+          "slug": "ruo-bio-b7-33-10mg",
+          "name": "B7 33 10MG",
+          "productUrl": "https://ruo.bio/product/b7-33-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/b733.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "b7 33 10mg",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/b7-33-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-pt-141-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-pt-141",
+          "slug": "ruo-bio-pt-141-10mg",
+          "name": "Pt 141 10MG",
+          "productUrl": "https://ruo.bio/product/pt-141-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/pt141.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "pt 141 10mg",
+            "141",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/pt-141-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-pe-22-28",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-pe-22-28",
+          "slug": "ruo-bio-pe-22-28",
+          "name": "Pe 22 28",
+          "productUrl": "https://ruo.bio/product/pe-22-28/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/pe2228.png",
+          "aliasHints": [
+            "pe 22 28"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/pe-22-28/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-pnc-27-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-pnc-27",
+          "slug": "ruo-bio-pnc-27-5mg",
+          "name": "Pnc 27 5MG",
+          "productUrl": "https://ruo.bio/product/pnc-27-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/pnc27.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "pnc 27 5mg",
+            "pnc",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/pnc-27-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-snap8",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-snap-8",
+          "slug": "ruo-bio-snap8",
+          "name": "SNAP8",
+          "productUrl": "https://ruo.bio/product/snap8/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/snap8.png",
+          "aliasHints": [
+            "snap8"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/snap8/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-tb-500",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-tb500",
+          "slug": "ruo-bio-tb-500",
+          "name": "Tb 500",
+          "productUrl": "https://ruo.bio/product/tb-500/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/tb5-1.png",
+          "aliasHints": [
+            "tb 500",
+            "500"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/tb-500/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-nad-500mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-nad-plus",
+          "slug": "ruo-bio-nad-500mg",
+          "name": "Nad 500MG",
+          "productUrl": "https://ruo.bio/product/nad-500mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/nad-1.png",
+          "weight": "500MG",
+          "aliasHints": [
+            "nad 500mg",
+            "nad",
+            "500mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/nad-500mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-fladrafinil",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-fladrafinil",
+          "slug": "ruo-bio-fladrafinil",
+          "name": "Fladrafinil",
+          "productUrl": "https://ruo.bio/product/fladrafinil/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/Render_Mockup_4000_4000_2026-02-19-3-scaled.png",
+          "aliasHints": [
+            "fladrafinil"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/fladrafinil/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-meldonium-dihydrate-500mg-60-units",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-meldonium",
+          "slug": "ruo-bio-meldonium-dihydrate-500mg-60-units",
+          "name": "Meldonium Dihydrate 500MG 60 Units",
+          "productUrl": "https://ruo.bio/product/meldonium-dihydrate-500mg-60-units/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/12/Chromate_Job_31517-1.png",
+          "weight": "500MG",
+          "aliasHints": [
+            "meldonium dihydrate 500mg 60 units",
+            "meldonium",
+            "dihydrate",
+            "500mg",
+            "units"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/meldonium-dihydrate-500mg-60-units/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-follistatin-344-1mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-follistatin",
+          "slug": "ruo-bio-follistatin-344-1mg",
+          "name": "Follistatin 344 1MG",
+          "productUrl": "https://ruo.bio/product/follistatin-344-1mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/fsh1.png",
+          "weight": "1MG",
+          "aliasHints": [
+            "follistatin 344 1mg",
+            "follistatin",
+            "344",
+            "1mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/follistatin-344-1mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-aicar-50mg-coming-soon",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-aicar",
+          "slug": "ruo-bio-aicar-50mg-coming-soon",
+          "name": "Aicar 50MG",
+          "productUrl": "https://ruo.bio/product/aicar-50mg-coming-soon/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/10/aicar.png",
+          "weight": "50MG",
+          "aliasHints": [
+            "aicar 50mg",
+            "aicar",
+            "50mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.481Z",
+            "detailUrl": "https://ruo.bio/product/aicar-50mg-coming-soon/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.481Z",
+          "updatedAt": "2026-04-09T23:31:21.481Z"
+        },
+        {
+          "id": "product-ruo-bio-ace-031-1mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ace-031",
+          "slug": "ruo-bio-ace-031-1mg",
+          "name": "Ace 031 1MG",
+          "productUrl": "https://ruo.bio/product/ace-031-1mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ace031.png",
+          "weight": "1MG",
+          "aliasHints": [
+            "ace 031 1mg",
+            "ace",
+            "031",
+            "1mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/ace-031-1mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-cartalax",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-cartalax",
+          "slug": "ruo-bio-cartalax",
+          "name": "Cartalax",
+          "productUrl": "https://ruo.bio/product/cartalax/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/cartalax.png",
+          "aliasHints": [
+            "cartalax"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/cartalax/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-pinealon",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-pinealon",
+          "slug": "ruo-bio-pinealon",
+          "name": "Pinealon",
+          "productUrl": "https://ruo.bio/product/pinealon/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/pinealon.png",
+          "aliasHints": [
+            "pinealon"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/pinealon/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-sm04554-0-25-2-5mg-ml-30ml",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-sm-04554",
+          "slug": "ruo-bio-sm04554-0-25-2-5mg-ml-30ml",
+          "name": "SM04554 0 25 2 5MG Ml 30ML",
+          "productUrl": "https://ruo.bio/product/sm04554-0-25-2-5mg-ml-30ml/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/10/sm04554.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "sm04554 0 25 2 5mg ml 30ml",
+            "sm04554",
+            "5mg",
+            "30ml"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/sm04554-0-25-2-5mg-ml-30ml/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-fox04-dri-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-foxo4-dri",
+          "slug": "ruo-bio-fox04-dri-10mg",
+          "name": "FOX04 Dri 10MG",
+          "productUrl": "https://ruo.bio/product/fox04-dri-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/fox04.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "fox04 dri 10mg",
+            "fox04",
+            "dri",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/fox04-dri-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-pancragen",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-pancragen",
+          "slug": "ruo-bio-pancragen",
+          "name": "Pancragen",
+          "productUrl": "https://ruo.bio/product/pancragen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/pancragen.png",
+          "aliasHints": [
+            "pancragen"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/pancragen/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-ovagen",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ovagen",
+          "slug": "ruo-bio-ovagen",
+          "name": "Ovagen",
+          "productUrl": "https://ruo.bio/product/ovagen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ovagen.png",
+          "aliasHints": [
+            "ovagen"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/ovagen/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-vip",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-vip",
+          "slug": "ruo-bio-vip",
+          "name": "Vip",
+          "productUrl": "https://ruo.bio/product/vip/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/vip.png",
+          "aliasHints": [
+            "vip"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/vip/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-humanin",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-humanin",
+          "slug": "ruo-bio-humanin",
+          "name": "Humanin",
+          "productUrl": "https://ruo.bio/product/humanin/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/11/humanin.png",
+          "aliasHints": [
+            "humanin"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/humanin/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-oxiracetam",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-oxiracetam",
+          "slug": "ruo-bio-oxiracetam",
+          "name": "Oxiracetam",
+          "productUrl": "https://ruo.bio/product/oxiracetam/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/Render_Mockup_4000_4000_2026-02-19-5-scaled.png",
+          "aliasHints": [
+            "oxiracetam"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/oxiracetam/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-mk677",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-mk-677",
+          "slug": "ruo-bio-mk677",
+          "name": "MK677",
+          "productUrl": "https://ruo.bio/product/mk677/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/01/Chromate_Job_31028.png",
+          "aliasHints": [
+            "mk677"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/mk677/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-gw501516",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-cardarine",
+          "slug": "ruo-bio-gw501516",
+          "name": "GW501516",
+          "productUrl": "https://ruo.bio/product/gw501516/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/Render_Mockup_4000_4000_2026-02-26-scaled.png",
+          "aliasHints": [
+            "gw501516"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.482Z",
+            "detailUrl": "https://ruo.bio/product/gw501516/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.482Z",
+          "updatedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "id": "product-ruo-bio-ahk-cu-100mg-coming-soon",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ahk-cu",
+          "slug": "ruo-bio-ahk-cu-100mg-coming-soon",
+          "name": "Ahk Cu 100MG",
+          "productUrl": "https://ruo.bio/product/ahk-cu-100mg-coming-soon/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/12/ahkcu.png",
+          "weight": "100MG",
+          "aliasHints": [
+            "ahk cu 100mg",
+            "ahk",
+            "100mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/ahk-cu-100mg-coming-soon/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-dapoxetine",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-dapoxetine",
+          "slug": "ruo-bio-dapoxetine",
+          "name": "Dapoxetine",
+          "productUrl": "https://ruo.bio/product/dapoxetine/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/03/Render_Mockup_4000_4000_2026-03-03-3-scaled.png",
+          "aliasHints": [
+            "dapoxetine"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/dapoxetine/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-mgf",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-mgf",
+          "slug": "ruo-bio-mgf",
+          "name": "Mgf",
+          "productUrl": "https://ruo.bio/product/mgf/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/mgf-1.png",
+          "aliasHints": [
+            "mgf"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/mgf/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-phenylpiracetam",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-phenylpiracetam",
+          "slug": "ruo-bio-phenylpiracetam",
+          "name": "Phenylpiracetam",
+          "productUrl": "https://ruo.bio/product/phenylpiracetam/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/03/Render_Mockup_4000_4000_2026-03-03-1-scaled.png",
+          "aliasHints": [
+            "phenylpiracetam"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/phenylpiracetam/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-acetic-acid",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-acetic-acid",
+          "slug": "ruo-bio-acetic-acid",
+          "name": "Acetic Acid",
+          "productUrl": "https://ruo.bio/product/acetic-acid/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/3mlacetic-3.png",
+          "aliasHints": [
+            "acetic acid",
+            "acetic",
+            "acid"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/acetic-acid/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-cardiogen",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-cardiogen",
+          "slug": "ruo-bio-cardiogen",
+          "name": "Cardiogen",
+          "productUrl": "https://ruo.bio/product/cardiogen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/cardiogen.png",
+          "aliasHints": [
+            "cardiogen"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/cardiogen/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-testagen",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-testagen",
+          "slug": "ruo-bio-testagen",
+          "name": "Testagen",
+          "productUrl": "https://ruo.bio/product/testagen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/testagen.png",
+          "aliasHints": [
+            "testagen"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/testagen/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-ara-290-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ara-290",
+          "slug": "ruo-bio-ara-290-10mg",
+          "name": "Ara 290 10MG",
+          "productUrl": "https://ruo.bio/product/ara-290-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ara290.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "ara 290 10mg",
+            "ara",
+            "290",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/ara-290-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-thymalin",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-thymalin",
+          "slug": "ruo-bio-thymalin",
+          "name": "Thymalin",
+          "productUrl": "https://ruo.bio/product/thymalin/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/12/thymalin.png",
+          "aliasHints": [
+            "thymalin"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/thymalin/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-bronchogen",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-bronchogen",
+          "slug": "ruo-bio-bronchogen",
+          "name": "Bronchogen",
+          "productUrl": "https://ruo.bio/product/bronchogen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/bronchogen.png",
+          "aliasHints": [
+            "bronchogen"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/bronchogen/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-chonluten",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-chonluten",
+          "slug": "ruo-bio-chonluten",
+          "name": "Chonluten",
+          "productUrl": "https://ruo.bio/product/chonluten/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/01/chonluten.png",
+          "aliasHints": [
+            "chonluten"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/chonluten/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-kpvpowder",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-kpv",
+          "slug": "ruo-bio-kpvpowder",
+          "name": "Kpvpowder",
+          "productUrl": "https://ruo.bio/product/kpvpowder/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/01/Chromate_Job_31494.png",
+          "aliasHints": [
+            "kpvpowder"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/kpvpowder/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-kisspeptin-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-kisspeptin-10",
+          "slug": "ruo-bio-kisspeptin-10mg",
+          "name": "Kisspeptin 10MG",
+          "productUrl": "https://ruo.bio/product/kisspeptin-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/kisspeptin-1.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "kisspeptin 10mg",
+            "kisspeptin",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/kisspeptin-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-survodutide-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-survodutide",
+          "slug": "ruo-bio-survodutide-10mg",
+          "name": "Survodutide 10MG",
+          "productUrl": "https://ruo.bio/product/survodutide-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/survo.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "survodutide 10mg",
+            "survodutide",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/survodutide-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-mazdutide",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-mazdutide",
+          "slug": "ruo-bio-mazdutide",
+          "name": "Mazdutide",
+          "productUrl": "https://ruo.bio/product/mazdutide/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/mazdu.png",
+          "aliasHints": [
+            "mazdutide"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/mazdutide/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-livagen",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-livagen",
+          "slug": "ruo-bio-livagen",
+          "name": "Livagen",
+          "productUrl": "https://ruo.bio/product/livagen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/livagen.png",
+          "aliasHints": [
+            "livagen"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/livagen/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-igf-1-des-1mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-igf-1-des",
+          "slug": "ruo-bio-igf-1-des-1mg",
+          "name": "Igf 1 Des 1MG",
+          "productUrl": "https://ruo.bio/product/igf-1-des-1mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/igfdes.png",
+          "weight": "1MG",
+          "aliasHints": [
+            "igf 1 des 1mg",
+            "igf",
+            "des",
+            "1mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/igf-1-des-1mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-hexarelin",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-hexarelin",
+          "slug": "ruo-bio-hexarelin",
+          "name": "Hexarelin",
+          "productUrl": "https://ruo.bio/product/hexarelin/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/11/hexarelin.png",
+          "aliasHints": [
+            "hexarelin"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/hexarelin/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-vilon",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-vilon",
+          "slug": "ruo-bio-vilon",
+          "name": "Vilon",
+          "productUrl": "https://ruo.bio/product/vilon/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/01/vilon.png",
+          "aliasHints": [
+            "vilon"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/vilon/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-vesugen",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-vesugen",
+          "slug": "ruo-bio-vesugen",
+          "name": "Vesugen",
+          "productUrl": "https://ruo.bio/product/vesugen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/01/vesugen.png",
+          "aliasHints": [
+            "vesugen"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/vesugen/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-kpv",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-kpv",
+          "slug": "ruo-bio-kpv",
+          "name": "Kpv",
+          "productUrl": "https://ruo.bio/product/kpv/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/kpv.png",
+          "aliasHints": [
+            "kpv"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/kpv/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-ll-37-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ll-37",
+          "slug": "ruo-bio-ll-37-5mg",
+          "name": "Ll 37 5MG",
+          "productUrl": "https://ruo.bio/product/ll-37-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ll37.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "ll 37 5mg",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/ll-37-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-melanotan-i-mt-1-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-mt-1",
+          "slug": "ruo-bio-melanotan-i-mt-1-10mg",
+          "name": "Melanotan I Mt 1 10MG",
+          "productUrl": "https://ruo.bio/product/melanotan-i-mt-1-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/11/mt1.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "melanotan i mt 1 10mg",
+            "melanotan",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/melanotan-i-mt-1-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-tesamorelin",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-tesamorelin",
+          "slug": "ruo-bio-tesamorelin",
+          "name": "Tesamorelin",
+          "productUrl": "https://ruo.bio/product/tesamorelin/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/11/tesamorelin-1.png",
+          "aliasHints": [
+            "tesamorelin"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/tesamorelin/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-mtp131",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ss-31",
+          "slug": "ruo-bio-mtp131",
+          "name": "MTP131",
+          "productUrl": "https://ruo.bio/product/mtp131/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/mtp.png",
+          "aliasHints": [
+            "mtp131"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/mtp131/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-klow",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ghkcu-kpv-bpc157-tb500-blend",
+          "slug": "ruo-bio-klow",
+          "name": "Klow",
+          "productUrl": "https://ruo.bio/product/klow/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/11/klow-1.png",
+          "aliasHints": [
+            "klow"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/klow/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-hmg-75iu",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-hmg",
+          "slug": "ruo-bio-hmg-75iu",
+          "name": "Hmg 75IU",
+          "productUrl": "https://ruo.bio/product/hmg-75iu/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/hmg.png",
+          "weight": "75IU",
+          "aliasHints": [
+            "hmg 75iu",
+            "hmg",
+            "75iu"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/hmg-75iu/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-phenibuthcl",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-phenibut",
+          "slug": "ruo-bio-phenibuthcl",
+          "name": "Phenibuthcl",
+          "productUrl": "https://ruo.bio/product/phenibuthcl/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/Render_Mockup_4000_4000_2026-02-20-1-scaled.png",
+          "aliasHints": [
+            "phenibuthcl"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/phenibuthcl/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-bpc-157-500mcg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-bpc157",
+          "slug": "ruo-bio-bpc-157-500mcg",
+          "name": "Bpc 157 500MCG",
+          "productUrl": "https://ruo.bio/product/bpc-157-500mcg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/11/Render_Mockup_4000_4000_2025-12-23-3-scaled.png",
+          "weight": "500MCG",
+          "aliasHints": [
+            "bpc 157 500mcg",
+            "bpc",
+            "157",
+            "500mcg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/bpc-157-500mcg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-igf-1-lr3",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-igf-1-lr3",
+          "slug": "ruo-bio-igf-1-lr3",
+          "name": "Igf 1 LR3",
+          "productUrl": "https://ruo.bio/product/igf-1-lr3/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/igf100mcg.png",
+          "aliasHints": [
+            "igf 1 lr3",
+            "igf",
+            "lr3"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/igf-1-lr3/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-9mebc",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-9-me-bc",
+          "slug": "ruo-bio-9mebc",
+          "name": "9mebc",
+          "productUrl": "https://ruo.bio/product/9mebc/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/Render_Mockup_4000_4000_2026-02-20-scaled.png",
+          "aliasHints": [
+            "9mebc"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.483Z",
+            "detailUrl": "https://ruo.bio/product/9mebc/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.483Z",
+          "updatedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "id": "product-ruo-bio-topilutamide-2-20mg-ml-30ml",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-topilutamide",
+          "slug": "ruo-bio-topilutamide-2-20mg-ml-30ml",
+          "name": "Topilutamide 2 20MG Ml 30ML",
+          "productUrl": "https://ruo.bio/product/topilutamide-2-20mg-ml-30ml/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/10/topil.png",
+          "weight": "20MG",
+          "aliasHints": [
+            "topilutamide 2 20mg ml 30ml",
+            "topilutamide",
+            "20mg",
+            "30ml"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/topilutamide-2-20mg-ml-30ml/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-bacteriostatic-water",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-bacteriostatic-water",
+          "slug": "ruo-bio-bacteriostatic-water",
+          "name": "Bacteriostatic Water",
+          "productUrl": "https://ruo.bio/product/bacteriostatic-water/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/bacwater10ml.png",
+          "aliasHints": [
+            "bacteriostatic water",
+            "bacteriostatic",
+            "water"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/bacteriostatic-water/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-ru-58841-5-50mg-ml-30ml",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ru-58841",
+          "slug": "ruo-bio-ru-58841-5-50mg-ml-30ml",
+          "name": "Ru 58841 5 50MG Ml 30ML",
+          "productUrl": "https://ruo.bio/product/ru-58841-5-50mg-ml-30ml/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/10/ru58841.png",
+          "weight": "50MG",
+          "aliasHints": [
+            "ru 58841 5 50mg ml 30ml",
+            "58841",
+            "50mg",
+            "30ml"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/ru-58841-5-50mg-ml-30ml/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-epithalon",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-epitalon",
+          "slug": "ruo-bio-epithalon",
+          "name": "Epithalon",
+          "productUrl": "https://ruo.bio/product/epithalon/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/epithalon.png",
+          "aliasHints": [
+            "epithalon"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/epithalon/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-methylene-blue-1-50ml",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-methylene-blue",
+          "slug": "ruo-bio-methylene-blue-1-50ml",
+          "name": "Methylene Blue 1 50ML",
+          "productUrl": "https://ruo.bio/product/methylene-blue-1-50ml/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/mblue2.png",
+          "weight": "50ML",
+          "aliasHints": [
+            "methylene blue 1 50ml",
+            "methylene",
+            "blue",
+            "50ml"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/methylene-blue-1-50ml/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-5-amino-1mq",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-5-amino-1mq",
+          "slug": "ruo-bio-5-amino-1mq",
+          "name": "5 Amino 1mq",
+          "productUrl": "https://ruo.bio/product/5-amino-1mq/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/11/5amino150mg.png",
+          "aliasHints": [
+            "5 amino 1mq",
+            "amino",
+            "1mq"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/5-amino-1mq/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-ipamorelin-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-ipamorelin",
+          "slug": "ruo-bio-ipamorelin-5mg",
+          "name": "Ipamorelin 5MG",
+          "productUrl": "https://ruo.bio/product/ipamorelin-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ipam.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "ipamorelin 5mg",
+            "ipamorelin",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/ipamorelin-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-hgh-frag-176-191-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-hgh-fragment-176-191",
+          "slug": "ruo-bio-hgh-frag-176-191-5mg",
+          "name": "Hgh Frag 176 191 5MG",
+          "productUrl": "https://ruo.bio/product/hgh-frag-176-191-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/hghfrag.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "hgh frag 176 191 5mg",
+            "hgh",
+            "frag",
+            "176",
+            "191",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/hgh-frag-176-191-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-l-glutathione",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-glutathione",
+          "slug": "ruo-bio-l-glutathione",
+          "name": "L Glutathione",
+          "productUrl": "https://ruo.bio/product/l-glutathione/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/gsh600.png",
+          "aliasHints": [
+            "l glutathione",
+            "glutathione"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/l-glutathione/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-aod-9604",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-aod9604",
+          "slug": "ruo-bio-aod-9604",
+          "name": "Aod 9604",
+          "productUrl": "https://ruo.bio/product/aod-9604/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/aod2mg-1.png",
+          "aliasHints": [
+            "aod 9604",
+            "aod",
+            "9604"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/aod-9604/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-cagrilintide",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-cagrilintide",
+          "slug": "ruo-bio-cagrilintide",
+          "name": "Cagrilintide",
+          "productUrl": "https://ruo.bio/product/cagrilintide/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/cagri10.png",
+          "aliasHints": [
+            "cagrilintide"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/cagrilintide/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-dsip-5mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-dsip",
+          "slug": "ruo-bio-dsip-5mg",
+          "name": "Dsip 5MG",
+          "productUrl": "https://ruo.bio/product/dsip-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/dsip-1.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "dsip 5mg",
+            "dsip",
+            "5mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/dsip-5mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-hcg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-hcg",
+          "slug": "ruo-bio-hcg",
+          "name": "Hcg",
+          "productUrl": "https://ruo.bio/product/hcg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/hcg.png",
+          "aliasHints": [
+            "hcg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/hcg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-dihexa-5mg-30-units",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-dihexa",
+          "slug": "ruo-bio-dihexa-5mg-30-units",
+          "name": "Dihexa 5MG 30 Units",
+          "productUrl": "https://ruo.bio/product/dihexa-5mg-30-units/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/12/Render_Mockup_4000_4000_2025-12-23-scaled.png",
+          "weight": "5MG",
+          "aliasHints": [
+            "dihexa 5mg 30 units",
+            "dihexa",
+            "5mg",
+            "units"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/dihexa-5mg-30-units/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-melanotan-ii-mt-2-10mg",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-melanotan2",
+          "slug": "ruo-bio-melanotan-ii-mt-2-10mg",
+          "name": "Melanotan Ii Mt 2 10MG",
+          "productUrl": "https://ruo.bio/product/melanotan-ii-mt-2-10mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/mt-2.png",
+          "weight": "10MG",
+          "aliasHints": [
+            "melanotan ii mt 2 10mg",
+            "melanotan",
+            "10mg"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/melanotan-ii-mt-2-10mg/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-mots-c",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-mots-c",
+          "slug": "ruo-bio-mots-c",
+          "name": "Mots C",
+          "productUrl": "https://ruo.bio/product/mots-c/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/mots.png",
+          "aliasHints": [
+            "mots c",
+            "mots"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/mots-c/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-cb0301",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-cb-03-01",
+          "slug": "ruo-bio-cb0301",
+          "name": "CB0301",
+          "productUrl": "https://ruo.bio/product/cb0301/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/11/cb0301.png",
+          "aliasHints": [
+            "cb0301"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/cb0301/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-glow",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ghkcu-bpc157-tb500-blend",
+          "slug": "ruo-bio-glow",
+          "name": "Glow",
+          "productUrl": "https://ruo.bio/product/glow/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/10/glow-1.png",
+          "aliasHints": [
+            "glow"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/glow/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-cjc-1295",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-cjc1295",
+          "slug": "ruo-bio-cjc-1295",
+          "name": "Cjc 1295",
+          "productUrl": "https://ruo.bio/product/cjc-1295/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/12/nodac5mg.png",
+          "aliasHints": [
+            "cjc 1295",
+            "cjc",
+            "1295"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/cjc-1295/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-bpctb",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-bpc157-tb500-blend",
+          "slug": "ruo-bio-bpctb",
+          "name": "Bpctb",
+          "productUrl": "https://ruo.bio/product/bpctb/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/bpctblend-1.png",
+          "aliasHints": [
+            "bpctb"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/bpctb/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-cjcipamorelin",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pep-ipamorelin",
+          "slug": "ruo-bio-cjcipamorelin",
+          "name": "Cjcipamorelin",
+          "productUrl": "https://ruo.bio/product/cjcipamorelin/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/01/cjcipamblend-1.png",
+          "aliasHints": [
+            "cjcipamorelin"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/cjcipamorelin/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        },
+        {
+          "id": "product-ruo-bio-ghk-cu",
+          "vendorId": "vendor-ruo-bio",
+          "peptideId": "pepti-ghk-cu",
+          "slug": "ruo-bio-ghk-cu",
+          "name": "Ghk Cu",
+          "productUrl": "https://ruo.bio/product/ghk-cu/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ghk50.png",
+          "aliasHints": [
+            "ghk cu",
+            "ghk"
+          ],
+          "importMeta": {
+            "sourceSite": "ruo.bio",
+            "fetchedAt": "2026-04-09T23:31:21.484Z",
+            "detailUrl": "https://ruo.bio/product/ghk-cu/",
+            "listUrl": "https://ruo.bio/shop/",
+            "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T23:31:21.484Z",
+          "updatedAt": "2026-04-09T23:31:21.484Z"
+        }
+      ],
+      "unresolvedProducts": [
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "ice-pack",
+          "name": "Ice Pack",
+          "productUrl": "https://ruo.bio/product/ice-pack/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/ChatGPT-Image-Sep-29-2025-09_45_00-PM.png",
+          "aliasHints": [
+            "ice pack",
+            "ice",
+            "pack"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.479Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "bulkpeptides-com-access-code",
+          "name": "Bulkpeptides Com Access Code",
+          "productUrl": "https://ruo.bio/product/bulkpeptides-com-access-code/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/VIAL-BOX_V4_TRANSP_00002-1.png",
+          "aliasHints": [
+            "bulkpeptides com access code",
+            "bulkpeptides",
+            "com",
+            "access",
+            "code"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "emoxypine-succinate",
+          "name": "Emoxypine Succinate",
+          "productUrl": "https://ruo.bio/product/emoxypine-succinate/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/Render_Mockup_4000_4000_2026-02-23-scaled.png",
+          "aliasHints": [
+            "emoxypine succinate",
+            "emoxypine",
+            "succinate"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "5aminopowder",
+          "name": "5aminopowder",
+          "productUrl": "https://ruo.bio/product/5aminopowder/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/12/Chromate_Job_30530-scaled.png",
+          "aliasHints": [
+            "5aminopowder"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.482Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "prostamax",
+          "name": "Prostamax",
+          "productUrl": "https://ruo.bio/product/prostamax/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/01/prostamax.png",
+          "aliasHints": [
+            "prostamax"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "p-21-5mg",
+          "name": "P 21 5MG",
+          "productUrl": "https://ruo.bio/product/p-21-5mg/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/p-21.png",
+          "aliasHints": [
+            "p 21 5mg",
+            "5mg"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "cortagen",
+          "name": "Cortagen",
+          "productUrl": "https://ruo.bio/product/cortagen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/cortagen.png",
+          "aliasHints": [
+            "cortagen"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "crytagen",
+          "name": "Crytagen",
+          "productUrl": "https://ruo.bio/product/crytagen/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/09/crystagen.png",
+          "aliasHints": [
+            "crytagen"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "jxl069",
+          "name": "JXL069",
+          "productUrl": "https://ruo.bio/product/jxl069/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2025/12/pp405.png",
+          "aliasHints": [
+            "jxl069"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.483Z"
+        },
+        {
+          "vendorId": "vendor-ruo-bio",
+          "slug": "adamax",
+          "name": "Adamax",
+          "productUrl": "https://ruo.bio/product/adamax/",
+          "imageUrl": "https://ruo.bio/wp-content/uploads/2026/02/adamax.png",
+          "aliasHints": [
+            "adamax"
+          ],
+          "notes": "Exact RUO.bio product route recovered from the public sitemap. Richer product detail currently resolves through the registration shell. No safe peptide mapping found in the RUO.bio alias table.",
+          "capturedAt": "2026-04-09T23:31:21.484Z"
         }
       ]
     }

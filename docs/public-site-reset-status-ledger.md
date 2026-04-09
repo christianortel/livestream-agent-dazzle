@@ -3592,3 +3592,23 @@ It exists so the original review stays preserved while implementation status is 
 - this keeps the shelf broader and more honest at the same time:
   - users can see that the missing public cards are not "forgotten" products
   - the remaining rows are either OmA-coded formulas without safe canonical identities or supply items that should not masquerade as compounds
+
+### 2026-04-09. RUO.bio public-sitemap recovery pass
+
+- added a real `RUO.bio` adapter to the vendor-ingestion pipeline, so the emitted vendor bundle count is now `5` instead of `4`
+- recovered the current RUO.bio public shelf from the public product sitemap instead of relying on manual vendor seeding
+- the current-source RUO.bio bundle now verifies as:
+  - `87` mapped products
+  - `10` unresolved products
+- richer product detail still resolves through the registration shell, but the exact public product routes are now modeled honestly through the generated vendor bundle
+- the remaining unresolved RUO.bio rows are now the tighter honest residual bucket:
+  - `ice-pack`
+  - `bulkpeptides-com-access-code`
+  - `emoxypine-succinate`
+  - `5aminopowder`
+  - `prostamax`
+  - `p-21-5mg`
+  - `cortagen`
+  - `crytagen`
+  - `jxl069`
+  - `adamax`
