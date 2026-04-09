@@ -44,9 +44,9 @@ export function InternalActivityPage() {
           <div className="max-w-4xl space-y-3">
             <h1 className="text-4xl font-semibold text-white">Local activity and trend signals</h1>
             <p className="text-sm leading-7 text-slate-300">
-              This internal view shows what the local recent-view model is actually feeding into the
-              public trending lanes so trend surfacing can be verified without pretending it is
-              shared production analytics already.
+              This internal view shows what the merged recent-view model is actually feeding into
+              the public trending lanes so trend surfacing can be verified directly instead of being
+              inferred from public UI alone.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -65,7 +65,7 @@ export function InternalActivityPage() {
           <div className="eyebrow">Recent views</div>
           <div className="text-2xl font-semibold text-white">{recentViews.length}</div>
           <div className="text-sm text-slate-400">
-            Local recent-view records currently driving activity-sensitive ranking
+            Merged recent-view records currently driving activity-sensitive ranking
           </div>
         </Card>
         <Card className="space-y-2 p-4">
@@ -114,8 +114,8 @@ export function InternalActivityPage() {
               </div>
               <div className="mt-2 text-sm leading-7 text-slate-300">
                 {readiness.mode === "activity"
-                  ? "The local signal is already strong enough to drive public trend lanes without leaning on fallback-first ranking."
-                  : "The local signal still needs more browsing activity before it can consistently outrank fallback starter coverage."}
+                  ? "Recent-view signal is already strong enough to drive public trend lanes without leaning on fallback-first ranking."
+                  : "Recent-view signal still needs more browsing activity before it can consistently outrank fallback starter coverage."}
               </div>
             </div>
             <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
@@ -178,8 +178,8 @@ export function InternalActivityPage() {
           </div>
           <div className="space-y-3 text-sm leading-7 text-slate-300">
             <p>
-              The local model switches to activity mode when either the number of active compounds or
-              the supporting recent-view count is strong enough to trust local behavior over the
+              The trend model switches to activity mode when either the number of active compounds or
+              the supporting recent-view count is strong enough to trust current behavior over the
               starter fallback set.
             </p>
             <p>
@@ -189,8 +189,8 @@ export function InternalActivityPage() {
               <span className="text-white">{readiness.recentViewTarget} supporting recent views</span>.
             </p>
             <p>
-              This remains a local-device signal model. It is explainable and inspectable now, but it
-              is still not shared production analytics.
+              The feed merges on-device recent views with shared recent-view data when the shared
+              analytics path is available, and falls back cleanly when that shared path is missing.
             </p>
           </div>
         </Card>
@@ -291,7 +291,7 @@ export function InternalActivityPage() {
 
       <section className="panel space-y-4 p-6">
         <div>
-          <div className="eyebrow">Latest local activity</div>
+          <div className="eyebrow">Latest trend activity</div>
           <h2 className="text-2xl font-semibold text-white">Most recent viewed records</h2>
         </div>
         <div className="space-y-3">
@@ -311,7 +311,7 @@ export function InternalActivityPage() {
           ))}
           {!latestViews.length ? (
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300">
-              No recent view history is stored yet on this device.
+              No recent view history is available yet from either the current device or the shared recent-view feed.
             </div>
           ) : null}
         </div>

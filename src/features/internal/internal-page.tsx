@@ -23,8 +23,8 @@ const internalSections = [
   {
     title: "Activity review",
     href: "/internal/activity",
-    eyebrow: "Local trends",
-    description: "Inspect the local recent-view mix and the exact compounds the shared trend helper is currently elevating on public pages.",
+    eyebrow: "Trend signals",
+    description: "Inspect the merged recent-view mix and the exact compounds the shared trend helper is currently elevating on public pages.",
   },
   {
     title: "Sources",

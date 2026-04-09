@@ -696,11 +696,12 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 15. Preserve trending and leave room for future traffic-based ranking
 
-- Status: `Partial`
+- Status: `Done`
 - Notes:
   - trending remains visible
-  - local traffic-driven behavior now powers the home and landing compound trend lanes
-  - global/shared analytics are still future work
+  - traffic-driven behavior now powers the public trend lanes from merged recent-view activity
+  - the shared recent-view analytics path is live through the Blob-backed `/api/analytics/recent-views` feed
+  - public and internal wording now describe the trend lane honestly as merged recent-view ranking with clean fallback behavior instead of implying device-local-only activity
 
 ## Research
 
@@ -3266,10 +3267,17 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 175. Finish shared trending / traffic-based ranking honestly
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
-  - close the remaining `Partial` state from `### 15`
-  - either ship a shared public ranking path or make the public product explicitly non-shared-ranking by design
+  - closed the remaining `Partial` state from `### 15`
+  - verified the shared recent-view path is already live through:
+    - Blob-backed `/api/analytics/recent-views`
+    - merged shared recent views in `useVaultData`
+    - public trend feeds driven by `getTrendingPeptides`
+  - corrected stale truthfulness gaps in the public and internal wording so the product no longer describes the trend lane as local-only where shared recent-view data is actually merged
+  - the public product now presents trending honestly:
+    - merged recent-view ranking when the shared path is available
+    - fallback starter ranking when activity is too thin
 
 ### 176. Finish broad multi-format creator ingestion across the named ecosystems
 

@@ -333,7 +333,7 @@ export function LandingPage() {
               </div>
               <div className="text-center text-xs text-slate-400">
                 {trendingPeptideFeed.mode === "activity"
-                  ? `Based on recent local browsing activity across ${trendingPeptideFeed.activePeptideCount} compounds and related pages.`
+                  ? `Based on recent browsing activity across ${trendingPeptideFeed.activePeptideCount} compounds and related pages, with shared recent-view data merged when available.`
                   : null}
               </div>
 

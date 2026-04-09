@@ -430,8 +430,8 @@ export function CategoriesPage() {
           </div>
           <p className="text-sm leading-7 text-slate-300">
             {trendingPeptideFeed.mode === "activity"
-              ? "This lane follows recent local browsing across compounds and related pages, so the category explorer reflects what people are actively moving toward."
-              : "When local activity is still thin, the category explorer falls back to stronger starter-compound coverage instead of leaving discovery blank."}
+              ? "This lane follows recent browsing across compounds and related pages, with shared recent-view data merged when available, so the category explorer reflects what people are actively moving toward."
+              : "When recent activity is still thin, the category explorer falls back to stronger starter-compound coverage instead of leaving discovery blank."}
           </p>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {trendingPeptideCards.map(({ peptide, preview }) => (
