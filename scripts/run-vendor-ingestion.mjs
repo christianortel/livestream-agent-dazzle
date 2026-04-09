@@ -1,6 +1,7 @@
 import path from "node:path";
 import { capture as captureActivePharm, normalize as normalizeActivePharm } from "./vendor-ingestion/adapters/activepharm.mjs";
 import { capture as captureAlphaBiomedLabs, normalize as normalizeAlphaBiomedLabs } from "./vendor-ingestion/adapters/alpha-biomed-labs.mjs";
+import { capture as captureInjectify, normalize as normalizeInjectify } from "./vendor-ingestion/adapters/injectify.mjs";
 import { capture as captureOmegAmino, normalize as normalizeOmegAmino } from "./vendor-ingestion/adapters/omegamino.mjs";
 import {
   GENERATED_VENDOR_IMPORTS_PATH,
@@ -23,6 +24,10 @@ const ADAPTERS = {
   activepharm: {
     capture: captureActivePharm,
     normalize: normalizeActivePharm,
+  },
+  injectify: {
+    capture: captureInjectify,
+    normalize: normalizeInjectify,
   },
 };
 
@@ -63,7 +68,7 @@ async function main() {
   const stage = args.stage ?? "emit";
 
   if (!vendor || (!(vendor in ADAPTERS) && vendor !== "all")) {
-    throw new Error("Missing or unsupported --vendor. Use omegamino, alpha-biomed-labs, activepharm, or all.");
+    throw new Error("Missing or unsupported --vendor. Use omegamino, alpha-biomed-labs, activepharm, injectify, or all.");
   }
 
   if (!["capture", "normalize", "emit"].includes(stage)) {

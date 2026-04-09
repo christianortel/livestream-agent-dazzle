@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-03-30T23:31:01.713Z",
+  "generatedAt": "2026-04-09T22:51:01.186Z",
   "bundles": [
     {
       "vendor": "activepharm",
@@ -4129,6 +4129,486 @@
           },
           "createdAt": "2026-03-30T23:23:11.955Z",
           "updatedAt": "2026-03-30T23:23:11.955Z"
+        }
+      ],
+      "unresolvedProducts": []
+    },
+    {
+      "vendor": "injectify",
+      "sourceSite": "us.injectify.is",
+      "fetchedAt": "2026-04-09T22:50:56.709Z",
+      "runNotes": [
+        "Imported from the public homepage, public testing hub, and register-shell product-route checks.",
+        "Exact product routes remain public even when deeper product detail resolves through registration."
+      ],
+      "vendors": [
+        {
+          "id": "vendor-injectify",
+          "slug": "injectify",
+          "name": "Injectify",
+          "description": "Testing-forward research-material vendor profile with a public homepage, public testing hub, and publicly recoverable exact product slugs even though direct product detail currently resolves through the registration shell.",
+          "shortDescription": "Public testing hub and exact product slugs with register-gated detail shells.",
+          "websiteUrl": "https://us.injectify.is/",
+          "peptideCount": 0,
+          "categories": [
+            "Peptides",
+            "Blends",
+            "Support"
+          ],
+          "ratings": {},
+          "contact": [
+            {
+              "label": "Website",
+              "value": "https://us.injectify.is/",
+              "url": "https://us.injectify.is/"
+            },
+            {
+              "label": "Testing",
+              "value": "https://us.injectify.is/testing/",
+              "url": "https://us.injectify.is/testing/"
+            },
+            {
+              "label": "Shop",
+              "value": "https://us.injectify.is/shop/",
+              "url": "https://us.injectify.is/shop/"
+            },
+            {
+              "label": "Email",
+              "value": "support@injectify.is",
+              "url": "mailto:support@injectify.is"
+            }
+          ],
+          "sourceId": "src-injectify",
+          "couponCodes": [],
+          "featured": false,
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.709Z",
+            "detailUrl": "https://us.injectify.is/testing/",
+            "notes": "Public product routes are recoverable from the homepage and testing hub, but direct product detail still resolves through the register shell.",
+            "attributes": {
+              "detailShellGate": "register",
+              "publicTestingPage": "true",
+              "publicExactSlugProducts": "14"
+            },
+            "fieldOrigins": {
+              "description": "vendor-ingestion",
+              "contact": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.709Z",
+          "updatedAt": "2026-04-09T22:50:56.709Z"
+        }
+      ],
+      "vendorProducts": [
+        {
+          "id": "product-injectify-igf-1-des",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pep-igf1-des",
+          "slug": "injectify-igf-1-des",
+          "name": "IGF-1 DES",
+          "productUrl": "https://us.injectify.is/product/igf-1-des/",
+          "imageUrl": "https://us.injectify.is/wp-content/uploads/2025/10/product-4.png",
+          "price": "$44.99",
+          "aliasHints": [
+            "igf 1 des",
+            "igf",
+            "des"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.707Z",
+            "detailUrl": "https://us.injectify.is/product/igf-1-des/",
+            "listUrl": "https://us.injectify.is/",
+            "notes": "Exact Injectify product slug is publicly exposed in homepage HTML. The direct product route currently resolves through the register shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.707Z",
+          "updatedAt": "2026-04-09T22:50:56.707Z"
+        },
+        {
+          "id": "product-injectify-bpc-157-tb500-10x-bundle",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-bpc157-tb500-blend",
+          "slug": "injectify-bpc-157-tb500-10x-bundle",
+          "name": "5 x BPC-157 + 5 x TB500 – Bulk 10 Vials Bundle",
+          "productUrl": "https://us.injectify.is/product/bpc-157-tb500-10x-bundle/",
+          "imageUrl": "https://us.injectify.is/wp-content/uploads/2025/10/Group-651.png",
+          "price": "$449.99",
+          "weight": "10 Vials",
+          "aliasHints": [
+            "5 x bpc 157 5 x tb500 bulk 10 vials bundle",
+            "bpc",
+            "157",
+            "tb500",
+            "bulk",
+            "vials",
+            "bundle"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/bpc-157-tb500-10x-bundle/",
+            "listUrl": "https://us.injectify.is/",
+            "notes": "Exact Injectify product slug is publicly exposed in homepage HTML. The direct product route currently resolves through the register shell. This is a bulk multi-vial shelf listing rather than the single-vial blend page.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-thymosin-alpha-1",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-thymosin-alpha-1",
+          "slug": "injectify-thymosin-alpha-1",
+          "name": "Thymosin Alpha-1",
+          "productUrl": "https://us.injectify.is/product/thymosin-alpha-1/",
+          "imageUrl": "https://us.injectify.is/wp-content/uploads/2025/10/product-28.png",
+          "price": "$81.99",
+          "aliasHints": [
+            "thymosin alpha 1",
+            "thymosin",
+            "alpha"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/thymosin-alpha-1/",
+            "listUrl": "https://us.injectify.is/",
+            "notes": "Exact Injectify product slug is publicly exposed in homepage HTML. The direct product route currently resolves through the register shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-dsip",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-dsip",
+          "slug": "injectify-dsip",
+          "name": "DSIP",
+          "productUrl": "https://us.injectify.is/product/dsip/",
+          "imageUrl": "https://us.injectify.is/wp-content/uploads/2025/10/product-9.png",
+          "price": "$29.99",
+          "aliasHints": [
+            "dsip"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/dsip/",
+            "listUrl": "https://us.injectify.is/",
+            "notes": "Exact Injectify product slug is publicly exposed in homepage HTML. The direct product route currently resolves through the register shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-kisspeptin",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-kisspeptin-10",
+          "slug": "injectify-kisspeptin",
+          "name": "Kisspeptin",
+          "productUrl": "https://us.injectify.is/product/kisspeptin/",
+          "imageUrl": "https://us.injectify.is/wp-content/uploads/2025/10/product-12.png",
+          "price": "$48.99",
+          "aliasHints": [
+            "kisspeptin"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/kisspeptin/",
+            "listUrl": "https://us.injectify.is/",
+            "notes": "Exact Injectify product slug is publicly exposed in homepage HTML. The direct product route currently resolves through the register shell.",
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "imageUrl": "vendor-ingestion",
+              "price": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-l-carnitine",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pep-l-carnitine",
+          "slug": "injectify-l-carnitine",
+          "name": "L-Carnitine",
+          "productUrl": "https://us.injectify.is/product/l-carnitine/",
+          "aliasHints": [
+            "l carnitine",
+            "carnitine"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/l-carnitine/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "l-carnitine"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-glow",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-ghkcu-bpc157-tb500-blend",
+          "slug": "injectify-glow",
+          "name": "GLOW",
+          "productUrl": "https://us.injectify.is/product/glow/",
+          "weight": "70 mg",
+          "aliasHints": [
+            "glow"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/glow/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "glow"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-bpc-157",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pep-bpc157",
+          "slug": "injectify-bpc-157",
+          "name": "BPC-157",
+          "productUrl": "https://us.injectify.is/product/bpc-157/",
+          "aliasHints": [
+            "bpc 157",
+            "bpc",
+            "157"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/bpc-157/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "bpc-157"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-cjc-1295-without-dac",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-cjc1295-ipamorelin-blend",
+          "slug": "injectify-cjc-1295-without-dac",
+          "name": "CJC-1295 no DAC / Ipamorelin Blend 10 mg",
+          "productUrl": "https://us.injectify.is/product/cjc-1295-without-dac/",
+          "weight": "10 mg",
+          "aliasHints": [
+            "cjc 1295 no dac ipamorelin blend 10 mg",
+            "cjc",
+            "1295",
+            "dac",
+            "ipamorelin",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/cjc-1295-without-dac/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "cjc-1295-without-dac"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-bpc-157-tb500-blend",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-bpc157-tb500-blend",
+          "slug": "injectify-bpc-157-tb500-blend",
+          "name": "BPC-157 + TB500 Blend",
+          "productUrl": "https://us.injectify.is/product/bpc-157-tb500-blend/",
+          "weight": "5mg/5mg",
+          "aliasHints": [
+            "bpc 157 tb500 blend",
+            "bpc",
+            "157",
+            "tb500",
+            "blend"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/bpc-157-tb500-blend/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "bpc-157-tb500-blend"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-5-amino-1mq",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-5-amino-1mq",
+          "slug": "injectify-5-amino-1mq",
+          "name": "5-Amino-1MQ",
+          "productUrl": "https://us.injectify.is/product/5-amino-1mq/",
+          "weight": "5mg",
+          "aliasHints": [
+            "5 amino 1mq",
+            "amino",
+            "1mq"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/5-amino-1mq/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "5-amino-1mq"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-igf-1-lr3",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-igf-1-lr3",
+          "slug": "injectify-igf-1-lr3",
+          "name": "IGF-1 LR3",
+          "productUrl": "https://us.injectify.is/product/igf-1-lr3/",
+          "aliasHints": [
+            "igf 1 lr3",
+            "igf",
+            "lr3"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.708Z",
+            "detailUrl": "https://us.injectify.is/product/igf-1-lr3/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "igf-1-lr3"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.708Z",
+          "updatedAt": "2026-04-09T22:50:56.708Z"
+        },
+        {
+          "id": "product-injectify-mots-c",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-mots-c",
+          "slug": "injectify-mots-c",
+          "name": "MOTS-c",
+          "productUrl": "https://us.injectify.is/product/mots-c/",
+          "aliasHints": [
+            "mots c",
+            "mots"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.709Z",
+            "detailUrl": "https://us.injectify.is/product/mots-c/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "mots-c"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.709Z",
+          "updatedAt": "2026-04-09T22:50:56.709Z"
+        },
+        {
+          "id": "product-injectify-l-glutathione",
+          "vendorId": "vendor-injectify",
+          "peptideId": "pepti-glutathione",
+          "slug": "injectify-l-glutathione",
+          "name": "L-Glutathione",
+          "productUrl": "https://us.injectify.is/product/l-glutathione/",
+          "weight": "1500mg",
+          "aliasHints": [
+            "l glutathione",
+            "glutathione"
+          ],
+          "importMeta": {
+            "sourceSite": "us.injectify.is",
+            "fetchedAt": "2026-04-09T22:50:56.709Z",
+            "detailUrl": "https://us.injectify.is/product/l-glutathione/",
+            "listUrl": "https://us.injectify.is/testing/",
+            "notes": "Exact Injectify product slug is public, and the public testing page exposes linked testing evidence. The direct product route currently resolves through the register shell.",
+            "attributes": {
+              "publicTestingEvidence": "l-glutathione"
+            },
+            "fieldOrigins": {
+              "productUrl": "vendor-ingestion",
+              "weight": "vendor-ingestion"
+            }
+          },
+          "createdAt": "2026-04-09T22:50:56.709Z",
+          "updatedAt": "2026-04-09T22:50:56.709Z"
         }
       ],
       "unresolvedProducts": []

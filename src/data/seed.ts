@@ -21677,30 +21677,6 @@ const localVendorProducts: VendorProduct[] = [
     updatedAt: iso("2026-03-31"),
   },
   {
-    id: "product-injectify-cjc1295-ipamorelin-blend",
-    vendorId: "vendor-injectify",
-    peptideId: "pepti-cjc1295-ipamorelin-blend",
-    slug: "injectify-cjc-1295-ipamorelin-blend",
-    name: "CJC-1295 / Ipamorelin Blend",
-    productUrl: "https://us.injectify.is/product/cjc-1295-ipamorelin-blend/",
-    importMeta: {
-      sourceSite: "us.injectify.is",
-      fetchedAt: iso("2026-03-31"),
-      detailUrl: "https://us.injectify.is/product/cjc-1295-ipamorelin-blend/",
-      listUrl: "https://us.injectify.is/testing/",
-      notes:
-        "Exact Injectify blend slug is public, and the public testing page exposes linked report imagery for the CJC-1295 / Ipamorelin blend. The direct product route currently resolves through the register shell.",
-      fieldOrigins: {
-        productUrl: "vendor-site",
-      },
-      attributes: {
-        publicTestingEvidence: "cjc-1295-ipamorelin-blend",
-      },
-    },
-    createdAt: iso("2026-03-31"),
-    updatedAt: iso("2026-03-31"),
-  },
-  {
     id: "product-injectify-glow",
     vendorId: "vendor-injectify",
     peptideId: "pepti-ghkcu-bpc157-tb500-blend",
@@ -21735,27 +21711,6 @@ const localVendorProducts: VendorProduct[] = [
       sourceSite: "us.injectify.is",
       fetchedAt: iso("2026-03-31"),
       detailUrl: "https://us.injectify.is/product/igf-1-des/",
-      listUrl: "https://us.injectify.is/",
-      notes:
-        "Exact Injectify product slug is publicly exposed in homepage HTML. The direct product route currently resolves through the register shell, so this is tracked as verified shelf coverage rather than a fully public detail page.",
-      fieldOrigins: {
-        productUrl: "vendor-site",
-      },
-    },
-    createdAt: iso("2026-03-31"),
-    updatedAt: iso("2026-03-31"),
-  },
-  {
-    id: "product-injectify-ghrp-6",
-    vendorId: "vendor-injectify",
-    peptideId: "pep-ghrp6",
-    slug: "injectify-ghrp-6",
-    name: "GHRP-6",
-    productUrl: "https://us.injectify.is/product/ghrp-6/",
-    importMeta: {
-      sourceSite: "us.injectify.is",
-      fetchedAt: iso("2026-03-31"),
-      detailUrl: "https://us.injectify.is/product/ghrp-6/",
       listUrl: "https://us.injectify.is/",
       notes:
         "Exact Injectify product slug is publicly exposed in homepage HTML. The direct product route currently resolves through the register shell, so this is tracked as verified shelf coverage rather than a fully public detail page.",

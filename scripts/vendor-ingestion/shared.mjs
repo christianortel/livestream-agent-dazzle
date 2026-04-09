@@ -347,7 +347,9 @@ export function buildVendorProduct({
   certificateUrl,
   sourceSite,
   detailUrl,
+  listUrl,
   notes,
+  importMetaAttributes,
 }) {
   const timestamp = new Date().toISOString();
   return {
@@ -368,7 +370,9 @@ export function buildVendorProduct({
       sourceSite,
       fetchedAt: timestamp,
       detailUrl,
+      listUrl,
       notes,
+      attributes: importMetaAttributes,
       fieldOrigins: {
         productUrl: "vendor-ingestion",
         imageUrl: imageUrl ? "vendor-ingestion" : undefined,

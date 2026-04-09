@@ -161,4 +161,18 @@ export const VENDOR_ALIAS_MAP = {
     "selene blend": "pepti-activepharm-selene-blend",
     "sentinel blend": "pepti-activepharm-sentinel-blend",
   },
+  injectify: {
+    ...GLOBAL_ALIAS_MAP,
+    glow: "pepti-ghkcu-bpc157-tb500-blend",
+    glutathione: "pepti-glutathione",
+    "l glutathione": "pepti-glutathione",
+    "l-glutathione": "pepti-glutathione",
+    "igf 1 des": "pep-igf1-des",
+    "igf-1 des": "pep-igf1-des",
+    "bpc 157 tb500 blend": "pepti-bpc157-tb500-blend",
+    "bpc-157 tb500 blend": "pepti-bpc157-tb500-blend",
+    "5 x bpc 157 5 x tb500 bulk 10 vials bundle": "pepti-bpc157-tb500-blend",
+    "bpc 157 tb500 10x bundle": "pepti-bpc157-tb500-blend",
+    "bpc-157 tb500 10x bundle": "pepti-bpc157-tb500-blend",
+  },
 };

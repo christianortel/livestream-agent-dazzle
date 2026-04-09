@@ -3535,3 +3535,19 @@ It exists so the original review stays preserved while implementation status is 
 - surfaced readable unresolved vendor-import rows as direct public links on vendor detail pages instead of hiding them behind counts and badges alone
 - this keeps opaque/private-label rows de-emphasized, but gives users honest access to extra public shelf items we already know about
 - the immediate gain is strongest on vendors like `OmegAmino`, where named extra shelf items existed in the import bundle but were not browseable from the public vendor profile
+
+### 2026-04-09. Injectify public-shelf recovery pass
+
+- added a real `Injectify` adapter to the vendor-ingestion pipeline, so the emitted vendor bundle count is now `4` instead of `3`
+- rebuilt Injectify from the honest public surfaces only:
+  - homepage
+  - testing hub
+  - direct product-route checks that currently resolve through the register shell
+- the generated Injectify bundle now emits `14` current public products with `0` unresolved rows from current source
+- the recovered live public Injectify shelf now includes the rows the old manual seed missed or had not normalized honestly:
+  - `DSIP`
+  - `5 x BPC-157 + 5 x TB500 – Bulk 10 Vials Bundle`
+- removed the two stale manual Injectify rows that no longer matched the current public shelf:
+  - `GHRP-6`
+  - `CJC-1295 / Ipamorelin Blend`
+- the current public Injectify shelf is still register-gated at the product-detail level, but it is now captured through one generated bundle instead of a drifting manual shelf snapshot
