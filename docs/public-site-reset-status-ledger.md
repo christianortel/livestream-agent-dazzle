@@ -3462,9 +3462,11 @@ It exists so the original review stays preserved while implementation status is 
 
 ### 196. Add compound-page evidence summaries, misconceptions, fit, and overlap warnings
 
-- Status: `Not started`
+- Status: `Done`
 - Notes:
   - make the public pages better at showing what matters first, where evidence is thin, and where overlaps or misuse risks matter
+  - added a dedicated what-matters-first evidence layer on compound detail pages so fit, misconceptions, overlap warnings, and misuse-risk signals surface before the deeper reading modules
+  - wired the section into compound navigation and built it from existing quick facts, guide facts, related-compound overlap, reading depth, and structured side-effect data instead of creating a separate manual content system
 
 ### 197. Finish search slang, synonym, and alias normalization
 

@@ -57,6 +57,27 @@ function joinText(values: string[]) {
   return values.filter(Boolean).join(" / ");
 }
 
+function splitSentences(text?: string) {
+  if (!text) return [];
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+}
+
+function findSignalSentence(texts: Array<string | undefined>, keywords: string[]) {
+  const loweredKeywords = keywords.map((keyword) => keyword.toLowerCase());
+  for (const text of texts) {
+    for (const sentence of splitSentences(text)) {
+      const lowered = sentence.toLowerCase();
+      if (loweredKeywords.some((keyword) => lowered.includes(keyword))) {
+        return sentence;
+      }
+    }
+  }
+  return undefined;
+}
+
 function findGuideFactValue(
   facts: Array<{ label: string; value: string }> | undefined,
   patterns: string[],
@@ -799,11 +820,16 @@ export function PeptideDetailPage() {
       ? peptipediaEnrichment.sequence
       : peptipediaEnrichment?.sequence;
   const storageSummary = findGuideFactValue(compoundGuide?.storage, ["storage temp", "storage", "handling"]);
+  const topicFitSummary = findGuideFactValue(item.quickFacts, ["topic fit"]);
+  const coverageSummary = findGuideFactValue(item.quickFacts, ["coverage"]);
   const cycleSummary =
     findGuideFactValue(compoundGuide?.protocolFacts, ["typical cycle", "cycle"]) ??
     primaryDoseOption?.schedule?.duration;
   const routeSummary =
     findGuideFactValue(compoundGuide?.protocolFacts, ["route"]) ?? selectedGuide?.administrationMethod.name;
+  const guardrailSummary =
+    findGuideFactValue(compoundGuide?.protocolFacts, ["guardrail", "warning", "caution"]) ??
+    findGuideFactValue(item.quickFacts, ["guardrail", "warning", "caution"]);
   const reconstitutionSummary = compoundGuide?.reconstitutionSteps?.length
     ? `${compoundGuide.reconstitutionSteps.length} step${compoundGuide.reconstitutionSteps.length === 1 ? "" : "s"} attached`
     : selectedGuide
@@ -812,6 +838,63 @@ export function PeptideDetailPage() {
   const pharmacokineticsSummary = compoundGuide?.pharmacokinetics
     ? `${compoundGuide.pharmacokinetics.peak} peak / ${compoundGuide.pharmacokinetics.halfLife} t1/2`
     : undefined;
+  const evidenceSummaryCards = [
+    coverageSummary ? { label: "Coverage", value: coverageSummary } : null,
+    {
+      label: "Reading depth",
+      value: `${literatureArticles.length} lit / ${generalArticles.length} practical / ${relatedTranscripts.length} transcripts`,
+    },
+    routeSummary ? { label: "Primary route", value: routeSummary } : null,
+    { label: "Vendor context", value: getPeptideVendorContextLabel(vendorContextMode) },
+  ].filter(Boolean) as Array<{ label: string; value: string }>;
+  const fitHighlights = [...new Set([
+    topicFitSummary ? `Topic fit: ${topicFitSummary}` : null,
+    ...(compoundGuide?.researchIndications
+      ?.slice(0, 3)
+      .map((indication) => `${indication.label} (${indication.status})`) ?? []),
+    ...item.researchApplications.slice(0, 2),
+  ].filter(Boolean))] as string[];
+  const misconceptionSummary =
+    guardrailSummary ??
+    findSignalSentence(
+      [
+        item.summary,
+        item.overview,
+        item.mechanism,
+        ...(compoundGuide?.researchIndications?.map((indication) => indication.note) ?? []),
+      ],
+      ["evidence", "narrow", "bounded", "tradeoff", "instead of", "fit", "tolerability", "overlap"],
+    ) ??
+    (coverageSummary
+      ? /high/i.test(coverageSummary)
+        ? "Higher public coverage still does not make this a universal fit. Route, timing, and adjacent-lane overlap still matter before the signal gets widened into a broad solution."
+        : "This lane has enough public signal to study, but not enough to read as broad certainty or a one-compound fix. Keep the interpretation tied to narrow fit, context, and tradeoffs."
+      : undefined);
+  const overlapNames = relatedPeptides.slice(0, 3).map((entry) => entry.name);
+  const overlapWarningSummary = overlapNames.length
+    ? `Closest adjacent comparisons: ${joinText(overlapNames)}${
+        relatedPeptides.length > overlapNames.length ? ` / +${relatedPeptides.length - overlapNames.length} more` : ""
+      }. Keep comparisons narrow so overlapping lane effects do not get credited to the wrong compound.`
+    : undefined;
+  const misuseRiskSummary =
+    findSignalSentence(
+      [
+        ...selectedGuideEffects.map((effect) => effect.protocolNotes),
+        ...selectedGuideEffects.map((effect) => effect.description),
+        ...(compoundGuide?.reconstitutionSteps?.map((step) => step.detail) ?? []),
+      ],
+      ["track", "interaction", "overlap", "tradeoff", "tolerability", "risk", "sleep", "pressure", "rebound", "stack", "monitor"],
+    ) ??
+    (selectedGuideEffects.length
+      ? `${selectedGuideEffects
+          .slice(0, 3)
+          .map((effect) => effect.name)
+          .join(", ")} are the first structured side-effect flags on the current guide.`
+      : undefined);
+  const evidenceFitReady =
+    evidenceSummaryCards.length > 0 ||
+    fitHighlights.length > 0 ||
+    Boolean(misconceptionSummary || overlapWarningSummary || misuseRiskSummary);
   const guideSummaryCards = [
     storageSummary ? { label: "Storage", value: storageSummary } : null,
     cycleSummary ? { label: "Typical cycle", value: cycleSummary } : null,
@@ -821,6 +904,7 @@ export function PeptideDetailPage() {
   ].filter(Boolean) as Array<{ label: string; value: string }>;
   const sectionLinks = [
     ["Overview", "#overview"] as const,
+    ...(evidenceFitReady ? [["Fit & guardrails", "#evidence-fit"] as const] : []),
     ["Chemical info", "#chemical-info"] as const,
     ...(peptipediaEnrichment ? [["Sequence metadata", "#sequence-metadata"] as const] : []),
     ["Mechanism", "#mechanism"] as const,
@@ -884,6 +968,70 @@ export function PeptideDetailPage() {
         </div>
         <p className="max-w-5xl text-base leading-8 text-slate-200">{item.summary}</p>
       </section>
+
+      {evidenceFitReady ? (
+        <section className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]" id="evidence-fit">
+          <div className="panel space-y-5 p-6">
+            <div className="space-y-3">
+              <div className="eyebrow">What matters first</div>
+              <h2 className="text-2xl font-semibold text-white">Evidence fit and guardrails</h2>
+              <p className="max-w-4xl text-sm leading-7 text-slate-300">
+                This layer surfaces the strongest current fit for {item.name}, where interpretation usually drifts,
+                and where overlap or misuse risk can blur the signal before you dive into the deeper reading modules.
+              </p>
+            </div>
+
+            {fitHighlights.length ? (
+              <div className="rounded-[1.5rem] border border-emerald-400/20 bg-emerald-400/10 p-5">
+                <div className="text-xs uppercase tracking-[0.18em] text-emerald-100/80">Best current fit</div>
+                <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  {fitHighlights.slice(0, 4).map((entry) => (
+                    <div className="rounded-2xl border border-white/10 bg-black/20 p-4 text-sm leading-6 text-slate-100" key={entry}>
+                      {entry}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {misconceptionSummary ? (
+                <div className="rounded-[1.5rem] border border-amber-400/20 bg-amber-400/10 p-5">
+                  <div className="text-xs uppercase tracking-[0.18em] text-amber-100/80">Common misconception</div>
+                  <div className="mt-3 text-sm leading-7 text-amber-50">{misconceptionSummary}</div>
+                </div>
+              ) : null}
+              {overlapWarningSummary ? (
+                <div className="rounded-[1.5rem] border border-rose-400/20 bg-rose-400/10 p-5">
+                  <div className="text-xs uppercase tracking-[0.18em] text-rose-100/80">Overlap warning</div>
+                  <div className="mt-3 text-sm leading-7 text-rose-50">{overlapWarningSummary}</div>
+                </div>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="panel space-y-4 p-6">
+            <div>
+              <div className="eyebrow">Evidence summary</div>
+              <h2 className="mt-2 text-2xl font-semibold text-white">Read the lane before you widen it</h2>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+              {evidenceSummaryCards.map((card) => (
+                <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4" key={card.label}>
+                  <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{card.label}</div>
+                  <div className="mt-2 text-sm font-medium leading-6 text-white">{card.value}</div>
+                </div>
+              ))}
+            </div>
+            {misuseRiskSummary ? (
+              <div className="rounded-[1.5rem] border border-cyan-400/20 bg-cyan-400/10 p-5">
+                <div className="text-xs uppercase tracking-[0.18em] text-cyan-100/80">Misuse risk</div>
+                <div className="mt-3 text-sm leading-7 text-slate-100">{misuseRiskSummary}</div>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       {guideSummaryCards.length ? (
         <section className="grid gap-6 xl:grid-cols-[1.45fr_0.82fr]">
