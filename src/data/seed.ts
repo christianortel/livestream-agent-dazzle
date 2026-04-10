@@ -17441,6 +17441,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-ultimate-human-biomarker-baseline-fit",
+    slug: "ultimate-human-biomarker-baseline-fit",
+    title: "Biomarker Baseline Fit: Metformin, L-Carnitine, and Why Better Tracking Still Beats Better Storytelling",
+    sourceId: "src-ultimate-human",
+    sourceSite: "Ultimate Human Podcast",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/ultimate-human-biomarker-baseline-fit",
+    publishedAt: iso("2026-01-15"),
+    tags: ["metformin", "l-carnitine", "bloodwork", "recovery", "metabolic"],
+    categoryIds: ["cat-metabolic", "cat-recovery"],
+    topicIds: ["topic-bloodwork", "topic-metabolic", "topic-recovery", "topic-longevity"],
+    summary:
+      "Keeps health-optimization discussion tied to measurable bottlenecks, recovery pattern, and the difference between cleaner biomarkers and a broader claim that the whole baseline is fixed.",
+    excerpt:
+      "Optimization talk gets less honest the moment cleaner numbers and cleaner habits both start getting credited to the same stack story.",
+    bodyText:
+      "This creator-backed note treats Metformin and L-Carnitine as marker-first tools inside a broader recovery and biomarker conversation. It focuses on metabolic drag, recovery load, bloodwork pattern, and why an interview-driven optimization source should still separate better tracking, better routine discipline, and genuinely improved physiology before it starts acting like a compound stack solved the whole baseline problem.",
+    relatedPeptideIds: ["pep-metformin", "pep-l-carnitine", "pepti-glutathione"],
+    relatedTopicIds: ["topic-bloodwork", "topic-metabolic", "topic-recovery", "topic-longevity"],
+    createdAt: iso("2026-01-15"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21554,6 +21577,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-ultimate-human-recovery-marker-check",
+    slug: "ultimate-human-recovery-marker-check",
+    title: "Recovery Marker Check: Glutathione, L-Carnitine, and the Difference Between Better Energy and Better Context",
+    sourceId: "src-ultimate-human",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-ultimate-human-recovery-marker-check",
+    channelName: "Ultimate Human Podcast",
+    publishedAt: iso("2026-01-20"),
+    transcriptText:
+      "Better energy language only stays useful when the real question is still clear. Once fatigue, recovery debt, bloodwork drift, and a cleaner supplement stack all get compressed into one success story, the explanation is already too broad for an honest biomarker-first conversation.",
+    summary:
+      "Transcript placeholder on Glutathione and L-Carnitine with emphasis on recovery-marker logic, fatigue context, and why health-optimization discussion still needs cleaner bottleneck definition.",
+    tags: ["glutathione", "l-carnitine", "recovery", "bloodwork", "energy"],
+    topicIds: ["topic-recovery", "topic-bloodwork", "topic-longevity", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-glutathione", "pep-l-carnitine", "pepti-methylcobalamin"],
+    createdAt: iso("2026-01-20"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-ultimate-human-longevity-rhythm-boundaries",
+    slug: "ultimate-human-longevity-rhythm-boundaries",
+    title: "Longevity Rhythm Boundaries: DSIP, Epitalon, and Why Better Recovery Language Still Needs Better Sleep",
+    sourceId: "src-ultimate-human",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-ultimate-human-longevity-rhythm-boundaries",
+    channelName: "Ultimate Human Podcast",
+    publishedAt: iso("2026-01-27"),
+    transcriptText:
+      "A longevity protocol sounds smarter than it is the moment sleep timing, meal timing, stress load, and actual recovery debt all get translated into one neat peptide explanation. If the rhythm is still unstable, the stack story is already ahead of the real fix.",
+    summary:
+      "Transcript placeholder on DSIP and Epitalon with emphasis on longevity rhythm, sleep consistency, and why interview-driven optimization content still needs stronger baseline discipline before compounds get the credit.",
+    tags: ["dsip", "epitalon", "longevity", "sleep", "recovery"],
+    topicIds: ["topic-sleep-stress", "topic-longevity", "topic-recovery", "topic-pharmacology"],
+    relatedPeptideIds: ["pep-dsip", "pep-epitalon", "pep-metformin"],
+    createdAt: iso("2026-01-27"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -24087,6 +24148,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:12:11",
     excerpt:
       "Once cleaner eating language starts standing in for actual tracking, the explanation is already too generous.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-ultimate-human-biomarker-baseline-fit",
+    sourceId: "src-ultimate-human",
+    entityType: "article",
+    entityId: "art-ultimate-human-biomarker-baseline-fit",
+    label: "Biomarker baseline fit",
+    excerpt:
+      "Optimization talk gets less honest the moment cleaner numbers and cleaner habits both start getting credited to the same stack story.",
+    url: "https://example.local/articles/ultimate-human-biomarker-baseline-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-ultimate-human-recovery-marker-check",
+    sourceId: "src-ultimate-human",
+    entityType: "transcript",
+    entityId: "trt-ultimate-human-recovery-marker-check",
+    label: "Recovery marker check",
+    timestamp: "00:09:27",
+    excerpt:
+      "Once fatigue, recovery debt, bloodwork drift, and a cleaner supplement stack all get compressed into one success story, the explanation is already too broad.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-ultimate-human-longevity-rhythm-boundaries",
+    sourceId: "src-ultimate-human",
+    entityType: "transcript",
+    entityId: "trt-ultimate-human-longevity-rhythm-boundaries",
+    label: "Longevity rhythm boundaries",
+    timestamp: "00:11:52",
+    excerpt:
+      "If the rhythm is still unstable, the stack story is already ahead of the real fix.",
     createdAt: iso("2026-04-10"),
   },
   {
