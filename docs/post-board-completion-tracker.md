@@ -1,6 +1,6 @@
 # Post-Board Completion Tracker
 
-Date updated: 2026-04-10 -04:00  
+Date updated: 2026-04-09 -04:00  
 Primary source of truth for the completion phase after `1-200`.
 
 This document replaces the old fixed-length board as the live execution tracker for getting the product to actual completion.  
@@ -117,14 +117,15 @@ The product is only `100% complete` when all of the following are true:
 - `Compound reduced audit`: `In progress`
   - last locked snapshot:
     - `compoundsScopedOut=21`
-    - `compoundsBelowStandard=17`
+    - `compoundsBelowStandard=16`
     - `topicsBelowStandard=2`
     - `creatorsBelowStandard=18`
   - note:
-    - rerun from current source on `2026-04-10` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, and the `Semax / Selank` blend completion pass
+    - rerun from current source on `2026-04-09` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, and the `VIP / BPC-157` blend completion pass
     - the reduced audit now excludes opaque branded proprietary blends from public compound-priority expectations while preserving their vendor shelf coverage
     - `tesamorelin-mgf-ipamorelin-blend` and `ghrp-2-tesamorelin-mgf-ipamorelin-blend` now verify `status: complete`, `score: 1`, `missing: []`
     - `semax-selank-blend` now verifies `status: complete`, `score: 1`, `missing: []`
+    - `vip-bpc-157-blend` now verifies `status: complete`, `score: 1`, `missing: []`
     - the compound queue is no longer dominated by `ActivePharm` branded blends and is now materially smaller
     - current top compound queue starts with:
       - `bpc-157-tb-500-blend`
@@ -135,7 +136,6 @@ The product is only `100% complete` when all of the following are true:
       - `methylene-blue-methylliberine-blend`
       - `pt-141-oxytocin-aminophenpyrrole-blend`
       - `tesamorelin-ipamorelin-blend`
-      - `vip-bpc-157-blend`
     - current below-standard topic lanes remain:
       - `estrogen-management`
       - `thyroid`

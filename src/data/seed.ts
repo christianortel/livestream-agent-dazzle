@@ -13236,9 +13236,12 @@ export const peptides: PeptideCompound[] = [
     slug: "vip-bpc-157-blend",
     name: "VIP / BPC-157 Blend",
     aliases: ["VIP BPC 157"],
-    summary: "Gut-and-recovery blend tracked for tablet-form repair and inflammation crossover coverage.",
-    overview: "Useful as a public stack entity when vendors package gut- and recovery-oriented actives together.",
-    mechanism: "Usually discussed through gut support, inflammation modulation, and repair-stack narratives.",
+    summary:
+      "Gut-and-recovery blend tracked for tablet-form barrier-support and inflammation crossover coverage, but the practical evidence remains narrower than the repair language around the stack can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendors package gut- and recovery-oriented actives together, especially for comparing whether the real question is symptom friction, gut-pattern support, or a stack label that is broader than the evidence underneath it.",
+    mechanism:
+      "Usually discussed through gut support, inflammatory signaling, and repair-stack narratives, with the key guardrail that lower-friction symptom language still outruns clean proof of true barrier or tissue resolution very quickly.",
     categoryIds: ["cat-recovery", "cat-immune"],
     topicIds: ["topic-recovery", "topic-pharmacology"],
     tagIds: ["blend", "gut", "repair"],
@@ -13247,9 +13250,99 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs", "src-peptide-buddy"],
     references: [ref("Gut repair stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Recovery stack" }, { label: "Topic Fit", value: "Gut / repair" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-vip-bpc157-blend-oral",
+        name: "Oral stack guidance",
+        description:
+          "Public discussion usually treats VIP / BPC-157 blends as fixed oral gut-support products rather than proof that combining both actives automatically resolves inflammation or barrier issues.",
+        administrationMethod: {
+          id: "admin-oral",
+          name: "Oral",
+          description: "Tablet or capsule use for gut-support stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-vip-bpc157-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "low",
+            description:
+              "Educational midpoint for a fixed VIP / BPC-157 blend serving when the vendor presents the pair as one gut-support product.",
+            notes:
+              "Keep the interpretation tied to symptom pattern, meal tolerance, and recovery friction instead of reading a two-active label as proof of complete repair.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-vip-bpc157-blend-standard",
+              name: "Short meal-linked review window",
+              frequency: "1-2x daily",
+              timing: "With meals or divided through the day",
+              duration: "2-6 weeks",
+              instructions:
+                "Keep the blend on a short defined review window, track symptom pattern and tolerance clearly, and avoid escalating just because the stack sounds more comprehensive than a single-agent gut support product.",
+            },
+            sideEffects: [
+              {
+                id: "effect-vip-bpc157-blend-gut-shift",
+                name: "Digestive pattern shift",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "GI",
+                description:
+                  "A fixed gut-support blend can change appetite, stool pattern, bloating, or abdominal comfort in ways that are hard to interpret if baseline symptoms are not being tracked.",
+              },
+              {
+                id: "effect-vip-bpc157-blend-overread",
+                name: "Overread symptom relief",
+                severityLevel: "low",
+                frequency: "common",
+                category: "Interpretation",
+                description:
+                  "Lower short-term symptom friction can be mistaken for full gut repair when the stack is really just changing comfort, routine, or inflammatory tone.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Storage temp", value: "Store tablets or capsules in a cool, dry place away from heat and moisture." },
+        { label: "Handling", value: "Keep the bottle sealed between uses and avoid humid storage that can degrade oral blend stability." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Oral gut-support stack" },
+        { label: "Typical cadence", value: "Once or twice daily in a short review window" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains thin, so gut-repair language should stay educational and bounded." },
+      ],
+      researchIndications: [
+        { label: "Gut-support stack comparison", status: "Primary use case" },
+        { label: "Inflammation and symptom-pattern review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 h",
+        halfLife: "Short oral support window; blend-specific human timing is not well established",
+        clearance: "Same day for most acute subjective effects",
+        window: "Hours for comfort shifts, weeks for pattern review",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.52 },
+          { hour: 2.5, relativeLevel: 1 },
+          { hour: 6, relativeLevel: 0.44 },
+          { hour: 12, relativeLevel: 0.14 },
+        ],
+        referenceLabel: "Gut-support blend timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-slupp332-5amino1mq-bpc157-blend",
@@ -15496,7 +15589,7 @@ export const articles: Article[] = [
     summary: "Organizes VIP and curcumin literature around barrier stress, inflammatory signaling, and why broad repair language often overstates what the evidence can actually support.",
     excerpt: "Gut-repair narratives get noisy when anti-inflammatory interest is mistaken for a complete practical answer.",
     bodyText: "This literature-map record groups PubMed-visible work around VIP and curcumin into the questions that matter for a public knowledge site: barrier stress, inflammatory tone, symptom interpretation, and why practical confidence has to stay lower than community enthusiasm when the evidence remains mixed or context dependent.",
-    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv", "pepti-vip-bpc157-blend"],
     relatedTopicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
     createdAt: iso("2025-05-09"),
     updatedAt: iso("2026-04-02"),
@@ -15516,7 +15609,7 @@ export const articles: Article[] = [
     summary: "Reframes VIP and curcumin around symptom pattern, recovery friction, and realistic fit instead of generic gut-healing hype.",
     excerpt: "A gut-support tool is only useful when the problem definition is clear enough to judge whether anything is improving.",
     bodyText: "This creator-backed note treats VIP and curcumin as fit questions first. It focuses on barrier stress, inflammatory friction, symptom overlap, and the need to separate broad anti-inflammatory language from concrete evidence and clearly defined use cases.",
-    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-vip-bpc157-blend"],
     relatedTopicIds: ["topic-gut-inflammation", "topic-recovery"],
     createdAt: iso("2025-06-21"),
     updatedAt: iso("2026-04-02"),
@@ -15536,7 +15629,7 @@ export const articles: Article[] = [
     summary: "Separates lower-friction symptom support from actual tissue or gut recovery confidence.",
     excerpt: "Less friction is not automatically the same thing as better healing.",
     bodyText: "This practical note compares VIP and curcumin through a rehab-oriented lens: symptom reduction, gut comfort, inflammatory drag, and why a smoother short-term experience should not be confused with high-confidence tissue or barrier repair claims.",
-    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv", "pepti-vip-bpc157-blend"],
     relatedTopicIds: ["topic-recovery", "topic-gut-inflammation", "topic-pharmacology"],
     createdAt: iso("2025-07-16"),
     updatedAt: iso("2026-04-02"),
@@ -18576,7 +18669,7 @@ export const transcripts: Transcript[] = [
     summary: "Private transcript placeholder on VIP, curcumin, gut-support fit, and why symptom relief should not be oversold as full resolution.",
     tags: ["vip", "curcumin", "gut inflammation"],
     topicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv", "pepti-vip-bpc157-blend"],
     createdAt: iso("2025-08-15"),
     updatedAt: iso("2026-04-02"),
   },
