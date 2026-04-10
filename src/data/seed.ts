@@ -13006,9 +13006,12 @@ export const peptides: PeptideCompound[] = [
     slug: "cjc-1295-ipamorelin-blend",
     name: "CJC-1295 / Ipamorelin Blend",
     aliases: ["CJC-1295 / Ipamorelin", "Cjc 1295 Ipamorelin"],
-    summary: "GH-axis blend entity tracked for the most common secretagogue stack sold as one product.",
-    overview: "Useful as a public stack entity when vendors combine GHRH and ghrelin-pathway support into a single product.",
-    mechanism: "Usually discussed through GH pulse support and secretagogue stack narratives.",
+    summary:
+      "GH-axis blend entity tracked for the most common secretagogue stack sold as one product, but the practical evidence remains narrower than the cleaner-signal language around the pair can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendors combine CJC-1295 and ipamorelin into a single product, especially for comparing whether the real question is sleep quality, pulse timing, and recovery rhythm or simply a stack label that sounds cleaner than the evidence underneath it.",
+    mechanism:
+      "Usually discussed through GH pulse, secretagogue timing, and recovery narratives, with the key guardrail that a cleaner GH-axis mechanism story still does not prove better body composition, sleep, or recovery outcomes on its own.",
     categoryIds: ["cat-gh", "cat-sleep"],
     topicIds: ["topic-recovery", "topic-sleep-stress", "topic-pharmacology"],
     tagIds: ["gh-axis", "blend", "sleep"],
@@ -13017,9 +13020,116 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs", "src-vigorous-steve"],
     references: [ref("GH secretagogue stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "GH-axis stack" }, { label: "Topic Fit", value: "Sleep / GH pulse" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-cjc1295-ipamorelin-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats this CJC-1295 / ipamorelin blend as a fixed short subcutaneous stack rather than as a signal to keep escalating GH-axis exposure.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for GH-axis stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-cjc1295-ipamorelin-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed blend draw when the vendor presents CJC-1295 and ipamorelin as one injectable GH-axis product.",
+            notes:
+              "Keep the interpretation tied to sleep, pulse timing, and recovery questions instead of reading the cleaner secretagogue label as proof that the stack solves a broad body-composition problem.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-cjc1295-ipamorelin-blend-standard",
+              name: "Short fixed evening course",
+              frequency: "Once daily",
+              timing: "Evening or pre-sleep",
+              duration: "4-8 weeks",
+              instructions:
+                "Keep the blend concentration fixed after reconstitution, stay on a short defined course, and reassess sleep quality, hunger drift, and recovery rhythm before escalating the stack.",
+            },
+            sideEffects: [
+              {
+                id: "effect-cjc1295-ipamorelin-blend-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness or redness can show up when the blended product is mixed and injected subcutaneously.",
+              },
+              {
+                id: "effect-cjc1295-ipamorelin-blend-hunger",
+                name: "Hunger and sleep-rhythm spillover",
+                severityLevel: "moderate",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Even a cleaner GH-axis stack can make hunger, sleep timing, and recovery interpretation noisier before any useful practical return is obvious.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and keep the run on a fixed short course instead of indefinite daily use." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous GH-axis stack" },
+        { label: "Typical cadence", value: "Once daily in a short defined phase" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains limited, so cleaner GH-axis language should stay bounded and comparative." },
+      ],
+      researchIndications: [
+        { label: "GH-axis stack comparison", status: "Primary use case" },
+        { label: "Sleep and recovery-rhythm review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "cjc1295-ipamorelin-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid shaking so the fixed blend concentration stays as consistent as possible.",
+        },
+        {
+          id: "cjc1295-ipamorelin-blend-step-2",
+          title: "Treat the product as one GH-axis concentration",
+          detail: "Keep the blend framed as one secretagogue stack rather than pretending each component has an independently optimized dose once mixed together.",
+        },
+        {
+          id: "cjc1295-ipamorelin-blend-step-3",
+          title: "Keep the course finite",
+          detail: "Refrigerate after mixing and reassess the stack on a short course instead of letting cleaner-signal language justify indefinite escalation.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Short pulse window; blend-specific human timing is not well established",
+        clearance: "Same day for the acute signaling window, with sleep and recovery interpretation judged over the phase rather than a single injection",
+        window: "Hours for acute signal, weeks for stack-level interpretation",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.62 },
+          { hour: 3, relativeLevel: 1 },
+          { hour: 8, relativeLevel: 0.58 },
+          { hour: 24, relativeLevel: 0.15 },
+        ],
+        referenceLabel: "GH-axis stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-09"),
   },
   {
     id: "pepti-tesamorelin-ipamorelin-blend",
@@ -15539,7 +15649,7 @@ export const articles: Article[] = [
     summary: "Frames GHRP-6 as a niche pulse-oriented tool with appetite and timing tradeoffs rather than a default GH-axis upgrade.",
     excerpt: "The real question is not whether it can raise a pulse, but whether that pulse solves a problem worth the tradeoffs.",
     bodyText: "This practical note focuses on why GHRP-6 remains interesting mostly for specific pulse-oriented questions, why appetite spillover changes the fit, and why GH-axis troubleshooting often improves more from sleep, recovery rhythm, and expectation control than from simply adding another secretagogue.",
-    relatedPeptideIds: ["pep-ghrp6", "pep-ipamorelin", "pep-cjc1295"],
+    relatedPeptideIds: ["pep-ghrp6", "pep-ipamorelin", "pep-cjc1295", "pepti-cjc1295-ipamorelin-blend"],
     relatedTopicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-06-26"),
     updatedAt: iso("2026-04-02"),
@@ -15971,7 +16081,7 @@ export const articles: Article[] = [
     summary: "Maps CJC-1295 and Ipamorelin into the GH-axis literature around pulse shaping, recovery expectations, and why cleaner signaling language does not automatically mean stronger practical return.",
     excerpt: "A cleaner-looking GH-axis tool still needs a real problem definition before it deserves confidence.",
     bodyText: "This literature-map record organizes the public-site questions around CJC-1295 and Ipamorelin: pulse logic, sleep and recovery expectations, selective signaling claims, and the difference between a cleaner mechanism story and a meaningfully better real-world fit.",
-    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6"],
+    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6", "pepti-cjc1295-ipamorelin-blend"],
     relatedTopicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-05-15"),
     updatedAt: iso("2026-04-02"),
@@ -15991,7 +16101,7 @@ export const articles: Article[] = [
     summary: "Frames CJC-1295 and Ipamorelin as cleaner GH-axis tools whose real value still depends on sleep, appetite, recovery rhythm, and expectation control.",
     excerpt: "The cleaner the secretagogue pitch sounds, the more important it is to ask whether the basics are still the real bottleneck.",
     bodyText: "This practical note compares CJC-1295 and Ipamorelin through the lens that matters for users: sleep quality, pulse expectations, appetite spillover, recovery rhythm, and whether adding another GH-axis tool is solving a real bottleneck or just making the stack look more sophisticated.",
-    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6"],
+    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6", "pepti-cjc1295-ipamorelin-blend"],
     relatedTopicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-06-24"),
     updatedAt: iso("2026-04-02"),
@@ -18849,7 +18959,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on CJC-1295, Ipamorelin, cleaner GH-axis signaling, and expectation control.",
     tags: ["cjc-1295", "ipamorelin", "gh-axis"],
     topicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-pharmacology"],
-    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6"],
+    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6", "pepti-cjc1295-ipamorelin-blend"],
     createdAt: iso("2025-08-12"),
     updatedAt: iso("2026-04-02"),
   },
