@@ -379,6 +379,7 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "fasudil",
   "fladrafinil",
   "gotratix",
+  "idubilast",
   "itpp",
   "metformin",
   "noopept",
