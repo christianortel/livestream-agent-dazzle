@@ -17165,6 +17165,52 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-santa-cruz-paleo-gut-metabolic-fit",
+    slug: "santa-cruz-paleo-gut-metabolic-fit",
+    title: "Gut and Metabolic Fit: Curcumin, Metformin, and the Difference Between Feeling Better and Solving the Right Problem",
+    sourceId: "src-santa-cruz-paleo",
+    sourceSite: "Santa Cruz Paleo",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/santa-cruz-paleo-gut-metabolic-fit",
+    publishedAt: iso("2025-11-19"),
+    tags: ["curcumin", "metformin", "gut", "metabolic"],
+    categoryIds: ["cat-metabolic", "cat-immune"],
+    topicIds: ["topic-gut-inflammation", "topic-metabolic", "topic-longevity"],
+    summary:
+      "Keeps wellness-style gut and metabolic discussion tied to symptom pattern, meal structure, and the difference between broad support language and a problem that is actually being solved.",
+    excerpt:
+      "The wellness stack gets less honest the moment calmer digestion, better energy, and cleaner body composition all get described as the same win.",
+    bodyText:
+      "This creator-backed note uses Curcumin and Metformin as bounded examples inside a broader health-and-lifestyle frame. It focuses on gut comfort, meal structure, metabolic stability, and why a public education site should separate support language from a real case for glucose management, inflammation control, or long-view health improvement.",
+    relatedPeptideIds: ["pepti-curcumin", "pep-metformin"],
+    relatedTopicIds: ["topic-gut-inflammation", "topic-metabolic", "topic-longevity"],
+    createdAt: iso("2025-11-19"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "art-santa-cruz-paleo-longevity-basics",
+    slug: "santa-cruz-paleo-longevity-basics",
+    title: "Longevity Basics: Epitalon, Metformin, and Why the Boring Inputs Still Carry Most of the Outcome",
+    sourceId: "src-santa-cruz-paleo",
+    sourceSite: "Santa Cruz Paleo",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/santa-cruz-paleo-longevity-basics",
+    publishedAt: iso("2025-11-27"),
+    tags: ["longevity", "epitalon", "metformin", "sleep"],
+    categoryIds: ["cat-immune", "cat-sleep", "cat-metabolic"],
+    topicIds: ["topic-longevity", "topic-sleep-stress", "topic-metabolic"],
+    summary:
+      "Pushes long-view wellness discussion back toward sleep rhythm, food consistency, and the mistake of treating every anti-aging compound as proof that the fundamentals are already handled.",
+    excerpt:
+      "Longevity language becomes less honest the moment the protocol sounds more disciplined than the actual daily basics.",
+    bodyText:
+      "This creator-backed note organizes Epitalon and Metformin around longevity-basics logic. It emphasizes sleep rhythm, appetite and food consistency, metabolic stability, and why a public knowledge site should keep wellness and anti-aging narratives tied to bounded tradeoffs instead of vague promises about aging better.",
+    relatedPeptideIds: ["pep-epitalon", "pep-metformin"],
+    relatedTopicIds: ["topic-longevity", "topic-sleep-stress", "topic-metabolic"],
+    createdAt: iso("2025-11-27"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -23200,6 +23246,28 @@ export const sourceCitations: SourceCitation[] = [
     excerpt:
       "Healthspan language becomes less honest the moment every recovery problem gets reframed as proof that the protocol still needs to get harder.",
     url: "https://example.local/articles/valter-longo-longevity-boundaries",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-santa-cruz-paleo-gut-metabolic-fit",
+    sourceId: "src-santa-cruz-paleo",
+    entityType: "article",
+    entityId: "art-santa-cruz-paleo-gut-metabolic-fit",
+    label: "Gut and metabolic fit",
+    excerpt:
+      "The wellness stack gets less honest the moment calmer digestion, better energy, and cleaner body composition all get described as the same win.",
+    url: "https://example.local/articles/santa-cruz-paleo-gut-metabolic-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-santa-cruz-paleo-longevity-basics",
+    sourceId: "src-santa-cruz-paleo",
+    entityType: "article",
+    entityId: "art-santa-cruz-paleo-longevity-basics",
+    label: "Longevity basics",
+    excerpt:
+      "Longevity language becomes less honest the moment the protocol sounds more disciplined than the actual daily basics.",
+    url: "https://example.local/articles/santa-cruz-paleo-longevity-basics",
     createdAt: iso("2026-04-10"),
   },
   {
