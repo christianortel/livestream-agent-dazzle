@@ -11873,9 +11873,12 @@ export const peptides: PeptideCompound[] = [
     slug: "ghk-cu-bpc-157-tb-500-epitalon-blend",
     name: "GHK-Cu / BPC-157 / TB-500 / Epitalon Blend",
     aliases: ["Ghk Cu Bpc 157 TB500 Epitalon Blend"],
-    summary: "Recovery-to-appearance stack entity tracked for regenerative blends that cross over into skin and repair positioning.",
-    overview: "Useful as a public stack entity when vendor shelves package repair and appearance-linked actives into a single blend.",
-    mechanism: "Usually discussed through regenerative repair, skin support, and anti-aging stack narratives.",
+    summary:
+      "Recovery-to-appearance stack entity tracked for regenerative blends that cross over into skin, repair, and longevity positioning, but the practical evidence remains narrower than the layered regenerative language around the stack can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendor shelves package GHK-Cu, BPC-157, TB-500, and epitalon into a single product, especially for comparing whether the real question is soft-tissue rehab, skin-quality support, or a longevity-flavored stack label that is being asked to carry more certainty than the evidence can support.",
+    mechanism:
+      "Usually discussed through tissue remodeling, skin support, and anti-aging stack narratives, with the key guardrail that regenerative novelty and circadian-support language do not by themselves prove better repair, appearance, or resilience outcomes.",
     categoryIds: ["cat-recovery", "cat-cosmetic"],
     topicIds: ["topic-recovery", "topic-appearance", "topic-pharmacology"],
     tagIds: ["blend", "appearance", "repair"],
@@ -11884,9 +11887,116 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-activepharm", "src-alpha-biomed-labs"],
     references: [ref("Repair stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Regenerative stack" }, { label: "Topic Fit", value: "Repair / appearance" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-ghkcu-bpc157-tb500-epitalon-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats this four-part regenerative blend as a short fixed subcutaneous stack rather than a reason to let repair and longevity language sprawl indefinitely.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for multi-active regenerative stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-ghkcu-bpc157-tb500-epitalon-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed GHK-Cu / BPC-157 / TB-500 / epitalon draw when the vendor sells the stack as one injectable product.",
+            notes:
+              "Keep the interpretation tied to repair, appearance, and rhythm-support questions instead of reading the denser stack label as proof that each added component is contributing a clean practical return.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-ghkcu-bpc157-tb500-epitalon-blend-standard",
+              name: "Short fixed evening course",
+              frequency: "Once daily",
+              timing: "Evening or pre-sleep",
+              duration: "4-8 weeks",
+              instructions:
+                "Keep the concentration fixed after reconstitution, stay on a short defined course, and reassess skin tolerance, recovery quality, and sleep rhythm before escalating the stack.",
+            },
+            sideEffects: [
+              {
+                id: "effect-ghkcu-bpc157-tb500-epitalon-blend-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness or redness can show up when the multi-active blend is mixed and injected subcutaneously.",
+              },
+              {
+                id: "effect-ghkcu-bpc157-tb500-epitalon-blend-noise",
+                name: "Repair and rhythm signal drift",
+                severityLevel: "moderate",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Layering appearance, repair, and longevity narratives together can make sleep, tissue comfort, and visible-change interpretation noisier before any clean practical return is obvious.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and keep the stack on a short defined course rather than indefinite daily use." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous regenerative stack" },
+        { label: "Typical cadence", value: "Once daily in a short defined phase" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains limited, so repair, appearance, and longevity language should stay bounded and comparative." },
+      ],
+      researchIndications: [
+        { label: "Repair and appearance stack comparison", status: "Primary use case" },
+        { label: "Regenerative novelty and shelf-signal review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "ghkcu-bpc157-tb500-epitalon-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid aggressive shaking so the fixed multi-active concentration stays as consistent as possible.",
+        },
+        {
+          id: "ghkcu-bpc157-tb500-epitalon-blend-step-2",
+          title: "Treat the product as one stack concentration",
+          detail: "Keep the blend framed as one regenerative stack rather than pretending each component can still be independently optimized once mixed together.",
+        },
+        {
+          id: "ghkcu-bpc157-tb500-epitalon-blend-step-3",
+          title: "Keep the run finite",
+          detail: "Refrigerate after mixing and reassess the stack on a short course so anti-aging and repair language does not drift into indefinite protocol creep.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Layered short-to-medium exposure window; blend-specific human timing is not well established",
+        clearance: "Same day for the acute signaling window, with repair and sleep interpretation judged over the phase rather than one injection",
+        window: "Hours for acute signal, weeks for stack-level interpretation",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.58 },
+          { hour: 3, relativeLevel: 1 },
+          { hour: 8, relativeLevel: 0.61 },
+          { hour: 24, relativeLevel: 0.18 },
+        ],
+        referenceLabel: "Regenerative stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-09"),
   },
   {
     id: "pepti-ghkcu-bpc157-tb500-blend",
@@ -16167,7 +16277,7 @@ export const articles: Article[] = [
     summary: "Organizes GHK-Cu and TB-500 around tissue remodeling, repair language, and why appearance or recovery narratives often outrun what the literature can directly support.",
     excerpt: "Repair language gets stronger faster than the practical certainty usually should.",
     bodyText: "This literature-map record groups GHK-Cu and TB-500 into the questions that matter for a public knowledge site: tissue remodeling, connective-tissue support, skin and appearance crossover, and how to keep the repair conversation evidence-bound instead of letting broad recovery language become certainty.",
-    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1", "pepti-bpc157-tb500-blend"],
+    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-epitalon-blend"],
     relatedTopicIds: ["topic-recovery", "topic-appearance", "topic-pharmacology"],
     createdAt: iso("2025-05-20"),
     updatedAt: iso("2026-04-02"),
@@ -17332,7 +17442,7 @@ export const articles: Article[] = [
     summary: "Frames MSC Exosomes and a-Klotho as specialty-shelf signals that need tighter evidence boundaries than the regenerative language around them usually gets.",
     excerpt: "A specialty shelf can be interesting long before it becomes a high-confidence recommendation.",
     bodyText: "This creator-backed note treats MSC Exosomes and a-Klotho as shelf-signal questions first. It focuses on regenerative novelty, product-format confusion, signaling intrigue, and why public educational framing should stay slower and more conservative than the language vendors and early adopters tend to use.",
-    relatedPeptideIds: ["pepti-msc-exosomes", "pepti-a-klotho-mab", "pepti-ghk-cu", "pep-epitalon"],
+    relatedPeptideIds: ["pepti-msc-exosomes", "pepti-a-klotho-mab", "pepti-ghk-cu", "pep-epitalon", "pepti-ghkcu-bpc157-tb500-epitalon-blend"],
     relatedTopicIds: ["topic-recovery", "topic-appearance", "topic-longevity", "topic-pharmacology"],
     createdAt: iso("2025-06-18"),
     updatedAt: iso("2026-04-02"),
@@ -18473,7 +18583,7 @@ export const documents: Document[] = [
     tags: ["recovery", "rehab", "injury"],
     categoryIds: ["cat-recovery"],
     topicIds: ["topic-recovery", "topic-gut-inflammation"],
-    relatedEntityIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu", "pepti-bpc157-tb500-blend"],
+    relatedEntityIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-epitalon-blend"],
     createdAt: iso("2025-08-26"),
     updatedAt: iso("2026-02-09"),
   },
@@ -19146,7 +19256,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on MSC Exosomes, a-Klotho, regenerative novelty, and why specialty-shelf products need evidence restraint.",
     tags: ["msc exosomes", "a-klotho", "regenerative"],
     topicIds: ["topic-recovery", "topic-appearance", "topic-longevity", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-msc-exosomes", "pepti-a-klotho-mab", "pepti-ghk-cu", "pep-epitalon"],
+    relatedPeptideIds: ["pepti-msc-exosomes", "pepti-a-klotho-mab", "pepti-ghk-cu", "pep-epitalon", "pepti-ghkcu-bpc157-tb500-epitalon-blend"],
     createdAt: iso("2025-08-19"),
     updatedAt: iso("2026-04-02"),
   },
