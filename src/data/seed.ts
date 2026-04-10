@@ -11630,9 +11630,12 @@ export const peptides: PeptideCompound[] = [
     slug: "semax-selank-blend",
     name: "Semax / Selank Blend",
     aliases: ["Semax Selank Blend"],
-    summary: "Cognition-focused blend entity tracked for calm/focus and nootropic stack vendor coverage.",
-    overview: "Useful as a public stack entity when vendor shelves sell Semax and Selank together rather than as separate products.",
-    mechanism: "Usually discussed through alertness, calm, and neuropeptide nootropic stack narratives.",
+    summary:
+      "Cognition-focused blend entity tracked for calm/focus and nootropic stack vendor coverage, but the practical evidence remains narrower than the dual-peptide productivity story can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendor shelves sell Semax and Selank together rather than as separate products, especially for comparing whether the real question is focus support, internal-noise reduction, or a stack that is getting more sophisticated faster than the outcome is getting clearer.",
+    mechanism:
+      "Usually discussed through alertness, calm, and neuropeptide nootropic stack narratives, with the key guardrail that peptide-nootropic mechanism language still outruns clean human confidence very quickly.",
     categoryIds: ["cat-cognition"],
     topicIds: ["topic-cognition", "topic-pharmacology"],
     tagIds: ["nootropic", "blend", "focus"],
@@ -11641,9 +11644,99 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-activepharm", "src-peptide-buddy"],
     references: [ref("Semax and Selank overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Nootropic stack" }, { label: "Topic Fit", value: "Focus / calm" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-semax-selank-blend-nasal",
+        name: "Intranasal stack guidance",
+        description:
+          "Public discussion usually treats Semax / Selank blends as fixed intranasal calm-focus stacks rather than proof that combining both peptides automatically improves cognition.",
+        administrationMethod: {
+          id: "admin-nasal",
+          name: "Intranasal",
+          description: "Intranasal spray or measured drops used for peptide-nootropic comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-semax-selank-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "low",
+            description:
+              "Educational midpoint for a fixed Semax / Selank blend use when the vendor presents the pair as one nootropic product.",
+            notes:
+              "Keep the interpretation tied to focus-versus-calm fit instead of treating a two-peptide stack as proof of stronger cognitive reliability.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-semax-selank-blend-standard",
+              name: "Once or twice daily review window",
+              frequency: "1-2x daily",
+              timing: "Morning or early-day",
+              duration: "10-30 days",
+              instructions:
+                "Keep the use window finite, compare calm and focus effects against baseline mental load, and avoid stacking upward just because the blend feels cleaner than a stimulant.",
+            },
+            sideEffects: [
+              {
+                id: "effect-semax-selank-blend-irritation",
+                name: "Nasal irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Intranasal peptide-nootropic use can produce mild nasal dryness or irritation, especially when the product is used repeatedly through the day.",
+              },
+              {
+                id: "effect-semax-selank-blend-flattening",
+                name: "Flat or mismatched mental state",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "The blend can feel underpowered, emotionally flat, or directionally mismatched when the real bottleneck is sleep, overload, or stimulant rebound rather than peptide fit.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Storage temp", value: "Refrigerate after mixing or if the vendor provides a mixed nasal format." },
+        { label: "Handling", value: "Keep the spray or vial clean, capped, and protected from heat and light between uses." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Intranasal calm-focus stack" },
+        { label: "Typical cadence", value: "Once or twice daily in a short review window" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains thin, so calm-focus language should stay educational and bounded." },
+      ],
+      researchIndications: [
+        { label: "Peptide-nootropic stack comparison", status: "Primary use case" },
+        { label: "Calm versus focus fit review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      pharmacokinetics: {
+        peak: "30-90 min",
+        halfLife: "Short intranasal nootropic window; blend-specific human timing is not well established",
+        clearance: "Same day for most acute subjective effects",
+        window: "Hours for perceived focus/calm shift, days to weeks for pattern review",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 0.5, relativeLevel: 0.58 },
+          { hour: 1.5, relativeLevel: 1 },
+          { hour: 4, relativeLevel: 0.46 },
+          { hour: 8, relativeLevel: 0.12 },
+        ],
+        referenceLabel: "Peptide-nootropic blend timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-bpc157-tb500-blend",
@@ -14794,7 +14887,7 @@ export const articles: Article[] = [
     summary: "Maps Semax and Selank into the peptide-nootropic literature while keeping calm-versus-focus narratives grounded in the real limits of the human evidence base.",
     excerpt: "Peptide nootropic interest tends to outrun practical confidence as soon as mechanism language starts standing in for outcomes.",
     bodyText: "This literature-map record organizes Semax and Selank around the public-site questions that matter most: how much of the peptide-nootropic story is mechanism-first, where the practical human evidence stays thin, and why a knowledge base should keep calm-focus narratives tied to evidence limits instead of treating them like proven cognitive upgrades.",
-    relatedPeptideIds: ["pep-semax", "pep-selank"],
+    relatedPeptideIds: ["pep-semax", "pep-selank", "pepti-semax-selank-blend"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
     createdAt: iso("2025-06-16"),
     updatedAt: iso("2026-04-08"),
@@ -15163,7 +15256,7 @@ export const articles: Article[] = [
     summary: "A paired view on focus-oriented and calm-oriented peptide use cases.",
     excerpt: "Productivity research gets worse when the only metric is feeling stimulated.",
     bodyText: "Explores use-case fit, mental load, stress response, and when calm is more productive than raw drive.",
-    relatedPeptideIds: ["pep-semax", "pep-na-semax-amidate", "pep-selank"],
+    relatedPeptideIds: ["pep-semax", "pep-na-semax-amidate", "pep-selank", "pepti-semax-selank-blend"],
     relatedTopicIds: ["topic-cognition", "topic-nootropics"],
     createdAt: iso("2025-03-14"),
     updatedAt: iso("2026-01-11"),
@@ -18171,7 +18264,7 @@ export const documents: Document[] = [
     tags: ["focus", "stress", "nootropics"],
     categoryIds: ["cat-immune", "cat-cognition"],
     topicIds: ["topic-cognition", "topic-nootropics", "topic-sleep-stress"],
-    relatedEntityIds: ["art-focus-stability", "pep-semax", "pep-na-semax-amidate", "pep-selank"],
+    relatedEntityIds: ["art-focus-stability", "pep-semax", "pep-na-semax-amidate", "pep-selank", "pepti-semax-selank-blend"],
     createdAt: iso("2025-03-08"),
     updatedAt: iso("2026-01-17"),
   },
@@ -18314,7 +18407,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on nootropic fit and stress-state differences.",
     tags: ["nootropics", "focus", "stress"],
     topicIds: ["topic-cognition", "topic-nootropics"],
-    relatedPeptideIds: ["pep-semax", "pep-na-semax-amidate", "pep-selank"],
+    relatedPeptideIds: ["pep-semax", "pep-na-semax-amidate", "pep-selank", "pepti-semax-selank-blend"],
     createdAt: iso("2025-08-29"),
     updatedAt: iso("2026-01-16"),
   },
