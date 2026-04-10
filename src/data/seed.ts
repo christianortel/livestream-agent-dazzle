@@ -17395,6 +17395,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-huberman-sleep-recovery-fit",
+    slug: "huberman-sleep-recovery-fit",
+    title: "Sleep and Recovery Fit: DSIP, Epitalon, and Why Physiology Basics Still Beat Protocol Theater",
+    sourceId: "src-huberman",
+    sourceSite: "Andrew Huberman",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/huberman-sleep-recovery-fit",
+    publishedAt: iso("2026-01-10"),
+    tags: ["dsip", "epitalon", "sleep", "recovery", "longevity"],
+    categoryIds: ["cat-sleep", "cat-recovery"],
+    topicIds: ["topic-sleep-stress", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    summary:
+      "Frames DSIP and Epitalon around sleep quality and recovery basics so health-optimization language stays tied to rhythm, behavior, and tractable bottlenecks instead of protocol theater.",
+    excerpt:
+      "The sleep story gets less honest the moment a peptide protocol starts sounding more foundational than light, timing, behavior, and actual recovery debt.",
+    bodyText:
+      "This creator note organizes DSIP and Epitalon around the real sleep and recovery questions: rhythm stability, behavioral consistency, stress load, and whether the user is trying to solve a basic recovery bottleneck with a compound story that feels cleaner than the actual physiology. It keeps the public-health framing useful by separating mechanistic interest from the larger claim that a peptide protocol is now doing the work that daily habits and recovery structure still own.",
+    relatedPeptideIds: ["pep-dsip", "pep-epitalon", "pepti-curcumin"],
+    relatedTopicIds: ["topic-sleep-stress", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2026-01-10"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21432,6 +21455,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-huberman-sleep-rhythm-check",
+    slug: "huberman-sleep-rhythm-check",
+    title: "Sleep Rhythm Check: DSIP, Epitalon, and the Difference Between Better Structure and Better Storytelling",
+    sourceId: "src-huberman",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-huberman-sleep-rhythm-check",
+    channelName: "Andrew Huberman",
+    publishedAt: iso("2026-01-14"),
+    transcriptText:
+      "The useful question is whether sleep timing, light exposure, stress load, and bedtime behavior are actually improving. Once a peptide protocol starts getting credited for structure that is still missing, the sleep explanation is already too generous.",
+    summary:
+      "Transcript placeholder on DSIP and Epitalon with emphasis on circadian rhythm, sleep-behavior discipline, and why recovery support should not replace the basic sleep architecture question.",
+    tags: ["dsip", "epitalon", "sleep", "circadian", "recovery"],
+    topicIds: ["topic-sleep-stress", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    relatedPeptideIds: ["pep-dsip", "pep-epitalon", "pep-thymalin"],
+    createdAt: iso("2026-01-14"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-huberman-recovery-behavior-boundaries",
+    slug: "huberman-recovery-behavior-boundaries",
+    title: "Recovery Behavior Boundaries: Curcumin, L-Carnitine, and Why Support Compounds Still Need a Better Baseline",
+    sourceId: "src-huberman",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-huberman-recovery-behavior-boundaries",
+    channelName: "Andrew Huberman",
+    publishedAt: iso("2026-01-19"),
+    transcriptText:
+      "Support compounds only stay useful when they are answering a narrow question inside a decent baseline. Once recovery debt, low movement quality, poor sleep, and vague inflammation language all get collapsed into one protocol story, the explanation is already too broad.",
+    summary:
+      "Transcript placeholder on Curcumin and L-Carnitine with emphasis on recovery behavior, inflammation framing, and why compound support still needs a stronger baseline before claims get bigger.",
+    tags: ["curcumin", "l-carnitine", "recovery", "behavior", "inflammation"],
+    topicIds: ["topic-recovery", "topic-training", "topic-sleep-stress", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-curcumin", "pep-l-carnitine", "pep-dsip"],
+    createdAt: iso("2026-01-19"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -23899,6 +23960,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:10:41",
     excerpt:
       "The useful move is to define whether the real goal is pain reduction, loading tolerance, or actual return to movement quality before the stack gets any more complicated.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-huberman-sleep-recovery-fit",
+    sourceId: "src-huberman",
+    entityType: "article",
+    entityId: "art-huberman-sleep-recovery-fit",
+    label: "Sleep and recovery fit",
+    excerpt:
+      "The sleep story gets less honest the moment a peptide protocol starts sounding more foundational than light, timing, behavior, and actual recovery debt.",
+    url: "https://example.local/articles/huberman-sleep-recovery-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-huberman-sleep-rhythm-check",
+    sourceId: "src-huberman",
+    entityType: "transcript",
+    entityId: "trt-huberman-sleep-rhythm-check",
+    label: "Sleep rhythm check",
+    timestamp: "00:09:06",
+    excerpt:
+      "Once a peptide protocol starts getting credited for structure that is still missing, the sleep explanation is already too generous.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-huberman-recovery-behavior-boundaries",
+    sourceId: "src-huberman",
+    entityType: "transcript",
+    entityId: "trt-huberman-recovery-behavior-boundaries",
+    label: "Recovery behavior boundaries",
+    timestamp: "00:11:18",
+    excerpt:
+      "Support compounds only stay useful when they are answering a narrow question inside a decent baseline.",
     createdAt: iso("2026-04-10"),
   },
   {
