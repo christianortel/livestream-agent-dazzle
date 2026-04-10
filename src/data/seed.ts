@@ -17418,6 +17418,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-paul-saladino-diet-baseline-fit",
+    slug: "paul-saladino-diet-baseline-fit",
+    title: "Diet Baseline Fit: Metformin, Curcumin, and Why Better Food Language Still Needs a Real Target",
+    sourceId: "src-paul-saladino",
+    sourceSite: "Paul Saladino",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/paul-saladino-diet-baseline-fit",
+    publishedAt: iso("2026-01-13"),
+    tags: ["metformin", "curcumin", "diet", "metabolic", "nutrition"],
+    categoryIds: ["cat-metabolic", "cat-immune"],
+    topicIds: ["topic-diet-phase", "topic-metabolic", "topic-longevity", "topic-gut-inflammation"],
+    summary:
+      "Keeps nutrition-forward discussion tied to appetite pattern, meal structure, gut friction, and the difference between cleaner food language and a problem that is actually being solved.",
+    excerpt:
+      "Diet talk gets less honest the moment better ingredients, calmer digestion, and better metrics all get described like the same win.",
+    bodyText:
+      "This creator-backed note uses Metformin and Curcumin as bounded examples inside a food-first conversation. It focuses on meal structure, appetite drift, gut irritation, and why a public education site should separate cleaner nutrition language from the harder question of whether the user is solving blood-sugar friction, digestion noise, or simply reaching for a more flattering explanation of an unchanged baseline.",
+    relatedPeptideIds: ["pep-metformin", "pepti-curcumin", "pep-l-carnitine"],
+    relatedTopicIds: ["topic-diet-phase", "topic-metabolic", "topic-longevity", "topic-gut-inflammation"],
+    createdAt: iso("2026-01-13"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21493,6 +21516,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-paul-saladino-sleep-rhythm-boundaries",
+    slug: "paul-saladino-sleep-rhythm-boundaries",
+    title: "Sleep Rhythm Boundaries: DSIP, Epitalon, and Why Better Lifestyle Language Still Needs Better Sleep",
+    sourceId: "src-paul-saladino",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-paul-saladino-sleep-rhythm-boundaries",
+    channelName: "Paul Saladino",
+    publishedAt: iso("2026-01-16"),
+    transcriptText:
+      "Sleep language gets less useful once sunlight, meal timing, stress load, and bedtime consistency all get bundled into a cleaner protocol story. If the daily rhythm is still unstable, the stack explanation is already ahead of the actual recovery work.",
+    summary:
+      "Transcript placeholder on DSIP and Epitalon with emphasis on sleep rhythm, routine discipline, and why lifestyle-forward recovery talk still needs a real baseline before compounds borrow the credit.",
+    tags: ["dsip", "epitalon", "sleep", "rhythm", "recovery"],
+    topicIds: ["topic-sleep-stress", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    relatedPeptideIds: ["pep-dsip", "pep-epitalon", "pep-thymalin"],
+    createdAt: iso("2026-01-16"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-paul-saladino-metabolic-tradeoffs",
+    slug: "paul-saladino-metabolic-tradeoffs",
+    title: "Metabolic Tradeoffs: Metformin, L-Carnitine, and the Difference Between Better Inputs and Better Metrics",
+    sourceId: "src-paul-saladino",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-paul-saladino-metabolic-tradeoffs",
+    channelName: "Paul Saladino",
+    publishedAt: iso("2026-01-22"),
+    transcriptText:
+      "Food quality matters, but the useful question is still whether the metric problem is appetite drift, activity debt, sleep friction, or a real metabolic bottleneck. Once cleaner eating language starts standing in for actual tracking, the explanation is already too generous.",
+    summary:
+      "Transcript placeholder on Metformin and L-Carnitine with emphasis on metabolic tradeoffs, diet adherence, and why nutrition-forward framing still needs metrics, context, and clearer bottleneck logic.",
+    tags: ["metformin", "l-carnitine", "metabolic", "diet", "bloodwork"],
+    topicIds: ["topic-metabolic", "topic-diet-phase", "topic-bloodwork", "topic-longevity"],
+    relatedPeptideIds: ["pep-metformin", "pep-l-carnitine", "pepti-curcumin"],
+    createdAt: iso("2026-01-22"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -23993,6 +24054,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:11:18",
     excerpt:
       "Support compounds only stay useful when they are answering a narrow question inside a decent baseline.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-paul-saladino-diet-baseline-fit",
+    sourceId: "src-paul-saladino",
+    entityType: "article",
+    entityId: "art-paul-saladino-diet-baseline-fit",
+    label: "Diet baseline fit",
+    excerpt:
+      "Diet talk gets less honest the moment better ingredients, calmer digestion, and better metrics all get described like the same win.",
+    url: "https://example.local/articles/paul-saladino-diet-baseline-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-paul-saladino-sleep-rhythm-boundaries",
+    sourceId: "src-paul-saladino",
+    entityType: "transcript",
+    entityId: "trt-paul-saladino-sleep-rhythm-boundaries",
+    label: "Sleep rhythm boundaries",
+    timestamp: "00:08:44",
+    excerpt:
+      "If the daily rhythm is still unstable, the stack explanation is already ahead of the actual recovery work.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-paul-saladino-metabolic-tradeoffs",
+    sourceId: "src-paul-saladino",
+    entityType: "transcript",
+    entityId: "trt-paul-saladino-metabolic-tradeoffs",
+    label: "Metabolic tradeoffs",
+    timestamp: "00:12:11",
+    excerpt:
+      "Once cleaner eating language starts standing in for actual tracking, the explanation is already too generous.",
     createdAt: iso("2026-04-10"),
   },
   {
