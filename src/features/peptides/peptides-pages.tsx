@@ -230,6 +230,9 @@ function getVendorProductPrimaryAction(
   vendor?: ReturnType<typeof useVaultData>["vendors"][number],
 ) {
   const sourceTier = getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl);
+  const isArchivedLegacyRoute =
+    sourceTier === "legacy-exact" &&
+    /No current public main-site route was verified/i.test(product.importMeta?.notes ?? "");
   const testingHubUrl = vendor?.contact.find((item) => /testing/i.test(item.label))?.url;
   const detailRouteIsGated = vendor ? productDetailRouteIsGated(product, vendor) : false;
   const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
@@ -245,6 +248,14 @@ function getVendorProductPrimaryAction(
     return {
       href: product.productUrl,
       label: "Open gated detail",
+      detailRouteIsGated,
+      hasTestingHubEvidence,
+    };
+  }
+  if (isArchivedLegacyRoute) {
+    return {
+      href: product.productUrl,
+      label: "Open archived route",
       detailRouteIsGated,
       hasTestingHubEvidence,
     };
@@ -1607,11 +1618,14 @@ export function PeptideDetailPage() {
                             {selectedProduct.importMeta.sourceSite}
                           </div>
                         ) : null}
-                        {isLegacyVendorProduct(selectedProduct.importMeta?.sourceSite, selectedProduct.productUrl) ? (
-                          <div>
-                            <span className="text-slate-500">Route status:</span> Legacy staged route from an older vendor capture
-                          </div>
-                        ) : null}
+                          {isLegacyVendorProduct(selectedProduct.importMeta?.sourceSite, selectedProduct.productUrl) ? (
+                            <div>
+                              <span className="text-slate-500">Route status:</span>{" "}
+                              {/No current public main-site route was verified/i.test(selectedProduct.importMeta?.notes ?? "")
+                                ? "Archived staging capture with no verified current public route"
+                                : "Legacy staged route from an older vendor capture"}
+                            </div>
+                          ) : null}
                         {selectedProductDetailGated ? (
                           <div>
                             <span className="text-slate-500">Detail access:</span> {selectedVendorDetailAccessLabel}

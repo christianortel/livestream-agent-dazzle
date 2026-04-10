@@ -106,6 +106,9 @@ function getVendorProductEvidenceModel(
   testingHubUrl?: string,
 ) {
   const sourceTier = getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl);
+  const isArchivedLegacyRoute =
+    sourceTier === "legacy-exact" &&
+    /No current public main-site route was verified/i.test(product.importMeta?.notes ?? "");
   const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
   const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
   const hasCoa = Boolean(product.certificateUrl);
@@ -139,6 +142,14 @@ function getVendorProductEvidenceModel(
     return {
       label: "Public testing-backed detail",
       summary: "The product route is public and the vendor also exposes separate public testing-page evidence.",
+    };
+  }
+
+  if (isArchivedLegacyRoute) {
+    return {
+      label: "Archived staging route",
+      summary:
+        "No current public product route could be verified, so this row is retained only as an archived staging capture.",
     };
   }
 
@@ -177,6 +188,9 @@ function getVendorProductPrimaryAction(
   testingHubUrl?: string,
 ) {
   const sourceTier = getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl);
+  const isArchivedLegacyRoute =
+    sourceTier === "legacy-exact" &&
+    /No current public main-site route was verified/i.test(product.importMeta?.notes ?? "");
   const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
   const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
   if (detailRouteIsGated && hasTestingHubEvidence) {
@@ -189,6 +203,12 @@ function getVendorProductPrimaryAction(
     return {
       href: product.productUrl,
       label: "Open gated detail",
+    };
+  }
+  if (isArchivedLegacyRoute) {
+    return {
+      href: product.productUrl,
+      label: "Open archived route",
     };
   }
   if (sourceTier === "legacy-exact") {

@@ -3737,3 +3737,31 @@ It exists so the original review stays preserved while implementation status is 
 - this materially improves the public shelf again:
   - most of the previously stale Kits4Less tracked shelf now points at current public routes
   - the remaining legacy bucket is much smaller and easier to triage honestly in the next pass
+
+### 2026-04-09. Kits4Less final legacy-route resolution pass
+
+- resolved the remaining legacy-route bucket by giving every leftover staging-only Kits4Less route an explicit outcome instead of leaving the bucket as unresolved drift
+- upgraded one more tracked product from a stale staging link to a verified current public main-site route:
+  - `Retatrutide 300mg Kit of 10`
+- corrected the stray legacy BAC-water vendor-context reference so the research/support citation no longer points at a stale staging route
+- explicitly quarantined the remaining staging-only Kits4Less rows as archived legacy captures because no current public main-site route could be verified from search-indexed evidence during the pass:
+  - `L-Carnitine 600mg 20ml`
+  - `Semaglutide 50mg Kit of 10`
+  - `Tirzepatide 50mg Kit`
+  - `Retatrutide 10mg (Single Vial)`
+  - `Semaglutide 20mg Kit of 10`
+  - `BPC-157 100mg Kit of 10`
+  - `Tirzepatide 300mg Kit of 10`
+  - `Glutathione 6000mg Kit of 10`
+  - `Cagrilintide 5mg (Single Vial)`
+- pushed the quarantine through the public UI so those rows now read as archived staging routes instead of feeling like active current shelf coverage:
+  - vendor pages now label them `Archived staging route`
+  - product actions now say `Open archived route`
+  - compound detail pages now show `Archived staging capture with no verified current public route`
+- verified the current-source Kits4Less split directly from the seed after the pass:
+  - `35` unique product/context routes
+  - `26` current public `kits4less.com` routes
+  - `9` archived legacy `staging.kits4less.com` routes
+- this closes the old ambiguous legacy bucket honestly:
+  - every remaining staging route is now either upgraded or explicitly quarantined
+  - the public site no longer implies that the unresolved staging rows are current active shelf coverage
