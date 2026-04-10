@@ -17464,6 +17464,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-leo-longevity-experimental-longevity-fit",
+    slug: "leo-longevity-experimental-longevity-fit",
+    title: "Experimental Longevity Fit: Metformin, Epitalon, and Why Mechanism Talk Still Needs Better Boundaries",
+    sourceId: "src-leo-longevity",
+    sourceSite: "Leo Longevity",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/leo-longevity-experimental-longevity-fit",
+    publishedAt: iso("2026-01-17"),
+    tags: ["metformin", "epitalon", "longevity", "mechanism", "cognition"],
+    categoryIds: ["cat-immune", "cat-metabolic", "cat-sleep"],
+    topicIds: ["topic-longevity", "topic-cognition", "topic-pharmacology", "topic-sleep-stress"],
+    summary:
+      "Keeps long-form longevity discussion tied to bounded mechanism interest, sleep rhythm, and the difference between exploratory synthesis and a signal that actually justifies broader confidence.",
+    excerpt:
+      "The longevity story gets less honest the moment mechanism language starts doing the work that better outcome evidence still has not done.",
+    bodyText:
+      "This creator-backed note uses Metformin and Epitalon as bounded examples inside a more exploratory longevity conversation. It focuses on mechanism curiosity, sleep rhythm, cognition spillover, and why a long-form synthesis source should still separate interesting theory from the much harder claim that a protocol now deserves broad confidence about resilience, healthspan, or recovery quality.",
+    relatedPeptideIds: ["pep-metformin", "pep-epitalon", "pep-pinealon"],
+    relatedTopicIds: ["topic-longevity", "topic-cognition", "topic-pharmacology", "topic-sleep-stress"],
+    createdAt: iso("2026-01-17"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21615,6 +21638,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-leo-longevity-cognition-boundaries",
+    slug: "leo-longevity-cognition-boundaries",
+    title: "Cognition Boundaries: Dihexa, Methylene Blue, and Why Exploratory Stack Logic Still Needs Better Restraint",
+    sourceId: "src-leo-longevity",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-leo-longevity-cognition-boundaries",
+    channelName: "Leo Longevity",
+    publishedAt: iso("2026-01-23"),
+    transcriptText:
+      "Exploratory cognition talk stops being useful when mechanism interest, sharper alertness, and durable cognitive improvement all start sounding interchangeable. If the sleep cost, stimulation overlap, and evidence limits are still blurry, the stack story is already too generous.",
+    summary:
+      "Transcript placeholder on Dihexa and methylene blue with emphasis on cognition boundaries, stimulation cost, and why exploratory pharmacology still needs stronger restraint before it borrows broad nootropic confidence.",
+    tags: ["dihexa", "methylene blue", "cognition", "nootropics", "sleep"],
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology", "topic-sleep-stress"],
+    relatedPeptideIds: ["pepti-dihexa", "pepti-methylene-blue", "pep-semax"],
+    createdAt: iso("2026-01-23"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-leo-longevity-recovery-tradeoffs",
+    slug: "leo-longevity-recovery-tradeoffs",
+    title: "Recovery Tradeoffs: DSIP, Epitalon, and Why Better Theory Still Needs Better Rhythm",
+    sourceId: "src-leo-longevity",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-leo-longevity-recovery-tradeoffs",
+    channelName: "Leo Longevity",
+    publishedAt: iso("2026-01-29"),
+    transcriptText:
+      "A recovery stack sounds smarter than it is the moment sleep timing, stress load, and day-to-day recovery debt all get flattened into one elegant peptide explanation. If the rhythm is still unstable, the theory is already moving faster than the baseline.",
+    summary:
+      "Transcript placeholder on DSIP and Epitalon with emphasis on recovery tradeoffs, sleep-rhythm discipline, and why exploratory longevity framing still needs a stronger baseline before compounds get the credit.",
+    tags: ["dsip", "epitalon", "recovery", "sleep", "longevity"],
+    topicIds: ["topic-sleep-stress", "topic-recovery", "topic-longevity", "topic-pharmacology"],
+    relatedPeptideIds: ["pep-dsip", "pep-epitalon", "pep-metformin"],
+    createdAt: iso("2026-01-29"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -24181,6 +24242,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:11:52",
     excerpt:
       "If the rhythm is still unstable, the stack story is already ahead of the real fix.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-leo-longevity-experimental-longevity-fit",
+    sourceId: "src-leo-longevity",
+    entityType: "article",
+    entityId: "art-leo-longevity-experimental-longevity-fit",
+    label: "Experimental longevity fit",
+    excerpt:
+      "The longevity story gets less honest the moment mechanism language starts doing the work that better outcome evidence still has not done.",
+    url: "https://example.local/articles/leo-longevity-experimental-longevity-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-leo-longevity-cognition-boundaries",
+    sourceId: "src-leo-longevity",
+    entityType: "transcript",
+    entityId: "trt-leo-longevity-cognition-boundaries",
+    label: "Cognition boundaries",
+    timestamp: "00:10:33",
+    excerpt:
+      "If the sleep cost, stimulation overlap, and evidence limits are still blurry, the stack story is already too generous.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-leo-longevity-recovery-tradeoffs",
+    sourceId: "src-leo-longevity",
+    entityType: "transcript",
+    entityId: "trt-leo-longevity-recovery-tradeoffs",
+    label: "Recovery tradeoffs",
+    timestamp: "00:12:06",
+    excerpt:
+      "If the rhythm is still unstable, the theory is already moving faster than the baseline.",
     createdAt: iso("2026-04-10"),
   },
   {
