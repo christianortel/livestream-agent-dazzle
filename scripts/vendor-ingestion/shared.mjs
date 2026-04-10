@@ -183,10 +183,12 @@ export function extractLinks(html, baseUrl, pattern) {
 
 export function detectAuthFailure(html, finalUrl) {
   const lowered = html.toLowerCase();
-  if (finalUrl && /(my-account|login|account\/login)/i.test(finalUrl)) return true;
+  if (finalUrl && /(my-account|login|register|account\/login|account\/register)/i.test(finalUrl)) return true;
   return (
     lowered.includes("login to your account") ||
     lowered.includes("please log in") ||
+    lowered.includes("create your account") ||
+    lowered.includes("register –") ||
     lowered.includes("customer login") ||
     lowered.includes("password protected")
   );

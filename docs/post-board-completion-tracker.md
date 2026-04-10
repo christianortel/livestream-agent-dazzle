@@ -84,9 +84,12 @@ The product is only `100% complete` when all of the following are true:
     - `9` `formula-coded`
     - `3` `supply`
   - blocker:
-    - stored authenticated capture was rechecked on `2026-04-09`
-    - the remaining `OmA-*` formula-coded rows still do not expose defensible compound identities in the captured product text
-    - needs fresh authenticated capture or a stronger local export before more safe remapping is possible
+    - the stored authenticated capture from `2026-03-24` still remains the only usable shelf export in current source
+    - a fresh local authenticated recapture was attempted on `2026-04-10 -04:00` using [C:\Users\chris\Peptide-Wiki\data_source_files\omegamino.cookies.json](/C:/Users/chris/Peptide-Wiki/data_source_files/omegamino.cookies.json)
+    - that cookie export now redirects `https://omegamino.net/shop/` straight to `https://omegamino.net/register/?redirect_to=...` and returns `0` product pages
+    - the ingestion auth detector has been tightened so expired register redirects now fail honestly instead of writing a misleading zero-product run
+    - the remaining `OmA-*` formula-coded rows still do not expose defensible compound identities in the older captured product text
+    - needs a new authenticated cookie export or a stronger local product export before more safe remapping is possible
 
 - `RUO.bio`: `In progress`
   - `93` mapped
@@ -181,7 +184,7 @@ The product is only `100% complete` when all of the following are true:
 
 ### Highest-Yield Next Tasks
 
-1. `OmegAmino` fresh authenticated capture or local export recovery
+1. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export
 2. close the real remaining public-priority compound backlog now that the `ActivePharm` proprietary-blend queue is scoped correctly
 3. `RUO.bio` named-extra follow-through only if `Adamax` gets a defensible local compound identity first
 4. close the real remaining public-priority topic and creator deficits
@@ -197,6 +200,7 @@ The product is only `100% complete` when all of the following are true:
 
 - vendor sites that return `403` to direct fetches in this environment
 - authenticated vendor capture not always available locally
+- the currently stored `OmegAmino` cookie export is stale and now redirects to `/register`
 - readable vendor extras that still do not have safe canonical local compound identities
 - remaining public-priority compound backlog is now smaller, but still contains blend-heavy rows that may need the same governance review if they remain too opaque
 - browser QA not yet rerun after the post-board shelf and flow changes
