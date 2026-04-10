@@ -17326,6 +17326,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-gary-brecka-bloodwork-first-fit",
+    slug: "gary-brecka-bloodwork-first-fit",
+    title: "Bloodwork-First Fit: Methylcobalamin, L-Carnitine, and Why Energy Talk Has to Start With the Actual Marker",
+    sourceId: "src-gary-brecka",
+    sourceSite: "Gary Brecka",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/gary-brecka-bloodwork-first-fit",
+    publishedAt: iso("2025-12-31"),
+    tags: ["methylcobalamin", "l-carnitine", "bloodwork", "energy", "metabolic"],
+    categoryIds: ["cat-bloodwork", "cat-metabolic"],
+    topicIds: ["topic-bloodwork", "topic-metabolic", "topic-longevity", "topic-pharmacology"],
+    summary:
+      "Frames Methylcobalamin and L-Carnitine around marker-first energy questions so optimization talk stays tied to bloodwork, symptom pattern, and metabolic context instead of vague vitality language.",
+    excerpt:
+      "Energy language gets less honest the moment methylation, red-cell support, and metabolic friction all get described like one simple deficiency story.",
+    bodyText:
+      "This creator note treats Methylcobalamin and L-Carnitine as bloodwork and pattern-recognition questions first. It focuses on fatigue, metabolic drag, recovery context, and why public optimization content still needs the discipline to separate a marker problem, a dietary problem, and a broader lifestyle bottleneck before it starts promising a single clean fix.",
+    relatedPeptideIds: ["pepti-methylcobalamin", "pep-l-carnitine", "pep-metformin"],
+    relatedTopicIds: ["topic-bloodwork", "topic-metabolic", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2025-12-31"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21249,6 +21272,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-gary-brecka-glutathione-recovery-check",
+    slug: "gary-brecka-glutathione-recovery-check",
+    title: "Glutathione Recovery Check: Oxidative Stress, L-Carnitine, and the Cost of Calling Support a Full Fix",
+    sourceId: "src-gary-brecka",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-gary-brecka-glutathione-recovery-check",
+    channelName: "Gary Brecka",
+    publishedAt: iso("2026-01-04"),
+    transcriptText:
+      "Support compounds only stay useful if oxidative stress, recovery drag, bloodwork, and training stress are still being treated like separate questions. Once glutathione talk starts sounding like a total reset, the explanation is already too broad for the problem.",
+    summary:
+      "Transcript placeholder on Glutathione and L-Carnitine with emphasis on oxidative-stress framing, bloodwork context, and why support language still needs tighter recovery boundaries.",
+    tags: ["glutathione", "l-carnitine", "recovery", "bloodwork", "oxidative stress"],
+    topicIds: ["topic-recovery", "topic-bloodwork", "topic-longevity", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-glutathione", "pep-l-carnitine", "pepti-methylcobalamin"],
+    createdAt: iso("2026-01-04"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-gary-brecka-marker-energy-triage",
+    slug: "gary-brecka-marker-energy-triage",
+    title: "Marker and Energy Triage: Methylcobalamin, Metformin, and Why Optimization Language Needs a Smaller Question",
+    sourceId: "src-gary-brecka",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-gary-brecka-marker-energy-triage",
+    channelName: "Gary Brecka",
+    publishedAt: iso("2026-01-09"),
+    transcriptText:
+      "The honest starting point is whether the issue is glucose handling, recovery debt, bloodwork drift, or a basic intake problem. Once every marker conversation turns into generic optimization language, the stack is already outrunning the question.",
+    summary:
+      "Transcript placeholder on Methylcobalamin, Metformin, and L-Carnitine with emphasis on bloodwork interpretation, metabolic triage, and the discipline to define the real bottleneck before escalation.",
+    tags: ["methylcobalamin", "metformin", "l-carnitine", "bloodwork", "metabolic"],
+    topicIds: ["topic-bloodwork", "topic-metabolic", "topic-longevity", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-methylcobalamin", "pep-metformin", "pep-l-carnitine"],
+    createdAt: iso("2026-01-09"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -23617,6 +23678,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:14:08",
     excerpt:
       "Better markers start sounding broader than the intervention really is once hydration, infection risk, and kidney context disappear from the explanation.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-gary-brecka-bloodwork-first-fit",
+    sourceId: "src-gary-brecka",
+    entityType: "article",
+    entityId: "art-gary-brecka-bloodwork-first-fit",
+    label: "Bloodwork-first fit",
+    excerpt:
+      "Energy language gets less honest the moment methylation, red-cell support, and metabolic friction all get described like one simple deficiency story.",
+    url: "https://example.local/articles/gary-brecka-bloodwork-first-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-gary-brecka-glutathione-recovery-check",
+    sourceId: "src-gary-brecka",
+    entityType: "transcript",
+    entityId: "trt-gary-brecka-glutathione-recovery-check",
+    label: "Glutathione recovery check",
+    timestamp: "00:08:34",
+    excerpt:
+      "Once glutathione support starts sounding like a total reset, the recovery story is already broader than the evidence and the bloodwork question.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-gary-brecka-marker-energy-triage",
+    sourceId: "src-gary-brecka",
+    entityType: "transcript",
+    entityId: "trt-gary-brecka-marker-energy-triage",
+    label: "Marker and energy triage",
+    timestamp: "00:11:27",
+    excerpt:
+      "The stack conversation is already ahead of the real problem once glucose drift, fatigue, and bloodwork interpretation all get called generic optimization.",
     createdAt: iso("2026-04-10"),
   },
   {
