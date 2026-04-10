@@ -17372,6 +17372,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-squat-university-rehab-fit",
+    slug: "squat-university-rehab-fit",
+    title: "Rehab Fit: BPC-157, TB-500, and Why Movement Progress Still Matters More Than Stack Hype",
+    sourceId: "src-squat-university",
+    sourceSite: "Squat University",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/squat-university-rehab-fit",
+    publishedAt: iso("2026-01-07"),
+    tags: ["bpc-157", "tb-500", "rehab", "movement", "recovery"],
+    categoryIds: ["cat-recovery", "cat-performance"],
+    topicIds: ["topic-recovery", "topic-training", "topic-pharmacology"],
+    summary:
+      "Frames BPC-157 and TB-500 around loading tolerance and movement quality so rehab language stays tied to actual return-to-function questions instead of magical healing narratives.",
+    excerpt:
+      "Recovery talk gets less honest the moment a cleaner-looking stack starts sounding more important than the loading plan and the movement pattern.",
+    bodyText:
+      "This creator note treats BPC-157 and TB-500 as adjunct questions around tissue irritation, graded reloading, and symptom tracking. It keeps the emphasis on movement quality, tissue tolerance, and why a rehab education source should still ask whether the real leverage is exercise selection, loading discipline, or simply more patience before it starts narrating a peptide as the main driver of progress.",
+    relatedPeptideIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu"],
+    relatedTopicIds: ["topic-recovery", "topic-training", "topic-pharmacology"],
+    createdAt: iso("2026-01-07"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21371,6 +21394,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-squat-university-tendon-load-check",
+    slug: "squat-university-tendon-load-check",
+    title: "Tendon Load Check: BPC-157, TB-500, and the Difference Between Feeling Better and Being Ready",
+    sourceId: "src-squat-university",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-squat-university-tendon-load-check",
+    channelName: "Squat University",
+    publishedAt: iso("2026-01-12"),
+    transcriptText:
+      "A tendon problem is not solved just because irritation is lower for a day. The useful question is whether range, tolerance, loading, and movement quality are actually improving, because a cleaner-feeling stack can still hide a weak return-to-function plan.",
+    summary:
+      "Transcript placeholder on BPC-157 and TB-500 with emphasis on tendon rehab, graded loading, and why short-term symptom relief still needs movement-based confirmation.",
+    tags: ["bpc-157", "tb-500", "tendon", "rehab", "movement"],
+    topicIds: ["topic-recovery", "topic-training", "topic-pharmacology"],
+    relatedPeptideIds: ["pep-bpc157", "pep-tb500", "pepti-bpc157-tb500-blend"],
+    createdAt: iso("2026-01-12"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-squat-university-remodeling-boundaries",
+    slug: "squat-university-remodeling-boundaries",
+    title: "Remodeling Boundaries: GHK-Cu, BPC-157, and Why Better Skin Language Can Distract From the Real Rehab Goal",
+    sourceId: "src-squat-university",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-squat-university-remodeling-boundaries",
+    channelName: "Squat University",
+    publishedAt: iso("2026-01-18"),
+    transcriptText:
+      "Once recovery, tissue remodeling, and appearance all start sounding like the same result, the explanation is already too broad. The useful move is to define whether the real goal is pain reduction, loading tolerance, or actual return to movement quality before the stack gets any more complicated.",
+    summary:
+      "Transcript placeholder on GHK-Cu and BPC-157 with emphasis on tissue-remodeling boundaries, rehab goal clarity, and the difference between symptom relief and clean return-to-function progress.",
+    tags: ["ghk-cu", "bpc-157", "rehab", "movement", "repair"],
+    topicIds: ["topic-recovery", "topic-training", "topic-appearance", "topic-pharmacology"],
+    relatedPeptideIds: ["pep-ghkcu", "pep-bpc157", "pepti-ghkcu-bpc157-tb500-blend"],
+    createdAt: iso("2026-01-18"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -23805,6 +23866,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:12:03",
     excerpt:
       "A harder cut can look better while training quality and recovery are still drifting in the wrong direction.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-squat-university-rehab-fit",
+    sourceId: "src-squat-university",
+    entityType: "article",
+    entityId: "art-squat-university-rehab-fit",
+    label: "Rehab fit",
+    excerpt:
+      "Recovery talk gets less honest the moment a cleaner-looking stack starts sounding more important than the loading plan and the movement pattern.",
+    url: "https://example.local/articles/squat-university-rehab-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-squat-university-tendon-load-check",
+    sourceId: "src-squat-university",
+    entityType: "transcript",
+    entityId: "trt-squat-university-tendon-load-check",
+    label: "Tendon load check",
+    timestamp: "00:08:09",
+    excerpt:
+      "A cleaner-feeling stack can still hide a weak return-to-function plan if range, tolerance, and loading are not actually improving.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-squat-university-remodeling-boundaries",
+    sourceId: "src-squat-university",
+    entityType: "transcript",
+    entityId: "trt-squat-university-remodeling-boundaries",
+    label: "Remodeling boundaries",
+    timestamp: "00:10:41",
+    excerpt:
+      "The useful move is to define whether the real goal is pain reduction, loading tolerance, or actual return to movement quality before the stack gets any more complicated.",
     createdAt: iso("2026-04-10"),
   },
   {
