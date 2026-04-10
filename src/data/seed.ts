@@ -17303,6 +17303,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-peter-attia-marker-first-fit",
+    slug: "peter-attia-marker-first-fit",
+    title: "Marker-First Fit: Metformin, Tirzepatide, and Why Long-Horizon Health Discussion Has to Start With the Actual Metric",
+    sourceId: "src-peter-attia",
+    sourceSite: "Peter Attia",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/peter-attia-marker-first-fit",
+    publishedAt: iso("2025-12-21"),
+    tags: ["metformin", "tirzepatide", "bloodwork", "longevity", "metabolic"],
+    categoryIds: ["cat-metabolic", "cat-bloodwork"],
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-longevity"],
+    summary:
+      "Frames Metformin and Tirzepatide around marker-first decision making so long-horizon health discussions stay tied to glucose, body-composition trend, and risk framing instead of vague optimization language.",
+    excerpt:
+      "Preventive-health talk gets less honest the moment better markers, lower appetite, and broader longevity hopes all get described as the same win.",
+    bodyText:
+      "This long-form note treats Metformin and Tirzepatide as marker questions first. It focuses on glucose handling, trend data, adherence, bloodwork interpretation, and why a public preventive-health source should start with the measurable bottleneck before it starts narrating broader metabolic or longevity upside.",
+    relatedPeptideIds: ["pep-metformin", "pep-tirzepatide", "pep-semaglutide"],
+    relatedTopicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-longevity"],
+    createdAt: iso("2025-12-21"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21188,6 +21211,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-peter-attia-glucose-adherence",
+    slug: "peter-attia-glucose-adherence",
+    title: "Glucose and Adherence: Tirzepatide, Semaglutide, and the Question Behind Better Control",
+    sourceId: "src-peter-attia",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-peter-attia-glucose-adherence",
+    channelName: "Peter Attia",
+    publishedAt: iso("2025-12-23"),
+    transcriptText:
+      "Lower appetite and better glucose numbers can matter, but the useful question is still whether the real bottleneck is food noise, body-composition drift, insulin resistance, or a system that keeps forcing the same overeating pattern.",
+    summary:
+      "Transcript placeholder on Tirzepatide and Semaglutide with emphasis on adherence, glucose control, and why long-horizon care still needs a clear bottleneck definition.",
+    tags: ["tirzepatide", "semaglutide", "glucose", "adherence", "metabolic"],
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-diet-phase", "topic-bloodwork"],
+    relatedPeptideIds: ["pep-tirzepatide", "pep-semaglutide", "pep-metformin"],
+    createdAt: iso("2025-12-23"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-peter-attia-sglt2-risk-frame",
+    slug: "peter-attia-sglt2-risk-frame",
+    title: "SGLT2 Risk Frame: Empagliflozin, Canagliflozin, and Why Better Markers Still Need Context",
+    sourceId: "src-peter-attia",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-peter-attia-sglt2-risk-frame",
+    channelName: "Peter Attia",
+    publishedAt: iso("2025-12-27"),
+    transcriptText:
+      "The marker story only stays useful if it keeps hydration, kidney context, infection risk, and the actual cardio-metabolic target in the frame. Otherwise better numbers start sounding broader than the intervention really is.",
+    summary:
+      "Transcript placeholder on Empagliflozin and Canagliflozin with emphasis on kidney-risk framing, cardio-metabolic marker interpretation, and why preventive-health language still needs narrower boundaries.",
+    tags: ["empagliflozin", "canagliflozin", "sglt2", "bloodwork", "risk"],
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-bloodwork", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-empagliflozin", "pepti-canagliflozin", "pep-metformin"],
+    createdAt: iso("2025-12-27"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -23523,6 +23584,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:07:46",
     excerpt:
       "Once focus support, calm, stimulation, and sleep cost get blended together, the clean peptide-nootropic story stops being clear.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-peter-attia-marker-first-fit",
+    sourceId: "src-peter-attia",
+    entityType: "article",
+    entityId: "art-peter-attia-marker-first-fit",
+    label: "Marker-first fit",
+    excerpt:
+      "Preventive-health talk gets less honest the moment better markers, lower appetite, and broader longevity hopes all get described as the same win.",
+    url: "https://example.local/articles/peter-attia-marker-first-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-peter-attia-glucose-adherence",
+    sourceId: "src-peter-attia",
+    entityType: "transcript",
+    entityId: "trt-peter-attia-glucose-adherence",
+    label: "Glucose and adherence",
+    timestamp: "00:10:42",
+    excerpt:
+      "Lower appetite and better glucose numbers can matter, but the useful question is still what bottleneck is actually being solved.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-peter-attia-sglt2-risk-frame",
+    sourceId: "src-peter-attia",
+    entityType: "transcript",
+    entityId: "trt-peter-attia-sglt2-risk-frame",
+    label: "SGLT2 risk frame",
+    timestamp: "00:14:08",
+    excerpt:
+      "Better markers start sounding broader than the intervention really is once hydration, infection risk, and kidney context disappear from the explanation.",
     createdAt: iso("2026-04-10"),
   },
   {
