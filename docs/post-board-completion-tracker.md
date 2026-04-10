@@ -1,6 +1,6 @@
 # Post-Board Completion Tracker
 
-Date updated: 2026-04-09 -04:00  
+Date updated: 2026-04-10 -04:00  
 Primary source of truth for the completion phase after `1-200`.
 
 This document replaces the old fixed-length board as the live execution tracker for getting the product to actual completion.  
@@ -88,7 +88,7 @@ The product is only `100% complete` when all of the following are true:
     - a fresh local authenticated recapture was attempted on `2026-04-10 -04:00` using [C:\Users\chris\Peptide-Wiki\data_source_files\omegamino.cookies.json](/C:/Users/chris/Peptide-Wiki/data_source_files/omegamino.cookies.json)
     - that cookie export now redirects `https://omegamino.net/shop/` straight to `https://omegamino.net/register/?redirect_to=...` and returns `0` product pages
     - the ingestion auth detector has been tightened so expired register redirects now fail honestly instead of writing a misleading zero-product run
-    - the remaining `OmA-*` formula-coded rows still do not expose defensible compound identities in the older captured product text
+    - the stored authenticated `OmA-*` product pages were rechecked directly on `2026-04-10 -04:00` and they still expose only code names plus mg weights, not defensible public compound identities
     - needs a new authenticated cookie export or a stronger local product export before more safe remapping is possible
 
 - `RUO.bio`: `In progress`
@@ -118,10 +118,10 @@ The product is only `100% complete` when all of the following are true:
   - last locked snapshot:
     - `compoundsScopedOut=21`
     - `compoundsBelowStandard=0`
-    - `topicsBelowStandard=2`
+    - `topicsBelowStandard=0`
     - `creatorsBelowStandard=18`
   - note:
-    - rerun from current source on `2026-04-10` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, the `VIP / BPC-157` blend completion pass, the `BPC-157 / TB-500` blend completion pass, the `CJC-1295 / Ipamorelin` blend completion pass, the `GHK-Cu / BPC-157 / TB-500 / Epitalon` blend completion pass, the `GHK-Cu / KPV / BPC-157 / TB-500` blend completion pass, the `PT-141 / Oxytocin / Aminophenpyrrole` blend completion pass, the `GHK-Cu / BPC-157 / TB-500` blend completion pass, the `Methylene Blue / Methylliberine` blend completion pass, the `Tesamorelin / Ipamorelin` blend completion pass, the `Dihexa / Tesofensine / BPC-157` blend completion pass, the `Ibudilast` completion pass, the `Nephrilin` completion pass, the `SLU-PP-332 / 5-Amino-1MQ / BPC-157` blend completion pass, the `Tesofensine / Dihexa` blend completion pass, the `Emoxypine Succinate` completion pass, the `Cortagen` completion pass, and the `Prostamax` completion pass
+    - rerun from current source on `2026-04-10` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, the `VIP / BPC-157` blend completion pass, the `BPC-157 / TB-500` blend completion pass, the `CJC-1295 / Ipamorelin` blend completion pass, the `GHK-Cu / BPC-157 / TB-500 / Epitalon` blend completion pass, the `GHK-Cu / KPV / BPC-157 / TB-500` blend completion pass, the `PT-141 / Oxytocin / Aminophenpyrrole` blend completion pass, the `GHK-Cu / BPC-157 / TB-500` blend completion pass, the `Methylene Blue / Methylliberine` blend completion pass, the `Tesamorelin / Ipamorelin` blend completion pass, the `Dihexa / Tesofensine / BPC-157` blend completion pass, the `Ibudilast` completion pass, the `Nephrilin` completion pass, the `SLU-PP-332 / 5-Amino-1MQ / BPC-157` blend completion pass, the `Tesofensine / Dihexa` blend completion pass, the `Emoxypine Succinate` completion pass, the `Cortagen` completion pass, the `Prostamax` completion pass, the `Estrogen Management` topic completion pass, and the `Thyroid` topic completion pass
     - the current built reduced audit still scopes out `21` vendor-shelf-only rows; the live compound queue is the remaining public-priority below-standard set after that governance filter
     - `tesamorelin-mgf-ipamorelin-blend` and `ghrp-2-tesamorelin-mgf-ipamorelin-blend` now verify `status: complete`, `score: 1`, `missing: []`
     - `semax-selank-blend` now verifies `status: complete`, `score: 1`, `missing: []`
@@ -145,9 +145,7 @@ The product is only `100% complete` when all of the following are true:
     - the compound queue is no longer dominated by `ActivePharm` branded blends and is now materially smaller
     - the public-priority compound queue is now empty
     - current reduced compound queue count is now `0`
-    - current below-standard topic lanes remain:
-      - `estrogen-management`
-      - `thyroid`
+    - the public-priority topic queue is now empty
     - current below-standard creator lanes still start with:
       - `1st-detachment`
       - `andrew-huberman`
@@ -200,17 +198,21 @@ The product is only `100% complete` when all of the following are true:
 
 1. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export
 2. `RUO.bio` named-extra follow-through only if `Adamax` gets a defensible local compound identity first
-3. close the real remaining public-priority topic deficits:
-   - `estrogen-management`
-   - `thyroid`
-4. close the real remaining public-priority creator deficits
-5. run browser QA on:
+3. close the real remaining public-priority creator deficits
+4. run browser QA on:
    - homepage -> search
    - search -> compound
    - compound -> studies
    - compound -> guides
    - compound -> vendor
    - research hub lane switching
+
+### Next Executable Tasks
+
+1. close the real remaining public-priority creator deficits
+2. run browser QA on the main public journeys
+3. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export if new access becomes available
+4. `RUO.bio` named-extra follow-through only if `Adamax` gets a defensible local compound identity first
 
 ### Current Blocking Risks
 
