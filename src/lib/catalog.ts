@@ -382,6 +382,7 @@ const OPTIONAL_VENDOR_CONTEXT_SLUGS = new Set([
   "idubilast",
   "itpp",
   "metformin",
+  "nephrilin",
   "noopept",
   "phenibut-faa",
   "pielotax",
