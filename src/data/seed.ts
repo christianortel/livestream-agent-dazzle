@@ -12843,9 +12843,12 @@ export const peptides: PeptideCompound[] = [
     slug: "tesamorelin-mgf-ipamorelin-blend",
     name: "Tesamorelin / MGF / Ipamorelin Blend",
     aliases: ["Tesamorelin MGF Ipamorelin"],
-    summary: "Recovery-forward GH-axis blend tracked for secretagogue and repair-stack shelf coverage.",
-    overview: "Useful as a public stack entity when vendors package GH-axis and repair-adjacent actives together.",
-    mechanism: "Usually discussed through GH pulse, repair, and secretagogue stack narratives.",
+    summary:
+      "Recovery-forward GH-axis blend tracked for secretagogue and repair-stack shelf coverage, but the practical evidence remains narrower than the denser stack label can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendors package GH-axis and repair-adjacent actives together, especially for comparing whether added stack density is solving a real recovery bottleneck or simply making the protocol look more advanced.",
+    mechanism:
+      "Usually discussed through GH pulse, repair, and secretagogue stack narratives, with the key guardrail that layered GH-axis language still rests on limited blend-specific human evidence rather than a clean validated outcome profile.",
     categoryIds: ["cat-gh", "cat-recovery"],
     topicIds: ["topic-recovery", "topic-pharmacology", "topic-gut-inflammation"],
     tagIds: ["gh-axis", "repair", "blend"],
@@ -12854,18 +12857,128 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs", "src-vigorous-steve"],
     references: [ref("Secretagogue blend overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Recovery stack" }, { label: "Topic Fit", value: "Repair / GH-axis" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-tesamorelin-mgf-ipamorelin-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats this tesamorelin / MGF / ipamorelin blend as a fixed short subcutaneous stack rather than a signal to escalate GH-axis exposure indefinitely.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for multi-active GH-axis stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-tesamorelin-mgf-ipamorelin-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed blend draw when the vendor presents tesamorelin, MGF, and ipamorelin as one recovery-oriented injectable stack.",
+            notes:
+              "Keep the interpretation tied to recovery and stack-complexity questions instead of reading a denser secretagogue label as proof of better body-composition leverage.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-tesamorelin-mgf-ipamorelin-blend-standard",
+              name: "Short fixed evening course",
+              frequency: "Once daily",
+              timing: "Evening or pre-sleep",
+              duration: "4-8 weeks",
+              instructions:
+                "Keep the concentration fixed after reconstitution, stay on a short defined course, and reassess recovery, appetite, and sleep quality before escalating the stack.",
+            },
+            sideEffects: [
+              {
+                id: "effect-tesamorelin-mgf-ipamorelin-blend-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness or redness can show up when the blended product is mixed and injected subcutaneously.",
+              },
+              {
+                id: "effect-tesamorelin-mgf-ipamorelin-blend-hunger",
+                name: "Appetite and recovery-rhythm drift",
+                severityLevel: "moderate",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Layered GH-axis signaling can make hunger, sleep timing, and recovery interpretation noisier before any clean practical return is obvious.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and keep the blend on a fixed short course instead of indefinite daily use." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous GH-axis stack" },
+        { label: "Typical cadence", value: "Once daily in a short defined phase" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains limited, so recovery and body-composition language should stay bounded and comparative." },
+      ],
+      researchIndications: [
+        { label: "GH-axis stack comparison", status: "Primary use case" },
+        { label: "Recovery and repair-stack review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "tesamorelin-mgf-ipamorelin-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid shaking so the fixed multi-active concentration stays as consistent as possible.",
+        },
+        {
+          id: "tesamorelin-mgf-ipamorelin-blend-step-2",
+          title: "Treat the product as one stack concentration",
+          detail: "Keep the blend framed as one GH-axis stack rather than pretending each component has an independently optimized dose once mixed together.",
+        },
+        {
+          id: "tesamorelin-mgf-ipamorelin-blend-step-3",
+          title: "Keep the run finite",
+          detail: "Refrigerate after mixing and reassess the stack on a short course instead of using escalating recovery language to justify indefinite continuation.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Short pulse window; blend-specific human timing is not well established",
+        clearance: "Same day for the acute signaling window, with recovery interpretation judged over the phase rather than a single injection",
+        window: "Hours for acute signal, weeks for stack-level interpretation",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.6 },
+          { hour: 3, relativeLevel: 1 },
+          { hour: 8, relativeLevel: 0.55 },
+          { hour: 24, relativeLevel: 0.16 },
+        ],
+        referenceLabel: "Dense GH-axis stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-ghrp2-tesamorelin-mgf-ipamorelin-blend",
     slug: "ghrp-2-tesamorelin-mgf-ipamorelin-blend",
     name: "GHRP-2 / Tesamorelin / MGF / Ipamorelin Blend",
     aliases: ["GHRP-2 Tesamorelin MGF Ipamorelin"],
-    summary: "Dense GH-axis stack entity tracked for aggressive secretagogue shelf coverage.",
-    overview: "Useful as a public stack entity when vendors package multiple GH-axis actives into one product.",
-    mechanism: "Usually discussed through secretagogue stacking and recovery / body-composition narratives.",
+    summary:
+      "Dense GH-axis stack entity tracked for aggressive secretagogue shelf coverage, but the practical evidence remains narrower than the layered formula can imply.",
+    overview:
+      "Useful as a public stack entity when vendors package multiple GH-axis actives into one product, especially for explaining how stack creep, appetite spillover, and recovery-noise questions intensify as more secretagogues are layered together.",
+    mechanism:
+      "Usually discussed through secretagogue stacking and recovery / body-composition narratives, with the key guardrail that a busier pulse story does not automatically translate into cleaner practical outcomes.",
     categoryIds: ["cat-gh", "cat-recovery"],
     topicIds: ["topic-recovery", "topic-pharmacology"],
     tagIds: ["gh-axis", "blend", "secretagogue"],
@@ -12874,9 +12987,116 @@ export const peptides: PeptideCompound[] = [
     sourceIds: ["src-alpha-biomed-labs", "src-vigorous-steve"],
     references: [ref("Secretagogue stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "GH-axis stack" }, { label: "Topic Fit", value: "Secretagogue / recovery" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-ghrp2-tesamorelin-mgf-ipamorelin-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats this four-active GH-axis blend as a short, fixed subcutaneous experiment rather than a general-purpose recovery protocol.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for dense GH-axis stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-ghrp2-tesamorelin-mgf-ipamorelin-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed GHRP-2 / tesamorelin / MGF / ipamorelin blend draw when the vendor sells the stack as one injectable product.",
+            notes:
+              "Treat the stack as an escalation question, not as proof that adding more GH-axis components automatically improves composition, sleep, or recovery.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-ghrp2-tesamorelin-mgf-ipamorelin-blend-standard",
+              name: "Short fixed course",
+              frequency: "Once daily",
+              timing: "Evening or pre-sleep",
+              duration: "4-6 weeks",
+              instructions:
+                "Keep the concentration fixed after reconstitution, watch hunger and sleep quality closely, and avoid escalating the stack just because the label sounds more advanced.",
+            },
+            sideEffects: [
+              {
+                id: "effect-ghrp2-tesamorelin-mgf-ipamorelin-blend-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness or redness can show up when the multi-active blend is mixed and injected subcutaneously.",
+              },
+              {
+                id: "effect-ghrp2-tesamorelin-mgf-ipamorelin-blend-hunger",
+                name: "Hunger and stack-noise spillover",
+                severityLevel: "moderate",
+                frequency: "common",
+                category: "Systemic",
+                description:
+                  "Adding GHRP-2 to an already dense GH-axis stack can make appetite, sleep quality, and recovery interpretation noisier faster than signal quality improves.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and avoid leaving a dense GH-axis blend mixed longer than the planned short course." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous GH-axis stack" },
+        { label: "Typical cadence", value: "Once daily in a short aggressive phase" },
+        { label: "Guardrail", value: "Blend-specific human evidence is limited, so escalation language should stay educational and bounded." },
+      ],
+      researchIndications: [
+        { label: "Aggressive GH-axis stack comparison", status: "Primary use case" },
+        { label: "Pulse and appetite-overlap review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "ghrp2-tesamorelin-mgf-ipamorelin-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid aggressive shaking so the stacked blend concentration stays consistent.",
+        },
+        {
+          id: "ghrp2-tesamorelin-mgf-ipamorelin-blend-step-2",
+          title: "Mark the stack as one concentration",
+          detail: "Treat the product as one dense GH-axis blend after mixing instead of pretending each component can still be optimized independently.",
+        },
+        {
+          id: "ghrp2-tesamorelin-mgf-ipamorelin-blend-step-3",
+          title: "Keep the escalation window short",
+          detail: "Refrigerate after mixing and keep the run inside a defined short course so stack density does not drift into indefinite protocol creep.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Short pulse window with layered overlap; blend-specific human timing is not well established",
+        clearance: "Same day for the acute signaling window, with stack interpretation driven more by appetite, sleep, and recovery trends over time",
+        window: "Hours for pulse overlap, weeks for escalation review",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.68 },
+          { hour: 3, relativeLevel: 1 },
+          { hour: 8, relativeLevel: 0.58 },
+          { hour: 24, relativeLevel: 0.18 },
+        ],
+        referenceLabel: "Aggressive GH-axis stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-dihexa-tesofensine-bpc157-blend",
@@ -16310,7 +16530,14 @@ export const articles: Article[] = [
     summary: "Maps GHRP-2, Hexarelin, CJC-1295 NO DAC, and MGF into the literature around pulse quality, appetite spillover, stack creep, and the gap between GH-axis storytelling and what the public evidence can actually support.",
     excerpt: "A stronger pulse or busier stack is not proof that recovery, composition, or sleep outcomes improved in a clean way.",
     bodyText: "This literature-map record organizes GHRP-2, Hexarelin, CJC-1295 NO DAC, and MGF around the public questions that actually matter: pulse timing, hunger spillover, stack density, recovery interpretation, and why a GH-axis compound should be explained through what it clearly changes instead of being treated like a universal shortcut for leanness, healing, or sleep.",
-    relatedPeptideIds: ["pepti-ghrp-2", "pepti-hexarelin", "pepti-cjc-1295-no-dac", "pepti-mgf"],
+    relatedPeptideIds: [
+      "pepti-ghrp-2",
+      "pepti-hexarelin",
+      "pepti-cjc-1295-no-dac",
+      "pepti-mgf",
+      "pepti-tesamorelin-mgf-ipamorelin-blend",
+      "pepti-ghrp2-tesamorelin-mgf-ipamorelin-blend",
+    ],
     relatedTopicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-recovery", "topic-pharmacology"],
     createdAt: iso("2025-07-08"),
     updatedAt: iso("2026-04-03"),
@@ -16330,7 +16557,14 @@ export const articles: Article[] = [
     summary: "Frames GHRP-2, Hexarelin, CJC-1295 NO DAC, and MGF around fit first: whether the user is actually solving pulse timing, recovery, tissue signaling, or simply adding complexity to a stack that already has enough moving parts.",
     excerpt: "A GH-axis compound becomes noise quickly when the stack is growing faster than the actual bottleneck is getting defined.",
     bodyText: "This creator-backed note treats GHRP-2, Hexarelin, CJC-1295 NO DAC, and MGF as fit questions rather than automatic upgrades. It focuses on pulse timing, appetite spillover, sleep quality, local repair narratives, and why a public knowledge base should keep secondary GH-axis compounds tied to narrow use-cases instead of letting them drift into vague 'better recovery' marketing.",
-    relatedPeptideIds: ["pepti-ghrp-2", "pepti-hexarelin", "pepti-cjc-1295-no-dac", "pepti-mgf"],
+    relatedPeptideIds: [
+      "pepti-ghrp-2",
+      "pepti-hexarelin",
+      "pepti-cjc-1295-no-dac",
+      "pepti-mgf",
+      "pepti-tesamorelin-mgf-ipamorelin-blend",
+      "pepti-ghrp2-tesamorelin-mgf-ipamorelin-blend",
+    ],
     relatedTopicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-recovery", "topic-pharmacology"],
     createdAt: iso("2025-09-18"),
     updatedAt: iso("2026-04-03"),
@@ -16350,7 +16584,14 @@ export const articles: Article[] = [
     summary: "Keeps GHRP-2, Hexarelin, CJC-1295 NO DAC, and MGF grounded in escalation logic, especially the mistake of reading a denser GH-axis stack as proof that every added compound is contributing clean value.",
     excerpt: "Stack density rises much faster than signal quality when each new GH-axis add-on is justified by the same vague recovery story.",
     bodyText: "This creator-backed note organizes GHRP-2, Hexarelin, CJC-1295 NO DAC, and MGF around escalation discipline. It focuses on pulse overlap, hunger spillover, stack complexity, and why a public knowledge site should explain what happens when secretagogues and repair-signaling compounds are layered together instead of pretending each additional component is independently validated by the same outcome story.",
-    relatedPeptideIds: ["pepti-ghrp-2", "pepti-hexarelin", "pepti-cjc-1295-no-dac", "pepti-mgf"],
+    relatedPeptideIds: [
+      "pepti-ghrp-2",
+      "pepti-hexarelin",
+      "pepti-cjc-1295-no-dac",
+      "pepti-mgf",
+      "pepti-tesamorelin-mgf-ipamorelin-blend",
+      "pepti-ghrp2-tesamorelin-mgf-ipamorelin-blend",
+    ],
     relatedTopicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-recovery", "topic-pharmacology"],
     createdAt: iso("2025-09-24"),
     updatedAt: iso("2026-04-03"),
@@ -18586,7 +18827,14 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on GHRP-2, Hexarelin, CJC-1295 NO DAC, and MGF with emphasis on pulse quality, appetite spillover, stack creep, and why more moving parts are not the same thing as better recovery logic.",
     tags: ["ghrp-2", "hexarelin", "cjc-1295-no-dac", "mgf", "gh-axis", "stacking"],
     topicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-recovery", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-ghrp-2", "pepti-hexarelin", "pepti-cjc-1295-no-dac", "pepti-mgf"],
+    relatedPeptideIds: [
+      "pepti-ghrp-2",
+      "pepti-hexarelin",
+      "pepti-cjc-1295-no-dac",
+      "pepti-mgf",
+      "pepti-tesamorelin-mgf-ipamorelin-blend",
+      "pepti-ghrp2-tesamorelin-mgf-ipamorelin-blend",
+    ],
     createdAt: iso("2025-09-27"),
     updatedAt: iso("2026-04-03"),
   },

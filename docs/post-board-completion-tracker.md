@@ -117,12 +117,13 @@ The product is only `100% complete` when all of the following are true:
 - `Compound reduced audit`: `In progress`
   - last locked snapshot:
     - `compoundsScopedOut=21`
-    - `compoundsBelowStandard=20`
+    - `compoundsBelowStandard=18`
     - `topicsBelowStandard=2`
     - `creatorsBelowStandard=18`
   - note:
-    - rerun from current source on `2026-04-10` after the `ActivePharm` proprietary-blend visibility change
+    - rerun from current source on `2026-04-10` after the `ActivePharm` proprietary-blend visibility change and the dense GH-axis blend completion pass
     - the reduced audit now excludes opaque branded proprietary blends from public compound-priority expectations while preserving their vendor shelf coverage
+    - `tesamorelin-mgf-ipamorelin-blend` and `ghrp-2-tesamorelin-mgf-ipamorelin-blend` now verify `status: complete`, `score: 1`, `missing: []`
     - the compound queue is no longer dominated by `ActivePharm` branded blends and is now materially smaller
     - current top compound queue starts with:
       - `bpc-157-tb-500-blend`
@@ -130,12 +131,10 @@ The product is only `100% complete` when all of the following are true:
       - `ghk-cu-bpc-157-tb-500-epitalon-blend`
       - `ghk-cu-bpc-157-tb-500-blend`
       - `ghk-cu-kpv-bpc-157-tb-500-blend`
-      - `ghrp-2-tesamorelin-mgf-ipamorelin-blend`
       - `methylene-blue-methylliberine-blend`
       - `pt-141-oxytocin-aminophenpyrrole-blend`
       - `semax-selank-blend`
       - `tesamorelin-ipamorelin-blend`
-      - `tesamorelin-mgf-ipamorelin-blend`
       - `vip-bpc-157-blend`
     - current below-standard topic lanes remain:
       - `estrogen-management`
