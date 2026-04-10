@@ -3685,3 +3685,28 @@ It exists so the original review stays preserved while implementation status is 
   - `6` current public `kits4less.com` routes
   - `26` legacy `staging.kits4less.com` routes
 - this does not solve Kits4Less ingestion depth, but it does stop the public UI from overstating stale staging routes as current public shelf coverage
+
+### 2026-04-09. Kits4Less verified public-route recovery batch
+
+- normalized a verified batch of Kits4Less product rows from stale staging links onto current public main-site routes
+- upgraded these existing tracked products from `staging.kits4less.com` to `kits4less.com` after verifying current public product pages through search-indexed main-site results:
+  - `Tirzepatide 30mg (Single Vial)`
+  - `Retatrutide 30mg (Single Vial)`
+  - `Semaglutide 10mg (Single Vial)`
+  - `TB-500 10mg (Single Vial)`
+  - `BPC-157 10mg (Single Vial)`
+  - `HCG 5000 IU (Single Vial)`
+- added three missing current public Kits4Less shelf rows that were live on the public site but absent from the seed:
+  - `BPC-157/TB-500 Blend 15mg (Single Vial)`
+  - `GLOW 70mg (Single Vial)`
+  - `GLOW 700mg Kit of 10`
+- kept the pass narrow and honest:
+  - only current public routes verified from search-indexed main-site results were promoted
+  - blocked or ambiguous Kits4Less rows were left untouched instead of guessed into current coverage
+- verified the current-source Kits4Less split directly from the seed after the patch:
+  - `34` unique product routes
+  - `14` current public `kits4less.com` routes
+  - `20` legacy `staging.kits4less.com` routes
+- this materially improves the public shelf:
+  - more real current Kits4Less products are now represented as current coverage
+  - fewer rows are stuck in legacy staging state
