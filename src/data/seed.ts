@@ -10171,7 +10171,7 @@ export const peptides: PeptideCompound[] = [
       "Reproductive bioregulator comparison",
     ],
     relatedPeptideIds: ["pepti-prostatilen", "pepti-testoluten", "pepti-zhenoluten"],
-    sourceIds: ["src-pubmed", "src-ruo-bio"],
+    sourceIds: ["src-pubmed", "src-ruo-bio", "src-vigorous-steve", "src-tanner-tattered"],
     vendorIds: ["vendor-ruo-bio"],
     references: [
       ref(
@@ -10184,6 +10184,65 @@ export const peptides: PeptideCompound[] = [
       { label: "Family", value: "Organ-specific prostate bioregulator" },
       { label: "Topic Fit", value: "Fertility / sexual health" },
       { label: "Coverage", value: "Emerging" },
+    ],
+    doseGuides: [
+      {
+        id: "guide-prostamax-oral",
+        name: "Oral guidance",
+        description:
+          "Public discussion usually treats Prostamax as a short oral prostate-bioregulator course used for urinary-support comparison rather than proof of broad sexual-restoration or male-vitality benefit.",
+        administrationMethod: {
+          id: "admin-oral",
+          name: "Oral",
+          description: "Capsule or measured oral use for bounded prostate-support comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-prostamax-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "low",
+            description:
+              "Educational midpoint for a fixed Prostamax serving when comparing urinary-support and prostate-comfort narratives without overstating the regional evidence base.",
+            notes:
+              "Interpret the result through urinary comfort, pelvic symptoms, and endocrine context rather than reading prostate-specific language as proof of broad sexual-health restoration.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-prostamax-standard",
+              name: "Once daily course",
+              frequency: "1x daily",
+              timing: "At a consistent daily time",
+              duration: "10-30 days",
+              instructions:
+                "Keep symptom logging stable and compare against real urinary and reproductive context instead of broad men's-health expectations.",
+            },
+            sideEffects: [
+              {
+                id: "effect-prostamax-stomach",
+                name: "Stomach discomfort or vague off-feeling",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Short oral bioregulator courses can still create mild stomach friction or a vague off-feeling even when the product is marketed as gentle support.",
+              },
+              {
+                id: "effect-prostamax-false-certainty",
+                name: "False-certainty problem",
+                severityLevel: "low",
+                frequency: "common",
+                category: "Systemic",
+                description:
+                  "The more common risk is interpretive: urinary or sexual-health changes can get over-attributed to a prostate product when the baseline question was never narrow enough.",
+              },
+            ],
+          },
+        ],
+      },
     ],
     compoundGuide: {
       storage: [
@@ -16665,6 +16724,52 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-prostamax-fit",
+    slug: "prostamax-fit",
+    title: "Prostamax Fit: Urinary-Support Curiosity, Pelvic Friction, and the Wrong-Question Problem",
+    sourceId: "src-vigorous-steve",
+    sourceSite: "Vigorous Steve",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/prostamax-fit",
+    publishedAt: iso("2025-11-22"),
+    tags: ["prostamax", "prostate", "urinary", "fit"],
+    categoryIds: ["cat-fertility", "cat-hormone"],
+    topicIds: ["topic-fertility", "topic-endocrine", "topic-sexual-health", "topic-pharmacology"],
+    summary:
+      "Frames Prostamax around fit first: whether the user is actually solving urinary discomfort, pelvic friction, or prostate-support questions instead of borrowing broad confidence from men's-health restoration language.",
+    excerpt:
+      "A prostate-specific story becomes noise quickly when the real symptom question is still vague.",
+    bodyText:
+      "This practical note treats Prostamax as a fit question rather than an automatic male-health answer. It focuses on urinary comfort, pelvic symptoms, endocrine overlap, and why public educational framing should keep prostate-bioregulator language tied to narrow questions instead of broad restoration optimism.",
+    relatedPeptideIds: ["pepti-prostamax", "pepti-prostatilen", "pepti-testoluten"],
+    relatedTopicIds: ["topic-fertility", "topic-endocrine", "topic-sexual-health", "topic-pharmacology"],
+    createdAt: iso("2025-11-22"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "art-prostamax-escalation",
+    slug: "prostamax-escalation",
+    title: "Prostamax Escalation: When Prostate-Support Language Starts Replacing Clear Monitoring",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tattered",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/prostamax-escalation",
+    publishedAt: iso("2025-11-23"),
+    tags: ["prostamax", "prostate", "escalation", "urinary"],
+    categoryIds: ["cat-fertility", "cat-hormone"],
+    topicIds: ["topic-fertility", "topic-endocrine", "topic-sexual-health", "topic-pharmacology"],
+    summary:
+      "Keeps Prostamax grounded in escalation logic, especially the temptation to let organ-specific prostate language outrun what urinary, pelvic, and endocrine tracking can actually support.",
+    excerpt:
+      "The compound gets less honest the moment men's-health language starts standing in for symptom clarity.",
+    bodyText:
+      "This creator-backed note organizes Prostamax around escalation discipline. It focuses on urinary-pattern tracking, pelvic symptoms, expectation control, and why public educational framing should explain what the regional evidence cannot settle instead of treating a prostate-bioregulator story like proof of broad benefit.",
+    relatedPeptideIds: ["pepti-prostamax", "pepti-prostatilen", "pepti-testoluten"],
+    relatedTopicIds: ["topic-fertility", "topic-endocrine", "topic-sexual-health", "topic-pharmacology"],
+    createdAt: iso("2025-11-23"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-estrogen-context",
     slug: "estrogen-context",
     title: "Estrogen Management Without Turning Every Symptom Into an AI Problem",
@@ -20879,6 +20984,25 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-prostamax-boundaries",
+    slug: "prostamax-boundaries",
+    title: "Prostamax Boundaries: Urinary-Support Curiosity, Symptom Drift, and the Problem With Calling Prostate Bioregulators Clean",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-prostamax-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-11-24"),
+    transcriptText:
+      "The prostate-support story is not the whole result. If urinary comfort, pelvic symptoms, and endocrine context are still not being tracked clearly, the compound may be borrowing confidence from organ-specific language instead of clean fit.",
+    summary:
+      "Transcript placeholder on Prostamax with emphasis on urinary-support boundaries, symptom tracking, expectation control, and evidence-discipline.",
+    tags: ["prostamax", "prostate", "urinary", "sexual-health"],
+    topicIds: ["topic-fertility", "topic-endocrine", "topic-sexual-health", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-prostamax", "pepti-prostatilen", "pepti-testoluten"],
+    createdAt: iso("2025-11-24"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-nephrilin-boundaries",
     slug: "nephrilin-boundaries",
     title: "Nephrilin Boundaries: Burn-Trauma Curiosity, Injection Burden, and the Problem With Calling Stress Peptides Proven Recovery Tools",
@@ -21452,6 +21576,45 @@ export const sourceCitations: SourceCitation[] = [
     entityId: "trt-cortagen-boundaries",
     label: "Cortagen boundaries",
     excerpt: "If fatigue, clarity, or resilience still cannot be defined clearly, the compound may be borrowing confidence from tissue-specific language instead of clean fit.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-prostamax-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-prostamax-pubmed-context",
+    label: "PubMed context for Prostamax",
+    excerpt: "Organ-specific prostate language is easy to oversell once it gets detached from the narrower urinary and symptom context the literature actually supports.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/34251104/",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-prostamax-fit",
+    sourceId: "src-vigorous-steve",
+    entityType: "article",
+    entityId: "art-prostamax-fit",
+    label: "Prostamax fit",
+    excerpt: "A prostate-specific story becomes noise quickly when the real symptom question is still vague.",
+    url: "https://example.local/articles/prostamax-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-prostamax-escalation",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-prostamax-escalation",
+    label: "Prostamax escalation",
+    excerpt: "The compound gets less honest the moment men's-health language starts standing in for symptom clarity.",
+    url: "https://example.local/articles/prostamax-escalation",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-prostamax-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-prostamax-boundaries",
+    label: "Prostamax boundaries",
+    excerpt: "If urinary comfort, pelvic symptoms, and endocrine context are still not being tracked clearly, the compound may be borrowing confidence from organ-specific language instead of clean fit.",
     createdAt: iso("2026-04-10"),
   },
   {
