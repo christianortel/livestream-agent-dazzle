@@ -2,6 +2,7 @@
 
 Date updated: 2026-04-09 -04:00  
 Primary source of truth: [public-site-reset-requirements.md](C:\Users\chris\Peptide-Wiki\docs\public-site-reset-requirements.md)
+Post-board completion tracker: [post-board-completion-tracker.md](C:\Users\chris\Peptide-Wiki\docs\post-board-completion-tracker.md)
 
 This document is the execution ledger for the reset plan.  
 It exists so the original review stays preserved while implementation status is tracked separately.
@@ -15,6 +16,8 @@ It exists so the original review stays preserved while implementation status is 
 
 ## Snapshot
 
+- Numbered reset board `1-200`: `Done`
+- Post-board completion program: `In progress`
 - Public positioning and navigation reset: `Done`
 - Home page reset: `Done`
 - Public assistant simplification: `Done`
@@ -36,6 +39,11 @@ It exists so the original review stays preserved while implementation status is 
 - Final full-site production QA / responsive audit: `Done`
 - Looksmaxing expansion: `Partial`
 - Traffic-based trending: `Done`
+
+## Post-Board Note
+
+The numbered reset board is complete, but the product is not yet fully complete.  
+All work after `1-200` is now tracked in [post-board-completion-tracker.md](C:\Users\chris\Peptide-Wiki\docs\post-board-completion-tracker.md), which carries the live vendor, audit, research-flow, and QA exit criteria for actual completion.
 
 ## Live Execution Tracker
 

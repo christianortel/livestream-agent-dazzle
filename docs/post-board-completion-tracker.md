@@ -1,0 +1,165 @@
+# Post-Board Completion Tracker
+
+Date updated: 2026-04-09 -04:00  
+Primary source of truth for the completion phase after `1-200`.
+
+This document replaces the old fixed-length board as the live execution tracker for getting the product to actual completion.  
+The numbered board is done. The product is not.  
+Work continues until the exit criteria in this document are met.
+
+## Status Legend
+
+- `Done`: implemented and verified from current source
+- `In progress`: actively being worked and materially advanced
+- `Blocked`: known gap, but blocked on authentication, source access, or a missing defensible mapping
+- `Not started`: acknowledged, but not yet executed
+
+## Completion Exit Criteria
+
+The product is only `100% complete` when all of the following are true:
+
+1. Vendor shelves
+- every tracked vendor is either:
+  - materially recovered from current public/authenticated source
+  - honestly marked gated/partial
+  - or explicitly excluded from public shelf expectations
+- no stale staging route is presented like current public coverage
+- no support, supply, or private-label row masquerades as a compound
+
+2. Compound coverage
+- the reduced audit no longer carries meaningful public-priority compound deficits
+- real compounds are separated from shelf clutter, blends, and support rows
+- public-priority compounds have complete and usable page structure
+
+3. Research visibility
+- users can move directly through:
+  - overview
+  - studies
+  - creator insights
+  - guides
+  - transcripts
+- public reading actions work consistently and predictably
+
+4. Public flow
+- homepage -> search -> compound -> research -> vendor is clear and coherent
+- vendor pages clearly distinguish:
+  - mapped products
+  - readable extras
+  - support/supply rows
+  - gated/private-label/opaque rows
+
+5. Verification
+- `npm run build` passes on the final tree
+- browser QA passes on the main public journeys
+- broken-link and dead-action sweeps do not expose material public defects
+
+## Current Snapshot
+
+### Vendor Recovery
+
+- `Kits4Less`: `In progress`
+  - `35` tracked product/context routes
+  - `26` current public `kits4less.com` routes
+  - `9` archived legacy `staging.kits4less.com` routes
+  - status:
+    - current public shelf materially improved
+    - remaining legacy rows quarantined honestly
+    - future recovery still possible if the public site exposes more routes
+
+- `ActivePharm`: `Blocked`
+  - `33` mapped
+  - `26` unresolved
+  - unresolved split:
+    - `26` `provider-only-private-label`
+  - blocker:
+    - gated Zoho product identity is still not defensible enough to map the remaining rows safely
+
+- `OmegAmino`: `Blocked`
+  - `17` mapped
+  - `12` unresolved
+  - unresolved split:
+    - `9` `formula-coded`
+    - `3` `supply`
+  - blocker:
+    - needs fresh authenticated capture or a stronger local export before more safe remapping is possible
+
+- `RUO.bio`: `In progress`
+  - `90` mapped
+  - `7` unresolved
+  - unresolved split:
+    - `1` `supply`
+    - `2` `opaque`
+    - `4` readable named extras:
+      - `Emoxypine Succinate`
+      - `Prostamax`
+      - `Cortagen`
+      - `Adamax`
+
+- `Injectify`: `In progress`
+  - `14` mapped
+  - `0` unresolved
+  - blocker:
+    - product-detail experience is still register-gated even though the public shelf is modeled honestly
+
+### Audit Recovery
+
+- `Compound reduced audit`: `In progress`
+  - last locked snapshot:
+    - `compoundsScopedOut=6`
+    - `compoundsBelowStandard=32`
+    - `topicsBelowStandard=2`
+    - `creatorsBelowStandard=18`
+  - note:
+    - this needs to be rerun after the next vendor-depth and compound cleanup passes
+
+### Public Product Flow
+
+- `Research flow clarity`: `In progress`
+  - top-level research flow is materially better
+  - still needs real browser QA and direct-read confidence checks
+
+- `Compound page completeness`: `In progress`
+  - literature, creator/practical, transcript, and fit/guardrail modules exist
+  - still needs stronger full-page reading flow and browser QA against real user paths
+
+- `Vendor page truthfulness`: `In progress`
+  - public distinction between exact, gated, legacy, archived, and vendor-context rows is materially better
+  - still needs broader shelf depth
+
+### Verification
+
+- `Build verification`: `Done`
+  - final-tree build has been passing after each completion slice
+
+- `Browser verification`: `Not started`
+  - the post-board completion phase still needs real end-to-end browser QA on the public flows
+
+## Live Queue
+
+### Highest-Yield Next Tasks
+
+1. `OmegAmino` fresh authenticated capture or local export recovery
+2. `RUO.bio` safe named-extra recovery where a local compound identity is defensible
+3. rerun the reduced audit after vendor-depth improvement
+4. close the real remaining public-priority compound/topic/creator deficits
+5. run browser QA on:
+   - homepage -> search
+   - search -> compound
+   - compound -> studies
+   - compound -> guides
+   - compound -> vendor
+   - research hub lane switching
+
+### Current Blocking Risks
+
+- vendor sites that return `403` to direct fetches in this environment
+- authenticated vendor capture not always available locally
+- readable vendor extras that still do not have safe canonical local compound identities
+- browser QA not yet rerun after the post-board shelf and flow changes
+
+## Working Rule
+
+- No task closes on wording alone.
+- No vendor row is promoted without defensible source verification.
+- No shelf/support row becomes a compound unless the identity is real.
+- No claim of completion is valid until source checks and the relevant verification step have both passed.
