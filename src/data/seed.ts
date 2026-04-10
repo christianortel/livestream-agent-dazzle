@@ -11743,20 +11743,130 @@ export const peptides: PeptideCompound[] = [
     slug: "bpc-157-tb-500-blend",
     name: "BPC-157 / TB-500 Blend",
     aliases: ["Bpc 157 Tb 500 Blend"],
-    summary: "Recovery-focused blend entity tracked for the most common repair stack sold as a single product.",
-    overview: "Useful as a public stack entity when vendor shelves combine BPC-157 and TB-500 into a single regenerative product.",
-    mechanism: "Usually discussed through tendon, soft-tissue, and repair-stack narratives.",
+    summary:
+      "Recovery-focused blend entity tracked for the most common repair stack sold as a single product, but the practical evidence remains narrower than the soft-tissue-healing language around the pair can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendor shelves combine BPC-157 and TB-500 into a single regenerative product, especially for comparing whether the real question is pain and workload tolerance, movement quality, or a stack label that is being asked to carry more certainty than the rehab context can support.",
+    mechanism:
+      "Usually discussed through tendon, soft-tissue, and repair-stack narratives, with the key guardrail that symptom relief and better training continuity still do not prove broad tissue restoration or accelerated structural healing.",
     categoryIds: ["cat-recovery"],
     topicIds: ["topic-recovery", "topic-pharmacology", "topic-gut-inflammation"],
     tagIds: ["repair", "blend", "soft-tissue"],
     researchApplications: ["Stack mapping", "Recovery stack review"],
-    relatedPeptideIds: ["pep-bpc157", "pep-tb500"],
+    relatedPeptideIds: ["pep-bpc157", "pep-tb500", "pepti-bpc157-tb500-blend"],
     sourceIds: ["src-activepharm", "src-vigorous-steve"],
     references: [ref("Recovery stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Recovery stack" }, { label: "Topic Fit", value: "Soft tissue / repair" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-bpc157-tb500-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats BPC-157 / TB-500 blends as fixed short subcutaneous repair stacks rather than proof that combining both peptides automatically speeds structural healing.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for multi-peptide recovery-stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-bpc157-tb500-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed blend draw when the vendor presents BPC-157 and TB-500 as one recovery-oriented injectable product.",
+            notes:
+              "Keep the interpretation tied to rehab quality, pain and mobility trend, and training continuity instead of treating a two-peptide stack as proof of faster tissue repair.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-bpc157-tb500-blend-standard",
+              name: "Short fixed rehab course",
+              frequency: "Once daily or split weekly",
+              timing: "Consistent daily or evenly spaced across the week",
+              duration: "4-8 weeks",
+              instructions:
+                "Keep the concentration fixed after reconstitution, pair the stack with a defined rehab window, and reassess pain, mobility, and loading tolerance before extending the run.",
+            },
+            sideEffects: [
+              {
+                id: "effect-bpc157-tb500-blend-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness, redness, or irritation can show up when the blended product is mixed and injected subcutaneously.",
+              },
+              {
+                id: "effect-bpc157-tb500-blend-overread",
+                name: "Overread recovery signal",
+                severityLevel: "low",
+                frequency: "common",
+                category: "Interpretation",
+                description:
+                  "Lower pain or smoother movement can be mistaken for proven structural healing when the real improvement may reflect workload changes, time, or better rehabilitation structure.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep the vial refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the mixed vial, use clean stopper technique, and keep the stack on a short defined rehab course." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous repair stack" },
+        { label: "Typical cadence", value: "Daily or split weekly in a short defined phase" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains limited, so healing and recovery language should stay bounded and comparative." },
+      ],
+      researchIndications: [
+        { label: "Repair-stack comparison", status: "Primary use case" },
+        { label: "Soft-tissue and rehab-log review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "bpc157-tb500-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid shaking so the fixed blend concentration stays consistent.",
+        },
+        {
+          id: "bpc157-tb500-blend-step-2",
+          title: "Treat the product as one stack concentration",
+          detail: "Once mixed, keep the pair framed as one repair stack rather than pretending each peptide has an independently optimized dose inside the blend.",
+        },
+        {
+          id: "bpc157-tb500-blend-step-3",
+          title: "Keep the rehab window finite",
+          detail: "Refrigerate after mixing and reassess against movement quality and loading progress instead of extending the stack indefinitely on vague healing language.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "2-6 h",
+        halfLife: "Short-to-moderate repair-signal window; blend-specific human timing is not well established",
+        clearance: "Days for the weekly stack signal rather than a single short pulse",
+        window: "Hours for acute signal, weeks for rehab-pattern interpretation",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 4, relativeLevel: 0.62 },
+          { hour: 12, relativeLevel: 1 },
+          { hour: 48, relativeLevel: 0.58 },
+          { hour: 120, relativeLevel: 0.18 },
+        ],
+        referenceLabel: "Repair-stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-ghkcu-bpc157-tb500-epitalon-blend",
@@ -15289,7 +15399,7 @@ export const articles: Article[] = [
     summary: "Private FAQ-derived notes on how recovery compounds get organized inside practical rehab logs.",
     excerpt: "The useful distinction is not magic-vs-useless, but what variable the log is attempting to move: pain, mobility, healing, or training continuity.",
     bodyText: "Derived from FAQ sections covering BPC-157, TB-500, movement quality, workload reduction, and realistic expectations for rehabilitation logs.",
-    relatedPeptideIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu"],
+    relatedPeptideIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu", "pepti-bpc157-tb500-blend"],
     relatedTopicIds: ["topic-recovery", "topic-gut-inflammation"],
     createdAt: iso("2025-06-11"),
     updatedAt: iso("2026-02-14"),
@@ -15947,7 +16057,7 @@ export const articles: Article[] = [
     summary: "Organizes GHK-Cu and TB-500 around tissue remodeling, repair language, and why appearance or recovery narratives often outrun what the literature can directly support.",
     excerpt: "Repair language gets stronger faster than the practical certainty usually should.",
     bodyText: "This literature-map record groups GHK-Cu and TB-500 into the questions that matter for a public knowledge site: tissue remodeling, connective-tissue support, skin and appearance crossover, and how to keep the repair conversation evidence-bound instead of letting broad recovery language become certainty.",
-    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1"],
+    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1", "pepti-bpc157-tb500-blend"],
     relatedTopicIds: ["topic-recovery", "topic-appearance", "topic-pharmacology"],
     createdAt: iso("2025-05-20"),
     updatedAt: iso("2026-04-02"),
@@ -18253,7 +18363,7 @@ export const documents: Document[] = [
     tags: ["recovery", "rehab", "injury"],
     categoryIds: ["cat-recovery"],
     topicIds: ["topic-recovery", "topic-gut-inflammation"],
-    relatedEntityIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu"],
+    relatedEntityIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu", "pepti-bpc157-tb500-blend"],
     createdAt: iso("2025-08-26"),
     updatedAt: iso("2026-02-09"),
   },
@@ -18774,7 +18884,7 @@ export const transcripts: Transcript[] = [
     summary: "Private transcript placeholder on GHK-Cu, TB-500, repair framing, and why appearance crossover needs tighter evidence language.",
     tags: ["ghk-cu", "tb-500", "repair"],
     topicIds: ["topic-recovery", "topic-appearance", "topic-pharmacology"],
-    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1"],
+    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1", "pepti-bpc157-tb500-blend"],
     createdAt: iso("2025-08-28"),
     updatedAt: iso("2026-04-02"),
   },

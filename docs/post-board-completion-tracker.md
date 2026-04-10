@@ -117,18 +117,18 @@ The product is only `100% complete` when all of the following are true:
 - `Compound reduced audit`: `In progress`
   - last locked snapshot:
     - `compoundsScopedOut=21`
-    - `compoundsBelowStandard=16`
+    - `compoundsBelowStandard=15`
     - `topicsBelowStandard=2`
     - `creatorsBelowStandard=18`
   - note:
-    - rerun from current source on `2026-04-09` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, and the `VIP / BPC-157` blend completion pass
+    - rerun from current source on `2026-04-09` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, the `VIP / BPC-157` blend completion pass, and the `BPC-157 / TB-500` blend completion pass
     - the reduced audit now excludes opaque branded proprietary blends from public compound-priority expectations while preserving their vendor shelf coverage
     - `tesamorelin-mgf-ipamorelin-blend` and `ghrp-2-tesamorelin-mgf-ipamorelin-blend` now verify `status: complete`, `score: 1`, `missing: []`
     - `semax-selank-blend` now verifies `status: complete`, `score: 1`, `missing: []`
     - `vip-bpc-157-blend` now verifies `status: complete`, `score: 1`, `missing: []`
+    - `bpc-157-tb-500-blend` now verifies `status: complete`, `score: 1`, `missing: []`
     - the compound queue is no longer dominated by `ActivePharm` branded blends and is now materially smaller
     - current top compound queue starts with:
-      - `bpc-157-tb-500-blend`
       - `cjc-1295-ipamorelin-blend`
       - `ghk-cu-bpc-157-tb-500-epitalon-blend`
       - `ghk-cu-bpc-157-tb-500-blend`
