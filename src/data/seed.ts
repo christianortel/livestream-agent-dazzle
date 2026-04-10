@@ -12003,20 +12003,130 @@ export const peptides: PeptideCompound[] = [
     slug: "ghk-cu-bpc-157-tb-500-blend",
     name: "GHK-Cu / BPC-157 / TB-500 Blend",
     aliases: ["Glow 50", "Glow 70", "GLOW 50", "GLOW 70"],
-    summary: "Repair-to-appearance stack entity tracked for the common GHK-Cu plus repair blend sold as one product.",
-    overview: "Useful as a public stack entity when vendors package GHK-Cu, BPC-157, and TB-500 together in a skin-and-repair oriented blend.",
-    mechanism: "Usually discussed through regenerative repair, skin support, and tissue remodeling narratives.",
+    summary:
+      "Repair-to-appearance stack entity tracked for the common GHK-Cu / BPC-157 / TB-500 vendor blend, with the key guardrail that stronger remodeling language and cleaner-looking skin narratives still outpace the practical confidence the public evidence can honestly support.",
+    overview:
+      "Useful as a public stack entity when vendors package GHK-Cu, BPC-157, and TB-500 together in one injectable product, especially for comparing whether the real question is tissue repair, appearance support, or just a tighter way to talk about a regenerative shelf blend that sounds more certain than it is.",
+    mechanism:
+      "Usually discussed through regenerative repair, skin support, and tissue-remodeling narratives, with the key boundary that stacking copper-peptide and soft-tissue language does not by itself prove cleaner recovery or stronger appearance outcomes.",
     categoryIds: ["cat-recovery", "cat-cosmetic"],
     topicIds: ["topic-recovery", "topic-appearance", "topic-pharmacology"],
     tagIds: ["blend", "appearance", "repair"],
     researchApplications: ["Stack mapping", "Appearance / repair crossover review"],
     relatedPeptideIds: ["pepti-ghk-cu", "pep-bpc157", "pep-tb500"],
-    sourceIds: ["src-alpha-biomed-labs", "src-activepharm"],
+    sourceIds: ["src-alpha-biomed-labs", "src-activepharm", "src-mpmd", "src-vigorous-steve"],
     references: [ref("Repair stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Regenerative stack" }, { label: "Topic Fit", value: "Repair / appearance" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-ghkcu-bpc157-tb500-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats this three-part regenerative blend as one fixed subcutaneous stack rather than proof that mixing multiple repair compounds automatically creates a cleaner or more dependable recovery answer.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for multi-active regenerative stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-ghkcu-bpc157-tb500-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed GHK-Cu / BPC-157 / TB-500 draw when the vendor sells the stack as one injectable product.",
+            notes:
+              "Keep the interpretation tied to repair and appearance questions instead of reading the multi-active label as proof that each component is independently adding a clean practical return once mixed together.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-ghkcu-bpc157-tb500-blend-standard",
+              name: "Short fixed course",
+              frequency: "Once daily",
+              timing: "Any consistent time",
+              duration: "4-8 weeks",
+              instructions:
+                "Keep the concentration fixed after reconstitution, stay on a short defined course, and reassess local tolerance, tissue comfort, and appearance expectations before escalating the stack.",
+            },
+            sideEffects: [
+              {
+                id: "effect-ghkcu-bpc157-tb500-blend-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness or redness can show up when the blend is mixed and injected subcutaneously.",
+              },
+              {
+                id: "effect-ghkcu-bpc157-tb500-blend-signal",
+                name: "Repair signal overread",
+                severityLevel: "moderate",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Stacking skin, tissue, and recovery language together can make short-term comfort changes sound more certain than the evidence really supports.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and keep the stack on a short defined course rather than indefinite daily use." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous regenerative stack" },
+        { label: "Typical cadence", value: "Once daily in a short defined phase" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains limited, so repair and appearance language should stay bounded and comparative." },
+      ],
+      researchIndications: [
+        { label: "Repair and appearance stack comparison", status: "Primary use case" },
+        { label: "Soft-tissue and skin-support crossover review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "ghkcu-bpc157-tb500-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid aggressive shaking so the fixed multi-active concentration stays as consistent as possible.",
+        },
+        {
+          id: "ghkcu-bpc157-tb500-blend-step-2",
+          title: "Treat the product as one stack concentration",
+          detail: "Keep the blend framed as one regenerative stack rather than pretending each component can still be independently optimized once mixed together.",
+        },
+        {
+          id: "ghkcu-bpc157-tb500-blend-step-3",
+          title: "Keep the run finite",
+          detail: "Refrigerate after mixing and reassess the stack on a short course so repair and appearance language does not drift into indefinite protocol creep.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Layered short-to-medium exposure window; blend-specific human timing is not well established",
+        clearance: "Same day for the acute signaling window, with repair and appearance interpretation judged over the phase rather than one injection",
+        window: "Hours for acute signal, weeks for stack-level interpretation",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.56 },
+          { hour: 3, relativeLevel: 1 },
+          { hour: 8, relativeLevel: 0.63 },
+          { hour: 24, relativeLevel: 0.2 },
+        ],
+        referenceLabel: "Regenerative stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-ghkcu-kpv-bpc157-tb500-blend",
@@ -15839,7 +15949,7 @@ export const articles: Article[] = [
     summary: "Private FAQ-derived notes on how recovery compounds get organized inside practical rehab logs.",
     excerpt: "The useful distinction is not magic-vs-useless, but what variable the log is attempting to move: pain, mobility, healing, or training continuity.",
     bodyText: "Derived from FAQ sections covering BPC-157, TB-500, movement quality, workload reduction, and realistic expectations for rehabilitation logs.",
-    relatedPeptideIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu", "pepti-bpc157-tb500-blend"],
+    relatedPeptideIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-blend"],
     relatedTopicIds: ["topic-recovery", "topic-gut-inflammation"],
     createdAt: iso("2025-06-11"),
     updatedAt: iso("2026-02-14"),
@@ -16497,7 +16607,7 @@ export const articles: Article[] = [
     summary: "Organizes GHK-Cu and TB-500 around tissue remodeling, repair language, and why appearance or recovery narratives often outrun what the literature can directly support.",
     excerpt: "Repair language gets stronger faster than the practical certainty usually should.",
     bodyText: "This literature-map record groups GHK-Cu and TB-500 into the questions that matter for a public knowledge site: tissue remodeling, connective-tissue support, skin and appearance crossover, and how to keep the repair conversation evidence-bound instead of letting broad recovery language become certainty.",
-    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-epitalon-blend", "pepti-ghkcu-kpv-bpc157-tb500-blend"],
+    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-epitalon-blend", "pepti-ghkcu-kpv-bpc157-tb500-blend"],
     relatedTopicIds: ["topic-recovery", "topic-appearance", "topic-pharmacology"],
     createdAt: iso("2025-05-20"),
     updatedAt: iso("2026-04-02"),
@@ -18678,7 +18788,7 @@ export const articles: Article[] = [
       "The injectable story gets less honest when concentration math and sterile technique disappear from the explanation.",
     bodyText:
       "This practical note organizes BAC water around preventable failure points: wrong dilution assumptions, poor labeling, repeated sloppy punctures, and overextending vial-use windows. The point is not to dramatize the diluent, but to keep a one-stop knowledge base honest about where injectable protocols actually fall apart.",
-    relatedPeptideIds: ["pepti-bacteriostatic-water", "pep-bpc157", "pep-hcg", "pep-sermorelin"],
+    relatedPeptideIds: ["pepti-bacteriostatic-water", "pep-bpc157", "pep-hcg", "pep-sermorelin", "pepti-ghkcu-bpc157-tb500-blend"],
     relatedTopicIds: ["topic-recovery", "topic-pharmacology"],
     createdAt: iso("2025-10-27"),
     updatedAt: iso("2026-04-08"),
@@ -19900,7 +20010,7 @@ export const transcripts: Transcript[] = [
       "Transcript placeholder on bacteriostatic water with emphasis on sterile handling, concentration tracking, preservative-window limits, and why prep discipline belongs in the public explanation.",
     tags: ["bacteriostatic-water", "reconstitution", "injectable", "handling"],
     topicIds: ["topic-recovery", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-bacteriostatic-water", "pep-bpc157", "pep-cjc1295", "pep-hcg"],
+    relatedPeptideIds: ["pepti-bacteriostatic-water", "pep-bpc157", "pep-cjc1295", "pep-hcg", "pepti-ghkcu-bpc157-tb500-blend"],
     createdAt: iso("2025-10-29"),
     updatedAt: iso("2026-04-08"),
   },
