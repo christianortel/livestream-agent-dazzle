@@ -3669,3 +3669,19 @@ It exists so the original review stays preserved while implementation status is 
 - this keeps the public RUO.bio shelf broader and more honest at the same time:
   - two real catalog compounds are now publicly mapped instead of sitting in unresolved extras
   - the remaining readable names stay visible without being forced into unsupported compound identities
+
+### 2026-04-09. Kits4Less staging-route truthfulness fix
+
+- found and fixed a real shared-model bug in the vendor source-tier logic:
+  - current `kits4less.com` product routes were being treated as `legacy`
+  - old `staging.kits4less.com` product routes were still counting as `exact`
+- corrected the shared tier rule so current public Kits4Less product routes now count as exact coverage, while older staging routes are treated as legacy links everywhere they surface
+- pushed that truth through the public vendor and compound flows:
+  - vendor product evidence now says `Legacy staged route` when the link comes from an older staging capture
+  - primary actions now say `Open legacy route` instead of pretending those links are current public product pages
+  - compound detail pages now show `Route status: Legacy staged route from an older vendor capture`
+- verified the current-source Kits4Less split directly from the seed:
+  - `32` unique product routes
+  - `6` current public `kits4less.com` routes
+  - `26` legacy `staging.kits4less.com` routes
+- this does not solve Kits4Less ingestion depth, but it does stop the public UI from overstating stale staging routes as current public shelf coverage

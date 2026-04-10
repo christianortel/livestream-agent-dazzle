@@ -229,6 +229,7 @@ function getVendorProductPrimaryAction(
   product: NonNullable<ReturnType<typeof useVaultData>["vendorProducts"][number]>,
   vendor?: ReturnType<typeof useVaultData>["vendors"][number],
 ) {
+  const sourceTier = getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl);
   const testingHubUrl = vendor?.contact.find((item) => /testing/i.test(item.label))?.url;
   const detailRouteIsGated = vendor ? productDetailRouteIsGated(product, vendor) : false;
   const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
@@ -244,6 +245,14 @@ function getVendorProductPrimaryAction(
     return {
       href: product.productUrl,
       label: "Open gated detail",
+      detailRouteIsGated,
+      hasTestingHubEvidence,
+    };
+  }
+  if (sourceTier === "legacy-exact") {
+    return {
+      href: product.productUrl,
+      label: "Open legacy route",
       detailRouteIsGated,
       hasTestingHubEvidence,
     };
@@ -1596,6 +1605,11 @@ export function PeptideDetailPage() {
                           <div>
                             <span className="text-slate-500">Product source:</span>{" "}
                             {selectedProduct.importMeta.sourceSite}
+                          </div>
+                        ) : null}
+                        {isLegacyVendorProduct(selectedProduct.importMeta?.sourceSite, selectedProduct.productUrl) ? (
+                          <div>
+                            <span className="text-slate-500">Route status:</span> Legacy staged route from an older vendor capture
                           </div>
                         ) : null}
                         {selectedProductDetailGated ? (

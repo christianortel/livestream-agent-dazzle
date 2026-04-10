@@ -81,10 +81,19 @@ export function getVendorProductSourceTier(
   productUrl?: string,
 ): VendorProductSourceTier {
   if (
+    Boolean(
+      (sourceSite && /^staging\.kits4less\.com$/i.test(sourceSite)) ||
+        (productUrl && /^https:\/\/staging\.kits4less\.com\/product\//i.test(productUrl)),
+    )
+  ) {
+    return "legacy-exact";
+  }
+
+  if (
     sourceSite === "kits4less.com" &&
     Boolean(productUrl && /^https:\/\/kits4less\.com\/product\//i.test(productUrl))
   ) {
-    return "legacy-exact";
+    return "exact";
   }
 
   if (sourceSite || productUrl) {

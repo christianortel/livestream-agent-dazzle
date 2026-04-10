@@ -22,6 +22,7 @@ import {
 import {
   cleanDisplayText,
   cleanVendorProductName,
+  getVendorProductSourceTier,
   hasPurityValue,
   isFallbackVendorProduct,
   isLegacyVendorProduct,
@@ -104,10 +105,12 @@ function getVendorProductEvidenceModel(
   vendor: ReturnType<typeof useVaultData>["vendors"][number],
   testingHubUrl?: string,
 ) {
+  const sourceTier = getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl);
   const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
   const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
   const hasCoa = Boolean(product.certificateUrl);
-  const hasExactPublicRoute = !isFallbackVendorProduct(product.importMeta?.sourceSite, product.productUrl);
+  const hasExactPublicRoute = sourceTier === "exact";
+  const hasLegacyRoute = sourceTier === "legacy-exact";
 
   if (hasCoa && detailRouteIsGated) {
     return {
@@ -139,6 +142,14 @@ function getVendorProductEvidenceModel(
     };
   }
 
+  if (hasLegacyRoute) {
+    return {
+      label: "Legacy staged route",
+      summary:
+        "This product is still linked through an older staging capture, not a verified current public product route.",
+    };
+  }
+
   if (detailRouteIsGated) {
     return {
       label: hasExactPublicRoute ? "Public slug, gated detail" : "Mapped shelf, gated detail",
@@ -165,6 +176,7 @@ function getVendorProductPrimaryAction(
   vendor: ReturnType<typeof useVaultData>["vendors"][number],
   testingHubUrl?: string,
 ) {
+  const sourceTier = getVendorProductSourceTier(product.importMeta?.sourceSite, product.productUrl);
   const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
   const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
   if (detailRouteIsGated && hasTestingHubEvidence) {
@@ -177,6 +189,12 @@ function getVendorProductPrimaryAction(
     return {
       href: product.productUrl,
       label: "Open gated detail",
+    };
+  }
+  if (sourceTier === "legacy-exact") {
+    return {
+      href: product.productUrl,
+      label: "Open legacy route",
     };
   }
   return {
