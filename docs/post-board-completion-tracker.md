@@ -71,6 +71,9 @@ The product is only `100% complete` when all of the following are true:
   - `26` unresolved
   - unresolved split:
     - `26` `provider-only-private-label`
+  - public-priority treatment:
+    - branded proprietary blend compounds in current source are now preserved as exact vendor shelf coverage but marked `vendor-shelf-only`
+    - they no longer count as public compound entities in the reduced audit
   - blocker:
     - gated Zoho product identity is still not defensible enough to map the remaining rows safely
 
@@ -110,26 +113,27 @@ The product is only `100% complete` when all of the following are true:
 
 - `Compound reduced audit`: `In progress`
   - last locked snapshot:
-    - `compoundsScopedOut=6`
-    - `compoundsBelowStandard=35`
+    - `compoundsScopedOut=21`
+    - `compoundsBelowStandard=20`
     - `topicsBelowStandard=2`
     - `creatorsBelowStandard=18`
   - note:
-    - rerun from current source on `2026-04-10` after the `Cortagen` and `Prostamax` RUO.bio recovery slices
-    - the reduced compound queue is now dominated by `ActivePharm` blend rows plus a small number of real public compounds, not the older RUO.bio named-extra lane
+    - rerun from current source on `2026-04-10` after the `ActivePharm` proprietary-blend visibility change
+    - the reduced audit now excludes opaque branded proprietary blends from public compound-priority expectations while preserving their vendor shelf coverage
+    - the compound queue is no longer dominated by `ActivePharm` branded blends and is now materially smaller
     - current top compound queue starts with:
-      - `activepharm-adonix-blend`
-      - `activepharm-apex-blend`
-      - `activepharm-atlas-blend`
-      - `activepharm-empress-blend`
-      - `activepharm-hyperion-blend`
-      - `activepharm-inferno-blend`
-      - `activepharm-kali-blend`
-      - `activepharm-samson-delilah-blend`
-      - `activepharm-selene-blend`
-      - `activepharm-sentinel-blend`
-      - `activepharm-bodhi-blend`
       - `bpc-157-tb-500-blend`
+      - `cjc-1295-ipamorelin-blend`
+      - `ghk-cu-bpc-157-tb-500-epitalon-blend`
+      - `ghk-cu-bpc-157-tb-500-blend`
+      - `ghk-cu-kpv-bpc-157-tb-500-blend`
+      - `ghrp-2-tesamorelin-mgf-ipamorelin-blend`
+      - `methylene-blue-methylliberine-blend`
+      - `pt-141-oxytocin-aminophenpyrrole-blend`
+      - `semax-selank-blend`
+      - `tesamorelin-ipamorelin-blend`
+      - `tesamorelin-mgf-ipamorelin-blend`
+      - `vip-bpc-157-blend`
     - current below-standard topic lanes remain:
       - `estrogen-management`
       - `thyroid`
@@ -178,10 +182,7 @@ The product is only `100% complete` when all of the following are true:
 ### Highest-Yield Next Tasks
 
 1. `OmegAmino` fresh authenticated capture or local export recovery
-2. decide whether the `ActivePharm` blend backlog should be:
-   - promoted with real evidence work
-   - demoted as low-value shelf clutter
-   - or explicitly excluded from public-priority completion expectations
+2. close the real remaining public-priority compound backlog now that the `ActivePharm` proprietary-blend queue is scoped correctly
 3. `RUO.bio` named-extra follow-through only if `Adamax` gets a defensible local compound identity first
 4. close the real remaining public-priority topic and creator deficits
 5. run browser QA on:
@@ -197,6 +198,7 @@ The product is only `100% complete` when all of the following are true:
 - vendor sites that return `403` to direct fetches in this environment
 - authenticated vendor capture not always available locally
 - readable vendor extras that still do not have safe canonical local compound identities
+- remaining public-priority compound backlog is now smaller, but still contains blend-heavy rows that may need the same governance review if they remain too opaque
 - browser QA not yet rerun after the post-board shelf and flow changes
 
 ## Working Rule

@@ -63,6 +63,16 @@ const proprietaryBlend = ({
     { label: "Topic Fit", value: "Opaque pharmacology" },
     { label: "Coverage", value: "Low" },
   ],
+  importMeta: {
+    sourceSite: "theactivepharm.com",
+    fetchedAt: iso("2026-04-10"),
+    detailUrl: url,
+    notes:
+      "Tracked as a vendor-shelf-only proprietary blend because the current clinic-access shell does not expose enough defensible composition detail to treat it as a real public compound entity.",
+    attributes: {
+      publicVisibility: "vendor-shelf-only",
+    },
+  },
   featured: false,
   createdAt: iso("2025-01-26"),
   updatedAt: iso("2026-03-30"),
