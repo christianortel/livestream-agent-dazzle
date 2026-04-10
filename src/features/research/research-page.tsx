@@ -6,7 +6,7 @@ import {
   Mic2,
   Sparkles,
 } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -294,22 +294,44 @@ function InlineReadingWorkspace({
 
 export function ResearchPage() {
   const data = useVaultData();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const requestedView = params.get("view") ?? "overview";
-  const activeSectionId = sectionIdByView[requestedView] ?? "overview-reading";
+  const requestedHash = location.hash.replace(/^#/, "");
+  const activeSectionId = requestedHash || sectionIdByView[requestedView] || "overview-reading";
   const sourceMap = useMemo(
     () => new Map(data.sources.map((source) => [source.id, source])),
     [data.sources],
   );
   useEffect(() => {
-    const targetId = sectionIdByView[requestedView];
+    const targetId = requestedHash || sectionIdByView[requestedView];
     if (!targetId) return;
     const target = document.getElementById(targetId);
     if (!target) return;
     window.requestAnimationFrame(() => {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-  }, [requestedView]);
+  }, [requestedHash, requestedView]);
+
+  function jumpToResearchSection(view: ResearchView) {
+    const targetId = sectionIdByView[view];
+    if (!targetId) return;
+    navigate(
+      {
+        pathname: "/research",
+        search: `?view=${view}`,
+        hash: `#${targetId}`,
+      },
+      { replace: false },
+    );
+    const target = document.getElementById(targetId);
+    if (target) {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
   const articleCitationCounts = useMemo(() => {
     const counts = new Map<string, number>();
     for (const citation of data.sourceCitations) {
@@ -539,19 +561,21 @@ export function ResearchPage() {
             const Icon = item.icon;
             const isActive = item.sectionId === activeSectionId;
             return (
-              <Link
+              <button
                 className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm transition ${
                   isActive
                     ? "border-cyan-300/40 bg-cyan-400/10 text-cyan-50"
                     : "border-white/10 bg-white/[0.03] text-slate-300 hover:bg-white/[0.06] hover:text-white"
                 }`}
+                type="button"
                 key={item.id}
-                to={`/research?view=${item.id}#${item.sectionId}`}
+                onClick={() => jumpToResearchSection(item.id)}
+                aria-pressed={isActive}
                 title={item.description}
               >
                 <Icon className="h-4 w-4" />
                 <span>{item.label}</span>
-              </Link>
+              </button>
             );
           })}
         </div>

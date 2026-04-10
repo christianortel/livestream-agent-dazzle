@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Syringe,
 } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { ArticleCard, DocumentCard, PeptideCard, TranscriptCard, VendorLogoTile } from "@/components/cards";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DetailSection } from "@/components/detail-section";
@@ -592,6 +592,7 @@ export function PeptidesPage() {
 
 export function PeptideDetailPage() {
   const { slug = "" } = useParams();
+  const location = useLocation();
   const data = useVaultData();
   const item = data.peptides.find((entry) => entry.slug === slug);
   const [selectedVendorId, setSelectedVendorId] = useState("");
@@ -696,6 +697,30 @@ export function PeptideDetailPage() {
       setSelectedGuideId(guides[0].id);
     }
   }, [item.doseGuides, selectedGuideId]);
+
+  useEffect(() => {
+    const hashTarget = location.hash.replace(/^#/, "");
+    if (!hashTarget) return;
+    const target = document.getElementById(hashTarget);
+    if (!target) return;
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, [location.hash, item.id]);
+
+  function jumpToDetailSection(href: string) {
+    const targetId = href.replace(/^#/, "");
+    if (!targetId) return;
+    const target = document.getElementById(targetId);
+    if (target) {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    if (window.location.hash !== `#${targetId}`) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#${targetId}`);
+    }
+  }
 
   const selectedProduct =
     vendorProducts.find((product) => product.vendorId === selectedVendorId) ?? vendorProducts[0];
@@ -915,14 +940,15 @@ export function PeptideDetailPage() {
             </div>
             <div className="flex flex-wrap gap-2">
               {researchFlowLinks.map((entry) => (
-                <a
+                <button
                   className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
-                  href={entry.href}
                   key={entry.href}
+                  onClick={() => jumpToDetailSection(entry.href)}
+                  type="button"
                 >
                   <span>{entry.label}</span>
                   <span className="text-[11px] uppercase tracking-[0.16em] text-slate-500">{entry.meta}</span>
-                </a>
+                </button>
               ))}
             </div>
           </div>
@@ -1029,48 +1055,65 @@ export function PeptideDetailPage() {
                   <ExternalLink className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-              <a href="#protocols">
-                <Button size="sm" variant="ghost">
-                  Jump to protocols
-                </Button>
-              </a>
+              <Button onClick={() => jumpToDetailSection("#protocols")} size="sm" type="button" variant="ghost">
+                Jump to protocols
+              </Button>
               {compoundGuide?.pharmacokinetics ? (
-                <a href="#pharmacokinetics">
-                  <Button size="sm" variant="ghost">
-                    Jump to PK
-                  </Button>
-                </a>
+                <Button
+                  onClick={() => jumpToDetailSection("#pharmacokinetics")}
+                  size="sm"
+                  type="button"
+                  variant="ghost"
+                >
+                  Jump to PK
+                </Button>
               ) : null}
             </div>
             {(literatureArticles.length || generalArticles.length || relatedDocuments.length || relatedTranscripts.length) ? (
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {literatureArticles.length ? (
-                  <a className="rounded-[1.35rem] border border-cyan-400/20 bg-cyan-400/10 p-4 transition hover:bg-cyan-400/15" href="#literature-links">
+                  <button
+                    className="rounded-[1.35rem] border border-cyan-400/20 bg-cyan-400/10 p-4 text-left transition hover:bg-cyan-400/15"
+                    onClick={() => jumpToDetailSection("#literature-links")}
+                    type="button"
+                  >
                     <div className="text-xs uppercase tracking-[0.18em] text-cyan-100/80">Literature</div>
                     <div className="mt-2 text-lg font-semibold text-white">{literatureArticles.length}</div>
                     <div className="mt-1 text-sm text-slate-200">Open study-linked reads</div>
-                  </a>
+                  </button>
                 ) : null}
                 {generalArticles.length ? (
-                  <a className="rounded-[1.35rem] border border-emerald-400/20 bg-emerald-400/10 p-4 transition hover:bg-emerald-400/15" href="#creator-insights">
+                  <button
+                    className="rounded-[1.35rem] border border-emerald-400/20 bg-emerald-400/10 p-4 text-left transition hover:bg-emerald-400/15"
+                    onClick={() => jumpToDetailSection("#creator-insights")}
+                    type="button"
+                  >
                     <div className="text-xs uppercase tracking-[0.18em] text-emerald-100/80">Creator insights</div>
                     <div className="mt-2 text-lg font-semibold text-white">{generalArticles.length}</div>
                     <div className="mt-1 text-sm text-slate-200">Open creator and practical reads</div>
-                  </a>
+                  </button>
                 ) : null}
                 {relatedDocuments.length ? (
-                  <a className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4 transition hover:bg-white/10" href="#related-documents">
+                  <button
+                    className="rounded-[1.35rem] border border-white/10 bg-white/[0.03] p-4 text-left transition hover:bg-white/10"
+                    onClick={() => jumpToDetailSection("#related-documents")}
+                    type="button"
+                  >
                     <div className="text-xs uppercase tracking-[0.18em] text-slate-500">Guides</div>
                     <div className="mt-2 text-lg font-semibold text-white">{relatedDocuments.length}</div>
                     <div className="mt-1 text-sm text-slate-300">Open guides and notes</div>
-                  </a>
+                  </button>
                 ) : null}
                 {relatedTranscripts.length ? (
-                  <a className="rounded-[1.35rem] border border-fuchsia-400/20 bg-fuchsia-400/10 p-4 transition hover:bg-fuchsia-400/15" href="#transcript-links">
+                  <button
+                    className="rounded-[1.35rem] border border-fuchsia-400/20 bg-fuchsia-400/10 p-4 text-left transition hover:bg-fuchsia-400/15"
+                    onClick={() => jumpToDetailSection("#transcript-links")}
+                    type="button"
+                  >
                     <div className="text-xs uppercase tracking-[0.18em] text-fuchsia-100/80">Transcripts</div>
                     <div className="mt-2 text-lg font-semibold text-white">{relatedTranscripts.length}</div>
                     <div className="mt-1 text-sm text-slate-200">Open creator transcript context</div>
-                  </a>
+                  </button>
                 ) : null}
               </div>
             ) : null}

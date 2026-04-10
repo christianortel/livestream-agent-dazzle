@@ -121,10 +121,13 @@ The product is only `100% complete` when all of the following are true:
 
 - `Research flow clarity`: `In progress`
   - top-level research flow is materially better
+  - research hub lane switching now uses explicit in-page navigation with URL sync instead of router/hash-only jumps
+  - local preview route smoke checks returned `200` for `/`, `/research?view=creator-insights`, and `/peptides/bpc-157` on `2026-04-09`
   - still needs real browser QA and direct-read confidence checks
 
 - `Compound page completeness`: `In progress`
   - literature, creator/practical, transcript, and fit/guardrail modules exist
+  - compound research-flow jumps now use explicit in-page section navigation instead of raw hash-only anchors
   - still needs stronger full-page reading flow and browser QA against real user paths
 
 - `Vendor page truthfulness`: `In progress`
@@ -138,6 +141,7 @@ The product is only `100% complete` when all of the following are true:
 
 - `Browser verification`: `Not started`
   - the post-board completion phase still needs real end-to-end browser QA on the public flows
+  - only local preview route smoke verification has been completed so far
 
 ## Live Queue
 
