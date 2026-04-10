@@ -9668,6 +9668,49 @@ export const peptides: PeptideCompound[] = [
     updatedAt: iso("2026-04-01"),
   },
   {
+    id: "pepti-emoxypine-succinate",
+    slug: "emoxypine-succinate",
+    name: "Emoxypine Succinate",
+    aliases: ["Emoxypine", "Ethylmethylhydroxypyridine Succinate", "Mexidol"],
+    summary:
+      "Hydroxypyridine antioxidant compound tracked for oxidative-stress, neuroprotection, and cognition-adjacent research while keeping confidence tighter than the broad regional drug narrative usually suggests.",
+    overview:
+      "Useful as a first-class cognition and pharmacology entity so RUO.bio shelf coverage does not stop at a named extra when the underlying compound identity is real, but the evidence still needs to be framed narrowly and with attention to its largely regional literature base.",
+    mechanism:
+      "Usually framed through membrane-protective antioxidant signaling, oxidative-stress moderation, and ischemia-adjacent neuroprotection narratives, with the key guardrail that mechanistic and regional-clinical interest remain broader than the practical confidence a public knowledge base should imply.",
+    categoryIds: ["cat-cognition"],
+    topicIds: ["topic-cognition", "topic-pharmacology"],
+    tagIds: ["oxidative-stress", "neuroprotection", "cognition"],
+    researchApplications: [
+      "Oxidative-stress literature review",
+      "Neuroprotection context",
+      "Cognition-adjacent pharmacology comparison",
+    ],
+    relatedPeptideIds: ["pepti-methylene-blue", "pep-pinealon", "pep-semax"],
+    sourceIds: ["src-pubmed", "src-ruo-bio"],
+    vendorIds: ["vendor-ruo-bio"],
+    references: [
+      ref(
+        "Ethylmethylhydroxypyridine Succinate transport and pharmacology paper",
+        "https://pubmed.ncbi.nlm.nih.gov/38004395/",
+      ),
+      ref("RUO.bio Emoxypine Succinate shelf route", "https://ruo.bio/product/emoxypine-succinate/", "vendor"),
+    ],
+    quickFacts: [
+      { label: "Family", value: "Hydroxypyridine succinate" },
+      { label: "Topic Fit", value: "Cognition / oxidative stress" },
+      { label: "Coverage", value: "Emerging" },
+    ],
+    chemicalProfile: {
+      notes:
+        "Usually discussed as 2-ethyl-6-methyl-3-hydroxypyridine succinate (EMHPS/Mexidol) in regional pharmacology literature rather than through a broad Western-standard reference stack.",
+    },
+    medicalDisclaimer: localResearchDisclaimer,
+    featured: false,
+    createdAt: iso("2026-04-09"),
+    updatedAt: iso("2026-04-09"),
+  },
+  {
     id: "pep-ll37",
     slug: "ll-37",
     name: "LL-37",
@@ -14348,6 +14391,29 @@ export const articles: Article[] = [
     relatedTopicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology"],
     createdAt: iso("2025-06-16"),
     updatedAt: iso("2026-04-08"),
+  },
+  {
+    id: "art-emoxypine-pubmed-context",
+    slug: "emoxypine-pubmed-context",
+    title: "PubMed Context: Emoxypine Succinate, Oxidative Stress Narratives, and Why Neuroprotection Language Needs Tighter Boundaries",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/38004395/",
+    publishedAt: iso("2025-11-14"),
+    tags: ["pubmed", "emoxypine", "mexidol", "oxidative-stress", "cognition"],
+    categoryIds: ["cat-cognition"],
+    topicIds: ["topic-cognition", "topic-pharmacology"],
+    summary:
+      "Maps emoxypine succinate into the literature around oxidative stress, ischemia-adjacent neuroprotection, and transporter-level pharmacology while keeping the largely regional evidence base narrower than the compound's broad antioxidant reputation can make it sound.",
+    excerpt:
+      "Mechanistic antioxidant language is easy to oversell when the practical literature is still narrower, more regional, and less transferable than the shelf story implies.",
+    bodyText:
+      "This literature-map record organizes the public questions around emoxypine succinate: how much of the interest comes from oxidative-stress and membrane-protection narratives, how much of the human literature is region-specific, where transporter and ischemia-adjacent findings are still preclinical or translation-limited, and why a public knowledge base should treat cognition and neuroprotection interest as bounded rather than settled.",
+    relatedPeptideIds: ["pepti-emoxypine-succinate", "pepti-methylene-blue", "pep-pinealon"],
+    relatedTopicIds: ["topic-cognition", "topic-pharmacology"],
+    createdAt: iso("2026-04-09"),
+    updatedAt: iso("2026-04-09"),
   },
   {
     id: "art-estrogen-context",
