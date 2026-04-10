@@ -20656,6 +20656,25 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-02"),
   },
   {
+    id: "trt-appetite-energy-escalation",
+    slug: "appetite-energy-escalation",
+    title: "Appetite and Energy Escalation: Cagrilintide, MK-677, and Methylcobalamin",
+    sourceId: "src-nyle-nayga",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-appetite-energy-escalation",
+    channelName: "Nyle Nayga",
+    publishedAt: iso("2025-08-19"),
+    transcriptText:
+      "If appetite is flat, hunger is rising, and fatigue is still vague, then the stack conversation is already ahead of the real problem definition.",
+    summary:
+      "Transcript placeholder on Cagrilintide, MK-677, and Methylcobalamin escalation discipline across appetite control, hunger pressure, and energy-support mislabeling.",
+    tags: ["cagrilintide", "mk-677", "methylcobalamin", "escalation"],
+    topicIds: ["topic-metabolic", "topic-diet-phase", "topic-gh-axis", "topic-bloodwork", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-cagrilintide", "pep-mk677", "pepti-methylcobalamin"],
+    createdAt: iso("2025-08-19"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-experimental-cognition-fit",
     slug: "experimental-cognition-fit",
     title: "Experimental Cognition Fit: Dihexa, Methylene Blue, and the Sleep-Stress Problem",
@@ -21990,6 +22009,17 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:05:37",
     excerpt: "You still need to know whether the real bottleneck is food noise, adherence, or poor phase structure before ranking molecules.",
     createdAt: iso("2026-04-02"),
+  },
+  {
+    id: "cit-appetite-energy-escalation-transcript",
+    sourceId: "src-nyle-nayga",
+    entityType: "transcript",
+    entityId: "trt-appetite-energy-escalation",
+    label: "Appetite and energy escalation",
+    timestamp: "00:06:12",
+    excerpt:
+      "If appetite is flat, hunger is rising, and fatigue is still vague, then the stack conversation is already ahead of the real problem definition.",
+    createdAt: iso("2026-04-10"),
   },
   {
     id: "cit-experimental-cognition-fit",
