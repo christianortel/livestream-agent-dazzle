@@ -13466,20 +13466,130 @@ export const peptides: PeptideCompound[] = [
     slug: "tesamorelin-ipamorelin-blend",
     name: "Tesamorelin / Ipamorelin Blend",
     aliases: ["Tesamorelin Ipamorelin"],
-    summary: "GH-axis blend entity tracked for body-composition and recovery-oriented secretagogue stacks.",
-    overview: "Useful as a public stack entity when vendors pair tesamorelin and ipamorelin instead of selling them separately.",
-    mechanism: "Usually discussed through GH pulse support and body-composition stack narratives.",
+    summary:
+      "GH-axis blend entity tracked for body-composition and recovery-oriented secretagogue stacks, but the practical evidence remains narrower than the cleaner clinical-meets-secretagogue story around tesamorelin plus ipamorelin can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendors pair tesamorelin and ipamorelin instead of selling them separately, especially for comparing whether the real question is visceral-fat context, sleep and pulse timing, or a GH-axis stack label that is being asked to carry more certainty than the evidence underneath it.",
+    mechanism:
+      "Usually discussed through GH pulse support and body-composition stack narratives, with the key guardrail that combining clinical tesamorelin framing with a cleaner secretagogue still does not prove broader recovery, sleep, or physique outcomes on its own.",
     categoryIds: ["cat-gh", "cat-sleep"],
     topicIds: ["topic-recovery", "topic-sleep-stress", "topic-pharmacology"],
     tagIds: ["gh-axis", "blend", "body-composition"],
     researchApplications: ["Stack mapping", "GH-axis body-composition review"],
     relatedPeptideIds: ["pep-tesamorelin", "pep-ipamorelin"],
-    sourceIds: ["src-alpha-biomed-labs", "src-vigorous-steve"],
+    sourceIds: ["src-alpha-biomed-labs", "src-pubmed", "src-vigorous-steve", "src-algorx"],
     references: [ref("Tesamorelin stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "GH-axis stack" }, { label: "Topic Fit", value: "Recovery / body composition" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-tesamorelin-ipamorelin-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats this tesamorelin / ipamorelin blend as a fixed short subcutaneous GH-axis stack rather than proof that adding a cleaner secretagogue onto clinical tesamorelin framing solves the broader body-composition or recovery problem.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for GH-axis stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-tesamorelin-ipamorelin-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed blend draw when the vendor presents tesamorelin and ipamorelin as one injectable GH-axis product.",
+            notes:
+              "Keep the interpretation tied to visceral-fat context, appetite spillover, and sleep or pulse timing instead of reading the stack label as proof of broad body-composition leverage.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-tesamorelin-ipamorelin-blend-standard",
+              name: "Short fixed evening course",
+              frequency: "Once daily",
+              timing: "Evening or pre-sleep",
+              duration: "4-8 weeks",
+              instructions:
+                "Keep the concentration fixed after reconstitution, stay on a short defined course, and reassess appetite, sleep quality, and phase structure before escalating the stack.",
+            },
+            sideEffects: [
+              {
+                id: "effect-tesamorelin-ipamorelin-blend-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness or redness can show up when the blended product is mixed and injected subcutaneously.",
+              },
+              {
+                id: "effect-tesamorelin-ipamorelin-blend-rhythm",
+                name: "Appetite and sleep-rhythm drift",
+                severityLevel: "moderate",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Even a cleaner GH-axis stack can make hunger, sleep timing, and recovery interpretation noisier before any useful practical return is obvious.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and keep the run on a fixed short course instead of indefinite daily use." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous GH-axis stack" },
+        { label: "Typical cadence", value: "Once daily in a short defined phase" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains limited, so cleaner clinical GH-axis language should stay bounded and comparative." },
+      ],
+      researchIndications: [
+        { label: "GH-axis stack comparison", status: "Primary use case" },
+        { label: "Visceral-fat and recovery-rhythm review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "tesamorelin-ipamorelin-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid shaking so the fixed blend concentration stays as consistent as possible.",
+        },
+        {
+          id: "tesamorelin-ipamorelin-blend-step-2",
+          title: "Treat the product as one GH-axis concentration",
+          detail: "Keep the blend framed as one secretagogue stack rather than pretending each component has an independently optimized dose once mixed together.",
+        },
+        {
+          id: "tesamorelin-ipamorelin-blend-step-3",
+          title: "Keep the course finite",
+          detail: "Refrigerate after mixing and reassess the stack on a short course instead of letting cleaner clinical GH-axis language justify indefinite escalation.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Short pulse window; blend-specific human timing is not well established",
+        clearance: "Same day for the acute signaling window, with body-composition and recovery interpretation judged over the phase rather than a single injection",
+        window: "Hours for acute signal, weeks for stack-level interpretation",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.61 },
+          { hour: 3, relativeLevel: 1 },
+          { hour: 8, relativeLevel: 0.57 },
+          { hour: 24, relativeLevel: 0.17 },
+        ],
+        referenceLabel: "Clinical GH-axis stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-tesamorelin-mgf-ipamorelin-blend",
@@ -16683,7 +16793,7 @@ export const articles: Article[] = [
     summary: "Maps CJC-1295 and Ipamorelin into the GH-axis literature around pulse shaping, recovery expectations, and why cleaner signaling language does not automatically mean stronger practical return.",
     excerpt: "A cleaner-looking GH-axis tool still needs a real problem definition before it deserves confidence.",
     bodyText: "This literature-map record organizes the public-site questions around CJC-1295 and Ipamorelin: pulse logic, sleep and recovery expectations, selective signaling claims, and the difference between a cleaner mechanism story and a meaningfully better real-world fit.",
-    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6", "pepti-cjc1295-ipamorelin-blend"],
+    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6", "pepti-cjc1295-ipamorelin-blend", "pepti-tesamorelin-ipamorelin-blend"],
     relatedTopicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-pharmacology"],
     createdAt: iso("2025-05-15"),
     updatedAt: iso("2026-04-02"),
@@ -16749,7 +16859,7 @@ export const articles: Article[] = [
       "The useful question is not whether tesamorelin sounds more clinical. It is whether the actual problem matches the narrow lane where that framing matters.",
     bodyText:
       "This clinical-style note organizes tesamorelin around the questions that matter most for a public knowledge base: visceral-fat context, marker review, body-composition expectations, insulin and bloodwork crossover, and why stronger clinical framing still does not justify broad certainty once users push beyond the narrow fit.",
-    relatedPeptideIds: ["pep-tesamorelin", "pep-aod9604", "pep-igf1-lr3"],
+    relatedPeptideIds: ["pep-tesamorelin", "pep-aod9604", "pep-igf1-lr3", "pepti-tesamorelin-ipamorelin-blend"],
     relatedTopicIds: ["topic-gh-axis", "topic-bloodwork", "topic-insulin", "topic-pharmacology"],
     createdAt: iso("2025-07-18"),
     updatedAt: iso("2026-04-08"),
@@ -19580,7 +19690,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on CJC-1295, Ipamorelin, cleaner GH-axis signaling, and expectation control.",
     tags: ["cjc-1295", "ipamorelin", "gh-axis"],
     topicIds: ["topic-gh-axis", "topic-sleep-stress", "topic-pharmacology"],
-    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6", "pepti-cjc1295-ipamorelin-blend"],
+    relatedPeptideIds: ["pep-cjc1295", "pep-ipamorelin", "pep-sermorelin", "pep-ghrp6", "pepti-cjc1295-ipamorelin-blend", "pepti-tesamorelin-ipamorelin-blend"],
     createdAt: iso("2025-08-12"),
     updatedAt: iso("2026-04-02"),
   },
@@ -19599,7 +19709,7 @@ export const transcripts: Transcript[] = [
       "Transcript placeholder on tesamorelin, visceral-fat framing, bloodwork context, and why stronger clinical language still needs evidence discipline.",
     tags: ["tesamorelin", "gh-axis", "visceral fat", "bloodwork"],
     topicIds: ["topic-gh-axis", "topic-bloodwork", "topic-insulin", "topic-pharmacology"],
-    relatedPeptideIds: ["pep-tesamorelin", "pep-aod9604", "pep-igf1-lr3"],
+    relatedPeptideIds: ["pep-tesamorelin", "pep-aod9604", "pep-igf1-lr3", "pepti-tesamorelin-ipamorelin-blend"],
     createdAt: iso("2025-08-19"),
     updatedAt: iso("2026-04-08"),
   },
@@ -20677,6 +20787,26 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:05:49",
     excerpt: "A cleaner secretagogue story still does not replace sleep quality, phase structure, or a clearly defined GH-axis problem.",
     createdAt: iso("2026-04-02"),
+  },
+  {
+    id: "cit-tesamorelin-clinical-fit",
+    sourceId: "src-algorx",
+    entityType: "article",
+    entityId: "art-tesamorelin-clinical-fit",
+    label: "Tesamorelin clinical fit",
+    excerpt: "The useful question is whether the actual problem matches the narrow lane where tesamorelin framing matters.",
+    url: "https://example.local/articles/tesamorelin-clinical-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-tesamorelin-clinical-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-tesamorelin-clinical-boundaries",
+    label: "Tesamorelin clinical boundaries",
+    timestamp: "00:06:04",
+    excerpt: "The clinical framing still does not remove the need to define whether the real problem is visceral fat, marker drift, or just stacked GH-axis hope.",
+    createdAt: iso("2026-04-10"),
   },
   {
     id: "cit-repair-remodeling-boundaries",
