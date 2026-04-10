@@ -17073,6 +17073,52 @@ export const articles: Article[] = [
     updatedAt: iso("2026-02-10"),
   },
   {
+    id: "art-david-sinclair-longevity-fit",
+    slug: "david-sinclair-longevity-fit",
+    title: "Longevity Signal Triage: Metformin, Epitalon, and the Difference Between Mechanism and Outcome",
+    sourceId: "src-david-sinclair",
+    sourceSite: "David Sinclair",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/david-sinclair-longevity-fit",
+    publishedAt: iso("2025-11-14"),
+    tags: ["longevity", "metformin", "epitalon", "healthspan"],
+    categoryIds: ["cat-immune", "cat-metabolic", "cat-sleep"],
+    topicIds: ["topic-longevity", "topic-metabolic", "topic-sleep-stress"],
+    summary:
+      "Keeps longevity discussion grounded in metabolic stability, sleep rhythm, and the difference between interesting mechanism language and a signal that actually changes long-horizon outcomes.",
+    excerpt:
+      "The more ambitious the healthspan story gets, the more the site has to separate mechanism curiosity from durable outcome evidence.",
+    bodyText:
+      "This creator-backed note uses Metformin and Epitalon as bounded longevity examples. It emphasizes sleep rhythm, metabolic stability, recovery discipline, and why a public education site should resist turning aging-science enthusiasm into a generic promise about lifespan, resilience, or anti-aging certainty.",
+    relatedPeptideIds: ["pep-metformin", "pep-epitalon"],
+    relatedTopicIds: ["topic-longevity", "topic-metabolic", "topic-sleep-stress"],
+    createdAt: iso("2025-11-14"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "art-david-sinclair-cognition-boundaries",
+    slug: "david-sinclair-cognition-boundaries",
+    title: "Aging-Narrative Boundaries: Pinealon, Metformin, and the Sleep-to-Cognition Trap",
+    sourceId: "src-david-sinclair",
+    sourceSite: "David Sinclair",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/david-sinclair-cognition-boundaries",
+    publishedAt: iso("2025-11-21"),
+    tags: ["longevity", "pinealon", "metformin", "cognition"],
+    categoryIds: ["cat-cognition", "cat-immune", "cat-sleep"],
+    topicIds: ["topic-longevity", "topic-cognition", "topic-sleep-stress"],
+    summary:
+      "Pushes longevity conversation back toward sleep quality, neuroprotection framing, and the mistake of borrowing broad cognitive confidence from aging-science language alone.",
+    excerpt:
+      "Aging science becomes less honest the moment every cognition question starts borrowing confidence from the same healthspan story.",
+    bodyText:
+      "This creator-backed note organizes Pinealon and Metformin around longevity-boundary logic. It focuses on sleep quality, cognition drift, metabolic stability, and why a public knowledge site should explain where neuroprotection and healthspan narratives stay suggestive instead of letting broad anti-aging language stand in for practical readiness.",
+    relatedPeptideIds: ["pep-pinealon", "pep-metformin", "pep-epitalon"],
+    relatedTopicIds: ["topic-longevity", "topic-cognition", "topic-sleep-stress"],
+    createdAt: iso("2025-11-21"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -23065,6 +23111,28 @@ export const sourceCitations: SourceCitation[] = [
     excerpt: "The cleaner the liver mechanism sounds, the more careful the public explanation has to become.",
     url: "https://example.local/articles/dada-boundaries",
     createdAt: iso("2026-04-08"),
+  },
+  {
+    id: "cit-david-sinclair-longevity-fit",
+    sourceId: "src-david-sinclair",
+    entityType: "article",
+    entityId: "art-david-sinclair-longevity-fit",
+    label: "Longevity signal triage",
+    excerpt:
+      "The more ambitious the healthspan story gets, the more the site has to separate mechanism curiosity from durable outcome evidence.",
+    url: "https://example.local/articles/david-sinclair-longevity-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-david-sinclair-cognition-boundaries",
+    sourceId: "src-david-sinclair",
+    entityType: "article",
+    entityId: "art-david-sinclair-cognition-boundaries",
+    label: "Aging-narrative cognition boundaries",
+    excerpt:
+      "Aging science becomes less honest the moment every cognition question starts borrowing confidence from the same healthspan story.",
+    url: "https://example.local/articles/david-sinclair-cognition-boundaries",
+    createdAt: iso("2026-04-10"),
   },
   {
     id: "cit-trt-dada-boundaries",
