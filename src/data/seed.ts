@@ -17510,6 +17510,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-chase-irons-cycle-boundary-fit",
+    slug: "chase-irons-cycle-boundary-fit",
+    title: "Cycle Boundary Fit: HCG, Enclomiphene, and Why Better Bloodwork Still Beats Better Forum Logic",
+    sourceId: "src-chase-irons",
+    sourceSite: "Chase Irons",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/chase-irons-cycle-boundary-fit",
+    publishedAt: iso("2026-01-19"),
+    tags: ["hcg", "enclomiphene", "bloodwork", "ped", "fertility"],
+    categoryIds: ["cat-endocrine", "cat-bloodwork", "cat-ped"],
+    topicIds: ["topic-endocrine", "topic-bloodwork", "topic-fertility", "topic-ped-education"],
+    summary:
+      "Keeps cycle-talk grounded in fertility intent, marker timing, and the difference between a cleaner restart story and a bloodwork question that is actually defined well enough to act on.",
+    excerpt:
+      "PED talk gets less honest the moment cleaner post-cycle language starts sounding more important than the bloodwork question it is supposed to answer.",
+    bodyText:
+      "This creator-backed note treats HCG and Enclomiphene as restart and bloodwork questions first. It focuses on fertility intent, suppression depth, LH and FSH context, and why an applied bodybuilding source should still separate real endocrine planning from the much looser impulse to narrate every hormone concern like it just needs one more compound in the stack.",
+    relatedPeptideIds: ["pep-hcg", "pepti-enclomiphene", "pep-hmg"],
+    relatedTopicIds: ["topic-endocrine", "topic-bloodwork", "topic-fertility", "topic-ped-education"],
+    createdAt: iso("2026-01-19"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21737,6 +21760,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-chase-irons-dieting-compliance-check",
+    slug: "chase-irons-dieting-compliance-check",
+    title: "Dieting Compliance Check: Tirzepatide, Tesofensine, and the Difference Between Lower Hunger and Better Planning",
+    sourceId: "src-chase-irons",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-chase-irons-dieting-compliance-check",
+    channelName: "Chase Irons",
+    publishedAt: iso("2026-01-25"),
+    transcriptText:
+      "Lower appetite can help without solving the real issue. Once food noise, cardio debt, bad phase structure, and recovery cost all get blended into one hunger story, the dieting explanation is already too sloppy for a useful bodybuilding lane.",
+    summary:
+      "Transcript placeholder on Tirzepatide and Tesofensine with emphasis on dieting compliance, phase structure, and why PED-adjacent physique discussion still needs a clearer bottleneck before compounds get bigger credit.",
+    tags: ["tirzepatide", "tesofensine", "diet phase", "appetite", "training"],
+    topicIds: ["topic-diet-phase", "topic-metabolic", "topic-training", "topic-bloodwork"],
+    relatedPeptideIds: ["pep-tirzepatide", "pepti-tesofensine", "pep-l-carnitine"],
+    createdAt: iso("2026-01-25"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-chase-irons-endocrine-triage",
+    slug: "chase-irons-endocrine-triage",
+    title: "Endocrine Triage: HCG, HMG, and the Difference Between Feeling Off and Knowing the Problem",
+    sourceId: "src-chase-irons",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-chase-irons-endocrine-triage",
+    channelName: "Chase Irons",
+    publishedAt: iso("2026-01-31"),
+    transcriptText:
+      "Endocrine talk gets loose fast once libido drift, fertility anxiety, recovery drag, and incomplete bloodwork all get treated like the same problem. If the labs and goal are still vague, the stack explanation is already ahead of the real triage.",
+    summary:
+      "Transcript placeholder on HCG and HMG with emphasis on endocrine triage, fertility context, and why applied PED education still needs a tighter bloodwork question before escalation.",
+    tags: ["hcg", "hmg", "endocrine", "fertility", "bloodwork"],
+    topicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-ped-education"],
+    relatedPeptideIds: ["pep-hcg", "pep-hmg", "pepti-enclomiphene"],
+    createdAt: iso("2026-01-31"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -24369,6 +24430,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:11:09",
     excerpt:
       "Once sleep debt, recovery drag, stimulant overlap, and vague fatigue all get relabeled as one simple support-compound problem, the explainer has already outrun the actual bottleneck.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-chase-irons-cycle-boundary-fit",
+    sourceId: "src-chase-irons",
+    entityType: "article",
+    entityId: "art-chase-irons-cycle-boundary-fit",
+    label: "Cycle boundary fit",
+    excerpt:
+      "PED talk gets less honest the moment cleaner post-cycle language starts sounding more important than the bloodwork question it is supposed to answer.",
+    url: "https://example.local/articles/chase-irons-cycle-boundary-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-chase-irons-dieting-compliance-check",
+    sourceId: "src-chase-irons",
+    entityType: "transcript",
+    entityId: "trt-chase-irons-dieting-compliance-check",
+    label: "Dieting compliance check",
+    timestamp: "00:09:41",
+    excerpt:
+      "Once food noise, cardio debt, bad phase structure, and recovery cost all get blended into one hunger story, the dieting explanation is already too sloppy.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-chase-irons-endocrine-triage",
+    sourceId: "src-chase-irons",
+    entityType: "transcript",
+    entityId: "trt-chase-irons-endocrine-triage",
+    label: "Endocrine triage",
+    timestamp: "00:12:22",
+    excerpt:
+      "If the labs and goal are still vague, the stack explanation is already ahead of the real triage.",
     createdAt: iso("2026-04-10"),
   },
   {
