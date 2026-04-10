@@ -12023,20 +12023,130 @@ export const peptides: PeptideCompound[] = [
     slug: "ghk-cu-kpv-bpc-157-tb-500-blend",
     name: "GHK-Cu / KPV / BPC-157 / TB-500 Blend",
     aliases: ["KLOW 80"],
-    summary: "Repair-forward appearance stack entity tracked for Alpha’s GHK/KPV recovery blend.",
-    overview: "Useful as a public stack entity when vendors package anti-inflammatory and repair-linked actives into one appearance-adjacent blend.",
-    mechanism: "Usually discussed through skin support, anti-inflammatory crossover, and tissue-repair narratives.",
+    summary:
+      "Repair-forward appearance stack entity tracked for GHK-Cu / KPV vendor blends that mix tissue-remodeling and anti-inflammatory language, but the practical evidence remains narrower than the layered gut, skin, and recovery story around the stack can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendors package GHK-Cu, KPV, BPC-157, and TB-500 into one product, especially for comparing whether the real question is skin support, inflammatory friction, or a repair label that is being asked to carry more certainty than the evidence underneath it.",
+    mechanism:
+      "Usually discussed through skin support, anti-inflammatory crossover, and tissue-repair narratives, with the key guardrail that adding KPV-style gut and inflammation language does not by itself prove cleaner whole-system recovery or appearance outcomes.",
     categoryIds: ["cat-recovery", "cat-cosmetic"],
     topicIds: ["topic-recovery", "topic-appearance", "topic-pharmacology"],
     tagIds: ["blend", "appearance", "repair"],
     researchApplications: ["Stack mapping", "Appearance / repair crossover review"],
     relatedPeptideIds: ["pepti-ghk-cu", "pepti-kpv", "pep-bpc157", "pep-tb500"],
-    sourceIds: ["src-alpha-biomed-labs"],
+    sourceIds: ["src-alpha-biomed-labs", "src-vigorous-steve", "src-mpmd"],
     references: [ref("Repair stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Regenerative stack" }, { label: "Topic Fit", value: "Repair / appearance" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-ghkcu-kpv-bpc157-tb500-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats this four-part regenerative blend as a fixed subcutaneous stack rather than proof that adding anti-inflammatory language makes the repair story clean or complete.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for multi-active repair and appearance stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-ghkcu-kpv-bpc157-tb500-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed GHK-Cu / KPV / BPC-157 / TB-500 draw when the vendor sells the stack as one injectable product.",
+            notes:
+              "Keep the interpretation tied to repair, skin tolerance, and inflammatory-friction questions instead of reading a denser stack label as proof that each added component is contributing a clean practical return.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-ghkcu-kpv-bpc157-tb500-blend-standard",
+              name: "Short fixed review course",
+              frequency: "Once daily",
+              timing: "Consistent daily timing",
+              duration: "4-8 weeks",
+              instructions:
+                "Keep the concentration fixed after reconstitution, stay on a short defined course, and reassess tissue comfort, skin response, and inflammatory-friction tracking before escalating the stack.",
+            },
+            sideEffects: [
+              {
+                id: "effect-ghkcu-kpv-bpc157-tb500-blend-site",
+                name: "Injection-site irritation",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Local",
+                description:
+                  "Mild soreness or redness can show up when the multi-active blend is mixed and injected subcutaneously.",
+              },
+              {
+                id: "effect-ghkcu-kpv-bpc157-tb500-blend-overread",
+                name: "Repair-story overread",
+                severityLevel: "moderate",
+                frequency: "occasional",
+                category: "Interpretation",
+                description:
+                  "Layering appearance, gut-friction, and repair language together can make it easy to overread short-term comfort changes as proof of broad tissue resolution.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and keep the stack on a short defined course rather than indefinite daily use." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous regenerative stack" },
+        { label: "Typical cadence", value: "Once daily in a short defined phase" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains limited, so repair, gut-support, and appearance language should stay bounded and comparative." },
+      ],
+      researchIndications: [
+        { label: "Repair and appearance stack comparison", status: "Primary use case" },
+        { label: "Inflammatory-friction and tolerance review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "ghkcu-kpv-bpc157-tb500-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid aggressive shaking so the fixed multi-active concentration stays as consistent as possible.",
+        },
+        {
+          id: "ghkcu-kpv-bpc157-tb500-blend-step-2",
+          title: "Treat the product as one stack concentration",
+          detail: "Keep the blend framed as one repair-and-appearance stack rather than pretending each component can still be independently optimized once mixed together.",
+        },
+        {
+          id: "ghkcu-kpv-bpc157-tb500-blend-step-3",
+          title: "Keep the review window finite",
+          detail: "Refrigerate after mixing and reassess the stack on a short course so anti-inflammatory and repair language does not drift into indefinite protocol creep.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Layered short-to-medium exposure window; blend-specific human timing is not well established",
+        clearance: "Same day for the acute signaling window, with repair and tolerance interpretation judged over the phase rather than one injection",
+        window: "Hours for acute signal, weeks for stack-level interpretation",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.56 },
+          { hour: 3, relativeLevel: 1 },
+          { hour: 8, relativeLevel: 0.6 },
+          { hour: 24, relativeLevel: 0.16 },
+        ],
+        referenceLabel: "Regenerative repair blend timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-curcumin",
@@ -15919,7 +16029,7 @@ export const articles: Article[] = [
     summary: "Organizes VIP and curcumin literature around barrier stress, inflammatory signaling, and why broad repair language often overstates what the evidence can actually support.",
     excerpt: "Gut-repair narratives get noisy when anti-inflammatory interest is mistaken for a complete practical answer.",
     bodyText: "This literature-map record groups PubMed-visible work around VIP and curcumin into the questions that matter for a public knowledge site: barrier stress, inflammatory tone, symptom interpretation, and why practical confidence has to stay lower than community enthusiasm when the evidence remains mixed or context dependent.",
-    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv", "pepti-vip-bpc157-blend"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv", "pepti-vip-bpc157-blend", "pepti-ghkcu-kpv-bpc157-tb500-blend"],
     relatedTopicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
     createdAt: iso("2025-05-09"),
     updatedAt: iso("2026-04-02"),
@@ -16051,7 +16161,7 @@ export const articles: Article[] = [
       "KPV sounds cleaner when it gets framed as a gut-healing anti-inflammatory peptide, but the useful question is still what concrete friction is being reduced and how confidently that change can be judged.",
     bodyText:
       "This creator-backed note keeps KPV inside a narrow educational frame: gut irritation, barrier-friction context, short-horizon symptom change, and why public explanations should separate anti-inflammatory curiosity from high-confidence tissue-restoration claims.",
-    relatedPeptideIds: ["pepti-kpv", "pepti-vip", "pepti-curcumin", "pep-bpc157"],
+    relatedPeptideIds: ["pepti-kpv", "pepti-vip", "pepti-curcumin", "pep-bpc157", "pepti-ghkcu-kpv-bpc157-tb500-blend"],
     relatedTopicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
     createdAt: iso("2025-09-12"),
     updatedAt: iso("2026-04-08"),
@@ -16277,7 +16387,7 @@ export const articles: Article[] = [
     summary: "Organizes GHK-Cu and TB-500 around tissue remodeling, repair language, and why appearance or recovery narratives often outrun what the literature can directly support.",
     excerpt: "Repair language gets stronger faster than the practical certainty usually should.",
     bodyText: "This literature-map record groups GHK-Cu and TB-500 into the questions that matter for a public knowledge site: tissue remodeling, connective-tissue support, skin and appearance crossover, and how to keep the repair conversation evidence-bound instead of letting broad recovery language become certainty.",
-    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-epitalon-blend"],
+    relatedPeptideIds: ["pep-ghkcu", "pep-tb500", "pep-bpc157", "pep-melanotan1", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-epitalon-blend", "pepti-ghkcu-kpv-bpc157-tb500-blend"],
     relatedTopicIds: ["topic-recovery", "topic-appearance", "topic-pharmacology"],
     createdAt: iso("2025-05-20"),
     updatedAt: iso("2026-04-02"),
@@ -18583,7 +18693,7 @@ export const documents: Document[] = [
     tags: ["recovery", "rehab", "injury"],
     categoryIds: ["cat-recovery"],
     topicIds: ["topic-recovery", "topic-gut-inflammation"],
-    relatedEntityIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-epitalon-blend"],
+    relatedEntityIds: ["pep-bpc157", "pep-tb500", "pep-ghkcu", "pepti-bpc157-tb500-blend", "pepti-ghkcu-bpc157-tb500-epitalon-blend", "pepti-ghkcu-kpv-bpc157-tb500-blend"],
     createdAt: iso("2025-08-26"),
     updatedAt: iso("2026-02-09"),
   },
@@ -18999,7 +19109,7 @@ export const transcripts: Transcript[] = [
     summary: "Private transcript placeholder on VIP, curcumin, gut-support fit, and why symptom relief should not be oversold as full resolution.",
     tags: ["vip", "curcumin", "gut inflammation"],
     topicIds: ["topic-gut-inflammation", "topic-recovery", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv", "pepti-vip-bpc157-blend"],
+    relatedPeptideIds: ["pepti-vip", "pepti-vasoactive-intestinal-peptide", "pepti-curcumin", "pep-bpc157", "pepti-kpv", "pepti-vip-bpc157-blend", "pepti-ghkcu-kpv-bpc157-tb500-blend"],
     createdAt: iso("2025-08-15"),
     updatedAt: iso("2026-04-02"),
   },

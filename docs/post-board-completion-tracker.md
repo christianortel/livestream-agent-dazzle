@@ -117,11 +117,11 @@ The product is only `100% complete` when all of the following are true:
 - `Compound reduced audit`: `In progress`
   - last locked snapshot:
     - `compoundsScopedOut=21`
-    - `compoundsBelowStandard=13`
+    - `compoundsBelowStandard=12`
     - `topicsBelowStandard=2`
     - `creatorsBelowStandard=18`
   - note:
-    - rerun from current source on `2026-04-09` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, the `VIP / BPC-157` blend completion pass, the `BPC-157 / TB-500` blend completion pass, the `CJC-1295 / Ipamorelin` blend completion pass, and the `GHK-Cu / BPC-157 / TB-500 / Epitalon` blend completion pass
+    - rerun from current source on `2026-04-09` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, the `VIP / BPC-157` blend completion pass, the `BPC-157 / TB-500` blend completion pass, the `CJC-1295 / Ipamorelin` blend completion pass, the `GHK-Cu / BPC-157 / TB-500 / Epitalon` blend completion pass, and the `GHK-Cu / KPV / BPC-157 / TB-500` blend completion pass
     - the reduced audit now excludes opaque branded proprietary blends from public compound-priority expectations while preserving their vendor shelf coverage
     - `tesamorelin-mgf-ipamorelin-blend` and `ghrp-2-tesamorelin-mgf-ipamorelin-blend` now verify `status: complete`, `score: 1`, `missing: []`
     - `semax-selank-blend` now verifies `status: complete`, `score: 1`, `missing: []`
@@ -129,10 +129,10 @@ The product is only `100% complete` when all of the following are true:
     - `bpc-157-tb-500-blend` now verifies `status: complete`, `score: 1`, `missing: []`
     - `cjc-1295-ipamorelin-blend` now verifies `status: complete`, `score: 1`, `missing: []`
     - `ghk-cu-bpc-157-tb-500-epitalon-blend` now verifies `status: complete`, `score: 1`, `missing: []`
+    - `ghk-cu-kpv-bpc-157-tb-500-blend` now verifies `status: complete`, `score: 1`, `missing: []`
     - the compound queue is no longer dominated by `ActivePharm` branded blends and is now materially smaller
     - current top compound queue starts with:
       - `ghk-cu-bpc-157-tb-500-blend`
-      - `ghk-cu-kpv-bpc-157-tb-500-blend`
       - `methylene-blue-methylliberine-blend`
       - `pt-141-oxytocin-aminophenpyrrole-blend`
       - `tesamorelin-ipamorelin-blend`
@@ -141,6 +141,7 @@ The product is only `100% complete` when all of the following are true:
       - `nephrilin`
       - `slu-pp-332-5-amino-1mq-bpc-157-blend`
       - `tesofensine-dihexa-blend`
+      - `emoxypine-succinate`
     - current below-standard topic lanes remain:
       - `estrogen-management`
       - `thyroid`
