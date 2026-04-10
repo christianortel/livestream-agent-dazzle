@@ -1,6 +1,6 @@
 # Post-Board Completion Tracker
 
-Date updated: 2026-04-09 -04:00  
+Date updated: 2026-04-10 -04:00  
 Primary source of truth for the completion phase after `1-200`.
 
 This document replaces the old fixed-length board as the live execution tracker for getting the product to actual completion.  
@@ -111,11 +111,41 @@ The product is only `100% complete` when all of the following are true:
 - `Compound reduced audit`: `In progress`
   - last locked snapshot:
     - `compoundsScopedOut=6`
-    - `compoundsBelowStandard=32`
+    - `compoundsBelowStandard=35`
     - `topicsBelowStandard=2`
     - `creatorsBelowStandard=18`
   - note:
-    - this needs to be rerun after the next vendor-depth and compound cleanup passes
+    - rerun from current source on `2026-04-10` after the `Cortagen` and `Prostamax` RUO.bio recovery slices
+    - the reduced compound queue is now dominated by `ActivePharm` blend rows plus a small number of real public compounds, not the older RUO.bio named-extra lane
+    - current top compound queue starts with:
+      - `activepharm-adonix-blend`
+      - `activepharm-apex-blend`
+      - `activepharm-atlas-blend`
+      - `activepharm-empress-blend`
+      - `activepharm-hyperion-blend`
+      - `activepharm-inferno-blend`
+      - `activepharm-kali-blend`
+      - `activepharm-samson-delilah-blend`
+      - `activepharm-selene-blend`
+      - `activepharm-sentinel-blend`
+      - `activepharm-bodhi-blend`
+      - `bpc-157-tb-500-blend`
+    - current below-standard topic lanes remain:
+      - `estrogen-management`
+      - `thyroid`
+    - current below-standard creator lanes still start with:
+      - `1st-detachment`
+      - `andrew-huberman`
+      - `chase-irons`
+      - `gary-brecka`
+      - `greg-doucette`
+      - `jacob-nachinson`
+      - `leo-longevity`
+      - `paul-saladino`
+      - `peptide-buddy`
+      - `peter-attia`
+      - `squat-university`
+      - `the-man-lab`
 
 ### Public Product Flow
 
@@ -148,9 +178,12 @@ The product is only `100% complete` when all of the following are true:
 ### Highest-Yield Next Tasks
 
 1. `OmegAmino` fresh authenticated capture or local export recovery
-2. `RUO.bio` named-extra follow-through only if a defensible local compound identity is added first
-3. rerun the reduced audit after vendor-depth improvement
-4. close the real remaining public-priority compound/topic/creator deficits
+2. decide whether the `ActivePharm` blend backlog should be:
+   - promoted with real evidence work
+   - demoted as low-value shelf clutter
+   - or explicitly excluded from public-priority completion expectations
+3. `RUO.bio` named-extra follow-through only if `Adamax` gets a defensible local compound identity first
+4. close the real remaining public-priority topic and creator deficits
 5. run browser QA on:
    - homepage -> search
    - search -> compound
