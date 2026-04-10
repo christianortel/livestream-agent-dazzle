@@ -13959,20 +13959,130 @@ export const peptides: PeptideCompound[] = [
     slug: "pt-141-oxytocin-aminophenpyrrole-blend",
     name: "PT-141 / Oxytocin / Aminophenpyrrole Blend",
     aliases: ["PT-141+"],
-    summary: "Libido-focused blend tracked for named Alpha multi-active shelf coverage.",
-    overview: "Useful as a public stack entity when vendors package PT-141 with neuroendocrine adjuncts in one product.",
-    mechanism: "Usually discussed through libido, arousal, and neuroendocrine stack narratives.",
+    summary:
+      "Libido-focused blend tracked for vendor stacks that combine PT-141 with oxytocin-style neuroendocrine signaling, but the practical evidence remains narrower than the fast-acting arousal story around the stack can make it sound.",
+    overview:
+      "Useful as a public stack entity when vendors package PT-141 with neuroendocrine adjuncts in one product, especially for comparing whether the real question is acute signaling, expectation control, or a broader libido problem that the stack is being asked to solve without enough evidence.",
+    mechanism:
+      "Usually discussed through melanocortin, arousal, and neuroendocrine stack narratives, with the key guardrail that a faster acute effect signal does not by itself prove broader endocrine, relationship, or fertility improvement.",
     categoryIds: ["cat-endocrine"],
     topicIds: ["topic-pharmacology", "topic-sexual-health"],
     tagIds: ["blend", "libido", "experimental"],
     researchApplications: ["Stack mapping", "Libido stack context"],
     relatedPeptideIds: ["pepti-pt-141", "pepti-oxytocin"],
-    sourceIds: ["src-alpha-biomed-labs", "src-mpmd"],
+    sourceIds: ["src-alpha-biomed-labs", "src-mpmd", "src-vigorous-steve", "src-tanner-tattered"],
     references: [ref("Libido stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Libido-support stack" }, { label: "Topic Fit", value: "Arousal / neuroendocrine" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-pt141-oxytocin-aminophenpyrrole-blend-subq",
+        name: "Subcutaneous stack guidance",
+        description:
+          "Public discussion usually treats this blend as a fixed subcutaneous sexual-signaling stack rather than proof that combining multiple acute-effect compounds solves the wider libido or endocrine question.",
+        administrationMethod: {
+          id: "admin-subq",
+          name: "Subcutaneous",
+          description: "Subcutaneous injection used for fixed multi-active arousal-stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-pt141-oxytocin-aminophenpyrrole-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "moderate",
+            description:
+              "Educational midpoint for a fixed PT-141 / Oxytocin / Aminophenpyrrole draw when the vendor sells the stack as one libido-oriented injectable product.",
+            notes:
+              "Keep the interpretation tied to timing, nausea tolerance, and expectation control instead of reading a stronger stack label as proof of a broader libido, fertility, or relationship solution.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-pt141-oxytocin-aminophenpyrrole-blend-standard",
+              name: "On-demand review window",
+              frequency: "As needed",
+              timing: "45-60 minutes before intended context",
+              duration: "Intermittent exploratory use only",
+              instructions:
+                "Use as an intermittent fixed stack, keep the concentration stable after reconstitution, and avoid turning short-horizon response testing into a daily or escalating protocol.",
+            },
+            sideEffects: [
+              {
+                id: "effect-pt141-oxytocin-aminophenpyrrole-blend-nausea",
+                name: "Nausea and flushing",
+                severityLevel: "moderate",
+                frequency: "common",
+                category: "Systemic",
+                description:
+                  "PT-141-dominant acute signaling stacks commonly get discussed with nausea, flushing, or warmth that can outweigh the practical benefit if tolerance is poor.",
+              },
+              {
+                id: "effect-pt141-oxytocin-aminophenpyrrole-blend-overread",
+                name: "Arousal-story overread",
+                severityLevel: "moderate",
+                frequency: "occasional",
+                category: "Interpretation",
+                description:
+                  "A faster acute effect can be mistaken for proof that the underlying libido, fertility, or relationship problem is solved when the stack may only be changing a much narrower short-term signal.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Before mixing", value: "Keep refrigerated, dry, and protected from light until reconstitution." },
+        { label: "After mixing", value: "Refrigerate the vial, use clean stopper technique, and keep the blend for short intermittent review windows rather than routine daily use." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Subcutaneous libido-signaling stack" },
+        { label: "Typical cadence", value: "On-demand in narrow review windows" },
+        { label: "Guardrail", value: "Blend-specific human evidence remains limited, so acute arousal language should stay educational and bounded." },
+      ],
+      researchIndications: [
+        { label: "Acute libido-signaling stack comparison", status: "Primary use case" },
+        { label: "Neuroendocrine timing and expectation review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "pt141-oxytocin-aminophenpyrrole-blend-step-1",
+          title: "Use sterile bacteriostatic-water technique",
+          detail: "Add bacteriostatic water slowly down the vial wall and avoid aggressive shaking so the fixed multi-active concentration stays as consistent as possible.",
+        },
+        {
+          id: "pt141-oxytocin-aminophenpyrrole-blend-step-2",
+          title: "Treat the product as one timed stack",
+          detail: "Keep the blend framed as one acute sexual-signaling stack rather than pretending each component can still be independently optimized once mixed together.",
+        },
+        {
+          id: "pt141-oxytocin-aminophenpyrrole-blend-step-3",
+          title: "Keep use intermittent",
+          detail: "Refrigerate after mixing and keep the review window intermittent so acute-effect curiosity does not drift into chronic stack creep.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "30-90 min",
+        halfLife: "Short-to-medium acute signaling window; blend-specific human timing is not well established",
+        clearance: "Same day for most acute effect interpretation",
+        window: "Hours for acute response, sessions for fit assessment",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 0.75, relativeLevel: 0.62 },
+          { hour: 1.5, relativeLevel: 1 },
+          { hour: 4, relativeLevel: 0.42 },
+          { hour: 12, relativeLevel: 0.1 },
+        ],
+        referenceLabel: "Sexual-signaling blend timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   proprietaryBlend({
     id: "pepti-activepharm-apex-blend",
@@ -16467,7 +16577,7 @@ export const articles: Article[] = [
     summary: "Maps PT-141, Melanotan II, Kisspeptin-10, and Oxytocin into the literature around arousal, reproductive signaling, and why libido-adjacent language often outruns the actual evidence.",
     excerpt: "The stronger the libido or arousal narrative sounds, the more carefully the evidence has to be framed.",
     bodyText: "This literature-map record organizes the public-site questions around PT-141, Melanotan II, Kisspeptin-10, and Oxytocin: melanocortin signaling, reproductive-axis context, social and arousal narratives, fertility crossover, and why these compounds need evidence boundaries instead of broad certainty language.",
-    relatedPeptideIds: ["pep-pt141", "pep-melanotan2", "pepti-kisspeptin-10", "pepti-oxytocin"],
+    relatedPeptideIds: ["pep-pt141", "pep-melanotan2", "pepti-kisspeptin-10", "pepti-oxytocin", "pepti-pt141-oxytocin-aminophenpyrrole-blend"],
     relatedTopicIds: ["topic-sexual-health", "topic-appearance", "topic-fertility", "topic-pharmacology"],
     createdAt: iso("2025-05-26"),
     updatedAt: iso("2026-04-02"),
@@ -16487,7 +16597,7 @@ export const articles: Article[] = [
     summary: "Frames PT-141 and Melanotan II as acute melanocortin tools whose value depends on expectations and should not be confused with fixing the wider endocrine or libido problem.",
     excerpt: "An acute effect can be real without becoming a solution to the underlying system problem.",
     bodyText: "This practical note compares PT-141 and Melanotan II through the public-site lens: acute effect, appearance crossover, side-effect tradeoffs, and why users should separate a fast melanocortin response from a broader claim about libido, confidence, or endocrine health.",
-    relatedPeptideIds: ["pep-pt141", "pep-melanotan2", "pep-melanotan1", "pepti-oxytocin"],
+    relatedPeptideIds: ["pep-pt141", "pep-melanotan2", "pep-melanotan1", "pepti-oxytocin", "pepti-pt141-oxytocin-aminophenpyrrole-blend"],
     relatedTopicIds: ["topic-sexual-health", "topic-appearance", "topic-pharmacology"],
     createdAt: iso("2025-06-17"),
     updatedAt: iso("2026-04-02"),
@@ -16507,7 +16617,7 @@ export const articles: Article[] = [
     summary: "Reframes Kisspeptin-10 and Oxytocin around fertility signaling, social/connection narratives, and the gap between what users hope for and what the compounds can actually claim.",
     excerpt: "People often ask for a system fix while talking about a molecule that only answers a much narrower question.",
     bodyText: "This creator-backed note treats Kisspeptin-10 and Oxytocin as context problems first. It focuses on fertility planning, endocrine state, relationship and connection language, and why public education should distinguish between narrow signaling interest and bigger lifestyle or endocrine expectations.",
-    relatedPeptideIds: ["pepti-kisspeptin-10", "pepti-oxytocin", "pep-hcg", "pep-hmg", "pep-enclomiphene"],
+    relatedPeptideIds: ["pepti-kisspeptin-10", "pepti-oxytocin", "pep-hcg", "pep-hmg", "pep-enclomiphene", "pepti-pt141-oxytocin-aminophenpyrrole-blend"],
     relatedTopicIds: ["topic-sexual-health", "topic-fertility", "topic-endocrine", "topic-pharmacology"],
     createdAt: iso("2025-07-13"),
     updatedAt: iso("2026-04-02"),
@@ -19248,7 +19358,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on PT-141, Melanotan II, Kisspeptin, and Oxytocin with emphasis on evidence boundaries and narrow-fit signaling logic.",
     tags: ["pt-141", "melanotan-ii", "kisspeptin", "oxytocin"],
     topicIds: ["topic-sexual-health", "topic-fertility", "topic-appearance", "topic-pharmacology"],
-    relatedPeptideIds: ["pep-pt141", "pep-melanotan2", "pepti-kisspeptin-10", "pepti-oxytocin"],
+    relatedPeptideIds: ["pep-pt141", "pep-melanotan2", "pepti-kisspeptin-10", "pepti-oxytocin", "pepti-pt141-oxytocin-aminophenpyrrole-blend"],
     createdAt: iso("2025-08-25"),
     updatedAt: iso("2026-04-02"),
   },
