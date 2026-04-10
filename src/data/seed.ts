@@ -17349,6 +17349,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-greg-doucette-dieting-reality-check",
+    slug: "greg-doucette-dieting-reality-check",
+    title: "Dieting Reality Check: Tirzepatide, Tesofensine, and Why Appetite Control Still Does Not Replace a Real Plan",
+    sourceId: "src-greg-doucette",
+    sourceSite: "Greg Doucette",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/greg-doucette-dieting-reality-check",
+    publishedAt: iso("2026-01-02"),
+    tags: ["tirzepatide", "tesofensine", "diet phase", "appetite", "training"],
+    categoryIds: ["cat-metabolic", "cat-performance"],
+    topicIds: ["topic-diet-phase", "topic-metabolic", "topic-training", "topic-bloodwork"],
+    summary:
+      "Frames Tirzepatide and Tesofensine around dieting adherence and tradeoffs so physique talk stays tied to appetite control, recovery cost, and actual plan structure instead of lazy miracle-cut language.",
+    excerpt:
+      "The fat-loss story gets less honest the moment lower appetite, cleaner compliance, and better conditioning all get described like the same win.",
+    bodyText:
+      "This creator note treats Tirzepatide and Tesofensine as dieting-friction tools rather than automatic physique answers. It focuses on appetite noise, training adherence, recovery drag, bloodwork cost, and why a high-volume bodybuilding source still needs to separate short-term compliance wins from the much harder question of whether the plan itself is coherent.",
+    relatedPeptideIds: ["pep-tirzepatide", "pepti-tesofensine", "pep-l-carnitine"],
+    relatedTopicIds: ["topic-diet-phase", "topic-metabolic", "topic-training", "topic-bloodwork"],
+    createdAt: iso("2026-01-02"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21310,6 +21333,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-greg-doucette-appetite-compliance-check",
+    slug: "greg-doucette-appetite-compliance-check",
+    title: "Appetite and Compliance Check: Tirzepatide, Semaglutide, and Why Easier Dieting Still Needs a Better Question",
+    sourceId: "src-greg-doucette",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-greg-doucette-appetite-compliance-check",
+    channelName: "Greg Doucette",
+    publishedAt: iso("2026-01-05"),
+    transcriptText:
+      "Lower food noise can matter, but the useful question is still whether the problem is hunger, plan design, cardio debt, recovery friction, or somebody trying to outsource discipline to a stronger compound. Once those all blend together, the dieting explanation is already too sloppy.",
+    summary:
+      "Transcript placeholder on Tirzepatide and Semaglutide with emphasis on appetite control, diet adherence, and why a physique source still needs to define the real bottleneck before escalating.",
+    tags: ["tirzepatide", "semaglutide", "diet phase", "appetite", "compliance"],
+    topicIds: ["topic-diet-phase", "topic-metabolic", "topic-training", "topic-bloodwork"],
+    relatedPeptideIds: ["pep-tirzepatide", "pep-semaglutide", "pepti-tesofensine"],
+    createdAt: iso("2026-01-05"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-greg-doucette-conditioning-tradeoffs",
+    slug: "greg-doucette-conditioning-tradeoffs",
+    title: "Conditioning Tradeoffs: L-Carnitine, Tesofensine, and the Difference Between Leaner and Better Recovered",
+    sourceId: "src-greg-doucette",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-greg-doucette-conditioning-tradeoffs",
+    channelName: "Greg Doucette",
+    publishedAt: iso("2026-01-11"),
+    transcriptText:
+      "Conditioning talk stops being useful once appetite control, output, stimulant feel, and recovery quality all get treated like the same outcome. A harder cut can look cleaner while training quality and fatigue tolerance are still sliding in the wrong direction.",
+    summary:
+      "Transcript placeholder on L-Carnitine and Tesofensine with emphasis on conditioning tradeoffs, recovery cost, and why physique progress still needs bloodwork and training context.",
+    tags: ["l-carnitine", "tesofensine", "conditioning", "recovery", "training"],
+    topicIds: ["topic-training", "topic-diet-phase", "topic-metabolic", "topic-bloodwork"],
+    relatedPeptideIds: ["pep-l-carnitine", "pepti-tesofensine", "pep-metformin"],
+    createdAt: iso("2026-01-11"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -23711,6 +23772,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:11:27",
     excerpt:
       "The stack conversation is already ahead of the real problem once glucose drift, fatigue, and bloodwork interpretation all get called generic optimization.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-greg-doucette-dieting-reality-check",
+    sourceId: "src-greg-doucette",
+    entityType: "article",
+    entityId: "art-greg-doucette-dieting-reality-check",
+    label: "Dieting reality check",
+    excerpt:
+      "The fat-loss story gets less honest the moment lower appetite, cleaner compliance, and better conditioning all get described like the same win.",
+    url: "https://example.local/articles/greg-doucette-dieting-reality-check",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-greg-doucette-appetite-compliance-check",
+    sourceId: "src-greg-doucette",
+    entityType: "transcript",
+    entityId: "trt-greg-doucette-appetite-compliance-check",
+    label: "Appetite and compliance check",
+    timestamp: "00:09:14",
+    excerpt:
+      "Dieting gets sloppier quickly once hunger, cardio debt, and bad plan design all start sounding like one appetite problem.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-greg-doucette-conditioning-tradeoffs",
+    sourceId: "src-greg-doucette",
+    entityType: "transcript",
+    entityId: "trt-greg-doucette-conditioning-tradeoffs",
+    label: "Conditioning tradeoffs",
+    timestamp: "00:12:03",
+    excerpt:
+      "A harder cut can look better while training quality and recovery are still drifting in the wrong direction.",
     createdAt: iso("2026-04-10"),
   },
   {

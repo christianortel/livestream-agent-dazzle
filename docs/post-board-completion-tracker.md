@@ -119,7 +119,7 @@ The product is only `100% complete` when all of the following are true:
     - `compoundsScopedOut=21`
     - `compoundsBelowStandard=0`
     - `topicsBelowStandard=0`
-    - `creatorsBelowStandard=9`
+    - `creatorsBelowStandard=8`
   - note:
     - rerun from current source on `2026-04-10` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, the `VIP / BPC-157` blend completion pass, the `BPC-157 / TB-500` blend completion pass, the `CJC-1295 / Ipamorelin` blend completion pass, the `GHK-Cu / BPC-157 / TB-500 / Epitalon` blend completion pass, the `GHK-Cu / KPV / BPC-157 / TB-500` blend completion pass, the `PT-141 / Oxytocin / Aminophenpyrrole` blend completion pass, the `GHK-Cu / BPC-157 / TB-500` blend completion pass, the `Methylene Blue / Methylliberine` blend completion pass, the `Tesamorelin / Ipamorelin` blend completion pass, the `Dihexa / Tesofensine / BPC-157` blend completion pass, the `Ibudilast` completion pass, the `Nephrilin` completion pass, the `SLU-PP-332 / 5-Amino-1MQ / BPC-157` blend completion pass, the `Tesofensine / Dihexa` blend completion pass, the `Emoxypine Succinate` completion pass, the `Cortagen` completion pass, the `Prostamax` completion pass, the `Estrogen Management` topic completion pass, and the `Thyroid` topic completion pass
     - the current built reduced audit still scopes out `21` vendor-shelf-only rows; the live compound queue is the remaining public-priority below-standard set after that governance filter
@@ -151,6 +151,7 @@ The product is only `100% complete` when all of the following are true:
     - `peptide-buddy` now verifies `status: complete`, `score: 1`, `missing: []`
     - `peter-attia` now verifies `status: complete`, `score: 1`, `missing: []`
     - `gary-brecka` now verifies `status: complete`, `score: 1`, `missing: []`
+    - `greg-doucette` now verifies `status: complete`, `score: 1`, `missing: []`
     - the compound queue is no longer dominated by `ActivePharm` branded blends and is now materially smaller
     - the public-priority compound queue is now empty
     - current reduced compound queue count is now `0`
@@ -159,7 +160,6 @@ The product is only `100% complete` when all of the following are true:
       - `1st-detachment`
       - `andrew-huberman`
       - `chase-irons`
-      - `greg-doucette`
       - `jacob-nachinson`
       - `leo-longevity`
       - `paul-saladino`
