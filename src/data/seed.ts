@@ -17211,6 +17211,52 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-tclinic-endocrine-restart-logic",
+    slug: "tclinic-endocrine-restart-logic",
+    title: "Endocrine Restart Logic: HCG, HMG, Enclomiphene, and the Difference Between Recovery Signaling and Blind Reassurance",
+    sourceId: "src-tclinic-usa",
+    sourceSite: "Tclinic USA",
+    author: "Clinical Editorial",
+    url: "https://example.local/articles/tclinic-endocrine-restart-logic",
+    publishedAt: iso("2025-11-21"),
+    tags: ["hcg", "hmg", "enclomiphene", "fertility", "bloodwork"],
+    categoryIds: ["cat-endocrine", "cat-bloodwork", "cat-ped"],
+    topicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-ped-education"],
+    summary:
+      "Frames HCG, HMG, and Enclomiphene around restart sequencing, fertility intent, and lab interpretation so post-cycle or TRT-adjacent planning stays tied to an actual endocrine question instead of vague recovery language.",
+    excerpt:
+      "Hormone recovery talk gets less honest the moment a restart protocol is used to avoid defining whether the real goal is fertility, symptom control, or lab normalization.",
+    bodyText:
+      "This clinic-style note organizes HCG, HMG, and Enclomiphene around endocrine restart logic first. It focuses on fertility intent, LH and FSH context, testicular signaling, bloodwork timing, and why a public education site should separate true recovery planning from the far looser promise that every hormone dip just needs a more complicated restart stack.",
+    relatedPeptideIds: ["pep-hcg", "pep-hmg", "pep-enclomiphene"],
+    relatedTopicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-ped-education"],
+    createdAt: iso("2025-11-21"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "art-tclinic-sexual-health-boundaries",
+    slug: "tclinic-sexual-health-boundaries",
+    title: "Sexual-Health Boundaries: Amino Tadalafil, Dapoxetine, and Why Acute Support Still Does Not Explain the Whole System",
+    sourceId: "src-tclinic-usa",
+    sourceSite: "Tclinic USA",
+    author: "Clinical Editorial",
+    url: "https://example.local/articles/tclinic-sexual-health-boundaries",
+    publishedAt: iso("2025-11-29"),
+    tags: ["amino-tadalafil", "dapoxetine", "sexual health", "pharmacology", "hormones"],
+    categoryIds: ["cat-endocrine", "cat-ped", "cat-bloodwork"],
+    topicIds: ["topic-sexual-health", "topic-pharmacology", "topic-endocrine", "topic-bloodwork"],
+    summary:
+      "Keeps Amino Tadalafil and Dapoxetine inside an acute-support lane while tying the broader conversation back to endocrine context, vascular fit, and the mistake of using fast effects as proof that the root issue is solved.",
+    excerpt:
+      "A faster erection or delayed climax can be real and still leave the main endocrine, vascular, or relationship problem untouched.",
+    bodyText:
+      "This clinic-style note treats Amino Tadalafil and Dapoxetine as boundary tools rather than system fixes. It focuses on PDE5-style timing, serotonergic tradeoffs, blood-pressure and side-effect context, and why public sexual-health education has to distinguish narrow performance support from wider libido, hormone, vascular, or symptom-pattern questions.",
+    relatedPeptideIds: ["pepti-amino-tadalafil", "pepti-dapoxetine", "pep-enclomiphene"],
+    relatedTopicIds: ["topic-sexual-health", "topic-pharmacology", "topic-endocrine", "topic-bloodwork"],
+    createdAt: iso("2025-11-29"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -23268,6 +23314,28 @@ export const sourceCitations: SourceCitation[] = [
     excerpt:
       "Longevity language becomes less honest the moment the protocol sounds more disciplined than the actual daily basics.",
     url: "https://example.local/articles/santa-cruz-paleo-longevity-basics",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-tclinic-endocrine-restart-logic",
+    sourceId: "src-tclinic-usa",
+    entityType: "article",
+    entityId: "art-tclinic-endocrine-restart-logic",
+    label: "Endocrine restart logic",
+    excerpt:
+      "Hormone recovery talk gets less honest the moment a restart protocol is used to avoid defining whether the real goal is fertility, symptom control, or lab normalization.",
+    url: "https://example.local/articles/tclinic-endocrine-restart-logic",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-tclinic-sexual-health-boundaries",
+    sourceId: "src-tclinic-usa",
+    entityType: "article",
+    entityId: "art-tclinic-sexual-health-boundaries",
+    label: "Sexual-health boundaries",
+    excerpt:
+      "A faster erection or delayed climax can be real and still leave the main endocrine, vascular, or relationship problem untouched.",
+    url: "https://example.local/articles/tclinic-sexual-health-boundaries",
     createdAt: iso("2026-04-10"),
   },
   {
