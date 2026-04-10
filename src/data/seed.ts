@@ -17257,6 +17257,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-the-man-lab-endocrine-reset-fit",
+    slug: "the-man-lab-endocrine-reset-fit",
+    title: "Endocrine Reset Fit: HCG, HMG, Enclomiphene, and the Difference Between Fertility Planning and Panic Stacking",
+    sourceId: "src-the-man-lab",
+    sourceSite: "The Man Lab",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/the-man-lab-endocrine-reset-fit",
+    publishedAt: iso("2025-12-02"),
+    tags: ["hcg", "hmg", "enclomiphene", "fertility", "bloodwork"],
+    categoryIds: ["cat-endocrine", "cat-bloodwork", "cat-ped"],
+    topicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-ped-education"],
+    summary:
+      "Frames HCG, HMG, and Enclomiphene around restart triage, fertility timing, and lab interpretation so recovery planning stays tied to an actual endocrine bottleneck instead of drifting into protocol theater.",
+    excerpt:
+      "The stack gets more theatrical exactly when the fertility question is still too vague to justify the extra moving parts.",
+    bodyText:
+      "This creator-backed note organizes HCG, HMG, and Enclomiphene around the fit question first. It focuses on fertility intent, suppression depth, bloodwork timing, and why a public education site should separate clean endocrine restart logic from the much looser impulse to throw more compounds at an undefined hormone problem.",
+    relatedPeptideIds: ["pep-hcg", "pep-hmg", "pep-enclomiphene"],
+    relatedTopicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-ped-education"],
+    createdAt: iso("2025-12-02"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21066,6 +21089,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-08"),
   },
   {
+    id: "trt-the-man-lab-fertility-restart-check",
+    slug: "the-man-lab-fertility-restart-check",
+    title: "Fertility Restart Check: HCG, HMG, Enclomiphene, and the Goal You Actually Need to Name",
+    sourceId: "src-the-man-lab",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-the-man-lab-fertility-restart-check",
+    channelName: "The Man Lab",
+    publishedAt: iso("2025-12-06"),
+    transcriptText:
+      "If the real question is sperm output, timeline, or lab recovery, then say that first. HCG, HMG, and Enclomiphene only make sense once the fertility goal is clearer than the anxiety driving the stack.",
+    summary:
+      "Transcript placeholder on HCG, HMG, and Enclomiphene with emphasis on fertility intent, suppression depth, and why restart planning should begin with the actual target instead of reflex escalation.",
+    tags: ["hcg", "hmg", "enclomiphene", "fertility", "restart"],
+    topicIds: ["topic-endocrine", "topic-fertility", "topic-bloodwork", "topic-ped-education"],
+    relatedPeptideIds: ["pep-hcg", "pep-hmg", "pep-enclomiphene"],
+    createdAt: iso("2025-12-06"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-the-man-lab-sexual-health-triage",
+    slug: "the-man-lab-sexual-health-triage",
+    title: "Sexual-Health Triage: Amino Tadalafil, Dapoxetine, Oxytocin, and the Question Behind the Quick Fix",
+    sourceId: "src-the-man-lab",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-the-man-lab-sexual-health-triage",
+    channelName: "The Man Lab",
+    publishedAt: iso("2025-12-09"),
+    transcriptText:
+      "The useful question is whether the issue is erection support, timing, libido, anxiety, endocrine drift, or relationship stress. Once those get blended together, Amino Tadalafil, Dapoxetine, and Oxytocin start sounding broader than they really are.",
+    summary:
+      "Transcript placeholder on Amino Tadalafil, Dapoxetine, and Oxytocin with emphasis on acute-fit triage, endocrine crossover, and the gap between a narrow tool and a broad sexual-health problem.",
+    tags: ["amino-tadalafil", "dapoxetine", "oxytocin", "sexual health", "triage"],
+    topicIds: ["topic-sexual-health", "topic-pharmacology", "topic-endocrine", "topic-fertility"],
+    relatedPeptideIds: ["pepti-amino-tadalafil", "pepti-dapoxetine", "pepti-oxytocin", "pep-enclomiphene"],
+    createdAt: iso("2025-12-09"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -23336,6 +23397,38 @@ export const sourceCitations: SourceCitation[] = [
     excerpt:
       "A faster erection or delayed climax can be real and still leave the main endocrine, vascular, or relationship problem untouched.",
     url: "https://example.local/articles/tclinic-sexual-health-boundaries",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-the-man-lab-endocrine-reset-fit",
+    sourceId: "src-the-man-lab",
+    entityType: "article",
+    entityId: "art-the-man-lab-endocrine-reset-fit",
+    label: "Endocrine reset fit",
+    excerpt:
+      "The stack gets more theatrical exactly when the fertility question is still too vague to justify the extra moving parts.",
+    url: "https://example.local/articles/the-man-lab-endocrine-reset-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-the-man-lab-fertility-restart-check",
+    sourceId: "src-the-man-lab",
+    entityType: "transcript",
+    entityId: "trt-the-man-lab-fertility-restart-check",
+    label: "Fertility restart check",
+    timestamp: "00:08:12",
+    excerpt: "HCG, HMG, and Enclomiphene only make sense once the fertility goal is clearer than the anxiety driving the stack.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-the-man-lab-sexual-health-triage",
+    sourceId: "src-the-man-lab",
+    entityType: "transcript",
+    entityId: "trt-the-man-lab-sexual-health-triage",
+    label: "Sexual-health triage",
+    timestamp: "00:11:04",
+    excerpt:
+      "Once erection support, timing, libido, anxiety, and endocrine drift get blended together, the acute tools start sounding broader than they really are.",
     createdAt: iso("2026-04-10"),
   },
   {
