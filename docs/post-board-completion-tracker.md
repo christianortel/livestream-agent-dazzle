@@ -116,13 +116,13 @@ The product is only `100% complete` when all of the following are true:
 
 - `Compound reduced audit`: `In progress`
   - last locked snapshot:
-    - `compoundsScopedOut=0`
-    - `compoundsBelowStandard=3`
+    - `compoundsScopedOut=21`
+    - `compoundsBelowStandard=2`
     - `topicsBelowStandard=2`
     - `creatorsBelowStandard=18`
   - note:
-    - rerun from current source on `2026-04-09` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, the `VIP / BPC-157` blend completion pass, the `BPC-157 / TB-500` blend completion pass, the `CJC-1295 / Ipamorelin` blend completion pass, the `GHK-Cu / BPC-157 / TB-500 / Epitalon` blend completion pass, the `GHK-Cu / KPV / BPC-157 / TB-500` blend completion pass, the `PT-141 / Oxytocin / Aminophenpyrrole` blend completion pass, the `GHK-Cu / BPC-157 / TB-500` blend completion pass, the `Methylene Blue / Methylliberine` blend completion pass, the `Tesamorelin / Ipamorelin` blend completion pass, the `Dihexa / Tesofensine / BPC-157` blend completion pass, the `Ibudilast` completion pass, the `Nephrilin` completion pass, the `SLU-PP-332 / 5-Amino-1MQ / BPC-157` blend completion pass, and the `Tesofensine / Dihexa` blend completion pass
-    - the current built reduced audit no longer reports any compounds as `scoped-out`; the live compound queue is now the exact set of remaining below-standard rows
+    - rerun from current source on `2026-04-09` after the `ActivePharm` proprietary-blend visibility change, the dense GH-axis blend completion pass, the `Semax / Selank` blend completion pass, the `VIP / BPC-157` blend completion pass, the `BPC-157 / TB-500` blend completion pass, the `CJC-1295 / Ipamorelin` blend completion pass, the `GHK-Cu / BPC-157 / TB-500 / Epitalon` blend completion pass, the `GHK-Cu / KPV / BPC-157 / TB-500` blend completion pass, the `PT-141 / Oxytocin / Aminophenpyrrole` blend completion pass, the `GHK-Cu / BPC-157 / TB-500` blend completion pass, the `Methylene Blue / Methylliberine` blend completion pass, the `Tesamorelin / Ipamorelin` blend completion pass, the `Dihexa / Tesofensine / BPC-157` blend completion pass, the `Ibudilast` completion pass, the `Nephrilin` completion pass, the `SLU-PP-332 / 5-Amino-1MQ / BPC-157` blend completion pass, the `Tesofensine / Dihexa` blend completion pass, and the `Emoxypine Succinate` completion pass
+    - the current built reduced audit still scopes out `21` vendor-shelf-only rows; the live compound queue is the remaining public-priority below-standard set after that governance filter
     - `tesamorelin-mgf-ipamorelin-blend` and `ghrp-2-tesamorelin-mgf-ipamorelin-blend` now verify `status: complete`, `score: 1`, `missing: []`
     - `semax-selank-blend` now verifies `status: complete`, `score: 1`, `missing: []`
     - `vip-bpc-157-blend` now verifies `status: complete`, `score: 1`, `missing: []`
@@ -139,12 +139,12 @@ The product is only `100% complete` when all of the following are true:
     - `nephrilin` now verifies `status: complete`, `score: 1`, `missing: []`
     - `slu-pp-332-5-amino-1mq-bpc-157-blend` now verifies `status: complete`, `score: 1`, `missing: []`
     - `tesofensine-dihexa-blend` now verifies `status: complete`, `score: 1`, `missing: []`
+    - `emoxypine-succinate` now verifies `status: complete`, `score: 1`, `missing: []`
     - the compound queue is no longer dominated by `ActivePharm` branded blends and is now materially smaller
     - current top compound queue starts with:
-      - `emoxypine-succinate`
       - `cortagen`
       - `prostamax`
-    - current reduced compound queue count is now `3`
+    - current reduced compound queue count is now `2`
     - current below-standard topic lanes remain:
       - `estrogen-management`
       - `thyroid`

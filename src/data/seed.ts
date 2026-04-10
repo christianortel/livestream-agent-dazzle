@@ -9697,7 +9697,7 @@ export const peptides: PeptideCompound[] = [
       "Cognition-adjacent pharmacology comparison",
     ],
     relatedPeptideIds: ["pepti-methylene-blue", "pep-pinealon", "pep-semax"],
-    sourceIds: ["src-pubmed", "src-ruo-bio"],
+    sourceIds: ["src-pubmed", "src-ruo-bio", "src-vigorous-steve", "src-nyle-nayga"],
     vendorIds: ["vendor-ruo-bio"],
     references: [
       ref(
@@ -9715,10 +9715,117 @@ export const peptides: PeptideCompound[] = [
       notes:
         "Usually discussed as 2-ethyl-6-methyl-3-hydroxypyridine succinate (EMHPS/Mexidol) in regional pharmacology literature rather than through a broad Western-standard reference stack.",
     },
+    doseGuides: [
+      {
+        id: "guide-emoxypine-succinate-oral",
+        name: "Oral guidance",
+        description:
+          "Public discussion usually treats Emoxypine Succinate as a ready oral compound used for oxidative-stress and cognition-adjacent comparison rather than proof of a broad nootropic or neuroprotection answer.",
+        administrationMethod: {
+          id: "admin-oral",
+          name: "Oral",
+          description: "Capsule, tablet, or measured oral-liquid use for bounded pharmacology comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-emoxypine-succinate-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "medium",
+            description:
+              "Educational midpoint for a fixed Emoxypine Succinate serving when comparing oxidative-stress, fatigue, or cognition-adjacent narratives without overstating the regional literature base.",
+            notes:
+              "Interpret the result through calmness, head-pressure, fatigue, and work-state clarity rather than assuming antioxidant or neuroprotection language automatically means cleaner cognition.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-emoxypine-succinate-standard",
+              name: "Once or twice daily review window",
+              frequency: "1-2x daily",
+              timing: "Earlier in the day or at a fixed daily window",
+              duration: "1-3 weeks",
+              instructions:
+                "Keep stimulant overlap, sleep timing, and the underlying stress question reasonably stable before deciding whether the compound is helping or simply flattening the signal.",
+            },
+            sideEffects: [
+              {
+                id: "effect-emoxypine-succinate-sedation",
+                name: "Sedation or dulling",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Neurological",
+                description:
+                  "A calmer or less reactive feeling can drift into unwanted dulling, reduced sharpness, or a flatter work-state if the compound is being interpreted too generously.",
+              },
+              {
+                id: "effect-emoxypine-succinate-headache",
+                name: "Headache or stomach friction",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Headache, stomach discomfort, or a vague off-feeling can show up when an oral antioxidant-style compound is pushed harder than the monitoring quality supports.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Storage temp", value: "Store capsules, tablets, or oral-liquid formats in a cool, dry place away from heat, moisture, and direct light." },
+        { label: "Handling", value: "Keep the bottle sealed between uses and avoid stacking it casually with other calming, stimulant, or neuroactive compounds that make the signal harder to interpret." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Oral oxidative-stress and cognition-adjacent pharmacology review" },
+        { label: "Typical cadence", value: "Once or twice daily in regional-drug style discussions" },
+        { label: "Guardrail", value: "Regional clinical interest and mechanism density are real, but cognition and neuroprotection confidence should stay much narrower than the shelf story implies." },
+      ],
+      researchIndications: [
+        { label: "Oxidative-stress and membrane-protection context", status: "Primary use case" },
+        { label: "Calmness, head-pressure, and neuroprotection comparison", status: "Commonly discussed" },
+        { label: "Vendor-shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "emoxypine-succinate-step-1",
+          title: "Treat as a ready oral compound",
+          detail: "Emoxypine Succinate is generally reviewed as an oral small molecule rather than a lyophilized peptide protocol that needs mixing.",
+        },
+        {
+          id: "emoxypine-succinate-step-2",
+          title: "Keep the question bounded",
+          detail: "Judge the run against oxidative-stress, headache, calmness, or cognition-adjacent questions that can actually be tracked instead of broad neuroprotection certainty.",
+        },
+        {
+          id: "emoxypine-succinate-step-3",
+          title: "Track calmness against sharpness",
+          detail: "If the compound feels quieter but attention, energy, or work-state clarity also flatten, the signal may be less useful than the antioxidant story suggests.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "Moderate oral carryover; public discussion is usually framed as same-day calming and oxidative-stress support rather than a rapid pulse",
+        clearance: "Most practical interpretation should happen within the same day and following night",
+        window: "Hours for head-pressure, calmness, and tolerability; days for broader cognition and stress-pattern review",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 44 },
+          { hour: 3, relativeLevel: 100 },
+          { hour: 8, relativeLevel: 58 },
+          { hour: 16, relativeLevel: 22 },
+          { hour: 24, relativeLevel: 6 },
+        ],
+        referenceLabel: "Oral hydroxypyridine timing snapshot",
+      },
+    },
     medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2026-04-09"),
-    updatedAt: iso("2026-04-09"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-cortagen",
@@ -16361,6 +16468,52 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-09"),
   },
   {
+    id: "art-emoxypine-fit",
+    slug: "emoxypine-fit",
+    title: "Emoxypine Fit: Oxidative-Stress Curiosity, Head-Pressure Relief, and the Wrong-Question Problem",
+    sourceId: "src-vigorous-steve",
+    sourceSite: "Vigorous Steve",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/emoxypine-fit",
+    publishedAt: iso("2025-11-15"),
+    tags: ["emoxypine", "oxidative-stress", "cognition", "fit"],
+    categoryIds: ["cat-cognition"],
+    topicIds: ["topic-cognition", "topic-pharmacology", "topic-sleep-stress"],
+    summary:
+      "Frames Emoxypine Succinate around fit first: whether the user is actually solving oxidative-stress drag, head-pressure, or calmness friction instead of borrowing broad confidence from regional neuroprotection language.",
+    excerpt:
+      "An antioxidant-sounding compound becomes noise quickly when the question is still wider than the bottleneck.",
+    bodyText:
+      "This practical note treats Emoxypine Succinate as a fit question rather than an automatic nootropic answer. It focuses on oxidative-stress narratives, calmness versus dulling, head-pressure context, fatigue spillover, and why public education should keep the compound tied to narrow questions instead of broad brain-support optimism.",
+    relatedPeptideIds: ["pepti-emoxypine-succinate", "pepti-methylene-blue", "pep-semax"],
+    relatedTopicIds: ["topic-cognition", "topic-pharmacology", "topic-sleep-stress"],
+    createdAt: iso("2025-11-15"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "art-emoxypine-escalation",
+    slug: "emoxypine-escalation",
+    title: "Emoxypine Escalation: When Regional Neuroprotection Language Starts Replacing Clear Monitoring",
+    sourceId: "src-nyle-nayga",
+    sourceSite: "Nyle Nayga",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/emoxypine-escalation",
+    publishedAt: iso("2025-11-17"),
+    tags: ["emoxypine", "escalation", "oxidative-stress", "cognition"],
+    categoryIds: ["cat-cognition"],
+    topicIds: ["topic-cognition", "topic-pharmacology", "topic-sleep-stress"],
+    summary:
+      "Keeps Emoxypine Succinate grounded in escalation logic, especially the temptation to let antioxidant and neuroprotection narratives outrun what head-pressure, fatigue, sleep, and cognition tracking can actually support.",
+    excerpt:
+      "The compound gets less honest the moment regional evidence language starts standing in for monitoring quality.",
+    bodyText:
+      "This creator-backed note organizes Emoxypine Succinate around escalation discipline. It focuses on calmness drift, fatigue, sleep spillover, headache burden, and why public educational framing should explain what the evidence cannot settle instead of treating a regional antioxidant story like proof of broad cognitive benefit.",
+    relatedPeptideIds: ["pepti-emoxypine-succinate", "pepti-methylene-blue", "pep-pinealon"],
+    relatedTopicIds: ["topic-cognition", "topic-pharmacology", "topic-sleep-stress"],
+    createdAt: iso("2025-11-17"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-cortagen-pubmed-context",
     slug: "cortagen-pubmed-context",
     title: "PubMed Context: Cortagen, Chronic Brain Ischemia, and Why Cortex-Specific Bioregulator Language Needs Tighter Boundaries",
@@ -20583,6 +20736,25 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-emoxypine-boundaries",
+    slug: "emoxypine-boundaries",
+    title: "Emoxypine Boundaries: Oxidative-Stress Curiosity, Calmness Drift, and the Problem With Calling Regional Compounds Clean",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-emoxypine-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-11-18"),
+    transcriptText:
+      "The antioxidant story is not the whole result. If calmness turns into dulling, fatigue creeps higher, and the readout gets harder to interpret than the original head-pressure or cognition question, the compound may be borrowing confidence from regional neuroprotection language instead of clean fit.",
+    summary:
+      "Transcript placeholder on Emoxypine Succinate with emphasis on oxidative-stress boundaries, calmness-versus-dulling tradeoffs, fatigue spillover, and evidence-discipline.",
+    tags: ["emoxypine", "oxidative-stress", "cognition", "calmness"],
+    topicIds: ["topic-cognition", "topic-pharmacology", "topic-sleep-stress"],
+    relatedPeptideIds: ["pepti-emoxypine-succinate", "pepti-methylene-blue", "pep-semax"],
+    createdAt: iso("2025-11-18"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-nephrilin-boundaries",
     slug: "nephrilin-boundaries",
     title: "Nephrilin Boundaries: Burn-Trauma Curiosity, Injection Burden, and the Problem With Calling Stress Peptides Proven Recovery Tools",
@@ -21080,6 +21252,45 @@ export const transcripts: Transcript[] = [
 ];
 
 export const sourceCitations: SourceCitation[] = [
+  {
+    id: "cit-emoxypine-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-emoxypine-pubmed-context",
+    label: "PubMed context for Emoxypine Succinate",
+    excerpt: "Mechanistic antioxidant language is easy to oversell when the practical literature is still narrower, more regional, and less transferable than the shelf story implies.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/38004395/",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-emoxypine-fit",
+    sourceId: "src-vigorous-steve",
+    entityType: "article",
+    entityId: "art-emoxypine-fit",
+    label: "Emoxypine fit",
+    excerpt: "An antioxidant-sounding compound becomes noise quickly when the question is still wider than the bottleneck.",
+    url: "https://example.local/articles/emoxypine-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-emoxypine-escalation",
+    sourceId: "src-nyle-nayga",
+    entityType: "article",
+    entityId: "art-emoxypine-escalation",
+    label: "Emoxypine escalation",
+    excerpt: "The compound gets less honest the moment regional evidence language starts standing in for monitoring quality.",
+    url: "https://example.local/articles/emoxypine-escalation",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-emoxypine-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-emoxypine-boundaries",
+    label: "Emoxypine boundaries",
+    excerpt: "If calmness turns into dulling and fatigue creeps higher, the compound may be borrowing confidence from regional neuroprotection language instead of clean fit.",
+    createdAt: iso("2026-04-10"),
+  },
   {
     id: "cit-bpc-faq",
     sourceId: "src-tanner-faq",
