@@ -17487,6 +17487,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-jacob-nachinson-metabolic-fit",
+    slug: "jacob-nachinson-metabolic-fit",
+    title: "Metabolic Fit: Metformin, Tirzepatide, and the Difference Between Better Control and Better Explanation",
+    sourceId: "src-jacob-nach",
+    sourceSite: "Jacob Nachinson",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/jacob-nachinson-metabolic-fit",
+    publishedAt: iso("2026-01-18"),
+    tags: ["metformin", "tirzepatide", "metabolic", "bloodwork", "diet"],
+    categoryIds: ["cat-metabolic", "cat-bloodwork"],
+    topicIds: ["topic-metabolic", "topic-insulin", "topic-diet-phase", "topic-bloodwork"],
+    summary:
+      "Keeps practical metabolic explanation tied to measurable bottlenecks, appetite pattern, and the difference between stronger control and a broader claim that the whole health picture is fixed.",
+    excerpt:
+      "Metabolic talk gets less honest the moment better control, lower food noise, and cleaner bloodwork all get described like the same win.",
+    bodyText:
+      "This creator-backed note treats Metformin and Tirzepatide as bottleneck-first tools inside a public explainer lane. It focuses on glucose handling, appetite drift, bloodwork interpretation, and why a practical education source should still separate tighter control, better adherence, and genuinely improved metabolic health before it starts acting like the compound story solved the whole case.",
+    relatedPeptideIds: ["pep-metformin", "pep-tirzepatide", "pep-semaglutide"],
+    relatedTopicIds: ["topic-metabolic", "topic-insulin", "topic-diet-phase", "topic-bloodwork"],
+    createdAt: iso("2026-01-18"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21676,6 +21699,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-jacob-nachinson-appetite-boundaries",
+    slug: "jacob-nachinson-appetite-boundaries",
+    title: "Appetite Boundaries: Tirzepatide, Semaglutide, and Why Less Hunger Still Needs Better Planning",
+    sourceId: "src-jacob-nach",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-jacob-nachinson-appetite-boundaries",
+    channelName: "Jacob Nachinson",
+    publishedAt: iso("2026-01-24"),
+    transcriptText:
+      "Lower appetite can matter without answering the bigger question. Once food noise, diet structure, cardio debt, and recovery quality all start sounding like one hunger problem, the explanation is already too generous for a useful public explainer.",
+    summary:
+      "Transcript placeholder on Tirzepatide and Semaglutide with emphasis on appetite boundaries, phase structure, and why practical metabolic explainers still need better plan definition before compounds get broader credit.",
+    tags: ["tirzepatide", "semaglutide", "appetite", "diet phase", "metabolic"],
+    topicIds: ["topic-diet-phase", "topic-metabolic", "topic-insulin", "topic-bloodwork"],
+    relatedPeptideIds: ["pep-tirzepatide", "pep-semaglutide", "pep-metformin"],
+    createdAt: iso("2026-01-24"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-jacob-nachinson-sleep-recovery-check",
+    slug: "jacob-nachinson-sleep-recovery-check",
+    title: "Sleep and Recovery Check: DSIP, L-Carnitine, and Why Better Energy Language Still Needs a Better Baseline",
+    sourceId: "src-jacob-nach",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-jacob-nachinson-sleep-recovery-check",
+    channelName: "Jacob Nachinson",
+    publishedAt: iso("2026-01-30"),
+    transcriptText:
+      "Energy language only stays useful when the baseline is still clear. Once sleep debt, recovery drag, stimulant overlap, and vague fatigue all get relabeled as one simple support-compound problem, the explainer has already outrun the actual bottleneck.",
+    summary:
+      "Transcript placeholder on DSIP and L-Carnitine with emphasis on sleep-recovery boundaries, fatigue context, and why practical optimization content still needs a stronger baseline before compounds borrow the credit.",
+    tags: ["dsip", "l-carnitine", "sleep", "recovery", "energy"],
+    topicIds: ["topic-sleep-stress", "topic-recovery", "topic-bloodwork", "topic-pharmacology"],
+    relatedPeptideIds: ["pep-dsip", "pep-l-carnitine", "pepti-methylcobalamin"],
+    createdAt: iso("2026-01-30"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -24275,6 +24336,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:12:06",
     excerpt:
       "If the rhythm is still unstable, the theory is already moving faster than the baseline.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-jacob-nachinson-metabolic-fit",
+    sourceId: "src-jacob-nach",
+    entityType: "article",
+    entityId: "art-jacob-nachinson-metabolic-fit",
+    label: "Metabolic fit",
+    excerpt:
+      "Metabolic talk gets less honest the moment better control, lower food noise, and cleaner bloodwork all get described like the same win.",
+    url: "https://example.local/articles/jacob-nachinson-metabolic-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-jacob-nachinson-appetite-boundaries",
+    sourceId: "src-jacob-nach",
+    entityType: "transcript",
+    entityId: "trt-jacob-nachinson-appetite-boundaries",
+    label: "Appetite boundaries",
+    timestamp: "00:08:51",
+    excerpt:
+      "Once food noise, diet structure, cardio debt, and recovery quality all start sounding like one hunger problem, the explanation is already too generous.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-jacob-nachinson-sleep-recovery-check",
+    sourceId: "src-jacob-nach",
+    entityType: "transcript",
+    entityId: "trt-jacob-nachinson-sleep-recovery-check",
+    label: "Sleep and recovery check",
+    timestamp: "00:11:09",
+    excerpt:
+      "Once sleep debt, recovery drag, stimulant overlap, and vague fatigue all get relabeled as one simple support-compound problem, the explainer has already outrun the actual bottleneck.",
     createdAt: iso("2026-04-10"),
   },
   {
