@@ -59,12 +59,12 @@ The product is only `100% complete` when all of the following are true:
 
 - `Kits4Less`: `In progress`
   - `35` tracked product/context routes
-  - `26` current public `kits4less.com` routes
-  - `9` archived legacy `staging.kits4less.com` routes
+  - `34` current public `kits4less.com` routes
+  - `1` archived legacy `staging.kits4less.com` route
   - status:
     - current public shelf materially improved
-    - remaining legacy rows quarantined honestly
-    - future recovery still possible if the public site exposes more routes
+    - only `Cagrilintide 5mg (Single Vial)` remains archived because no defensible current public route could be verified
+    - future recovery still possible if the public site exposes that route later
 
 - `ActivePharm`: `Blocked`
   - `33` mapped
@@ -81,6 +81,8 @@ The product is only `100% complete` when all of the following are true:
     - `9` `formula-coded`
     - `3` `supply`
   - blocker:
+    - stored authenticated capture was rechecked on `2026-04-09`
+    - the remaining `OmA-*` formula-coded rows still do not expose defensible compound identities in the captured product text
     - needs fresh authenticated capture or a stronger local export before more safe remapping is possible
 
 - `RUO.bio`: `In progress`
@@ -94,6 +96,9 @@ The product is only `100% complete` when all of the following are true:
       - `Prostamax`
       - `Cortagen`
       - `Adamax`
+  - note:
+    - the remaining readable named extras are real shelf items, but they still do not exist as defensible local compound identities in current source
+    - the next safe recovery there is new compound/evidence work, not another alias-only pass
 
 - `Injectify`: `In progress`
   - `14` mapped
@@ -139,7 +144,7 @@ The product is only `100% complete` when all of the following are true:
 ### Highest-Yield Next Tasks
 
 1. `OmegAmino` fresh authenticated capture or local export recovery
-2. `RUO.bio` safe named-extra recovery where a local compound identity is defensible
+2. `RUO.bio` named-extra follow-through only if a defensible local compound identity is added first
 3. rerun the reduced audit after vendor-depth improvement
 4. close the real remaining public-priority compound/topic/creator deficits
 5. run browser QA on:

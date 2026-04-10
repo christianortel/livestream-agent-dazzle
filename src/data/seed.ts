@@ -20598,18 +20598,18 @@ const localVendorProducts: VendorProduct[] = [
     peptideId: "pep-l-carnitine",
     slug: "kits4less-l-carnitine-600mg-20ml",
     name: "L-Carnitine 600mg 20ml",
-    productUrl: "https://staging.kits4less.com/product/l-carnitine-600mg/?add-to-cart=2697",
+    productUrl: "https://kits4less.com/product/l-carnitine-600mg/",
     imageUrl: "https://staging.kits4less.com/wp-content/uploads/2024/09/Carnitine_October-600x600.jpeg",
     weight: "600mg/mL • 20mL",
-      importMeta: {
-        sourceSite: "staging.kits4less.com",
-        fetchedAt: iso("2026-04-09"),
-        detailUrl: "https://staging.kits4less.com/product/l-carnitine-600mg/?add-to-cart=2697",
-        notes:
-          "No current public main-site route was verified during the final Kits4Less legacy-resolution pass. Retained only as an archived staging capture, not current shelf coverage.",
-        fieldOrigins: {
-          productUrl: "vendor-site",
-          imageUrl: "vendor-site",
+    importMeta: {
+      sourceSite: "kits4less.com",
+      fetchedAt: iso("2026-04-09"),
+      detailUrl: "https://kits4less.com/product/l-carnitine-600mg/",
+      notes:
+        "Main-site product page verified directly during the Kits4Less legacy-route recovery pass.",
+      fieldOrigins: {
+        productUrl: "vendor-site",
+        imageUrl: "vendor-site",
         weight: "vendor-site",
       },
     },
@@ -20670,18 +20670,18 @@ const localVendorProducts: VendorProduct[] = [
     peptideId: "pep-semaglutide",
     slug: "kits4less-semaglutide-50mg-kit",
     name: "Semaglutide 50mg Kit of 10",
-    productUrl: "https://staging.kits4less.com/product/semaglutide-50mg-kit-of-10-new-cogs/",
+    productUrl: "https://kits4less.com/product/semaglutide-50mg-kit-of-10-new-cogs/",
     imageUrl: "https://staging.kits4less.com/wp-content/uploads/2024/04/open-box-with-branding-600x600.png",
     weight: "10x5mg vials",
-      importMeta: {
-        sourceSite: "staging.kits4less.com",
-        fetchedAt: iso("2026-04-09"),
-        detailUrl: "https://staging.kits4less.com/product/semaglutide-50mg-kit-of-10-new-cogs/",
-        notes:
-          "No current public main-site route was verified during the final Kits4Less legacy-resolution pass. Retained only as an archived staging capture, not current shelf coverage.",
-        fieldOrigins: {
-          productUrl: "vendor-site",
-          imageUrl: "vendor-site",
+    importMeta: {
+      sourceSite: "kits4less.com",
+      fetchedAt: iso("2026-04-09"),
+      detailUrl: "https://kits4less.com/product/semaglutide-50mg-kit-of-10-new-cogs/",
+      notes:
+        "Main-site product page verified directly during the Kits4Less legacy-route recovery pass.",
+      fieldOrigins: {
+        productUrl: "vendor-site",
+        imageUrl: "vendor-site",
         weight: "vendor-site",
       },
     },
@@ -20808,18 +20808,18 @@ const localVendorProducts: VendorProduct[] = [
     peptideId: "pep-tirzepatide",
     slug: "kits4less-tirzepatide-50mg-kit",
     name: "Tirzepatide 50mg Kit",
-    productUrl: "https://staging.kits4less.com/product/tirzepatide-50mg-kit-of-10/",
+    productUrl: "https://kits4less.com/product/tirzepatide-50mg-kit-of-10/",
     imageUrl: "https://staging.kits4less.com/wp-content/uploads/2024/04/open-box-with-branding-600x600.png",
     weight: "5mg / 10 vials",
-      importMeta: {
-        sourceSite: "staging.kits4less.com",
-        fetchedAt: iso("2026-04-09"),
-        detailUrl: "https://staging.kits4less.com/product/tirzepatide-50mg-kit-of-10/",
-        notes:
-          "No current public main-site route was verified during the final Kits4Less legacy-resolution pass. Retained only as an archived staging capture, not current shelf coverage.",
-        fieldOrigins: {
-          productUrl: "vendor-site",
-          imageUrl: "vendor-site",
+    importMeta: {
+      sourceSite: "kits4less.com",
+      fetchedAt: iso("2026-04-09"),
+      detailUrl: "https://kits4less.com/product/tirzepatide-50mg-kit-of-10/",
+      notes:
+        "Main-site product page verified directly during the Kits4Less legacy-route recovery pass.",
+      fieldOrigins: {
+        productUrl: "vendor-site",
+        imageUrl: "vendor-site",
         weight: "vendor-site",
       },
     },
@@ -20996,18 +20996,18 @@ const localVendorProducts: VendorProduct[] = [
     peptideId: "pepti-retatrutide",
     slug: "kits4less-retatrutide-10mg-single-vial",
     name: "Retatrutide 10mg (Single Vial)",
-    productUrl: "https://staging.kits4less.com/product/retatrutide-10mg-single-vial/",
+    productUrl: "https://kits4less.com/product/retatrutide-10mg-single-vial/",
     imageUrl: "https://staging.kits4less.com/wp-content/uploads/2024/10/retatrutide-10mg-600x600.jpg",
     weight: "10mg / 1 vial",
-      importMeta: {
-        sourceSite: "staging.kits4less.com",
-        fetchedAt: iso("2026-04-09"),
-        detailUrl: "https://staging.kits4less.com/product/retatrutide-10mg-single-vial/",
-        notes:
-          "No current public main-site route was verified during the final Kits4Less legacy-resolution pass. Retained only as an archived staging capture, not current shelf coverage.",
-        fieldOrigins: {
-          productUrl: "vendor-site",
-          imageUrl: "vendor-site",
+    importMeta: {
+      sourceSite: "kits4less.com",
+      fetchedAt: iso("2026-04-09"),
+      detailUrl: "https://kits4less.com/product/retatrutide-10mg-single-vial/",
+      notes:
+        "Main-site product page verified directly during the Kits4Less legacy-route recovery pass.",
+      fieldOrigins: {
+        productUrl: "vendor-site",
+        imageUrl: "vendor-site",
         weight: "vendor-site",
       },
     },
@@ -21068,18 +21068,18 @@ const localVendorProducts: VendorProduct[] = [
     peptideId: "pep-semaglutide",
     slug: "kits4less-semaglutide-20mg-kit",
     name: "Semaglutide 20mg Kit of 10",
-    productUrl: "https://staging.kits4less.com/product/semaglutide-20mg-kit-of-10/",
+    productUrl: "https://kits4less.com/product/semaglutide-20mg-kit-of-10/",
     imageUrl: "https://staging.kits4less.com/wp-content/uploads/2024/04/open-box-with-branding-600x600.png",
     weight: "2mg / 10 vials",
-      importMeta: {
-        sourceSite: "staging.kits4less.com",
-        fetchedAt: iso("2026-04-09"),
-        detailUrl: "https://staging.kits4less.com/product/semaglutide-20mg-kit-of-10/",
-        notes:
-          "No current public main-site route was verified during the final Kits4Less legacy-resolution pass. Retained only as an archived staging capture, not current shelf coverage.",
-        fieldOrigins: {
-          productUrl: "vendor-site",
-          imageUrl: "vendor-site",
+    importMeta: {
+      sourceSite: "kits4less.com",
+      fetchedAt: iso("2026-04-09"),
+      detailUrl: "https://kits4less.com/product/semaglutide-20mg-kit-of-10/",
+      notes:
+        "Main-site product page verified directly during the Kits4Less legacy-route recovery pass.",
+      fieldOrigins: {
+        productUrl: "vendor-site",
+        imageUrl: "vendor-site",
         weight: "vendor-site",
       },
     },
@@ -21140,18 +21140,18 @@ const localVendorProducts: VendorProduct[] = [
     peptideId: "pep-bpc157",
     slug: "kits4less-bpc157-100mg-kit",
     name: "BPC-157 100mg Kit of 10",
-    productUrl: "https://staging.kits4less.com/product/bpc-157-100mg-kit-10-x-10mg/",
+    productUrl: "https://kits4less.com/product/bpc-157-100mg-kit-10-x-10mg/",
     imageUrl: "https://staging.kits4less.com/wp-content/uploads/2024/04/open-box-with-branding-600x600.png",
     weight: "10x10mg vials",
-      importMeta: {
-        sourceSite: "staging.kits4less.com",
-        fetchedAt: iso("2026-04-09"),
-        detailUrl: "https://staging.kits4less.com/product/bpc-157-100mg-kit-10-x-10mg/",
-        notes:
-          "No current public main-site route was verified during the final Kits4Less legacy-resolution pass. Retained only as an archived staging capture, not current shelf coverage.",
-        fieldOrigins: {
-          productUrl: "vendor-site",
-          imageUrl: "vendor-site",
+    importMeta: {
+      sourceSite: "kits4less.com",
+      fetchedAt: iso("2026-04-09"),
+      detailUrl: "https://kits4less.com/product/bpc-157-100mg-kit-10-x-10mg/",
+      notes:
+        "Main-site product page verified directly during the Kits4Less legacy-route recovery pass.",
+      fieldOrigins: {
+        productUrl: "vendor-site",
+        imageUrl: "vendor-site",
         weight: "vendor-site",
       },
     },
@@ -21212,18 +21212,18 @@ const localVendorProducts: VendorProduct[] = [
     peptideId: "pep-tirzepatide",
     slug: "kits4less-tirzepatide-300mg-kit",
     name: "Tirzepatide 300mg Kit of 10",
-    productUrl: "https://staging.kits4less.com/product/tirzepatide-300mg-kit-of-10/",
+    productUrl: "https://kits4less.com/product/tirzepatide-300mg-kit-of-10/",
     imageUrl: "https://staging.kits4less.com/wp-content/uploads/2024/04/open-box-with-branding-600x600.png",
     weight: "30mg / 10 vials",
-      importMeta: {
-        sourceSite: "staging.kits4less.com",
-        fetchedAt: iso("2026-04-09"),
-        detailUrl: "https://staging.kits4less.com/product/tirzepatide-300mg-kit-of-10/",
-        notes:
-          "No current public main-site route was verified during the final Kits4Less legacy-resolution pass. Retained only as an archived staging capture, not current shelf coverage.",
-        fieldOrigins: {
-          productUrl: "vendor-site",
-          imageUrl: "vendor-site",
+    importMeta: {
+      sourceSite: "kits4less.com",
+      fetchedAt: iso("2026-04-09"),
+      detailUrl: "https://kits4less.com/product/tirzepatide-300mg-kit-of-10/",
+      notes:
+        "Main-site product page verified directly during the Kits4Less legacy-route recovery pass.",
+      fieldOrigins: {
+        productUrl: "vendor-site",
+        imageUrl: "vendor-site",
         weight: "vendor-site",
       },
     },
@@ -21260,17 +21260,17 @@ const localVendorProducts: VendorProduct[] = [
     peptideId: "pepti-glutathione",
     slug: "kits4less-glutathione-6000mg-kit",
     name: "Glutathione 6000mg Kit of 10",
-    productUrl: "https://staging.kits4less.com/product/glutathione-6000mg-kit-of-10/?add-to-cart=3979",
+    productUrl: "https://kits4less.com/product/glutathione-6000mg-kit-of-10/",
     weight: "10x600mg vials",
-      importMeta: {
-        sourceSite: "staging.kits4less.com",
-        fetchedAt: iso("2026-04-09"),
-        detailUrl: "https://staging.kits4less.com/product/glutathione-6000mg-kit-of-10/?add-to-cart=3979",
-        notes:
-          "No current public main-site route was verified during the final Kits4Less legacy-resolution pass. Retained only as an archived staging capture, not current shelf coverage.",
-        fieldOrigins: {
-          productUrl: "vendor-site",
-          weight: "vendor-site",
+    importMeta: {
+      sourceSite: "kits4less.com",
+      fetchedAt: iso("2026-04-09"),
+      detailUrl: "https://kits4less.com/product/glutathione-6000mg-kit-of-10/",
+      notes:
+        "Main-site product page verified directly during the Kits4Less legacy-route recovery pass.",
+      fieldOrigins: {
+        productUrl: "vendor-site",
+        weight: "vendor-site",
       },
     },
     createdAt: iso("2026-03-23"),
