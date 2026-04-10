@@ -9848,7 +9848,7 @@ export const peptides: PeptideCompound[] = [
       "Chronic-ischemia support framing",
     ],
     relatedPeptideIds: ["pep-pinealon", "pepti-cerebrolysin", "pep-semax", "pep-epitalon"],
-    sourceIds: ["src-pubmed", "src-ruo-bio"],
+    sourceIds: ["src-pubmed", "src-ruo-bio", "src-tanner-tattered", "src-vigorous-steve"],
     vendorIds: ["vendor-ruo-bio"],
     references: [
       ref(
@@ -9861,6 +9861,65 @@ export const peptides: PeptideCompound[] = [
       { label: "Family", value: "Bioregulatory tetrapeptide" },
       { label: "Topic Fit", value: "Cognition / longevity" },
       { label: "Coverage", value: "Emerging" },
+    ],
+    doseGuides: [
+      {
+        id: "guide-cortagen-oral",
+        name: "Oral guidance",
+        description:
+          "Public discussion usually treats Cortagen as a short oral bioregulator course used for cortical-resilience comparison rather than proof of a broad anti-aging or nootropic answer.",
+        administrationMethod: {
+          id: "admin-oral",
+          name: "Oral",
+          description: "Capsule or measured oral use for bounded bioregulator comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-cortagen-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "low",
+            description:
+              "Educational midpoint for a fixed Cortagen serving when comparing cortical-resilience and chronic-ischemia narratives without overstating the regional evidence base.",
+            notes:
+              "Interpret the result through clarity, mental fatigue, and steady-day resilience rather than reading tissue-specific brain language as proof of broad cognitive benefit.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-cortagen-standard",
+              name: "Once daily course",
+              frequency: "1x daily",
+              timing: "At a consistent daily time",
+              duration: "10-30 days",
+              instructions:
+                "Keep the review window stable and resist attributing every early change in calmness, attention, or sleep quality to the compound before the full course is compared against baseline.",
+            },
+            sideEffects: [
+              {
+                id: "effect-cortagen-dulling",
+                name: "Dulling or flatness",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Neurological",
+                description:
+                  "A calmer-feeling bioregulator course can drift into reduced sharpness or flatter motivation if the user is reading more into the signal than the evidence supports.",
+              },
+              {
+                id: "effect-cortagen-headache",
+                name: "Headache or stomach friction",
+                severityLevel: "low",
+                frequency: "occasional",
+                category: "Systemic",
+                description:
+                  "Mild headache, stomach discomfort, or a vague off-feeling can show up during short oral bioregulator comparisons.",
+              },
+            ],
+          },
+        ],
+      },
     ],
     compoundGuide: {
       storage: [
@@ -16537,6 +16596,52 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-cortagen-fit",
+    slug: "cortagen-fit",
+    title: "Cortagen Fit: Cortical-Resilience Curiosity, Brain-Fog Friction, and the Wrong-Question Problem",
+    sourceId: "src-vigorous-steve",
+    sourceSite: "Vigorous Steve",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/cortagen-fit",
+    publishedAt: iso("2025-11-19"),
+    tags: ["cortagen", "bioregulator", "cognition", "fit"],
+    categoryIds: ["cat-cognition"],
+    topicIds: ["topic-cognition", "topic-longevity", "topic-pharmacology"],
+    summary:
+      "Frames Cortagen around fit first: whether the user is actually solving cortical-resilience, brain-fog, or recovery-friction questions instead of borrowing broad confidence from tissue-specific brain-support language.",
+    excerpt:
+      "A cortex-specific story becomes noise quickly when the real bottleneck is still vague.",
+    bodyText:
+      "This practical note treats Cortagen as a fit question rather than an automatic cognition answer. It focuses on brain-fog friction, calmness versus sharpness, slow-burn resilience narratives, and why public educational framing should keep cortical bioregulator language tied to narrow questions instead of broad nootropic optimism.",
+    relatedPeptideIds: ["pepti-cortagen", "pep-pinealon", "pepti-cerebrolysin"],
+    relatedTopicIds: ["topic-cognition", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2025-11-19"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "art-cortagen-escalation",
+    slug: "cortagen-escalation",
+    title: "Cortagen Escalation: When Cortex-Specific Language Starts Replacing Clear Monitoring",
+    sourceId: "src-tanner-tattered",
+    sourceSite: "Tattered",
+    author: "Editorial Desk",
+    url: "https://example.local/articles/cortagen-escalation",
+    publishedAt: iso("2025-11-20"),
+    tags: ["cortagen", "bioregulator", "escalation", "cognition"],
+    categoryIds: ["cat-cognition"],
+    topicIds: ["topic-cognition", "topic-longevity", "topic-pharmacology"],
+    summary:
+      "Keeps Cortagen grounded in escalation logic, especially the temptation to let cortical-biostimulation language outrun what day-to-day resilience, focus, and fatigue tracking can actually support.",
+    excerpt:
+      "The compound gets less honest the moment tissue-specific language starts standing in for monitoring quality.",
+    bodyText:
+      "This creator-backed note organizes Cortagen around escalation discipline. It focuses on slow-burn expectations, flatter-than-expected cognition signals, fatigue spillover, and why public educational framing should explain what the regional evidence cannot settle instead of treating a cortex-specific story like proof of broad benefit.",
+    relatedPeptideIds: ["pepti-cortagen", "pep-pinealon", "pepti-cerebrolysin"],
+    relatedTopicIds: ["topic-cognition", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2025-11-20"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-prostamax-pubmed-context",
     slug: "prostamax-pubmed-context",
     title: "PubMed Context: Prostamax, Prostate Bioregulator Claims, and Why Urinary-Support Language Needs Tighter Boundaries",
@@ -20755,6 +20860,25 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-cortagen-boundaries",
+    slug: "cortagen-boundaries",
+    title: "Cortagen Boundaries: Cortical-Resilience Curiosity, Slow-Burn Drift, and the Problem With Calling Bioregulators Clean",
+    sourceId: "src-vigorous-steve",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-cortagen-boundaries",
+    channelName: "Vigorous Steve",
+    publishedAt: iso("2025-11-21"),
+    transcriptText:
+      "The cortex-support story is not the whole result. If the course feels calmer but the person still cannot define whether fatigue, clarity, or resilience improved, the compound may be borrowing confidence from tissue-specific language instead of clean fit.",
+    summary:
+      "Transcript placeholder on Cortagen with emphasis on cortical-resilience boundaries, slow-burn monitoring, flatness-versus-clarity tradeoffs, and evidence-discipline.",
+    tags: ["cortagen", "bioregulator", "cognition", "resilience"],
+    topicIds: ["topic-cognition", "topic-longevity", "topic-pharmacology"],
+    relatedPeptideIds: ["pepti-cortagen", "pep-pinealon", "pepti-cerebrolysin"],
+    createdAt: iso("2025-11-21"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-nephrilin-boundaries",
     slug: "nephrilin-boundaries",
     title: "Nephrilin Boundaries: Burn-Trauma Curiosity, Injection Burden, and the Problem With Calling Stress Peptides Proven Recovery Tools",
@@ -21289,6 +21413,45 @@ export const sourceCitations: SourceCitation[] = [
     entityId: "trt-emoxypine-boundaries",
     label: "Emoxypine boundaries",
     excerpt: "If calmness turns into dulling and fatigue creeps higher, the compound may be borrowing confidence from regional neuroprotection language instead of clean fit.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-cortagen-pubmed-context",
+    sourceId: "src-pubmed",
+    entityType: "article",
+    entityId: "art-cortagen-pubmed-context",
+    label: "PubMed context for Cortagen",
+    excerpt: "A tissue-targeted neuroprotection story is not the same thing as settled cognition or resilience confidence once the evidence base is examined closely.",
+    url: "https://pubmed.ncbi.nlm.nih.gov/21476278/",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-cortagen-fit",
+    sourceId: "src-vigorous-steve",
+    entityType: "article",
+    entityId: "art-cortagen-fit",
+    label: "Cortagen fit",
+    excerpt: "A cortex-specific story becomes noise quickly when the real bottleneck is still vague.",
+    url: "https://example.local/articles/cortagen-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-cortagen-escalation",
+    sourceId: "src-tanner-tattered",
+    entityType: "article",
+    entityId: "art-cortagen-escalation",
+    label: "Cortagen escalation",
+    excerpt: "The compound gets less honest the moment tissue-specific language starts standing in for monitoring quality.",
+    url: "https://example.local/articles/cortagen-escalation",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-cortagen-boundaries",
+    sourceId: "src-vigorous-steve",
+    entityType: "transcript",
+    entityId: "trt-cortagen-boundaries",
+    label: "Cortagen boundaries",
+    excerpt: "If fatigue, clarity, or resilience still cannot be defined clearly, the compound may be borrowing confidence from tissue-specific language instead of clean fit.",
     createdAt: iso("2026-04-10"),
   },
   {
