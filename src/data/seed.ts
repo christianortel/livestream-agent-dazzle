@@ -9711,6 +9711,95 @@ export const peptides: PeptideCompound[] = [
     updatedAt: iso("2026-04-09"),
   },
   {
+    id: "pepti-cortagen",
+    slug: "cortagen",
+    name: "Cortagen",
+    aliases: ["AEDP", "Ala-Glu-Asp-Pro", "Cortex bioregulator peptide"],
+    summary:
+      "Tetrapeptide bioregulator tracked for cortical neuroprotection, cognition, and resilience-oriented research while keeping the confidence narrower than the tissue-specific brain-support story often makes it sound.",
+    overview:
+      "Useful as a first-class cognition and longevity-adjacent bioregulator entity so RUO.bio shelf coverage does not stop at a named extra when the underlying compound identity is real and already lives inside the broader Khavinson-style neuroregulation lane.",
+    mechanism:
+      "Usually framed through the Ala-Glu-Asp-Pro tetrapeptide sequence, cortical tissue signaling, oxidative-stress moderation, and ischemia-adjacent neuroprotection narratives rather than acute nootropic or stimulant-like effects.",
+    sequence: "AEDP",
+    categoryIds: ["cat-immune", "cat-cognition"],
+    topicIds: ["topic-longevity", "topic-cognition", "topic-pharmacology"],
+    tagIds: ["bioregulator", "neuroprotection", "cognition"],
+    researchApplications: [
+      "Cortical neuroprotection review",
+      "Bioregulator cognition context",
+      "Chronic-ischemia support framing",
+    ],
+    relatedPeptideIds: ["pep-pinealon", "pepti-cerebrolysin", "pep-semax", "pep-epitalon"],
+    sourceIds: ["src-pubmed", "src-ruo-bio"],
+    vendorIds: ["vendor-ruo-bio"],
+    references: [
+      ref(
+        "Cortexin and cortagen in chronic brain ischemia",
+        "https://pubmed.ncbi.nlm.nih.gov/21476278/",
+      ),
+      ref("RUO.bio Cortagen shelf route", "https://ruo.bio/product/cortagen/", "vendor"),
+    ],
+    quickFacts: [
+      { label: "Family", value: "Bioregulatory tetrapeptide" },
+      { label: "Topic Fit", value: "Cognition / longevity" },
+      { label: "Coverage", value: "Emerging" },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+        { label: "Format handling", value: "Short oral bioregulator capsule format; keep sealed between uses and away from humidity" },
+      ],
+      protocolFacts: [
+        { label: "Typical frequency", value: "Once daily" },
+        { label: "Typical cycle", value: "10-30 days" },
+        { label: "Route", value: "Oral" },
+        { label: "Guardrail", value: "Neuroprotection framing should stay slower and narrower than the broad brain-support story often wrapped around it" },
+      ],
+      researchIndications: [
+        { label: "Cortical neuroprotection context", status: "Primary use case" },
+        { label: "Cognition and resilience support", status: "Commonly discussed" },
+        { label: "Longevity crossover", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "cortagen-step-1",
+          title: "Treat as a ready oral product",
+          detail: "Cortagen is generally handled as an oral bioregulator capsule rather than a lyophilized injectable that needs reconstitution.",
+        },
+        {
+          id: "cortagen-step-2",
+          title: "Keep the question narrow",
+          detail: "Judge the run against cortical resilience, cognition, or neuroprotection questions that can actually be observed instead of broad anti-aging or recovery certainty.",
+        },
+        {
+          id: "cortagen-step-3",
+          title: "Track the timeline honestly",
+          detail: "Short bioregulator courses are easy to oversell early, so compare against a defined baseline instead of first-week enthusiasm.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "~6-10 hrs",
+        clearance: "~24 hrs",
+        window: "24h",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 54 },
+          { hour: 3, relativeLevel: 100 },
+          { hour: 8, relativeLevel: 48 },
+          { hour: 16, relativeLevel: 16 },
+          { hour: 24, relativeLevel: 4 },
+        ],
+        referenceLabel: "Oral bioregulator cortical-support timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
+    featured: false,
+    createdAt: iso("2026-04-10"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "pep-ll37",
     slug: "ll-37",
     name: "LL-37",
@@ -14414,6 +14503,29 @@ export const articles: Article[] = [
     relatedTopicIds: ["topic-cognition", "topic-pharmacology"],
     createdAt: iso("2026-04-09"),
     updatedAt: iso("2026-04-09"),
+  },
+  {
+    id: "art-cortagen-pubmed-context",
+    slug: "cortagen-pubmed-context",
+    title: "PubMed Context: Cortagen, Chronic Brain Ischemia, and Why Cortex-Specific Bioregulator Language Needs Tighter Boundaries",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/21476278/",
+    publishedAt: iso("2025-11-15"),
+    tags: ["pubmed", "cortagen", "bioregulator", "cognition", "ischemia"],
+    categoryIds: ["cat-cognition"],
+    topicIds: ["topic-cognition", "topic-longevity", "topic-pharmacology"],
+    summary:
+      "Maps cortagen into the literature around chronic-brain-ischemia recovery, oxidative-stress moderation, and cortical bioregulator signaling while keeping the evidence much narrower than the tissue-specific brain-support story can make it sound.",
+    excerpt:
+      "A tissue-targeted neuroprotection story is not the same thing as settled cognition or resilience confidence once the evidence base is examined closely.",
+    bodyText:
+      "This literature-map record organizes the public questions around cortagen: how much of the interest comes from cortical bioregulator and chronic-ischemia narratives, how much of the evidence is still regional and translation-limited, where oxidative-stress and recovery signals look more promising than broad cognition claims, and why a public knowledge base should treat cortagen as an emerging neuroprotection-oriented compound rather than a general-purpose nootropic certainty.",
+    relatedPeptideIds: ["pepti-cortagen", "pep-pinealon", "pepti-cerebrolysin"],
+    relatedTopicIds: ["topic-cognition", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2026-04-10"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "art-estrogen-context",

@@ -144,6 +144,7 @@ export const VENDOR_ALIAS_MAP = {
   "ruo-bio": {
     ...GLOBAL_ALIAS_MAP,
     "cerebroprotein hydrolysate": "pepti-cerebrolysin",
+    cortagen: "pepti-cortagen",
     "emoxypine succinate": "pepti-emoxypine-succinate",
     emoxypine: "pepti-emoxypine-succinate",
     meldonium: "pepti-meldonium",
