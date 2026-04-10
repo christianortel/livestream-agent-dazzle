@@ -14145,20 +14145,130 @@ export const peptides: PeptideCompound[] = [
     slug: "tesofensine-dihexa-blend",
     name: "Tesofensine / Dihexa Blend",
     aliases: ["Tesofensine Dihexa"],
-    summary: "Experimental cognition-and-appetite stack tracked for named dual-active shelf coverage.",
-    overview: "Useful as a public stack entity when vendors sell tesofensine and dihexa together as a single product.",
-    mechanism: "Usually discussed through appetite suppression, focus, and experimental drive narratives.",
+    summary:
+      "Experimental cognition-and-appetite stack tracked for named dual-active shelf coverage, while keeping the confidence much narrower than the cleaner-focus and easier-cutting story the label can imply.",
+    overview:
+      "Useful as a public stack entity when vendors sell Tesofensine and Dihexa together as a single product, especially for comparing whether the real question is appetite pressure, work-state friction, or a dual-active label that is being asked to carry more certainty than the evidence underneath it.",
+    mechanism:
+      "Usually discussed through appetite suppression, stimulant-like metabolic pressure, and experimental neuroplasticity narratives, with the key guardrail that combining Tesofensine and Dihexa does not by itself prove cleaner cognition, easier fat loss, or a better overall system once sleep, pulse, and next-day function are counted honestly.",
     categoryIds: ["cat-cognition", "cat-metabolic"],
     topicIds: ["topic-cognition", "topic-pharmacology"],
     tagIds: ["blend", "cognition", "diet-phase"],
     researchApplications: ["Stack mapping", "Experimental appetite / focus review"],
     relatedPeptideIds: ["pepti-tesofensine", "pepti-dihexa"],
-    sourceIds: ["src-alpha-biomed-labs", "src-mpmd"],
+    sourceIds: ["src-alpha-biomed-labs", "src-pubmed", "src-tanner-tattered", "src-nyle-nayga", "src-vigorous-steve"],
     references: [ref("Experimental stack overview", "https://pubmed.ncbi.nlm.nih.gov/")],
     quickFacts: [{ label: "Family", value: "Experimental stack" }, { label: "Topic Fit", value: "Focus / appetite" }, { label: "Coverage", value: "Low" }],
+    doseGuides: [
+      {
+        id: "guide-tesofensine-dihexa-blend-oral",
+        name: "Oral stack guidance",
+        description:
+          "Public discussion usually treats this as a fixed oral cognition-and-appetite stack rather than proof that combining Tesofensine and Dihexa automatically creates cleaner dieting, sharper focus, or better day-to-day performance.",
+        administrationMethod: {
+          id: "admin-oral",
+          name: "Oral",
+          description: "Capsule, tablet, or measured oral-liquid use for fixed stack comparison.",
+        },
+        recommended: true,
+        sortOrder: 1,
+        dosageOptions: [
+          {
+            id: "dose-tesofensine-dihexa-blend-standard",
+            name: "Standard",
+            amount: 1,
+            unit: "dose",
+            severityLevel: "medium",
+            description:
+              "Educational midpoint for a fixed Tesofensine / Dihexa serving when the vendor presents both actives as one cognition-oriented product.",
+            notes:
+              "Keep the interpretation tied to appetite pressure, work-state clarity, sleep cost, and cardiovascular drift instead of reading a dual-active label as proof of broad leverage.",
+            isDefault: true,
+            sortOrder: 1,
+            schedule: {
+              id: "schedule-tesofensine-dihexa-blend-standard",
+              name: "Morning review window",
+              frequency: "1x daily",
+              timing: "Morning only",
+              duration: "1-3 weeks",
+              instructions:
+                "Keep the stack early in the day, hold stimulants and diet structure reasonably steady, and reassess sleep, pulse, appetite, and next-day cognition before escalating.",
+            },
+            sideEffects: [
+              {
+                id: "effect-tesofensine-dihexa-blend-restless",
+                name: "Restlessness or overactivation",
+                severityLevel: "medium",
+                frequency: "occasional",
+                category: "Neurological",
+                description:
+                  "A dual cognition-and-appetite stack can feel sharper initially while also increasing internal pressure, restlessness, or jitter.",
+              },
+              {
+                id: "effect-tesofensine-dihexa-blend-sleep",
+                name: "Sleep and cardiovascular drift",
+                severityLevel: "moderate",
+                frequency: "occasional",
+                category: "Sleep",
+                description:
+                  "Late timing or aggressive interpretation can push appetite suppression, pulse, and sleep disruption further than the user can recover from cleanly.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Storage temp", value: "Store capsules, tablets, or oral-liquid formats in a cool, dry place away from heat, moisture, and direct light." },
+        { label: "Handling", value: "Keep the bottle sealed between uses and avoid casual overlap with extra stimulants or diet-phase agents that make the stack harder to judge honestly." },
+      ],
+      protocolFacts: [
+        { label: "Route", value: "Oral cognition and appetite stack" },
+        { label: "Typical cadence", value: "Once daily in an early-day review window" },
+        { label: "Guardrail", value: "Evidence remains thinner than the stack label suggests, so cognition and diet-phase language should stay educational and bounded." },
+      ],
+      researchIndications: [
+        { label: "Cognition and appetite stack comparison", status: "Primary use case" },
+        { label: "Diet-phase and work-state friction review", status: "Commonly discussed" },
+        { label: "Vendor shelf mapping", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "tesofensine-dihexa-step-1",
+          title: "Treat as a ready oral product",
+          detail: "This stack is generally handled as a fixed oral product rather than a lyophilized injectable protocol that needs mixing.",
+        },
+        {
+          id: "tesofensine-dihexa-step-2",
+          title: "Keep the intake conditions stable",
+          detail: "Hold stimulant overlap, food structure, and sleep timing reasonably steady so appetite and cognition shifts do not get misread.",
+        },
+        {
+          id: "tesofensine-dihexa-step-3",
+          title: "Track the cost, not just the signal",
+          detail: "If appetite gets flatter while pulse, sleep, or next-day clarity worsen, the stack may be buying momentum faster than it is buying a cleaner system.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 h",
+        halfLife: "Blend-specific human timing is not well established; practical judgment should follow same-day appetite, stimulation, and sleep cost instead of assuming a settled combined curve",
+        clearance: "Most meaningful appetite and cognition spillover should be reviewed within the same day and following night",
+        window: "Hours for appetite and work-state shifts, days for tolerance and sleep-cost review",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 0.57 },
+          { hour: 2.5, relativeLevel: 1 },
+          { hour: 6, relativeLevel: 0.46 },
+          { hour: 12, relativeLevel: 0.15 },
+        ],
+        referenceLabel: "Dual cognition-and-appetite stack timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
     featured: false,
     createdAt: iso("2025-01-26"),
-    updatedAt: iso("2026-03-30"),
+    updatedAt: iso("2026-04-10"),
   },
   {
     id: "pepti-vip-bpc157-blend",
@@ -17698,7 +17808,7 @@ export const articles: Article[] = [
     summary: "Maps Tesofensine into the literature around appetite suppression, monoamine reuptake inhibition, and the reason stimulant-like metabolic tools need tighter blood-pressure and sleep scrutiny than simple fat-loss language suggests.",
     excerpt: "An appetite tool is not automatically a clean body-composition tool once blood pressure, pulse, and sleep start becoming part of the cost.",
     bodyText: "This literature-map record organizes Tesofensine around the questions a public knowledge base should actually answer: appetite suppression versus adherence, monoamine-style stimulation, blood-pressure and pulse sensitivity, and the reason diet-phase compounds should be compared against simpler bottlenecks before they are treated like automatic leverage. It keeps the focus on evidence context instead of letting the conversation drift into generic hype about rapid weight-loss solutions.",
-    relatedPeptideIds: ["pepti-tesofensine", "pepti-cagrilintide", "pep-semaglutide", "pep-tirzepatide"],
+    relatedPeptideIds: ["pepti-tesofensine", "pepti-cagrilintide", "pep-semaglutide", "pep-tirzepatide", "pepti-tesofensine-dihexa-blend"],
     relatedTopicIds: ["topic-metabolic", "topic-diet-phase", "topic-insulin", "topic-pharmacology"],
     createdAt: iso("2025-06-12"),
     updatedAt: iso("2026-04-02"),
@@ -17718,7 +17828,7 @@ export const articles: Article[] = [
     summary: "Frames Tesofensine as a fit question first: whether the user actually needs appetite suppression, whether they can tolerate stimulant-like drag, and whether simpler diet-phase bottlenecks have already been addressed.",
     excerpt: "The appetite lever only looks clean until the person is suppressing hunger harder than they are solving recovery, sleep, or food-structure problems.",
     bodyText: "This creator-backed note treats Tesofensine as a bottleneck-fit problem rather than a magic cutting answer. It focuses on appetite control, stimulant-like cost, sleep spillover, cardiovascular awareness, and why public education should keep adherence, food structure, and easier metabolic fixes in the frame before stronger appetite-suppression compounds get marketed like they are the default solution.",
-    relatedPeptideIds: ["pepti-tesofensine", "pepti-cagrilintide", "pep-semaglutide", "pep-cardarine"],
+    relatedPeptideIds: ["pepti-tesofensine", "pepti-cagrilintide", "pep-semaglutide", "pep-cardarine", "pepti-tesofensine-dihexa-blend"],
     relatedTopicIds: ["topic-metabolic", "topic-diet-phase", "topic-insulin", "topic-pharmacology"],
     createdAt: iso("2025-08-21"),
     updatedAt: iso("2026-04-02"),
@@ -17738,7 +17848,7 @@ export const articles: Article[] = [
     summary: "Keeps Tesofensine grounded in escalation logic, especially the difference between useful appetite pressure and the point where sleep, mood, pulse, and adherence all start getting worse instead of better.",
     excerpt: "Escalation gets sloppy when appetite suppression is the only thing being measured and everything else that makes the diet phase sustainable is ignored.",
     bodyText: "This creator-backed note organizes Tesofensine around escalation discipline. It focuses on appetite suppression, body-composition expectations, pulse and blood-pressure awareness, sleep quality, and why a public knowledge site should define exactly what problem the user is solving before a more aggressive diet-phase tool is treated like proof that the whole metabolic plan is improving.",
-    relatedPeptideIds: ["pepti-tesofensine", "pepti-cagrilintide", "pep-semaglutide", "pep-aod9604"],
+    relatedPeptideIds: ["pepti-tesofensine", "pepti-cagrilintide", "pep-semaglutide", "pep-aod9604", "pepti-tesofensine-dihexa-blend"],
     relatedTopicIds: ["topic-metabolic", "topic-diet-phase", "topic-insulin", "topic-pharmacology"],
     createdAt: iso("2025-08-26"),
     updatedAt: iso("2026-04-02"),
@@ -20430,7 +20540,7 @@ export const transcripts: Transcript[] = [
     summary: "Transcript placeholder on Tesofensine with emphasis on appetite suppression, stimulant-like spillover, cardiovascular awareness, and escalation restraint.",
     tags: ["tesofensine", "appetite", "diet-phase", "stimulation"],
     topicIds: ["topic-metabolic", "topic-diet-phase", "topic-insulin", "topic-pharmacology"],
-    relatedPeptideIds: ["pepti-tesofensine", "pepti-cagrilintide", "pep-semaglutide", "pep-cardarine"],
+    relatedPeptideIds: ["pepti-tesofensine", "pepti-cagrilintide", "pep-semaglutide", "pep-cardarine", "pepti-tesofensine-dihexa-blend"],
     createdAt: iso("2025-09-03"),
     updatedAt: iso("2026-04-02"),
   },
