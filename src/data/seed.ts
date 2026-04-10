@@ -17119,6 +17119,52 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-valter-longo-fasting-fit",
+    slug: "valter-longo-fasting-fit",
+    title: "Fasting-Mimic Fit: Metformin, Epitalon, and the Difference Between Restriction Signaling and Readiness",
+    sourceId: "src-valter-longo",
+    sourceSite: "Valter Longo",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/valter-longo-fasting-fit",
+    publishedAt: iso("2025-11-18"),
+    tags: ["fasting", "longevity", "metformin", "epitalon"],
+    categoryIds: ["cat-immune", "cat-metabolic", "cat-sleep"],
+    topicIds: ["topic-longevity", "topic-metabolic", "topic-diet-phase"],
+    summary:
+      "Keeps fasting and longevity language grounded in diet structure, metabolic stability, and the difference between a clean restriction signal and a user who is actually ready for it.",
+    excerpt:
+      "A fasting story gets less honest the moment metabolic restraint starts sounding like a universal readiness signal.",
+    bodyText:
+      "This creator-backed note uses Metformin and Epitalon as bounded longevity examples inside a fasting-first conversation. It emphasizes diet-phase structure, metabolic stability, and why a public education site should distinguish between interesting fasting-mimic language and a real case for broader restriction, recovery, or anti-aging claims.",
+    relatedPeptideIds: ["pep-metformin", "pep-epitalon"],
+    relatedTopicIds: ["topic-longevity", "topic-metabolic", "topic-diet-phase"],
+    createdAt: iso("2025-11-18"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "art-valter-longo-longevity-boundaries",
+    slug: "valter-longo-longevity-boundaries",
+    title: "Longevity Boundaries: Pinealon, Metformin, and the Sleep-Recovery Cost of Chasing Healthspan Too Fast",
+    sourceId: "src-valter-longo",
+    sourceSite: "Valter Longo",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/valter-longo-longevity-boundaries",
+    publishedAt: iso("2025-11-24"),
+    tags: ["fasting", "longevity", "pinealon", "sleep"],
+    categoryIds: ["cat-cognition", "cat-immune", "cat-sleep"],
+    topicIds: ["topic-longevity", "topic-sleep-stress", "topic-cognition"],
+    summary:
+      "Pushes longevity discussion back toward sleep quality, recovery cost, and the mistake of treating every healthspan narrative like proof that more aggressive restriction or stacking is automatically better.",
+    excerpt:
+      "Healthspan language becomes less honest the moment every recovery problem gets reframed as proof that the protocol still needs to get harder.",
+    bodyText:
+      "This creator-backed note organizes Pinealon and Metformin around longevity-boundary logic. It focuses on sleep quality, recovery rhythm, cognition drift, and why a public knowledge site should keep fasting and healthspan narratives tied to bounded tradeoffs instead of letting broad anti-aging language stand in for practical readiness.",
+    relatedPeptideIds: ["pep-pinealon", "pep-metformin", "pep-epitalon"],
+    relatedTopicIds: ["topic-longevity", "topic-sleep-stress", "topic-cognition"],
+    createdAt: iso("2025-11-24"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -23132,6 +23178,28 @@ export const sourceCitations: SourceCitation[] = [
     excerpt:
       "Aging science becomes less honest the moment every cognition question starts borrowing confidence from the same healthspan story.",
     url: "https://example.local/articles/david-sinclair-cognition-boundaries",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-valter-longo-fasting-fit",
+    sourceId: "src-valter-longo",
+    entityType: "article",
+    entityId: "art-valter-longo-fasting-fit",
+    label: "Fasting-mimic fit",
+    excerpt:
+      "A fasting story gets less honest the moment metabolic restraint starts sounding like a universal readiness signal.",
+    url: "https://example.local/articles/valter-longo-fasting-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-valter-longo-longevity-boundaries",
+    sourceId: "src-valter-longo",
+    entityType: "article",
+    entityId: "art-valter-longo-longevity-boundaries",
+    label: "Longevity boundaries",
+    excerpt:
+      "Healthspan language becomes less honest the moment every recovery problem gets reframed as proof that the protocol still needs to get harder.",
+    url: "https://example.local/articles/valter-longo-longevity-boundaries",
     createdAt: iso("2026-04-10"),
   },
   {
