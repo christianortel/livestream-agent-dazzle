@@ -17280,6 +17280,29 @@ export const articles: Article[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "art-peptide-buddy-recovery-signal-fit",
+    slug: "peptide-buddy-recovery-signal-fit",
+    title: "Recovery Signal Fit: LL-37, VIP, and the Difference Between Interesting Inflammation Talk and a Clear Use Case",
+    sourceId: "src-peptide-buddy",
+    sourceSite: "Peptide Buddy",
+    author: "Study Review Editorial",
+    url: "https://example.local/articles/peptide-buddy-recovery-signal-fit",
+    publishedAt: iso("2025-12-13"),
+    tags: ["ll-37", "vip", "recovery", "gut inflammation", "immune"],
+    categoryIds: ["cat-immune", "cat-recovery"],
+    topicIds: ["topic-recovery", "topic-gut-inflammation", "topic-immune-support", "topic-pharmacology"],
+    summary:
+      "Frames LL-37 and VIP as narrow recovery and inflammation tools so peptide explainers stay tied to pattern, tissue context, and evidence limits instead of broad healing certainty.",
+    excerpt:
+      "Peptide study talk gets less honest the moment antimicrobial, anti-inflammatory, and repair language all start sounding like the same promise.",
+    bodyText:
+      "This study-review note organizes LL-37 and VIP around the questions that actually matter: immune signaling, gut-pattern context, tissue irritation, symptom friction, and why a peptide explainer source should separate mechanistic interest from the much bigger claim that a recovery peptide is automatically solving the whole inflammatory problem.",
+    relatedPeptideIds: ["pep-ll37", "pepti-vip", "pepti-vip-bpc157-blend"],
+    relatedTopicIds: ["topic-recovery", "topic-gut-inflammation", "topic-immune-support", "topic-pharmacology"],
+    createdAt: iso("2025-12-13"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "art-focus-stability",
     slug: "focus-stability",
     title: "Focus Without Chaos: Notes on Semax, Selank, and Mental Load",
@@ -21127,6 +21150,44 @@ export const transcripts: Transcript[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "trt-peptide-buddy-sleep-rhythm-explainer",
+    slug: "peptide-buddy-sleep-rhythm-explainer",
+    title: "Sleep Rhythm Explainer: DSIP, Epitalon, and Why Night Protocols Need Tighter Questions",
+    sourceId: "src-peptide-buddy",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-peptide-buddy-sleep-rhythm-explainer",
+    channelName: "Peptide Buddy",
+    publishedAt: iso("2025-12-15"),
+    transcriptText:
+      "The useful question is not whether a sleep peptide sounds calming. The useful question is whether the problem is sleep timing, middle-of-the-night waking, recovery rhythm, or a bigger stress pattern that the peptide story is starting to disguise.",
+    summary:
+      "Transcript placeholder on DSIP and Epitalon with emphasis on sleep-rhythm fit, expectation control, and the difference between a night protocol explainer and a real resolution claim.",
+    tags: ["dsip", "epitalon", "sleep", "recovery rhythm", "explainer"],
+    topicIds: ["topic-sleep-stress", "topic-pharmacology", "topic-longevity"],
+    relatedPeptideIds: ["pep-dsip", "pep-epitalon", "pep-ipamorelin"],
+    createdAt: iso("2025-12-15"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "trt-peptide-buddy-focus-stack-explainer",
+    slug: "peptide-buddy-focus-stack-explainer",
+    title: "Focus Stack Explainer: Semax, Selank, and the Problem With Calling Every Peptide Nootropic Clean",
+    sourceId: "src-peptide-buddy",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-peptide-buddy-focus-stack-explainer",
+    channelName: "Peptide Buddy",
+    publishedAt: iso("2025-12-18"),
+    transcriptText:
+      "A peptide nootropic explainer only stays useful if it separates focus support, reduced internal noise, stimulation, and sleep cost. Once those start blending together, the clean-stack story gets much less honest.",
+    summary:
+      "Transcript placeholder on Semax and Selank with emphasis on focus-versus-calm fit, nootropic labeling discipline, and why peptide cognition stacks need tighter boundaries.",
+    tags: ["semax", "selank", "nootropics", "focus", "explainer"],
+    topicIds: ["topic-cognition", "topic-nootropics", "topic-pharmacology", "topic-sleep-stress"],
+    relatedPeptideIds: ["pep-semax", "pep-selank", "pepti-semax-selank-blend"],
+    createdAt: iso("2025-12-18"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "trt-vascular-pharma-boundaries",
     slug: "vascular-pharma-boundaries",
     title: "Vascular Pharmacology Boundaries: Fasudil, Riociguat, and the Cost After the Useful Window",
@@ -23429,6 +23490,39 @@ export const sourceCitations: SourceCitation[] = [
     timestamp: "00:11:04",
     excerpt:
       "Once erection support, timing, libido, anxiety, and endocrine drift get blended together, the acute tools start sounding broader than they really are.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-peptide-buddy-recovery-signal-fit",
+    sourceId: "src-peptide-buddy",
+    entityType: "article",
+    entityId: "art-peptide-buddy-recovery-signal-fit",
+    label: "Recovery signal fit",
+    excerpt:
+      "Peptide study talk gets less honest the moment antimicrobial, anti-inflammatory, and repair language all start sounding like the same promise.",
+    url: "https://example.local/articles/peptide-buddy-recovery-signal-fit",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-peptide-buddy-sleep-rhythm-explainer",
+    sourceId: "src-peptide-buddy",
+    entityType: "transcript",
+    entityId: "trt-peptide-buddy-sleep-rhythm-explainer",
+    label: "Sleep rhythm explainer",
+    timestamp: "00:09:18",
+    excerpt:
+      "The peptide story stops being useful the moment a vague stress pattern gets relabeled as a simple sleep-peptide problem.",
+    createdAt: iso("2026-04-10"),
+  },
+  {
+    id: "cit-peptide-buddy-focus-stack-explainer",
+    sourceId: "src-peptide-buddy",
+    entityType: "transcript",
+    entityId: "trt-peptide-buddy-focus-stack-explainer",
+    label: "Focus stack explainer",
+    timestamp: "00:07:46",
+    excerpt:
+      "Once focus support, calm, stimulation, and sleep cost get blended together, the clean peptide-nootropic story stops being clear.",
     createdAt: iso("2026-04-10"),
   },
   {
