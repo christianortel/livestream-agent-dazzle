@@ -9800,6 +9800,94 @@ export const peptides: PeptideCompound[] = [
     updatedAt: iso("2026-04-10"),
   },
   {
+    id: "pepti-prostamax",
+    slug: "prostamax",
+    name: "Prostamax",
+    aliases: ["Prostate bioregulator peptide complex", "Prostate-support bioregulator"],
+    summary:
+      "Organ-specific prostate bioregulator product tracked for urinary, reproductive, and prostate-support research while keeping the confidence narrower than the men's-health restoration story often attached to it.",
+    overview:
+      "Useful as a first-class reproductive and urinary-support entity so RUO.bio shelf coverage does not stop at a named extra when the underlying identity is a real prostate-bioregulator lane already adjacent to Prostatilen.",
+    mechanism:
+      "Usually framed through organ-specific peptide bioregulation, prostate-tissue support narratives, and inflammation-adjacent urinary-function context rather than through broad androgen-restoration or general male-vitality claims.",
+    categoryIds: ["cat-fertility", "cat-hormone"],
+    topicIds: ["topic-fertility", "topic-endocrine", "topic-sexual-health", "topic-pharmacology"],
+    tagIds: ["bioregulator", "prostate", "reproductive"],
+    researchApplications: [
+      "Prostate-support literature review",
+      "Urinary-function context",
+      "Reproductive bioregulator comparison",
+    ],
+    relatedPeptideIds: ["pepti-prostatilen", "pepti-testoluten", "pepti-zhenoluten"],
+    sourceIds: ["src-pubmed", "src-ruo-bio"],
+    vendorIds: ["vendor-ruo-bio"],
+    references: [
+      ref(
+        "Bioregulatory peptides in benign prostatic hyperplasia and chronic prostatitis",
+        "https://pubmed.ncbi.nlm.nih.gov/34251104/",
+      ),
+      ref("RUO.bio Prostamax shelf route", "https://ruo.bio/product/prostamax/", "vendor"),
+    ],
+    quickFacts: [
+      { label: "Family", value: "Organ-specific prostate bioregulator" },
+      { label: "Topic Fit", value: "Fertility / sexual health" },
+      { label: "Coverage", value: "Emerging" },
+    ],
+    compoundGuide: {
+      storage: [
+        { label: "Storage temp", value: "Room temperature, dry, and light-protected" },
+        { label: "Format handling", value: "Oral bioregulator capsule context; keep sealed between uses and away from humidity" },
+      ],
+      protocolFacts: [
+        { label: "Typical frequency", value: "Once daily" },
+        { label: "Typical cycle", value: "10-30 days" },
+        { label: "Route", value: "Oral" },
+        { label: "Guardrail", value: "Prostate-support and urinary-function language should stay narrower than the certainty often projected onto prostate bioregulator products" },
+      ],
+      researchIndications: [
+        { label: "Prostate and urinary-support context", status: "Primary use case" },
+        { label: "Men's-health and fertility curiosity", status: "Commonly discussed" },
+        { label: "Reproductive-aging crossover", status: "Supportive" },
+      ],
+      reconstitutionSteps: [
+        {
+          id: "prostamax-step-1",
+          title: "Treat it as a ready oral product",
+          detail: "Prostamax is generally framed as an oral prostate-bioregulator product rather than a lyophilized injectable that needs peptide-style vial preparation.",
+        },
+        {
+          id: "prostamax-step-2",
+          title: "Keep the prostate claim narrow",
+          detail: "Use Prostamax to answer a specific urinary or prostate-support question instead of a broad promise about restoring sexual function or reversing male aging.",
+        },
+        {
+          id: "prostamax-step-3",
+          title: "Judge against real symptom context",
+          detail: "Track urinary comfort, pelvic symptoms, and broader reproductive context instead of letting organ-specific prostate language stand in for dependable recovery confidence.",
+        },
+      ],
+      pharmacokinetics: {
+        peak: "1-3 hrs",
+        halfLife: "~6-10 hrs",
+        clearance: "~24 hrs",
+        window: "24h",
+        points: [
+          { hour: 0, relativeLevel: 0 },
+          { hour: 1, relativeLevel: 56 },
+          { hour: 3, relativeLevel: 100 },
+          { hour: 8, relativeLevel: 52 },
+          { hour: 16, relativeLevel: 18 },
+          { hour: 24, relativeLevel: 5 },
+        ],
+        referenceLabel: "Oral prostate-support bioregulator timing snapshot",
+      },
+    },
+    medicalDisclaimer: localResearchDisclaimer,
+    featured: false,
+    createdAt: iso("2026-04-10"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
     id: "pep-ll37",
     slug: "ll-37",
     name: "LL-37",
@@ -14524,6 +14612,29 @@ export const articles: Article[] = [
       "This literature-map record organizes the public questions around cortagen: how much of the interest comes from cortical bioregulator and chronic-ischemia narratives, how much of the evidence is still regional and translation-limited, where oxidative-stress and recovery signals look more promising than broad cognition claims, and why a public knowledge base should treat cortagen as an emerging neuroprotection-oriented compound rather than a general-purpose nootropic certainty.",
     relatedPeptideIds: ["pepti-cortagen", "pep-pinealon", "pepti-cerebrolysin"],
     relatedTopicIds: ["topic-cognition", "topic-longevity", "topic-pharmacology"],
+    createdAt: iso("2026-04-10"),
+    updatedAt: iso("2026-04-10"),
+  },
+  {
+    id: "art-prostamax-pubmed-context",
+    slug: "prostamax-pubmed-context",
+    title: "PubMed Context: Prostamax, Prostate Bioregulator Claims, and Why Urinary-Support Language Needs Tighter Boundaries",
+    sourceId: "src-pubmed",
+    sourceSite: "PubMed",
+    author: "Research Vault Literature Index",
+    url: "https://pubmed.ncbi.nlm.nih.gov/34251104/",
+    publishedAt: iso("2025-11-16"),
+    tags: ["pubmed", "prostamax", "prostate", "bioregulator", "sexual-health"],
+    categoryIds: ["cat-fertility", "cat-hormone"],
+    topicIds: ["topic-fertility", "topic-endocrine", "topic-sexual-health", "topic-pharmacology"],
+    summary:
+      "Maps Prostamax into the literature around prostate-support bioregulators, chronic-prostatitis and BPH narratives, and why urinary-function language needs tighter confidence limits than product identity usually implies.",
+    excerpt:
+      "Organ-specific prostate language is easy to oversell once it gets detached from the narrower urinary and symptom context the literature actually supports.",
+    bodyText:
+      "This literature-map record organizes the public questions around Prostamax: how much of the interest comes from prostate-support and urinary-function narratives, how much of the evidence is still regional and translation-limited, where chronic-prostatitis and BPH framing look more grounded than broad men's-health claims, and why a public knowledge base should treat Prostamax as a bounded prostate-bioregulator question rather than a dependable restoration shortcut.",
+    relatedPeptideIds: ["pepti-prostamax", "pepti-prostatilen", "pepti-testoluten"],
+    relatedTopicIds: ["topic-fertility", "topic-endocrine", "topic-sexual-health", "topic-pharmacology"],
     createdAt: iso("2026-04-10"),
     updatedAt: iso("2026-04-10"),
   },

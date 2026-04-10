@@ -167,6 +167,7 @@ export const VENDOR_ALIAS_MAP = {
     "fox04 dri": "pepti-foxo4-dri",
     pancragen: "pepti-pancragen",
     ovagen: "pepti-ovagen",
+    prostamax: "pepti-prostamax",
     humanin: "pepti-humanin",
     oxiracetam: "pepti-oxiracetam",
     mk677: "pepti-mk-677",

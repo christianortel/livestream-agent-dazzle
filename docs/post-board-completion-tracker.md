@@ -86,18 +86,18 @@ The product is only `100% complete` when all of the following are true:
     - needs fresh authenticated capture or a stronger local export before more safe remapping is possible
 
 - `RUO.bio`: `In progress`
-  - `92` mapped
-  - `5` unresolved
+  - `93` mapped
+  - `4` unresolved
   - unresolved split:
     - `1` `supply`
     - `2` `opaque`
-    - `2` readable named extras:
-      - `Prostamax`
+    - `1` readable named extra:
       - `Adamax`
   - note:
     - `Emoxypine Succinate` is now promoted into current source as a real compound with a direct PubMed context lane and RUO.bio shelf mapping
     - `Cortagen` is now promoted into current source as a real compound with a direct PubMed context lane and RUO.bio shelf mapping
-    - the remaining readable named extras are still real shelf items, but they do not yet exist as defensible local compound identities in current source
+    - `Prostamax` is now promoted into current source as a real compound with a direct PubMed context lane and RUO.bio shelf mapping
+    - the remaining readable named extra is still a real shelf item, but it does not yet exist as a defensible local compound identity in current source
     - the next safe recovery there is still new compound/evidence work, not another alias-only pass
 
 - `Injectify`: `In progress`
