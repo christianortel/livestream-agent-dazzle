@@ -11,6 +11,8 @@ export const CI_NODE_VERSION = 22;
 export const CI_JOB_TIMEOUT_MINUTES = 30;
 export const CI_CONCURRENCY_GROUP = "verify-complete-${{ github.workflow }}-${{ github.ref }}";
 export const CI_CANCEL_IN_PROGRESS = true;
+export const TRACKED_TREE_NESTED_ENV = "VERIFY_COMPLETE_TRACKED_TREE_NESTED";
+export const TRACKED_TREE_STEP_SCRIPT = "verify:tracked-tree";
 
 export const VERIFY_COMPLETE_STEPS = [
   {
@@ -56,6 +58,10 @@ export const VERIFY_COMPLETE_STEPS = [
   {
     name: "Public flow verification",
     script: "verify:public",
+  },
+  {
+    name: "Committed tracked-tree verification",
+    script: TRACKED_TREE_STEP_SCRIPT,
   },
 ];
 

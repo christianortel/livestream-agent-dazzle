@@ -1,8 +1,15 @@
 import { spawn } from "node:child_process";
 import process from "node:process";
-import { VERIFY_COMPLETE_STEPS, getNpmCommand } from "./verification-contract.mjs";
+import {
+  TRACKED_TREE_NESTED_ENV,
+  TRACKED_TREE_STEP_SCRIPT,
+  VERIFY_COMPLETE_STEPS,
+  getNpmCommand,
+} from "./verification-contract.mjs";
 
-const STEPS = VERIFY_COMPLETE_STEPS.map((step) => ({
+const STEPS = VERIFY_COMPLETE_STEPS.filter(
+  (step) => !(process.env[TRACKED_TREE_NESTED_ENV] === "1" && step.script === TRACKED_TREE_STEP_SCRIPT),
+).map((step) => ({
   ...step,
   command: getNpmCommand(),
   args: ["run", step.script],

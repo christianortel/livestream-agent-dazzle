@@ -75,6 +75,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run verify:detail-actions` passes on the final tree
 - `npm run verify:vendors` passes on the final tree
 - `npm run verify:workflow` passes on the final tree
+- `npm run verify:tracked-tree` passes on the final tree
 - browser QA passes on the main public journeys
 - broken-link and dead-action sweeps do not expose material public defects
 - `npm run verify:complete` passes as the canonical completion command
@@ -243,6 +244,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - detail action verification
     - tracked vendor page verification
     - public flow verification
+    - committed tracked-tree verification
   - this prevents manual verification drift by turning the final signoff path into one command
   - GitHub Actions now runs this same canonical command on pushes to `main` and on pull requests through:
     - [C:\Users\chris\Peptide-Wiki\.github\workflows\verify-complete.yml](/C:/Users/chris/Peptide-Wiki/.github/workflows/verify-complete.yml)
@@ -311,6 +313,16 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - all preview-bound verifier scripts still import from the shared preview runtime instead of drifting into private timeout and startup behavior
     - preview-bound verifier scripts still derive their step timeout from the shared runtime contract
   - this closes the remaining drift gap between the shared preview-runtime contract and the individual preview-based verifier scripts
+
+- `Committed tracked-tree verification`: `Done`
+  - repo-native tracked-tree verification now runs through `npm run verify:tracked-tree`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - the current committed tree can be materialized into a detached temporary worktree even when the primary worktree is dirty
+    - the canonical completion stack passes from that detached tracked-tree checkout
+    - recursive self-verification is skipped correctly inside the nested tracked-tree run
+    - temporary worktree and linked dependency cleanup complete after verification
+  - this closes the remaining gap between local dirty-worktree verification and the committed tree that GitHub actually tests
 
 - `Detail action verification`: `Done`
   - repo-native detail-action verification now runs through `npm run verify:detail-actions`
