@@ -8,6 +8,7 @@
     "server": "node server/local-companion.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "verify:complete": "node scripts/verify-complete.mjs",
     "verify:inventory": "node scripts/verify-vendor-inventory.mjs",
     "verify:public": "node scripts/verify-public-flows.mjs",
     "import:provided-corpus": "node scripts/build-provided-corpus.mjs",

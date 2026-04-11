@@ -70,6 +70,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run verify:inventory` passes on the final tree
 - browser QA passes on the main public journeys
 - broken-link and dead-action sweeps do not expose material public defects
+- `npm run verify:complete` passes as the canonical completion command
 
 ## Vendor Inventory Audit Rule
 
@@ -215,6 +216,15 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - `ActivePharm`, `OmegAmino`, `RUO.bio`, and `Injectify` unresolved-state policies have not drifted
   - this keeps the completion claim enforceable from code, not just tracker wording
 
+- `Canonical completion verification`: `Done`
+  - repo-native aggregate completion verification now runs through `npm run verify:complete`
+  - verified on `2026-04-11 -04:00`
+  - execution order is locked:
+    - vendor inventory verification
+    - production build verification
+    - public flow verification
+  - this prevents manual verification drift by turning the final signoff path into one command
+
 - `Browser verification`: `Done`
   - repo-native browser verification now runs through `npm run verify:public`
   - verified on `2026-04-11 -04:00`
@@ -239,8 +249,8 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 1. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export if new access becomes available
 2. rerun `npm run verify:inventory` after any vendor-ingestion or tracking change
 3. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-4. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
-5. rerun build and verification after any new ingestion pass or UI change
+4. use `npm run verify:complete` for final signoff after any non-trivial site change
+5. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
 
 ## Working Rule
 
