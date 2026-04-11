@@ -294,13 +294,14 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - repo-native CI-workflow verification now runs through `npm run verify:workflow`
   - verified on `2026-04-11 -04:00`
   - checks:
+    - the workflow still enforces a concurrency guard so redundant push/PR runs cancel older in-flight duplicates
     - the canonical GitHub Actions workflow file exists
     - CI still runs on both `ubuntu-latest` and `windows-latest`
     - Node `22` is still the enforced runtime
     - dependency installation still uses `npm ci`
     - Playwright Chromium install remains split correctly between Linux and non-Linux runners
     - the workflow still executes `npm run verify:complete` as the single canonical signoff command
-  - this closes the remaining workflow-drift gap between local verification logic and the repository CI contract
+  - this closes the remaining workflow-drift gap between local verification logic and the repository CI contract while also preventing unnecessary overlapping completion runs at the GitHub boundary
 
 - `Preview verification contract verification`: `Done`
   - repo-native preview-contract verification now runs through `npm run verify:preview-contract`

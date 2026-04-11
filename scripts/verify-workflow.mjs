@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import {
+  CI_CANCEL_IN_PROGRESS,
+  CI_CONCURRENCY_GROUP,
   CI_JOB_TIMEOUT_MINUTES,
   CI_MATRIX_OS,
   CI_NODE_VERSION,
@@ -24,6 +26,14 @@ function main() {
   const workflow = fs.readFileSync(WORKFLOW_PATH, "utf8");
 
   expectMatch(workflow, /^name:\s+Verify Complete/m, "workflow name");
+  expectMatch(
+    workflow,
+    new RegExp(
+      `concurrency:\\s*[\\s\\S]*?group:\\s*${CI_CONCURRENCY_GROUP.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\s\\S]*?cancel-in-progress:\\s+${String(CI_CANCEL_IN_PROGRESS)}`,
+      "m",
+    ),
+    "workflow concurrency guard",
+  );
   expectMatch(workflow, /runs-on:\s+\$\{\{\s*matrix\.os\s*\}\}/m, "matrix-based runner");
   expectMatch(
     workflow,
@@ -67,6 +77,8 @@ function main() {
     JSON.stringify(
       {
         workflowPath: WORKFLOW_PATH,
+        concurrencyGroup: CI_CONCURRENCY_GROUP,
+        cancelInProgress: CI_CANCEL_IN_PROGRESS,
         matrixOs: CI_MATRIX_OS,
         nodeVersion: CI_NODE_VERSION,
         canonicalCommand: "npm run verify:complete",
