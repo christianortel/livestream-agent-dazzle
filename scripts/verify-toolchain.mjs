@@ -1,8 +1,15 @@
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import path from "node:path";
 import process from "node:process";
-import { CI_NODE_VERSION, PACKAGE_ENGINES_NODE } from "./verification-contract.mjs";
+import {
+  CI_NODE_VERSION,
+  CI_NPM_MAJOR,
+  PACKAGE_ENGINES_NODE,
+  PACKAGE_ENGINES_NPM,
+  getNpmCommand,
+} from "./verification-contract.mjs";
 
 const require = createRequire(import.meta.url);
 const REPO_ROOT = process.cwd();
@@ -56,6 +63,25 @@ function main() {
       `package.json engines.node drifted. Expected "${PACKAGE_ENGINES_NODE}" but found "${pkg.engines?.node ?? "<missing>"}".`,
     );
   }
+  if (pkg.engines?.npm !== PACKAGE_ENGINES_NPM) {
+    fail(
+      `package.json engines.npm drifted. Expected "${PACKAGE_ENGINES_NPM}" but found "${pkg.engines?.npm ?? "<missing>"}".`,
+    );
+  }
+
+  const npmVersion = execFileSync(
+    process.platform === "win32" ? "cmd.exe" : getNpmCommand(),
+    process.platform === "win32" ? ["/c", getNpmCommand(), "-v"] : ["-v"],
+    {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  ).trim();
+  const npmMajor = Number.parseInt(npmVersion.split(".")[0] ?? "", 10);
+  if (!Number.isInteger(npmMajor) || npmMajor !== CI_NPM_MAJOR) {
+    fail(`Local npm major version drifted. Expected ${CI_NPM_MAJOR}.x but found ${npmVersion}.`);
+  }
 
   const tscPath = resolveBin("tsc");
   const vitePath = resolveBin("vite");
@@ -73,6 +99,9 @@ function main() {
         nodeVersion: process.versions.node,
         expectedNodeMajor: CI_NODE_VERSION,
         packageEnginesNode: PACKAGE_ENGINES_NODE,
+        npmVersion,
+        expectedNpmMajor: CI_NPM_MAJOR,
+        packageEnginesNpm: PACKAGE_ENGINES_NPM,
         nodeModules: NODE_MODULES_PATH,
         nodeModulesBin: NODE_MODULES_BIN_PATH,
         binaries: {

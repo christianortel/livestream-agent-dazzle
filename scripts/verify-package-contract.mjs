@@ -1,7 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { PACKAGE_ENGINES_NODE, REQUIRED_VERIFY_SCRIPT_NAMES } from "./verification-contract.mjs";
+import {
+  PACKAGE_ENGINES_NODE,
+  PACKAGE_ENGINES_NPM,
+  REQUIRED_VERIFY_SCRIPT_NAMES,
+} from "./verification-contract.mjs";
 
 const PACKAGE_PATH = path.resolve(process.cwd(), "package.json");
 
@@ -52,12 +56,18 @@ function main() {
       `package.json engines.node drifted. Expected "${PACKAGE_ENGINES_NODE}" but found "${pkg.engines?.node ?? "<missing>"}".`,
     );
   }
+  if (pkg.engines?.npm !== PACKAGE_ENGINES_NPM) {
+    fail(
+      `package.json engines.npm drifted. Expected "${PACKAGE_ENGINES_NPM}" but found "${pkg.engines?.npm ?? "<missing>"}".`,
+    );
+  }
 
   console.log(
     JSON.stringify(
       {
         packagePath: PACKAGE_PATH,
         packageEnginesNode: PACKAGE_ENGINES_NODE,
+        packageEnginesNpm: PACKAGE_ENGINES_NPM,
         verifiedScripts: REQUIRED_VERIFY_SCRIPT_NAMES,
       },
       null,
