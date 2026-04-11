@@ -48,6 +48,10 @@ export const VERIFY_COMPLETE_STEPS = [
     script: "verify:lockfile-contract",
   },
   {
+    name: "Package install contract verification",
+    script: "verify:install-contract",
+  },
+  {
     name: "CI workflow verification",
     script: "verify:workflow",
   },

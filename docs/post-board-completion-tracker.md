@@ -73,6 +73,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run verify:audit` passes on the final tree
 - `npm run verify:package-contract` passes on the final tree
 - `npm run verify:lockfile-contract` passes on the final tree
+- `npm run verify:install-contract` passes on the final tree
 - `npm run verify:links` passes on the final tree
 - `npm run verify:detail-actions` passes on the final tree
 - `npm run verify:vendors` passes on the final tree
@@ -257,6 +258,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - completion tracker verification
     - package script contract verification
     - package lockfile contract verification
+    - package install contract verification
     - CI workflow verification
     - preview verification contract verification
     - internal link verification
@@ -326,6 +328,15 @@ No tracked vendor-recovery lane is currently missing from the tracker.
       - `engines.node = 22.x`
       - `engines.npm = 10.x`
   - this closes the remaining drift gap where package metadata and lockfile metadata could diverge silently even though the runtime contract was already declared in `package.json`
+
+- `Package install contract verification`: `Done`
+  - repo-native install-contract verification now runs through `npm run verify:install-contract`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - the committed [C:\Users\chris\Peptide-Wiki\package.json](/C:/Users/chris/Peptide-Wiki/package.json) and [C:\Users\chris\Peptide-Wiki\package-lock.json](/C:/Users/chris/Peptide-Wiki/package-lock.json) still produce a valid npm install plan through:
+      - `npm ci --dry-run --ignore-scripts`
+    - installability is verified without mutating the worktree or executing package scripts
+  - this closes the remaining gap where manifest and lockfile metadata could still look aligned while the actual dependency graph had drifted into a broken install state
 
 - `CI workflow verification`: `Done`
   - repo-native CI-workflow verification now runs through `npm run verify:workflow`
@@ -430,14 +441,16 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 3. rerun `npm run verify:audit` after any compound, topic, creator, or evidence-lane change
 4. rerun `npm run verify:tracker` after any tracker edit or any source change that affects the documented completion snapshot
 5. rerun `npm run verify:package-contract` after any `package.json` verification-script change
-6. rerun `npm run verify:workflow` after any change to the canonical GitHub Actions workflow or completion command contract
-7. rerun `npm run verify:preview-contract` after any change to [C:\Users\chris\Peptide-Wiki\scripts\preview-runtime.mjs](/C:/Users/chris/Peptide-Wiki/scripts/preview-runtime.mjs) or any preview-bound verifier script
-8. rerun `npm run verify:links` after any navigation, route, or major page-content change
-9. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
-10. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
-11. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-12. use `npm run verify:complete` for final signoff after any non-trivial site change
-13. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+6. rerun `npm run verify:lockfile-contract` after any `package-lock.json`, package metadata, or runtime-contract change
+7. rerun `npm run verify:install-contract` after any dependency, lockfile, or install-surface change
+8. rerun `npm run verify:workflow` after any change to the canonical GitHub Actions workflow or completion command contract
+9. rerun `npm run verify:preview-contract` after any change to [C:\Users\chris\Peptide-Wiki\scripts\preview-runtime.mjs](/C:/Users/chris/Peptide-Wiki/scripts/preview-runtime.mjs) or any preview-bound verifier script
+10. rerun `npm run verify:links` after any navigation, route, or major page-content change
+11. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
+12. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
+13. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+14. use `npm run verify:complete` for final signoff after any non-trivial site change
+15. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
 
 ## Working Rule
 
