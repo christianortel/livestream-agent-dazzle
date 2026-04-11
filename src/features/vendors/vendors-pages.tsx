@@ -749,6 +749,19 @@ export function VendorDetailPage() {
       : vendor.slug === "algorx" && importedUnresolvedProducts
         ? "Public clinic treatments and stack rows are tracked separately whenever they do not belong as compound cards yet."
       : "Additional offerings tracked but not yet safe to show as mapped product cards";
+  const trackedRowClassBadges = [
+    importedShelfOnlyProducts
+      ? `${importedShelfOnlyProducts} Shelf-only treatment`
+      : null,
+    importedAdjacentTreatmentProducts
+      ? `${importedAdjacentTreatmentProducts} Adjacent treatment`
+      : null,
+    importedStackProducts ? `${importedStackProducts} Stack` : null,
+    importedFormulaCodedProducts ? `${importedFormulaCodedProducts} Formula-coded` : null,
+    importedSupplyProducts ? `${importedSupplyProducts} Supply` : null,
+    importedPrivateLabelProducts ? `${importedPrivateLabelProducts} Private-label` : null,
+    importedOpaqueProducts ? `${importedOpaqueProducts} Opaque` : null,
+  ].filter(Boolean) as string[];
   const vendorCoverage = getVendorCoverageSummary(data, vendor);
   const publicExactSlugProducts = Number(
     vendor.importMeta?.attributes?.publicExactSlugProducts ?? vendorCoverage.exactProducts,
@@ -901,6 +914,22 @@ export function VendorDetailPage() {
                   : ""}
               </div>
             </div>
+            {trackedRowClassBadges.length ? (
+              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
+                <div className="eyebrow">Tracked row classes</div>
+                <div className="mt-2">
+                  These labels keep clinic-only, adjacent, stack, supply, private-label, and opaque rows visible
+                  without implying they are all first-class mapped compound cards.
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {trackedRowClassBadges.map((label) => (
+                    <Badge key={label} variant="muted">
+                      {label}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm leading-7 text-cyan-50">
               Purity and COA visibility are shown here as public research signals. They help users compare transparency across suppliers, but they are not substitutes for independent testing or medical guidance.
             </div>

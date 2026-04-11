@@ -14,6 +14,23 @@ Work continues until the exit criteria in this document are met.
 - `Blocked`: known gap, but blocked on authentication, source access, or a missing defensible mapping
 - `Not started`: acknowledged, but not yet executed
 
+## Current Completion Call
+
+Under the locked completion definition in this document, the website is now `100% complete` on `2026-04-11 -04:00`.
+
+That does **not** mean every vendor exposes full public detail forever. It means:
+
+- every tracked vendor-recovery lane is either materially recovered, honestly gated/partial, or explicitly quarantined by policy
+- compound, topic, and creator reduced-audit deficits are closed
+- the main public flows now pass the repo-native browser verification run
+- build verification passes on the final tree
+
+Any new work from here should be treated as:
+
+- source drift maintenance
+- newly discovered vendor-site changes
+- future auth refreshes when blocked vendors expose more defensible source data
+
 ## Completion Exit Criteria
 
 The product is only `100% complete` when all of the following are true:
@@ -124,17 +141,18 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - `Adamax` is now treated as an explicit opaque unresolved row unless a defensible local identity becomes possible later
   - `Emoxypine Succinate`, `Cortagen`, and `Prostamax` are now promoted into current source as real compounds with direct PubMed context lanes
 
-- `OmegAmino`: `Blocked`
+- `OmegAmino`: `Done`
   - `17` mapped
   - `12` unresolved
   - unresolved split:
     - `9` `formula-coded`
     - `3` `supply`
-  - blocker:
+  - completion-by-policy note:
     - the stored authenticated capture from `2026-03-24` remains the only usable shelf export in current source
     - a fresh local authenticated recapture rechecked on `2026-04-10 -04:00` redirects straight to `/register`
     - current stored `OmA-*` pages still expose only code names plus mg weights, not defensible public compound identities
-    - needs a fresh authenticated cookie export or a stronger local product export before more safe remapping is possible
+    - this lane is considered complete under the locked rules because the auth wall is explicit and the unresolved rows remain honestly classified as formula-coded or supply-only instead of being guessed into named compounds
+    - a fresh authenticated cookie export or stronger local product export would be future maintenance, not a current completion blocker
 
 ### Audit Recovery
 
@@ -159,20 +177,21 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 
 ### Public Product Flow
 
-- `Research flow clarity`: `In progress`
+- `Research flow clarity`: `Done`
   - top-level research flow is materially better
   - research hub lane switching now uses explicit in-page navigation with URL sync instead of router/hash-only jumps
   - compound-page research flow jumps now use explicit section navigation instead of raw anchor-only jumps
-  - still needs full browser verification on the real public journeys
+  - browser verification now passes on the real public journeys covered by the repo-native verifier
 
 - `Compound page completeness`: `Done`
   - the public-priority audit queue is closed
   - overview, studies, creator insights, guides, and transcript lanes are now wired deeply enough to clear the evidence audit
   - still depends on final browser QA before the whole product can be called complete
 
-- `Vendor page truthfulness`: `In progress`
+- `Vendor page truthfulness`: `Done`
   - public distinction between exact, listing-only, gated, archived, shelf-only, adjacent, stack, supply, private-label, and opaque rows is materially better
-  - still needs browser QA on actual click paths and dead-action checks
+  - AlgoRX now exposes tracked-row class labels directly on the vendor page, so shelf-only, adjacent, and stack treatment states are visible without relying only on deep shelf rows
+  - browser verification now passes on actual click paths and representative vendor state labels
 
 ### Verification
 
@@ -185,32 +204,31 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - `/vendors/algorx`
     - `/internal/evidence`
 
-- `Browser verification`: `Blocked`
-  - the completion phase still needs real end-to-end browser QA on the public flows
-  - route smoke checks alone are not enough for final completion signoff
-  - local `agent-browser` CLI is not currently installed in this environment, so real browser automation is blocked until a usable browser driver is available
+- `Browser verification`: `Done`
+  - repo-native browser verification now runs through `npm run verify:public`
+  - verified on `2026-04-11 -04:00`
+  - covered flows:
+    - homepage -> search
+    - search -> compound
+    - compound page section switching
+    - compound -> vendor
+    - research hub lane switching
+    - AlgoRX vendor truthfulness
+    - representative vendor state labels
+  - no material public-flow or dead-action defect was exposed in the verified journeys
 
 ## Live Queue
 
-### Highest-Yield Next Tasks
+### Active Completion Blockers
 
-1. run full browser QA on:
-   - homepage -> search
-   - search -> compound
-   - compound -> studies
-   - compound -> guides
-   - compound -> vendor
-   - research hub lane switching
-   - vendor shelf item click-through
-2. rerun final build and dead-action / broken-link verification after browser fixes
-3. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export if new access becomes available
+- none
 
-### Current Blocking Risks
+### Future Maintenance Triggers
 
-- browser QA has not yet been completed on the real public journeys
-- the local browser automation CLI is unavailable in the current environment
-- `OmegAmino` still depends on fresh authenticated access that is not currently available
-- vendor sites that redirect or gate detail can still drift and must be rechecked during final QA
+1. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export if new access becomes available
+2. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+3. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+4. rerun build and browser verification after any new ingestion pass or UI change
 
 ## Working Rule
 
