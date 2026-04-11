@@ -137,6 +137,21 @@ export const GLOBAL_ALIAS_MAP = {
 };
 
 export const VENDOR_ALIAS_MAP = {
+  algorx: {
+    ...GLOBAL_ALIAS_MAP,
+    enclomiphene: "pep-enclomiphene",
+    sermorelin: "pep-sermorelin",
+    "nad+": "pepti-nad+",
+    glutathione: "pepti-glutathione",
+    "l carnitine": "pep-l-carnitine",
+    "l-carnitine": "pep-l-carnitine",
+    "pt 141": "pepti-pt-141",
+    "pt-141": "pepti-pt-141",
+    metformin: "pep-metformin",
+    "methylene blue": "pepti-methylene-blue",
+    oxytocin: "pepti-oxytocin",
+    vip: "pepti-vip",
+  },
   omegamino: {
     ...GLOBAL_ALIAS_MAP,
     glow: "pepti-ghkcu-bpc157-tb500-blend",

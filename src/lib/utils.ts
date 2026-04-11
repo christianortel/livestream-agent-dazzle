@@ -81,6 +81,13 @@ export function getVendorProductSourceTier(
   productUrl?: string,
 ): VendorProductSourceTier {
   if (
+    sourceSite === "algorx.ai" &&
+    Boolean(productUrl && /^https:\/\/algorx\.ai\/treatments\/?$/i.test(productUrl))
+  ) {
+    return "fallback";
+  }
+
+  if (
     Boolean(
       (sourceSite && /^staging\.kits4less\.com$/i.test(sourceSite)) ||
         (productUrl && /^https:\/\/staging\.kits4less\.com\/product\//i.test(productUrl)),

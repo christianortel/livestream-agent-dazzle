@@ -176,6 +176,15 @@ const isOpaqueVendorImportProduct = (vendorSlug: string, product: VendorImportBu
   return /^[a-z]?[a-f0-9]{9,}$/i.test(product.slug);
 };
 
+const isShelfOnlyVendorImportProduct = (product: VendorImportBundle["unresolvedProducts"][number]) =>
+  product.classification === "vendor-shelf-only-treatment";
+
+const isAdjacentTreatmentVendorImportProduct = (product: VendorImportBundle["unresolvedProducts"][number]) =>
+  product.classification === "adjacent-treatment";
+
+const isStackVendorImportProduct = (product: VendorImportBundle["unresolvedProducts"][number]) =>
+  product.classification === "stack" || /\bstack\b/i.test(`${product.name} ${product.slug}`);
+
 const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
   const unresolvedProducts = bundle.unresolvedProducts ?? [];
   const formulaCodedProducts = unresolvedProducts.filter(
@@ -183,15 +192,19 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
   );
   const supplyProducts = unresolvedProducts.filter((product) => product.classification === "supply");
   const blendProducts = unresolvedProducts.filter((product) =>
-    /\bblend\b/i.test(`${product.name} ${product.slug}`),
+    product.classification !== "stack" && /\bblend\b/i.test(`${product.name} ${product.slug}`),
   );
+  const stackProducts = unresolvedProducts.filter(isStackVendorImportProduct);
   const exosomeProducts = unresolvedProducts.filter((product) =>
     /\bexosome\b/i.test(`${product.name} ${product.slug}`),
   );
   const supportProducts = unresolvedProducts.filter((product) =>
     product.classification !== "supply" &&
+    product.classification !== "adjacent-treatment" &&
     /\b(b12|methylcobal|cream|serum|water|needle|pen|vitamin)\b/i.test(`${product.name} ${product.slug}`),
   );
+  const shelfOnlyProducts = unresolvedProducts.filter(isShelfOnlyVendorImportProduct);
+  const adjacentTreatmentProducts = unresolvedProducts.filter(isAdjacentTreatmentVendorImportProduct);
   const privateLabelProducts = unresolvedProducts.filter((product) =>
     isPrivateLabelVendorImportProduct(bundle.vendor, product),
   );
@@ -222,8 +235,11 @@ const summarizeUnresolvedVendorImportBundle = (bundle: VendorImportBundle) => {
     formulaCodedProducts: formulaCodedProducts.length,
     supplyProducts: supplyProducts.length,
     blendProducts: blendProducts.length,
+    stackProducts: stackProducts.length,
     exosomeProducts: exosomeProducts.length,
     supportProducts: supportProducts.length,
+    shelfOnlyProducts: shelfOnlyProducts.length,
+    adjacentTreatmentProducts: adjacentTreatmentProducts.length,
     privateLabelProducts: privateLabelProducts.length,
     opaqueProducts: opaqueProducts.length,
     readableUnresolvedProducts: Math.max(
@@ -263,6 +279,15 @@ const mergeGeneratedVendorImportMeta = (
     summary.blendProducts
       ? `${summary.blendProducts} blend-heavy listings remain intentionally unresolved instead of being forced into single-peptide mappings.`
       : null,
+    summary.stackProducts
+      ? `${summary.stackProducts} stack listings remain visible on the public shelf without being flattened into single-compound rows.`
+      : null,
+    summary.shelfOnlyProducts
+      ? `${summary.shelfOnlyProducts} public clinic treatments remain visible as vendor-shelf-only rows because they do not yet belong as first-class compound pages.`
+      : null,
+    summary.adjacentTreatmentProducts
+      ? `${summary.adjacentTreatmentProducts} adjacent treatment rows remain visible on the shelf without being treated as peptide compound cards.`
+      : null,
     summary.privateLabelProducts
       ? vendor.slug === "activepharm"
         ? `${summary.privateLabelProducts} remaining store entries are provider-only private-label shells with opaque identifiers, so they stay counted separately instead of being guessed into named compound rows.`
@@ -290,8 +315,11 @@ const mergeGeneratedVendorImportMeta = (
         importedFormulaCodedProducts: String(summary.formulaCodedProducts),
         importedSupplyProducts: String(summary.supplyProducts),
         importedBlendProducts: String(summary.blendProducts),
+        importedStackProducts: String(summary.stackProducts),
         importedExosomeProducts: String(summary.exosomeProducts),
         importedSupportProducts: String(summary.supportProducts),
+        importedShelfOnlyProducts: String(summary.shelfOnlyProducts),
+        importedAdjacentTreatmentProducts: String(summary.adjacentTreatmentProducts),
         importedPrivateLabelProducts: String(summary.privateLabelProducts),
         importedOpaqueProducts: String(summary.opaqueProducts),
         importedReadableUnresolvedProducts: String(summary.readableUnresolvedProducts),
@@ -20675,6 +20703,29 @@ export const articles: Article[] = [
     createdAt: iso("2025-11-06"),
     updatedAt: iso("2026-04-08"),
   },
+  {
+    id: "art-1st-detachment-endocrine-triage",
+    slug: "1st-detachment-endocrine-triage",
+    title: "1st Detachment Endocrine Triage: Enclomiphene, HCG, and Why Marker Review Beats Podcast-Level Certainty",
+    sourceId: "src-first-detachment",
+    sourceSite: "1st Detachment",
+    author: "Creator Editorial",
+    url: "https://example.local/articles/1st-detachment-endocrine-triage",
+    publishedAt: iso("2025-10-18"),
+    tags: ["enclomiphene", "hcg", "bloodwork", "endocrine"],
+    categoryIds: ["cat-endocrine", "cat-bloodwork", "cat-ped"],
+    topicIds: ["topic-endocrine", "topic-bloodwork", "topic-ped-education", "topic-fertility"],
+    summary:
+      "Frames enclomiphene and HCG around endocrine triage first: what the markers say, what timeline the user is actually on, and why long-form podcast confidence still has to collapse back into bloodwork and goal clarity.",
+    excerpt:
+      "The conversation gets less useful the moment the reset story sounds cleaner than the actual marker review.",
+    bodyText:
+      "This creator-backed note keeps endocrine recovery talk grounded in the variables that actually matter: suppression depth, fertility goals, timeline, bloodwork context, and whether enclomiphene or HCG is solving a defined problem or just making the conversation sound more sophisticated. It treats podcast-level confidence as a starting point, not a substitute for marker-first decision making.",
+    relatedPeptideIds: ["pep-enclomiphene", "pepti-hcg", "pepti-hmg"],
+    relatedTopicIds: ["topic-endocrine", "topic-bloodwork", "topic-ped-education", "topic-fertility"],
+    createdAt: iso("2025-10-18"),
+    updatedAt: iso("2026-04-11"),
+  },
 ];
 
 export const documents: Document[] = [
@@ -22455,9 +22506,78 @@ export const transcripts: Transcript[] = [
     createdAt: iso("2025-11-08"),
     updatedAt: iso("2026-04-08"),
   },
+  {
+    id: "trt-1st-detachment-bloodwork-triage",
+    slug: "1st-detachment-bloodwork-triage",
+    title: "1st Detachment Bloodwork Triage: Hematocrit, Lipids, and Why Marker Panic Makes the Stack Worse",
+    sourceId: "src-first-detachment",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-1st-detachment-bloodwork-triage",
+    channelName: "1st Detachment",
+    publishedAt: iso("2025-10-22"),
+    transcriptText:
+      "The bloodwork panel is not just a permission slip or a scare trigger. If hematocrit, lipids, blood pressure context, and symptom tracking are still vague, the stack usually gets more reactive faster than it gets smarter.",
+    summary:
+      "Transcript placeholder on bloodwork triage with emphasis on hematocrit, lipids, marker context, and why endocrine troubleshooting gets worse when podcast certainty outruns actual tracking.",
+    tags: ["bloodwork", "hematocrit", "lipids", "endocrine"],
+    topicIds: ["topic-bloodwork", "topic-endocrine", "topic-ped-education"],
+    relatedPeptideIds: ["pep-enclomiphene", "pepti-hcg", "pepti-tirzepatide"],
+    createdAt: iso("2025-10-22"),
+    updatedAt: iso("2026-04-11"),
+  },
+  {
+    id: "trt-1st-detachment-glp1-compliance-check",
+    slug: "1st-detachment-glp1-compliance-check",
+    title: "1st Detachment GLP-1 Compliance Check: Food Noise, Diet Phase, and Why More Suppression Is Not Always More Progress",
+    sourceId: "src-first-detachment",
+    platform: "YouTube",
+    sourceUrl: "https://youtube.com/watch?v=demo-1st-detachment-glp1-compliance-check",
+    channelName: "1st Detachment",
+    publishedAt: iso("2025-10-25"),
+    transcriptText:
+      "The appetite tool is not the whole diet phase. If food noise, output, GI tolerance, and recovery bandwidth are still vague, adding more suppression can clean up hunger while making the rest of the phase harder to manage honestly.",
+    summary:
+      "Transcript placeholder on GLP-1 adherence with emphasis on food noise, diet-phase logic, escalation restraint, and why compliance support still needs the surrounding basics to be coherent.",
+    tags: ["glp-1", "diet-phase", "appetite", "adherence"],
+    topicIds: ["topic-insulin", "topic-metabolic", "topic-diet-phase", "topic-training"],
+    relatedPeptideIds: ["pepti-semaglutide", "pepti-tirzepatide", "pep-metformin"],
+    createdAt: iso("2025-10-25"),
+    updatedAt: iso("2026-04-11"),
+  },
 ];
 
 export const sourceCitations: SourceCitation[] = [
+  {
+    id: "cit-1st-detachment-endocrine-triage",
+    sourceId: "src-first-detachment",
+    entityType: "article",
+    entityId: "art-1st-detachment-endocrine-triage",
+    label: "1st Detachment endocrine triage",
+    excerpt:
+      "The longer the recovery story gets, the more important it is to collapse it back into labs, goals, and timeline.",
+    url: "https://example.local/articles/1st-detachment-endocrine-triage",
+    createdAt: iso("2026-04-11"),
+  },
+  {
+    id: "cit-1st-detachment-bloodwork-triage",
+    sourceId: "src-first-detachment",
+    entityType: "transcript",
+    entityId: "trt-1st-detachment-bloodwork-triage",
+    label: "1st Detachment bloodwork triage",
+    excerpt:
+      "If the markers are still vague, the next stack decision is usually reacting to stress faster than it is reacting to evidence.",
+    createdAt: iso("2026-04-11"),
+  },
+  {
+    id: "cit-1st-detachment-glp1-compliance-check",
+    sourceId: "src-first-detachment",
+    entityType: "transcript",
+    entityId: "trt-1st-detachment-glp1-compliance-check",
+    label: "1st Detachment GLP-1 compliance check",
+    excerpt:
+      "Appetite suppression can clean up one part of the phase while the rest of the process is still noisy enough to hide the real bottleneck.",
+    createdAt: iso("2026-04-11"),
+  },
   {
     id: "cit-emoxypine-pubmed-context",
     sourceId: "src-pubmed",

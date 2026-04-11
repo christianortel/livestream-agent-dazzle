@@ -48,6 +48,7 @@ function unresolvedClassificationForRuoBio({ slug, title }) {
   const combined = `${title} ${slug}`.toLowerCase();
   if (/\bice\s*pack\b/.test(combined)) return "supply";
   if (/\baccess\s*code\b/.test(combined)) return "opaque";
+  if (/\badamax\b/.test(combined)) return "opaque";
   if (/^[a-z]+\d+[a-z0-9-]*$/i.test(slug)) return "opaque";
   return undefined;
 }

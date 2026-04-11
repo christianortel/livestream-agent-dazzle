@@ -89,7 +89,11 @@ export type PeptideVendorContextMode =
   | "missing"
   | "not-applicable";
 
-export type VendorDetailAccessMode = "public-detail" | "register-gated" | "provider-only";
+export type VendorDetailAccessMode =
+  | "public-detail"
+  | "public-listing-only"
+  | "register-gated"
+  | "provider-only";
 
 export interface VendorCoverageSummary {
   totalProducts: number;
@@ -428,6 +432,8 @@ export function getVendorDetailAccessMode(
   vendor: Pick<Vendor, "slug" | "importMeta">,
 ): VendorDetailAccessMode {
   const gate = vendor.importMeta?.attributes?.detailShellGate;
+  const detailSurface = vendor.importMeta?.attributes?.detailSurface;
+  if (detailSurface === "listing-only") return "public-listing-only";
   if (gate === "register") return "register-gated";
   if (gate === "provider-access" || vendor.slug === "activepharm") return "provider-only";
   return "public-detail";
@@ -437,6 +443,7 @@ export function getVendorDetailAccessLabel(
   vendor: Pick<Vendor, "slug" | "importMeta">,
 ) {
   const mode = getVendorDetailAccessMode(vendor);
+  if (mode === "public-listing-only") return "Public treatment listing";
   if (mode === "register-gated") return "Register-gated detail shell";
   if (mode === "provider-only") return "Provider-only detail shell";
   return "Public detail pages";
@@ -446,6 +453,9 @@ export function getVendorDetailAccessSummary(
   vendor: Pick<Vendor, "slug" | "importMeta">,
 ) {
   const mode = getVendorDetailAccessMode(vendor);
+  if (mode === "public-listing-only") {
+    return "Treatments are publicly listed on the current vendor surface, but stable per-item public detail routes were not broadly recoverable from the capture.";
+  }
   if (mode === "register-gated") {
     return "Exact product routes are public, but direct detail fetches currently resolve through the register shell.";
   }

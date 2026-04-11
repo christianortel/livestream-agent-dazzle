@@ -90,6 +90,7 @@ function getVendorAdjacentExtras(
 ) {
   return (
     Number(vendor.importMeta?.attributes?.importedSupportProducts ?? 0) +
+    Number(vendor.importMeta?.attributes?.importedAdjacentTreatmentProducts ?? 0) +
     Number(vendor.importMeta?.attributes?.importedExosomeProducts ?? 0)
   );
 }
@@ -110,6 +111,9 @@ function getVendorProductEvidenceModel(
     sourceTier === "legacy-exact" &&
     /No current public main-site route was verified/i.test(product.importMeta?.notes ?? "");
   const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
+  const listingOnlyDetail =
+    vendor.importMeta?.attributes?.detailSurface === "listing-only" ||
+    product.importMeta?.attributes?.detailSurface === "listing-only";
   const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
   const hasCoa = Boolean(product.certificateUrl);
   const hasExactPublicRoute = sourceTier === "exact";
@@ -169,6 +173,14 @@ function getVendorProductEvidenceModel(
     };
   }
 
+  if (listingOnlyDetail && !hasExactPublicRoute) {
+    return {
+      label: "Public treatment listing",
+      summary:
+        "This treatment is publicly listed on the live vendor page, but the current capture did not expose a stable per-item public detail route.",
+    };
+  }
+
   if (hasExactPublicRoute) {
     return {
       label: "Public product detail",
@@ -192,6 +204,9 @@ function getVendorProductPrimaryAction(
     sourceTier === "legacy-exact" &&
     /No current public main-site route was verified/i.test(product.importMeta?.notes ?? "");
   const detailRouteIsGated = productDetailRouteIsGated(product, vendor);
+  const listingOnlyDetail =
+    vendor.importMeta?.attributes?.detailSurface === "listing-only" ||
+    product.importMeta?.attributes?.detailSurface === "listing-only";
   const hasTestingHubEvidence = productHasTestingHubEvidence(product, testingHubUrl);
   if (detailRouteIsGated && hasTestingHubEvidence) {
     return {
@@ -215,6 +230,12 @@ function getVendorProductPrimaryAction(
     return {
       href: product.productUrl,
       label: "Open legacy route",
+    };
+  }
+  if (listingOnlyDetail) {
+    return {
+      href: product.importMeta?.listUrl ?? product.productUrl,
+      label: "Open listing",
     };
   }
   return {
@@ -670,8 +691,15 @@ export function VendorDetailPage() {
   const importedFormulaCodedProducts = Number(vendor.importMeta?.attributes?.importedFormulaCodedProducts ?? 0);
   const importedSupplyProducts = Number(vendor.importMeta?.attributes?.importedSupplyProducts ?? 0);
   const importedBlendProducts = Number(vendor.importMeta?.attributes?.importedBlendProducts ?? 0);
+  const importedStackProducts = Number(vendor.importMeta?.attributes?.importedStackProducts ?? 0);
   const importedExosomeProducts = Number(vendor.importMeta?.attributes?.importedExosomeProducts ?? 0);
   const importedSupportProducts = Number(vendor.importMeta?.attributes?.importedSupportProducts ?? 0);
+  const importedShelfOnlyProducts = Number(
+    vendor.importMeta?.attributes?.importedShelfOnlyProducts ?? 0,
+  );
+  const importedAdjacentTreatmentProducts = Number(
+    vendor.importMeta?.attributes?.importedAdjacentTreatmentProducts ?? 0,
+  );
   const importedPrivateLabelProducts = Number(vendor.importMeta?.attributes?.importedPrivateLabelProducts ?? 0);
   const importedOpaqueProducts = Number(vendor.importMeta?.attributes?.importedOpaqueProducts ?? 0);
   const adjacentExtras = getVendorAdjacentExtras(vendor);
@@ -690,6 +718,9 @@ export function VendorDetailPage() {
   const unresolvedBadgeParts = [
     importedFormulaCodedProducts ? `${importedFormulaCodedProducts} formula-coded rows` : null,
     importedSupplyProducts ? `${importedSupplyProducts} supply rows` : null,
+    importedShelfOnlyProducts ? `${importedShelfOnlyProducts} shelf-only treatments` : null,
+    importedAdjacentTreatmentProducts ? `${importedAdjacentTreatmentProducts} adjacent treatments` : null,
+    importedStackProducts ? `${importedStackProducts} stacks` : null,
     importedReadableUnresolvedProducts && !importedFormulaCodedProducts && !importedSupplyProducts
       ? `${importedReadableUnresolvedProducts} named extras`
       : null,
@@ -699,6 +730,9 @@ export function VendorDetailPage() {
   const unresolvedSummaryParts = [
     importedFormulaCodedProducts ? `${importedFormulaCodedProducts} formula-coded OmA rows` : null,
     importedSupplyProducts ? `${importedSupplyProducts} supply rows` : null,
+    importedShelfOnlyProducts ? `${importedShelfOnlyProducts} shelf-only clinic treatments` : null,
+    importedAdjacentTreatmentProducts ? `${importedAdjacentTreatmentProducts} adjacent treatment rows` : null,
+    importedStackProducts ? `${importedStackProducts} public stack rows` : null,
     importedReadableUnresolvedProducts && !importedFormulaCodedProducts && !importedSupplyProducts
       ? `${importedReadableUnresolvedProducts} named tracked extras`
       : null,
@@ -712,6 +746,8 @@ export function VendorDetailPage() {
   const trackedExtrasDescription =
     vendor.slug === "omegamino" && importedUnresolvedProducts
       ? "Authenticated shelf rows still tracked outside mapped cards because the remaining unresolved set is formula-coded or supply-only."
+      : vendor.slug === "algorx" && importedUnresolvedProducts
+        ? "Public clinic treatments and stack rows are tracked separately whenever they do not belong as compound cards yet."
       : "Additional offerings tracked but not yet safe to show as mapped product cards";
   const vendorCoverage = getVendorCoverageSummary(data, vendor);
   const publicExactSlugProducts = Number(
@@ -872,8 +908,10 @@ export function VendorDetailPage() {
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-slate-300">
                   This vendor currently has {importedMappedProducts} mapped product cards, with{" "}
                   {unresolvedSummaryParts.join(", ")} that stay outside the public shelf because they are
-                  blend-heavy, adjacent/support-oriented, auth-gated, formula-coded, supply-only, or still too unclear
-                  for a safe peptide mapping. Readable tracked extras are surfaced below when they can be linked honestly.
+                  {vendor.slug === "algorx"
+                    ? " clinic-only treatment rows, stack rows, adjacent treatment rows, or other offerings that should not be forced into compound cards."
+                    : " blend-heavy, adjacent/support-oriented, auth-gated, formula-coded, supply-only, or still too unclear for a safe peptide mapping."}{" "}
+                  Readable tracked extras are surfaced below when they can be linked honestly.
                 </div>
               ) : null}
             </DetailSection>
@@ -889,6 +927,15 @@ export function VendorDetailPage() {
                           <Badge variant="muted">Tracked shelf item</Badge>
                           {entry.classification === "formula-coded" ? (
                             <Badge variant="muted">Formula-coded</Badge>
+                          ) : null}
+                          {entry.classification === "vendor-shelf-only-treatment" ? (
+                            <Badge variant="muted">Shelf-only treatment</Badge>
+                          ) : null}
+                          {entry.classification === "adjacent-treatment" ? (
+                            <Badge variant="muted">Adjacent treatment</Badge>
+                          ) : null}
+                          {entry.classification === "stack" ? (
+                            <Badge variant="muted">Stack</Badge>
                           ) : null}
                           {entry.classification === "supply" ? (
                             <Badge variant="muted">Supply</Badge>
