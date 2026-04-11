@@ -28,7 +28,7 @@ export function getSharedAnalyticsSessionId() {
 }
 
 export function isSharedAnalyticsUnavailableStatus(status: number) {
-  return status === 404 || status === 405 || status === 503;
+  return status === 404 || status === 405 || status === 503 || status >= 500;
 }
 
 export function disableSharedAnalyticsForSession() {

@@ -5,6 +5,27 @@ import { db } from "@/lib/db";
 import { isPublicPeptideEntity } from "@/lib/catalog";
 import { useSeedData } from "@/hooks/use-seed-data";
 
+const EMPTY_DYNAMIC_VAULT_STATE = {
+  favorites: [],
+  notes: [],
+  recentViews: [],
+  calculatorHistory: [],
+  chatSessions: [],
+  chatMessages: [],
+  importedArticles: [],
+  importedDocuments: [],
+  importedTranscripts: [],
+  importedPeptides: [],
+  importedCategories: [],
+  importedVendors: [],
+  importedVendorProducts: [],
+  importedSourceCitations: [],
+  customSources: [],
+  ingestionJobs: [],
+  settings: [],
+  savedVials: [],
+};
+
 function mergeByKey<T>(base: T[], incoming: T[], keySelector: (item: T) => string) {
   const map = new Map<string, T>();
   for (const item of base) map.set(keySelector(item), item);
@@ -16,66 +37,70 @@ export function useVaultData() {
   const { seedData, isReady: isSeedReady } = useSeedData();
   const sharedRecentViews = useSharedRecentViews();
   const dynamic = useLiveQuery(async () => {
-    const [
-      favorites,
-      notes,
-      recentViews,
-      calculatorHistory,
-      chatSessions,
-      chatMessages,
-      importedArticles,
-      importedDocuments,
-      importedTranscripts,
-      importedPeptides,
-      importedCategories,
-      importedVendors,
-      importedVendorProducts,
-      importedSourceCitations,
-      customSources,
-      ingestionJobs,
-      settings,
-      savedVials,
-    ] = await Promise.all([
-      db.favorites.toArray(),
-      db.notes.toArray(),
-      db.recentViews.orderBy("viewedAt").reverse().limit(24).toArray(),
-      db.calculatorHistory.orderBy("createdAt").reverse().limit(24).toArray(),
-      db.chatSessions.orderBy("updatedAt").reverse().toArray(),
-      db.chatMessages.orderBy("createdAt").toArray(),
-      db.importedArticles.toArray(),
-      db.importedDocuments.toArray(),
-      db.importedTranscripts.toArray(),
-      db.importedPeptides.toArray(),
-      db.importedCategories.toArray(),
-      db.importedVendors.toArray(),
-      db.importedVendorProducts.toArray(),
-      db.importedSourceCitations.toArray(),
-      db.customSources.toArray(),
-      db.ingestionJobs.orderBy("updatedAt").reverse().toArray(),
-      db.settings.toArray(),
-      db.savedVials.orderBy("updatedAt").reverse().limit(12).toArray(),
-    ]);
+    try {
+      const [
+        favorites,
+        notes,
+        recentViews,
+        calculatorHistory,
+        chatSessions,
+        chatMessages,
+        importedArticles,
+        importedDocuments,
+        importedTranscripts,
+        importedPeptides,
+        importedCategories,
+        importedVendors,
+        importedVendorProducts,
+        importedSourceCitations,
+        customSources,
+        ingestionJobs,
+        settings,
+        savedVials,
+      ] = await Promise.all([
+        db.favorites.toArray(),
+        db.notes.toArray(),
+        db.recentViews.orderBy("viewedAt").reverse().limit(24).toArray(),
+        db.calculatorHistory.orderBy("createdAt").reverse().limit(24).toArray(),
+        db.chatSessions.orderBy("updatedAt").reverse().toArray(),
+        db.chatMessages.orderBy("createdAt").toArray(),
+        db.importedArticles.toArray(),
+        db.importedDocuments.toArray(),
+        db.importedTranscripts.toArray(),
+        db.importedPeptides.toArray(),
+        db.importedCategories.toArray(),
+        db.importedVendors.toArray(),
+        db.importedVendorProducts.toArray(),
+        db.importedSourceCitations.toArray(),
+        db.customSources.toArray(),
+        db.ingestionJobs.orderBy("updatedAt").reverse().toArray(),
+        db.settings.toArray(),
+        db.savedVials.orderBy("updatedAt").reverse().limit(12).toArray(),
+      ]);
 
-    return {
-      favorites,
-      notes,
-      recentViews,
-      calculatorHistory,
-      chatSessions,
-      chatMessages,
-      importedArticles,
-      importedDocuments,
-      importedTranscripts,
-      importedPeptides,
-      importedCategories,
-      importedVendors,
-      importedVendorProducts,
-      importedSourceCitations,
-      customSources,
-      ingestionJobs,
-      settings,
-      savedVials,
-    };
+      return {
+        favorites,
+        notes,
+        recentViews,
+        calculatorHistory,
+        chatSessions,
+        chatMessages,
+        importedArticles,
+        importedDocuments,
+        importedTranscripts,
+        importedPeptides,
+        importedCategories,
+        importedVendors,
+        importedVendorProducts,
+        importedSourceCitations,
+        customSources,
+        ingestionJobs,
+        settings,
+        savedVials,
+      };
+    } catch {
+      return EMPTY_DYNAMIC_VAULT_STATE;
+    }
   }, []);
 
   const baseData = seedData ?? {

@@ -9,28 +9,32 @@ export async function recordRecentView(
   title: string,
   slug?: string,
 ) {
-  const existing = await db.recentViews
-    .where("[entityType+entityId]")
-    .equals([entityType, entityId])
-    .first();
+  try {
+    const existing = await db.recentViews
+      .where("[entityType+entityId]")
+      .equals([entityType, entityId])
+      .first();
 
-  const payload = {
-    id: existing?.id ?? uid("recent"),
-    entityType,
-    entityId,
-    title,
-    slug,
-    viewedAt: new Date().toISOString(),
-  };
+    const payload = {
+      id: existing?.id ?? uid("recent"),
+      entityType,
+      entityId,
+      title,
+      slug,
+      viewedAt: new Date().toISOString(),
+    };
 
-  await db.recentViews.put(payload);
-  void recordSharedRecentView({
-    entityType,
-    entityId,
-    title,
-    slug,
-    viewedAt: payload.viewedAt,
-  });
+    await db.recentViews.put(payload);
+    void recordSharedRecentView({
+      entityType,
+      entityId,
+      title,
+      slug,
+      viewedAt: payload.viewedAt,
+    });
+  } catch {
+    // Local recent-view persistence is optional and must never break public pages.
+  }
 }
 
 export async function exportVaultMetadata() {

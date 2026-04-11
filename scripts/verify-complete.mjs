@@ -13,6 +13,11 @@ const STEPS = [
     args: ["run", "build"],
   },
   {
+    name: "Internal link verification",
+    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    args: ["run", "verify:links"],
+  },
+  {
     name: "Public flow verification",
     command: process.platform === "win32" ? "npm.cmd" : "npm",
     args: ["run", "verify:public"],

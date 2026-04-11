@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "verify:complete": "node scripts/verify-complete.mjs",
     "verify:inventory": "node scripts/verify-vendor-inventory.mjs",
+    "verify:links": "node scripts/verify-link-health.mjs",
     "verify:public": "node scripts/verify-public-flows.mjs",
     "import:provided-corpus": "node scripts/build-provided-corpus.mjs",
     "import:pepti": "node scripts/scrape-pepti-wiki.mjs",
