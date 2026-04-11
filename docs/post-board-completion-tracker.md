@@ -138,6 +138,11 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - public shelf is modeled honestly
   - detail treatment is explicitly communicated as register-gated instead of being implied as fully public
 
+- `Alpha Bio Med Labs`: `Done`
+  - `87` mapped
+  - `0` unresolved
+  - generated import bundle carries only mapped public shelf rows and is currently stable under the locked vendor-inventory policy
+
 - `RUO.bio`: `Done`
   - `93` mapped
   - `4` unresolved
@@ -227,6 +232,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - vendor inventory verification
     - production build verification
     - evidence audit verification
+    - completion tracker verification
     - internal link verification
     - detail action verification
     - public flow verification
@@ -254,6 +260,17 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - discovered internal routes render without not-found states
     - discovered internal routes do not throw page-level runtime errors during load
   - this closes the remaining manual gap between browser-flow checks and internal navigation drift
+
+- `Completion tracker verification`: `Done`
+  - repo-native tracker-consistency verification now runs through `npm run verify:tracker`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - the completion claim is still explicitly present
+    - the active completion blocker section still resolves to `none`
+    - the canonical verification commands listed in this tracker match the repo-native commands
+    - tracked vendor snapshot counts for `AlgoRX`, `Kits4Less`, `ActivePharm`, `Alpha Bio Med Labs`, `Injectify`, `RUO.bio`, and `OmegAmino` still match current source
+    - the reduced-audit snapshot still reflects the locked zero-deficit completion state
+  - this closes the remaining tracker drift gap between documentation and live source
 
 - `Detail action verification`: `Done`
   - repo-native detail-action verification now runs through `npm run verify:detail-actions`
@@ -294,12 +311,13 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 1. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export if new access becomes available
 2. rerun `npm run verify:inventory` after any vendor-ingestion or tracking change
 3. rerun `npm run verify:audit` after any compound, topic, creator, or evidence-lane change
-4. rerun `npm run verify:links` after any navigation, route, or major page-content change
-5. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
-6. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-7. use `npm run verify:complete` for final signoff after any non-trivial site change
-8. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
-9. keep the GitHub Actions verification workflow aligned with the local canonical verification stack whenever the stack changes
+4. rerun `npm run verify:tracker` after any tracker edit or any source change that affects the documented completion snapshot
+5. rerun `npm run verify:links` after any navigation, route, or major page-content change
+6. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
+7. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+8. use `npm run verify:complete` for final signoff after any non-trivial site change
+9. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+10. keep the GitHub Actions verification workflow aligned with the local canonical verification stack whenever the stack changes
 
 ## Working Rule
 
