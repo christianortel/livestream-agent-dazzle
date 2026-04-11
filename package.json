@@ -13,6 +13,7 @@
     "verify:detail-actions": "node scripts/verify-detail-actions.mjs",
     "verify:inventory": "node scripts/verify-vendor-inventory.mjs",
     "verify:links": "node scripts/verify-link-health.mjs",
+    "verify:package-contract": "node scripts/verify-package-contract.mjs",
     "verify:public": "node scripts/verify-public-flows.mjs",
     "verify:tracker": "node scripts/verify-tracker.mjs",
     "verify:vendors": "node scripts/verify-vendor-pages.mjs",

@@ -70,6 +70,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run build` passes on the final tree
 - `npm run verify:inventory` passes on the final tree
 - `npm run verify:audit` passes on the final tree
+- `npm run verify:package-contract` passes on the final tree
 - `npm run verify:links` passes on the final tree
 - `npm run verify:detail-actions` passes on the final tree
 - `npm run verify:vendors` passes on the final tree
@@ -235,6 +236,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - production build verification
     - evidence audit verification
     - completion tracker verification
+    - package script contract verification
     - CI workflow verification
     - internal link verification
     - detail action verification
@@ -277,6 +279,15 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - tracked vendor snapshot counts for `AlgoRX`, `Kits4Less`, `ActivePharm`, `Alpha Bio Med Labs`, `Injectify`, `RUO.bio`, and `OmegAmino` still match current source
     - the reduced-audit snapshot still reflects the locked zero-deficit completion state
   - this closes the remaining tracker drift gap between documentation and live source
+
+- `Package script contract verification`: `Done`
+  - repo-native package-contract verification now runs through `npm run verify:package-contract`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - every required verification script still exists in [C:\Users\chris\Peptide-Wiki\package.json](/C:/Users/chris/Peptide-Wiki/package.json)
+    - each verification script still points at the expected local verifier file
+    - the package-level verification surface still matches the centralized completion contract
+  - this closes the remaining drift gap between the centralized verification contract and `package.json`
 
 - `CI workflow verification`: `Done`
   - repo-native CI-workflow verification now runs through `npm run verify:workflow`
@@ -354,13 +365,14 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 2. rerun `npm run verify:inventory` after any vendor-ingestion or tracking change
 3. rerun `npm run verify:audit` after any compound, topic, creator, or evidence-lane change
 4. rerun `npm run verify:tracker` after any tracker edit or any source change that affects the documented completion snapshot
-5. rerun `npm run verify:workflow` after any change to the canonical GitHub Actions workflow or completion command contract
-6. rerun `npm run verify:links` after any navigation, route, or major page-content change
-7. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
-8. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
-9. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-10. use `npm run verify:complete` for final signoff after any non-trivial site change
-11. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+5. rerun `npm run verify:package-contract` after any `package.json` verification-script change
+6. rerun `npm run verify:workflow` after any change to the canonical GitHub Actions workflow or completion command contract
+7. rerun `npm run verify:links` after any navigation, route, or major page-content change
+8. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
+9. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
+10. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+11. use `npm run verify:complete` for final signoff after any non-trivial site change
+12. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
 
 ## Working Rule
 

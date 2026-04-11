@@ -28,6 +28,10 @@ export const VERIFY_COMPLETE_STEPS = [
     script: "verify:tracker",
   },
   {
+    name: "Package script contract verification",
+    script: "verify:package-contract",
+  },
+  {
     name: "CI workflow verification",
     script: "verify:workflow",
   },
@@ -47,6 +51,14 @@ export const VERIFY_COMPLETE_STEPS = [
     name: "Public flow verification",
     script: "verify:public",
   },
+];
+
+export const REQUIRED_VERIFY_SCRIPT_NAMES = [
+  ...new Set([
+    ...VERIFY_COMPLETE_STEPS.map((step) => step.script),
+    "verify:complete",
+    "verify:package-contract",
+  ]),
 ];
 
 export const REQUIRED_COMPLETION_COMMANDS = [

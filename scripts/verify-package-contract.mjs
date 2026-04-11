@@ -1,0 +1,59 @@
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { REQUIRED_VERIFY_SCRIPT_NAMES } from "./verification-contract.mjs";
+
+const PACKAGE_PATH = path.resolve(process.cwd(), "package.json");
+
+const REQUIRED_SCRIPT_COMMANDS = {
+  "verify:audit": "node scripts/verify-evidence-audit.mjs",
+  "verify:complete": "node scripts/verify-complete.mjs",
+  "verify:detail-actions": "node scripts/verify-detail-actions.mjs",
+  "verify:inventory": "node scripts/verify-vendor-inventory.mjs",
+  "verify:links": "node scripts/verify-link-health.mjs",
+  "verify:package-contract": "node scripts/verify-package-contract.mjs",
+  "verify:public": "node scripts/verify-public-flows.mjs",
+  "verify:tracker": "node scripts/verify-tracker.mjs",
+  "verify:vendors": "node scripts/verify-vendor-pages.mjs",
+  "verify:workflow": "node scripts/verify-workflow.mjs",
+};
+
+function fail(message) {
+  throw new Error(message);
+}
+
+function main() {
+  if (!fs.existsSync(PACKAGE_PATH)) {
+    fail("package.json is missing.");
+  }
+
+  const pkg = JSON.parse(fs.readFileSync(PACKAGE_PATH, "utf8"));
+  const scripts = pkg.scripts ?? {};
+
+  for (const scriptName of REQUIRED_VERIFY_SCRIPT_NAMES) {
+    if (!(scriptName in scripts)) {
+      fail(`package.json is missing required script: ${scriptName}`);
+    }
+  }
+
+  for (const [scriptName, expectedCommand] of Object.entries(REQUIRED_SCRIPT_COMMANDS)) {
+    if (scripts[scriptName] !== expectedCommand) {
+      fail(
+        `package.json script ${scriptName} drifted. Expected "${expectedCommand}" but found "${scripts[scriptName] ?? "<missing>"}".`,
+      );
+    }
+  }
+
+  console.log(
+    JSON.stringify(
+      {
+        packagePath: PACKAGE_PATH,
+        verifiedScripts: REQUIRED_VERIFY_SCRIPT_NAMES,
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+main();
