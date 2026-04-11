@@ -13,6 +13,11 @@ const STEPS = [
     args: ["run", "build"],
   },
   {
+    name: "Evidence audit verification",
+    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    args: ["run", "verify:audit"],
+  },
+  {
     name: "Internal link verification",
     command: process.platform === "win32" ? "npm.cmd" : "npm",
     args: ["run", "verify:links"],

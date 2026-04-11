@@ -68,6 +68,7 @@ The product is only `100% complete` when all of the following are true:
 5. Verification
 - `npm run build` passes on the final tree
 - `npm run verify:inventory` passes on the final tree
+- `npm run verify:audit` passes on the final tree
 - `npm run verify:links` passes on the final tree
 - browser QA passes on the main public journeys
 - broken-link and dead-action sweeps do not expose material public defects
@@ -223,9 +224,21 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - execution order is locked:
     - vendor inventory verification
     - production build verification
+    - evidence audit verification
     - internal link verification
     - public flow verification
   - this prevents manual verification drift by turning the final signoff path into one command
+
+- `Evidence audit verification`: `Done`
+  - repo-native reduced-audit verification now runs through `npm run verify:audit`
+  - verified on `2026-04-11 -04:00`
+  - checks the live internal evidence page and enforces:
+    - `Compounds partial = 0`
+    - `Compounds thin = 0`
+    - `Topics below standard = 0`
+    - `Creators below standard = 0`
+    - `Missing PubMed = 0`
+  - this turns the zero-deficit evidence claim into code instead of leaving it only in tracker text
 
 - `Internal link verification`: `Done`
   - repo-native link-health verification now runs through `npm run verify:links`
@@ -260,10 +273,11 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 
 1. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export if new access becomes available
 2. rerun `npm run verify:inventory` after any vendor-ingestion or tracking change
-3. rerun `npm run verify:links` after any navigation, route, or major page-content change
-4. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-5. use `npm run verify:complete` for final signoff after any non-trivial site change
-6. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+3. rerun `npm run verify:audit` after any compound, topic, creator, or evidence-lane change
+4. rerun `npm run verify:links` after any navigation, route, or major page-content change
+5. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+6. use `npm run verify:complete` for final signoff after any non-trivial site change
+7. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
 
 ## Working Rule
 
