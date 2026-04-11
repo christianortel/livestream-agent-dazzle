@@ -344,6 +344,9 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - checks:
     - the workflow still enforces a concurrency guard so redundant push/PR runs cancel older in-flight duplicates
     - the canonical GitHub Actions workflow file exists
+    - the workflow still runs on:
+      - pushes to `main`
+      - pull requests
     - CI still runs on both `ubuntu-latest` and `windows-latest`
     - Node `22` is still the enforced runtime
     - dependency installation still uses `npm ci`

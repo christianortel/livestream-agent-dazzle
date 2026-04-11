@@ -8,6 +8,8 @@ export const WORKFLOW_PATH = path.resolve(
 
 export const CI_MATRIX_OS = ["ubuntu-latest", "windows-latest"];
 export const CI_NODE_VERSION = 22;
+export const CI_PUSH_BRANCHES = ["main"];
+export const CI_PULL_REQUEST_ENABLED = true;
 export const PACKAGE_ENGINES_NODE = `${CI_NODE_VERSION}.x`;
 export const CI_NPM_MAJOR = 10;
 export const PACKAGE_ENGINES_NPM = `${CI_NPM_MAJOR}.x`;

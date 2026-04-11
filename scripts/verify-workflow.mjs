@@ -5,6 +5,8 @@ import {
   CI_JOB_TIMEOUT_MINUTES,
   CI_MATRIX_OS,
   CI_NODE_VERSION,
+  CI_PULL_REQUEST_ENABLED,
+  CI_PUSH_BRANCHES,
   WORKFLOW_PATH,
 } from "./verification-contract.mjs";
 
@@ -26,6 +28,17 @@ function main() {
   const workflow = fs.readFileSync(WORKFLOW_PATH, "utf8");
 
   expectMatch(workflow, /^name:\s+Verify Complete/m, "workflow name");
+  expectMatch(
+    workflow,
+    new RegExp(
+      `on:\\s*[\\s\\S]*?push:\\s*[\\s\\S]*?branches:\\s*[\\s\\S]*?-\\s+${CI_PUSH_BRANCHES[0]}`,
+      "m",
+    ),
+    "push main trigger",
+  );
+  if (CI_PULL_REQUEST_ENABLED) {
+    expectMatch(workflow, /on:\s*[\s\S]*?pull_request:/m, "pull_request trigger");
+  }
   expectMatch(
     workflow,
     new RegExp(
@@ -79,6 +92,8 @@ function main() {
         workflowPath: WORKFLOW_PATH,
         concurrencyGroup: CI_CONCURRENCY_GROUP,
         cancelInProgress: CI_CANCEL_IN_PROGRESS,
+        pushBranches: CI_PUSH_BRANCHES,
+        pullRequestEnabled: CI_PULL_REQUEST_ENABLED,
         matrixOs: CI_MATRIX_OS,
         nodeVersion: CI_NODE_VERSION,
         canonicalCommand: "npm run verify:complete",
