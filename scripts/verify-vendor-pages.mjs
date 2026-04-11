@@ -1,12 +1,14 @@
-import { spawn } from "node:child_process";
-import net from "node:net";
 import process from "node:process";
-import { setTimeout as delay } from "node:timers/promises";
 
 import { chromium } from "playwright";
+import {
+  findAvailablePort,
+  getBaseUrl,
+  startPreview,
+  stopPreview,
+  waitForServer,
+} from "./preview-runtime.mjs";
 
-const HOST = "127.0.0.1";
-const PREVIEW_TIMEOUT_MS = 30_000;
 const STEP_TIMEOUT_MS = 15_000;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
 
@@ -73,98 +75,9 @@ const VENDOR_EXPECTATIONS = [
   },
 ];
 
-function npmCommand() {
-  return process.platform === "win32" ? "npm.cmd" : "npm";
-}
-
 function assert(condition, message) {
   if (!condition) {
     throw new Error(message);
-  }
-}
-
-function getBaseUrl(port) {
-  return process.env.BASE_URL ?? `http://${HOST}:${port}`;
-}
-
-async function findAvailablePort(startPort = 4173) {
-  let port = startPort;
-
-  while (port < startPort + 100) {
-    const candidate = await new Promise((resolve) => {
-      const server = net.createServer();
-      server.unref();
-      server.once("error", () => resolve(false));
-      server.listen(port, HOST, () => {
-        server.close(() => resolve(true));
-      });
-    });
-
-    if (candidate) return String(port);
-    port += 1;
-  }
-
-  throw new Error(`No available preview port found starting from ${startPort}.`);
-}
-
-async function waitForServer(url) {
-  const startedAt = Date.now();
-
-  while (Date.now() - startedAt < PREVIEW_TIMEOUT_MS) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) return;
-    } catch {
-      // Retry until the preview server is ready.
-    }
-
-    await delay(500);
-  }
-
-  throw new Error(`Preview server did not become ready within ${PREVIEW_TIMEOUT_MS}ms.`);
-}
-
-function startPreview(port) {
-  if (process.platform === "win32") {
-    return spawn(
-      "cmd.exe",
-      ["/c", npmCommand(), "run", "preview", "--", "--host", HOST, "--port", port],
-      {
-        cwd: process.cwd(),
-        env: process.env,
-        stdio: ["ignore", "pipe", "pipe"],
-      },
-    );
-  }
-
-  return spawn(npmCommand(), ["run", "preview", "--", "--host", HOST, "--port", port], {
-    cwd: process.cwd(),
-    env: process.env,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-}
-
-async function stopPreview(preview) {
-  if (!preview) return;
-
-  if (process.platform === "win32" && preview.pid) {
-    await new Promise((resolve) => {
-      const killer = spawn("taskkill", ["/pid", String(preview.pid), "/T", "/F"], {
-        stdio: "ignore",
-      });
-      killer.once("exit", resolve);
-      killer.once("error", resolve);
-    });
-    return;
-  }
-
-  if (!preview.killed) {
-    preview.kill("SIGTERM");
-  }
-  await delay(500);
-
-  if (preview.exitCode === null && !preview.killed) {
-    preview.kill("SIGKILL");
   }
 }
 
@@ -195,7 +108,8 @@ async function main() {
       console.log(`RUNNING: ${name}`);
 
       try {
-        await page.goto(`${baseUrl}/vendors/${vendor.slug}`, { waitUntil: "networkidle" });
+        await page.goto(`${baseUrl}/vendors/${vendor.slug}`, { waitUntil: "domcontentloaded" });
+        await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
         await page.getByRole("heading", { name: vendor.name, exact: true }).waitFor({
           state: "visible",
         });

@@ -1,84 +1,20 @@
-import { spawn } from "node:child_process";
 import process from "node:process";
-import { setTimeout as delay } from "node:timers/promises";
 
 import { chromium } from "playwright";
+import {
+  findAvailablePort,
+  getBaseUrl,
+  startPreview,
+  stopPreview,
+  waitForServer,
+} from "./preview-runtime.mjs";
 
-const HOST = "127.0.0.1";
-const PORT = "4173";
-const BASE_URL = process.env.BASE_URL ?? `http://${HOST}:${PORT}`;
-const PREVIEW_TIMEOUT_MS = 30_000;
 const STEP_TIMEOUT_MS = 15_000;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
-
-function npmCommand() {
-  return process.platform === "win32" ? "npm.cmd" : "npm";
-}
 
 function assert(condition, message) {
   if (!condition) {
     throw new Error(message);
-  }
-}
-
-async function waitForServer(url) {
-  const startedAt = Date.now();
-
-  while (Date.now() - startedAt < PREVIEW_TIMEOUT_MS) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) return;
-    } catch {
-      // Retry until the preview server is ready.
-    }
-
-    await delay(500);
-  }
-
-  throw new Error(`Preview server did not become ready within ${PREVIEW_TIMEOUT_MS}ms.`);
-}
-
-function startPreview() {
-  if (process.platform === "win32") {
-    return spawn(
-      "cmd.exe",
-      ["/c", npmCommand(), "run", "preview", "--", "--host", HOST, "--port", PORT],
-      {
-        cwd: process.cwd(),
-        env: process.env,
-        stdio: ["ignore", "pipe", "pipe"],
-      },
-    );
-  }
-
-  return spawn(npmCommand(), ["run", "preview", "--", "--host", HOST, "--port", PORT], {
-    cwd: process.cwd(),
-    env: process.env,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-}
-
-async function stopPreview(preview) {
-  if (!preview) return;
-
-  if (process.platform === "win32" && preview.pid) {
-    await new Promise((resolve) => {
-      const killer = spawn("taskkill", ["/pid", String(preview.pid), "/T", "/F"], {
-        stdio: "ignore",
-      });
-      killer.once("exit", resolve);
-      killer.once("error", resolve);
-    });
-    return;
-  }
-
-  if (!preview.killed) {
-    preview.kill("SIGTERM");
-  }
-  await delay(500);
-
-  if (preview.exitCode === null && !preview.killed) {
-    preview.kill("SIGKILL");
   }
 }
 
@@ -100,7 +36,9 @@ async function readEvidenceAuditSummary(page) {
 }
 
 async function main() {
-  const preview = SKIP_PREVIEW_START ? null : startPreview();
+  const previewPort = process.env.BASE_URL ? new URL(process.env.BASE_URL).port || "80" : await findAvailablePort();
+  const baseUrl = getBaseUrl(previewPort);
+  const preview = SKIP_PREVIEW_START ? null : startPreview(previewPort);
   let previewStdout = "";
   let previewStderr = "";
 
@@ -112,7 +50,7 @@ async function main() {
   });
 
   try {
-    await waitForServer(`${BASE_URL}/`);
+    await waitForServer(`${baseUrl}/`);
 
     const browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
@@ -138,7 +76,7 @@ async function main() {
     let summary = {};
 
     await record("internal evidence audit route loads", async () => {
-      await page.goto(`${BASE_URL}/internal/evidence`, { waitUntil: "networkidle" });
+      await page.goto(`${baseUrl}/internal/evidence`, { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", {
         name: "Compound, topic, and creator evidence audit",
       }).waitFor({ state: "visible" });
@@ -160,7 +98,7 @@ async function main() {
     console.log(
       JSON.stringify(
         {
-          baseUrl: BASE_URL,
+          baseUrl,
           summary,
           report,
         },

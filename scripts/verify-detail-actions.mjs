@@ -1,84 +1,20 @@
-import { spawn } from "node:child_process";
 import process from "node:process";
-import { setTimeout as delay } from "node:timers/promises";
 
 import { chromium } from "playwright";
+import {
+  findAvailablePort,
+  getBaseUrl,
+  startPreview,
+  stopPreview,
+  waitForServer,
+} from "./preview-runtime.mjs";
 
-const HOST = "127.0.0.1";
-const PORT = "4173";
-const BASE_URL = process.env.BASE_URL ?? `http://${HOST}:${PORT}`;
-const PREVIEW_TIMEOUT_MS = 30_000;
 const STEP_TIMEOUT_MS = 15_000;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
-
-function npmCommand() {
-  return process.platform === "win32" ? "npm.cmd" : "npm";
-}
 
 function assert(condition, message) {
   if (!condition) {
     throw new Error(message);
-  }
-}
-
-async function waitForServer(url) {
-  const startedAt = Date.now();
-
-  while (Date.now() - startedAt < PREVIEW_TIMEOUT_MS) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) return;
-    } catch {
-      // Retry until preview is ready.
-    }
-
-    await delay(500);
-  }
-
-  throw new Error(`Preview server did not become ready within ${PREVIEW_TIMEOUT_MS}ms.`);
-}
-
-function startPreview() {
-  if (process.platform === "win32") {
-    return spawn(
-      "cmd.exe",
-      ["/c", npmCommand(), "run", "preview", "--", "--host", HOST, "--port", PORT],
-      {
-        cwd: process.cwd(),
-        env: process.env,
-        stdio: ["ignore", "pipe", "pipe"],
-      },
-    );
-  }
-
-  return spawn(npmCommand(), ["run", "preview", "--", "--host", HOST, "--port", PORT], {
-    cwd: process.cwd(),
-    env: process.env,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-}
-
-async function stopPreview(preview) {
-  if (!preview) return;
-
-  if (process.platform === "win32" && preview.pid) {
-    await new Promise((resolve) => {
-      const killer = spawn("taskkill", ["/pid", String(preview.pid), "/T", "/F"], {
-        stdio: "ignore",
-      });
-      killer.once("exit", resolve);
-      killer.once("error", resolve);
-    });
-    return;
-  }
-
-  if (!preview.killed) {
-    preview.kill("SIGTERM");
-  }
-  await delay(500);
-
-  if (preview.exitCode === null && !preview.killed) {
-    preview.kill("SIGKILL");
   }
 }
 
@@ -97,7 +33,9 @@ function assertHrefMatches(name, href, pattern) {
 }
 
 async function main() {
-  const preview = SKIP_PREVIEW_START ? null : startPreview();
+  const previewPort = process.env.BASE_URL ? new URL(process.env.BASE_URL).port || "80" : await findAvailablePort();
+  const baseUrl = getBaseUrl(previewPort);
+  const preview = SKIP_PREVIEW_START ? null : startPreview(previewPort);
   let previewStdout = "";
   let previewStderr = "";
 
@@ -109,7 +47,7 @@ async function main() {
   });
 
   try {
-    await waitForServer(`${BASE_URL}/`);
+    await waitForServer(`${baseUrl}/`);
 
     const browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
@@ -133,7 +71,8 @@ async function main() {
     };
 
     await record("article detail actions are usable", async () => {
-      await page.goto(`${BASE_URL}/articles/bacwater-errors`, { waitUntil: "networkidle" });
+      await page.goto(`${baseUrl}/articles/bacwater-errors`, { waitUntil: "domcontentloaded" });
+      await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
 
       const originalHref = await getVisibleLinkHref(page, "Open original");
       const listingHref = await getVisibleLinkHref(page, "Open listing");
@@ -145,7 +84,8 @@ async function main() {
     });
 
     await record("research guide workspace actions are usable", async () => {
-      await page.goto(`${BASE_URL}/research?view=guides#guides-reading`, { waitUntil: "networkidle" });
+      await page.goto(`${baseUrl}/research?view=guides#guides-reading`, { waitUntil: "domcontentloaded" });
+      await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
       const guidesSection = page.locator("#guides-reading");
 
       const fullEntryHref = await getVisibleLinkHref(guidesSection, "Open full entry");
@@ -158,7 +98,8 @@ async function main() {
     });
 
     await record("transcript detail actions are usable", async () => {
-      await page.goto(`${BASE_URL}/transcripts/bacwater-boundaries`, { waitUntil: "networkidle" });
+      await page.goto(`${baseUrl}/transcripts/bacwater-boundaries`, { waitUntil: "domcontentloaded" });
+      await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
 
       const originalHref = await getVisibleLinkHref(page, "Open original");
       const listingHref = await getVisibleLinkHref(page, "Open listing");
@@ -172,7 +113,7 @@ async function main() {
     await browser.close();
 
     const failed = report.filter((item) => item.status === "failed");
-    console.log(JSON.stringify({ baseUrl: BASE_URL, report }, null, 2));
+    console.log(JSON.stringify({ baseUrl, report }, null, 2));
 
     if (failed.length) {
       process.exitCode = 1;

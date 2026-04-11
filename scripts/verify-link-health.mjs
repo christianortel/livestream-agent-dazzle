@@ -1,13 +1,14 @@
-import { spawn } from "node:child_process";
 import process from "node:process";
-import { setTimeout as delay } from "node:timers/promises";
 
 import { chromium } from "playwright";
+import {
+  findAvailablePort,
+  getBaseUrl,
+  startPreview,
+  stopPreview,
+  waitForServer,
+} from "./preview-runtime.mjs";
 
-const HOST = "127.0.0.1";
-const PORT = "4173";
-const BASE_URL = process.env.BASE_URL ?? `http://${HOST}:${PORT}`;
-const PREVIEW_TIMEOUT_MS = 30_000;
 const STEP_TIMEOUT_MS = 15_000;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
 const REPRESENTATIVE_PAGES = [
@@ -28,83 +29,17 @@ const REQUIRED_LINKS = [
   "/internal/evidence",
 ];
 
-function npmCommand() {
-  return process.platform === "win32" ? "npm.cmd" : "npm";
-}
-
 function assert(condition, message) {
   if (!condition) {
     throw new Error(message);
   }
 }
-
-async function waitForServer(url) {
-  const startedAt = Date.now();
-
-  while (Date.now() - startedAt < PREVIEW_TIMEOUT_MS) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) return;
-    } catch {
-      // Retry until preview is ready.
-    }
-
-    await delay(500);
-  }
-
-  throw new Error(`Preview server did not become ready within ${PREVIEW_TIMEOUT_MS}ms.`);
-}
-
-function startPreview() {
-  if (process.platform === "win32") {
-    return spawn(
-      "cmd.exe",
-      ["/c", npmCommand(), "run", "preview", "--", "--host", HOST, "--port", PORT],
-      {
-        cwd: process.cwd(),
-        env: process.env,
-        stdio: ["ignore", "pipe", "pipe"],
-      },
-    );
-  }
-
-  return spawn(npmCommand(), ["run", "preview", "--", "--host", HOST, "--port", PORT], {
-    cwd: process.cwd(),
-    env: process.env,
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-}
-
-async function stopPreview(preview) {
-  if (!preview) return;
-
-  if (process.platform === "win32" && preview.pid) {
-    await new Promise((resolve) => {
-      const killer = spawn("taskkill", ["/pid", String(preview.pid), "/T", "/F"], {
-        stdio: "ignore",
-      });
-      killer.once("exit", resolve);
-      killer.once("error", resolve);
-    });
-    return;
-  }
-
-  if (!preview.killed) {
-    preview.kill("SIGTERM");
-  }
-  await delay(500);
-
-  if (preview.exitCode === null && !preview.killed) {
-    preview.kill("SIGKILL");
-  }
-}
-
-function normalizeInternalPath(href) {
+function normalizeInternalPath(href, baseUrl) {
   if (!href) return null;
 
   try {
-    const url = new URL(href, BASE_URL);
-    if (url.origin !== BASE_URL) return null;
+    const url = new URL(href, baseUrl);
+    if (url.origin !== baseUrl) return null;
     if (!url.pathname.startsWith("/")) return null;
     return `${url.pathname}${url.search}`;
   } catch {
@@ -122,19 +57,22 @@ function routeLooksBroken(bodyText) {
   );
 }
 
-async function collectInternalLinks(page, route) {
-  await page.goto(`${BASE_URL}${route}`, { waitUntil: "networkidle" });
+async function collectInternalLinks(page, route, baseUrl) {
+  await page.goto(`${baseUrl}${route}`, { waitUntil: "domcontentloaded" });
+  await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
   const hrefs = await page.locator("a[href]").evaluateAll((anchors) =>
     anchors.map((anchor) => anchor.getAttribute("href") ?? ""),
   );
 
   return hrefs
-    .map((href) => normalizeInternalPath(href))
+    .map((href) => normalizeInternalPath(href, baseUrl))
     .filter(Boolean);
 }
 
 async function main() {
-  const preview = SKIP_PREVIEW_START ? null : startPreview();
+  const previewPort = process.env.BASE_URL ? new URL(process.env.BASE_URL).port || "80" : await findAvailablePort();
+  const baseUrl = getBaseUrl(previewPort);
+  const preview = SKIP_PREVIEW_START ? null : startPreview(previewPort);
   let previewStdout = "";
   let previewStderr = "";
 
@@ -146,7 +84,7 @@ async function main() {
   });
 
   try {
-    await waitForServer(`${BASE_URL}/`);
+    await waitForServer(`${baseUrl}/`);
 
     const browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
@@ -174,7 +112,7 @@ async function main() {
     await record("discover representative internal links", async () => {
       const routeSet = new Set(REQUIRED_LINKS);
       for (const route of REPRESENTATIVE_PAGES) {
-        const links = await collectInternalLinks(page, route);
+        const links = await collectInternalLinks(page, route, baseUrl);
         for (const link of links) routeSet.add(link);
       }
 
@@ -201,7 +139,8 @@ async function main() {
         const onPageError = (error) => errors.push(error.message);
         page.on("pageerror", onPageError);
 
-        await page.goto(`${BASE_URL}${route}`, { waitUntil: "networkidle" });
+        await page.goto(`${baseUrl}${route}`, { waitUntil: "domcontentloaded" });
+        await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
         const bodyText = await page.locator("body").innerText();
         page.off("pageerror", onPageError);
 
@@ -216,7 +155,7 @@ async function main() {
     console.log(
       JSON.stringify(
         {
-          baseUrl: BASE_URL,
+          baseUrl,
           discoveredInternalRoutes,
           report,
         },
