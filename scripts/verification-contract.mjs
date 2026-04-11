@@ -16,6 +16,10 @@ export const TRACKED_TREE_STEP_SCRIPT = "verify:tracked-tree";
 
 export const VERIFY_COMPLETE_STEPS = [
   {
+    name: "Local toolchain verification",
+    script: "verify:toolchain",
+  },
+  {
     name: "Vendor inventory verification",
     script: "verify:inventory",
   },

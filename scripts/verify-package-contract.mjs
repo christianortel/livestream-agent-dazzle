@@ -16,6 +16,7 @@ const REQUIRED_SCRIPT_COMMANDS = {
   "verify:public": "node scripts/verify-public-flows.mjs",
   "verify:tracked-tree": "node scripts/verify-tracked-tree.mjs",
   "verify:tracker": "node scripts/verify-tracker.mjs",
+  "verify:toolchain": "node scripts/verify-toolchain.mjs",
   "verify:vendors": "node scripts/verify-vendor-pages.mjs",
   "verify:workflow": "node scripts/verify-workflow.mjs",
 };

@@ -68,6 +68,7 @@ The product is only `100% complete` when all of the following are true:
 
 5. Verification
 - `npm run build` passes on the final tree
+- `npm run verify:toolchain` passes on the final tree
 - `npm run verify:inventory` passes on the final tree
 - `npm run verify:audit` passes on the final tree
 - `npm run verify:package-contract` passes on the final tree
@@ -219,6 +220,16 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - `/vendors/algorx`
     - `/internal/evidence`
 
+- `Local toolchain verification`: `Done`
+  - repo-native toolchain verification now runs through `npm run verify:toolchain`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - `package.json` and `package-lock.json` exist at the repo root
+    - `node_modules` and `node_modules/.bin` are present
+    - local `tsc` and `vite` binaries still resolve from the install tree
+    - the local Playwright package still resolves from the repo install
+  - this closes the failure-mode gap where a damaged local install surfaced only later as an opaque build error instead of failing fast at the actual cause
+
 - `Vendor inventory verification`: `Done`
   - repo-native inventory verification now runs through `npm run verify:inventory`
   - verified on `2026-04-11 -04:00`
@@ -233,6 +244,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - repo-native aggregate completion verification now runs through `npm run verify:complete`
   - verified on `2026-04-11 -04:00`
   - execution order is locked:
+    - local toolchain verification
     - vendor inventory verification
     - production build verification
     - evidence audit verification
