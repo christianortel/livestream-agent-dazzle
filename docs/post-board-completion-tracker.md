@@ -72,6 +72,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run verify:audit` passes on the final tree
 - `npm run verify:links` passes on the final tree
 - `npm run verify:detail-actions` passes on the final tree
+- `npm run verify:workflow` passes on the final tree
 - browser QA passes on the main public journeys
 - broken-link and dead-action sweeps do not expose material public defects
 - `npm run verify:complete` passes as the canonical completion command
@@ -233,6 +234,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - production build verification
     - evidence audit verification
     - completion tracker verification
+    - CI workflow verification
     - internal link verification
     - detail action verification
     - tracked vendor page verification
@@ -274,6 +276,18 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - tracked vendor snapshot counts for `AlgoRX`, `Kits4Less`, `ActivePharm`, `Alpha Bio Med Labs`, `Injectify`, `RUO.bio`, and `OmegAmino` still match current source
     - the reduced-audit snapshot still reflects the locked zero-deficit completion state
   - this closes the remaining tracker drift gap between documentation and live source
+
+- `CI workflow verification`: `Done`
+  - repo-native CI-workflow verification now runs through `npm run verify:workflow`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - the canonical GitHub Actions workflow file exists
+    - CI still runs on both `ubuntu-latest` and `windows-latest`
+    - Node `22` is still the enforced runtime
+    - dependency installation still uses `npm ci`
+    - Playwright Chromium install remains split correctly between Linux and non-Linux runners
+    - the workflow still executes `npm run verify:complete` as the single canonical signoff command
+  - this closes the remaining workflow-drift gap between local verification logic and the repository CI contract
 
 - `Detail action verification`: `Done`
   - repo-native detail-action verification now runs through `npm run verify:detail-actions`
@@ -339,13 +353,13 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 2. rerun `npm run verify:inventory` after any vendor-ingestion or tracking change
 3. rerun `npm run verify:audit` after any compound, topic, creator, or evidence-lane change
 4. rerun `npm run verify:tracker` after any tracker edit or any source change that affects the documented completion snapshot
-5. rerun `npm run verify:links` after any navigation, route, or major page-content change
-6. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
-7. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
-8. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-9. use `npm run verify:complete` for final signoff after any non-trivial site change
-10. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
-11. keep the GitHub Actions verification workflow aligned with the local canonical verification stack whenever the stack changes
+5. rerun `npm run verify:workflow` after any change to the canonical GitHub Actions workflow or completion command contract
+6. rerun `npm run verify:links` after any navigation, route, or major page-content change
+7. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
+8. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
+9. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+10. use `npm run verify:complete` for final signoff after any non-trivial site change
+11. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
 
 ## Working Rule
 

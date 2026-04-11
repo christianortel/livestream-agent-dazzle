@@ -26,6 +26,7 @@ const REQUIRED_COMPLETION_COMMANDS = [
   "npm run verify:inventory",
   "npm run verify:audit",
   "npm run verify:tracker",
+  "npm run verify:workflow",
   "npm run verify:links",
   "npm run verify:detail-actions",
   "npm run verify:public",

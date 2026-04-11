@@ -23,6 +23,11 @@ const STEPS = [
     args: ["run", "verify:tracker"],
   },
   {
+    name: "CI workflow verification",
+    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    args: ["run", "verify:workflow"],
+  },
+  {
     name: "Internal link verification",
     command: process.platform === "win32" ? "npm.cmd" : "npm",
     args: ["run", "verify:links"],

@@ -1,0 +1,71 @@
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const WORKFLOW_PATH = path.resolve(
+  process.cwd(),
+  ".github/workflows/verify-complete.yml",
+);
+
+function fail(message) {
+  throw new Error(message);
+}
+
+function expectMatch(text, pattern, label) {
+  if (!pattern.test(text)) {
+    fail(`Workflow is missing ${label}.`);
+  }
+}
+
+function main() {
+  if (!fs.existsSync(WORKFLOW_PATH)) {
+    fail("Canonical completion workflow file is missing.");
+  }
+
+  const workflow = fs.readFileSync(WORKFLOW_PATH, "utf8");
+
+  expectMatch(workflow, /^name:\s+Verify Complete/m, "workflow name");
+  expectMatch(workflow, /runs-on:\s+\$\{\{\s*matrix\.os\s*\}\}/m, "matrix-based runner");
+  expectMatch(
+    workflow,
+    /matrix:\s*[\s\S]*?os:\s*[\s\S]*?-\s+ubuntu-latest[\s\S]*?-\s+windows-latest/m,
+    "Ubuntu and Windows CI matrix",
+  );
+  expectMatch(workflow, /timeout-minutes:\s+30/m, "job timeout");
+  expectMatch(
+    workflow,
+    /uses:\s+actions\/setup-node@v4[\s\S]*?node-version:\s*22/m,
+    "Node 22 setup",
+  );
+  expectMatch(workflow, /run:\s+npm ci/m, "npm ci install step");
+  expectMatch(
+    workflow,
+    /name:\s+Install Playwright Chromium \(Linux\)[\s\S]*?if:\s+runner\.os == 'Linux'[\s\S]*?run:\s+npx playwright install --with-deps chromium/m,
+    "Linux Playwright install step",
+  );
+  expectMatch(
+    workflow,
+    /name:\s+Install Playwright Chromium \(Non-Linux\)[\s\S]*?if:\s+runner\.os != 'Linux'[\s\S]*?run:\s+npx playwright install chromium/m,
+    "non-Linux Playwright install step",
+  );
+  expectMatch(
+    workflow,
+    /name:\s+Run canonical completion verification[\s\S]*?run:\s+npm run verify:complete/m,
+    "canonical completion command",
+  );
+
+  console.log(
+    JSON.stringify(
+      {
+        workflowPath: WORKFLOW_PATH,
+        matrixOs: ["ubuntu-latest", "windows-latest"],
+        nodeVersion: 22,
+        canonicalCommand: "npm run verify:complete",
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+main();
