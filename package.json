@@ -13,6 +13,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "verify:audit": "node scripts/verify-evidence-audit.mjs",
+    "verify:bundle-contract": "node scripts/verify-bundle-contract.mjs",
     "verify:complete": "node scripts/verify-complete.mjs",
     "verify:detail-actions": "node scripts/verify-detail-actions.mjs",
     "verify:inventory": "node scripts/verify-vendor-inventory.mjs",
@@ -58,6 +59,7 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",

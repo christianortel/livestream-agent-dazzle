@@ -11,6 +11,7 @@ const PACKAGE_PATH = path.resolve(process.cwd(), "package.json");
 
 const REQUIRED_SCRIPT_COMMANDS = {
   "verify:audit": "node scripts/verify-evidence-audit.mjs",
+  "verify:bundle-contract": "node scripts/verify-bundle-contract.mjs",
   "verify:complete": "node scripts/verify-complete.mjs",
   "verify:detail-actions": "node scripts/verify-detail-actions.mjs",
   "verify:inventory": "node scripts/verify-vendor-inventory.mjs",

@@ -23,6 +23,14 @@ export const CI_CONCURRENCY_GROUP = "verify-complete-${{ github.workflow }}-${{ 
 export const CI_CANCEL_IN_PROGRESS = true;
 export const TRACKED_TREE_NESTED_ENV = "VERIFY_COMPLETE_TRACKED_TREE_NESTED";
 export const TRACKED_TREE_STEP_SCRIPT = "verify:tracked-tree";
+export const BUNDLE_CHUNK_WARNING_LIMIT_KIB = 550;
+export const BUNDLE_ALLOWED_OVERSIZE_ASSETS = [
+  {
+    label: "seed-data",
+    pattern: /^seed-data-.*\.js$/,
+    maxBytes: 1_300_000,
+  },
+];
 
 export const VERIFY_COMPLETE_STEPS = [
   {
@@ -36,6 +44,10 @@ export const VERIFY_COMPLETE_STEPS = [
   {
     name: "Production build verification",
     script: "build",
+  },
+  {
+    name: "Bundle contract verification",
+    script: "verify:bundle-contract",
   },
   {
     name: "Evidence audit verification",
