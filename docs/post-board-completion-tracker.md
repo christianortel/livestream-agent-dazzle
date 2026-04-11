@@ -67,6 +67,7 @@ The product is only `100% complete` when all of the following are true:
 
 5. Verification
 - `npm run build` passes on the final tree
+- `npm run verify:inventory` passes on the final tree
 - browser QA passes on the main public journeys
 - broken-link and dead-action sweeps do not expose material public defects
 
@@ -204,6 +205,16 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - `/vendors/algorx`
     - `/internal/evidence`
 
+- `Vendor inventory verification`: `Done`
+  - repo-native inventory verification now runs through `npm run verify:inventory`
+  - verified on `2026-04-11 -04:00`
+  - guards:
+    - tracked generated-bundle inventory matches current source exactly
+    - explicit source-only lanes remain declared instead of drifting out of tracking
+    - `AlgoRX` treatment inventory still matches the locked public-scope capture policy
+    - `ActivePharm`, `OmegAmino`, `RUO.bio`, and `Injectify` unresolved-state policies have not drifted
+  - this keeps the completion claim enforceable from code, not just tracker wording
+
 - `Browser verification`: `Done`
   - repo-native browser verification now runs through `npm run verify:public`
   - verified on `2026-04-11 -04:00`
@@ -226,9 +237,10 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 ### Future Maintenance Triggers
 
 1. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export if new access becomes available
-2. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-3. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
-4. rerun build and browser verification after any new ingestion pass or UI change
+2. rerun `npm run verify:inventory` after any vendor-ingestion or tracking change
+3. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+4. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+5. rerun build and verification after any new ingestion pass or UI change
 
 ## Working Rule
 
