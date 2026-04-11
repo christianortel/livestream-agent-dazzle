@@ -70,6 +70,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run build` passes on the final tree
 - `npm run verify:toolchain` passes on the final tree
 - `npm run verify:inventory` passes on the final tree
+- `npm run verify:vite-contract` passes on the final tree
 - `npm run verify:audit` passes on the final tree
 - `npm run verify:bundle-contract` passes on the final tree
 - `npm run verify:package-contract` passes on the final tree
@@ -226,6 +227,19 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - `seed-data-*.js`
   - that chunk remains non-blocking because it is the known public seed-data payload and is now explicitly governed by the bundle contract instead of being left as an untracked warning
 
+- `Vite build contract verification`: `Done`
+  - repo-native Vite build-contract verification now runs through `npm run verify:vite-contract`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - both checked-in Vite config files still pin `chunkSizeWarningLimit` to the shared bundle warning boundary of `550 KiB`
+    - both checked-in Vite config files still carry the critical manual chunk lanes for:
+      - framework/vendor splits
+      - generated data
+      - seed data
+      - vault logic
+      - vault state
+  - this closes the remaining drift gap where the repo-native bundle contract could stay correct while the checked-in Vite build configuration silently diverged from it
+
 - `Bundle contract verification`: `Done`
   - repo-native bundle-contract verification now runs through `npm run verify:bundle-contract`
   - verified on `2026-04-11 -04:00`
@@ -267,6 +281,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - execution order is locked:
     - local toolchain verification
     - vendor inventory verification
+    - Vite build contract verification
     - production build verification
     - bundle contract verification
     - evidence audit verification
@@ -459,20 +474,21 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 
 1. obtain a fresh `OmegAmino` authenticated cookie export or stronger local product export if new access becomes available
 2. rerun `npm run verify:inventory` after any vendor-ingestion or tracking change
-3. rerun `npm run verify:audit` after any compound, topic, creator, or evidence-lane change
-4. rerun `npm run verify:bundle-contract` after any build-graph, chunking, seed-data, generated-data, or major route-splitting change
-5. rerun `npm run verify:tracker` after any tracker edit or any source change that affects the documented completion snapshot
-6. rerun `npm run verify:package-contract` after any `package.json` verification-script change
-7. rerun `npm run verify:lockfile-contract` after any `package-lock.json`, package metadata, or runtime-contract change
-8. rerun `npm run verify:install-contract` after any dependency, lockfile, or install-surface change
-9. rerun `npm run verify:workflow` after any change to the canonical GitHub Actions workflow or completion command contract
-10. rerun `npm run verify:preview-contract` after any change to [C:\Users\chris\Peptide-Wiki\scripts\preview-runtime.mjs](/C:/Users/chris/Peptide-Wiki/scripts/preview-runtime.mjs) or any preview-bound verifier script
-11. rerun `npm run verify:links` after any navigation, route, or major page-content change
-12. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
-13. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
-14. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-15. use `npm run verify:complete` for final signoff after any non-trivial site change
-16. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+3. rerun `npm run verify:vite-contract` after any Vite config, chunk warning limit, or manual chunking change
+4. rerun `npm run verify:audit` after any compound, topic, creator, or evidence-lane change
+5. rerun `npm run verify:bundle-contract` after any build-graph, chunking, seed-data, generated-data, or major route-splitting change
+6. rerun `npm run verify:tracker` after any tracker edit or any source change that affects the documented completion snapshot
+7. rerun `npm run verify:package-contract` after any `package.json` verification-script change
+8. rerun `npm run verify:lockfile-contract` after any `package-lock.json`, package metadata, or runtime-contract change
+9. rerun `npm run verify:install-contract` after any dependency, lockfile, or install-surface change
+10. rerun `npm run verify:workflow` after any change to the canonical GitHub Actions workflow or completion command contract
+11. rerun `npm run verify:preview-contract` after any change to [C:\Users\chris\Peptide-Wiki\scripts\preview-runtime.mjs](/C:/Users/chris/Peptide-Wiki/scripts/preview-runtime.mjs) or any preview-bound verifier script
+12. rerun `npm run verify:links` after any navigation, route, or major page-content change
+13. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
+14. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
+15. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+16. use `npm run verify:complete` for final signoff after any non-trivial site change
+17. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
 
 ## Working Rule
 

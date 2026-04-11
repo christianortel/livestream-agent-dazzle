@@ -24,6 +24,7 @@ const REQUIRED_SCRIPT_COMMANDS = {
   "verify:tracked-tree": "node scripts/verify-tracked-tree.mjs",
   "verify:tracker": "node scripts/verify-tracker.mjs",
   "verify:toolchain": "node scripts/verify-toolchain.mjs",
+  "verify:vite-contract": "node scripts/verify-vite-contract.mjs",
   "verify:vendors": "node scripts/verify-vendor-pages.mjs",
   "verify:workflow": "node scripts/verify-workflow.mjs",
 };

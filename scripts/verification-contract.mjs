@@ -31,6 +31,24 @@ export const BUNDLE_ALLOWED_OVERSIZE_ASSETS = [
     maxBytes: 1_300_000,
   },
 ];
+export const VITE_CONFIG_PATHS = [
+  path.resolve(process.cwd(), "vite.config.ts"),
+  path.resolve(process.cwd(), "vite.config.js"),
+];
+export const VITE_REQUIRED_MANUAL_CHUNK_LABELS = [
+  "react-vendor",
+  "router-vendor",
+  "state-vendor",
+  "motion-vendor",
+  "icons-vendor",
+  "pdf-vendor",
+  "docx-vendor",
+  "search-vendor",
+  "pepti-generated",
+  "seed-data",
+  "vault-logic",
+  "vault-state",
+];
 
 export const VERIFY_COMPLETE_STEPS = [
   {
@@ -40,6 +58,10 @@ export const VERIFY_COMPLETE_STEPS = [
   {
     name: "Vendor inventory verification",
     script: "verify:inventory",
+  },
+  {
+    name: "Vite build contract verification",
+    script: "verify:vite-contract",
   },
   {
     name: "Production build verification",
