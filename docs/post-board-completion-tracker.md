@@ -30,6 +30,7 @@ Any new work from here should be treated as:
 - source drift maintenance
 - newly discovered vendor-site changes
 - future auth refreshes when blocked vendors expose more defensible source data
+- CI-enforced regression prevention
 
 ## Completion Exit Criteria
 
@@ -230,6 +231,8 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - detail action verification
     - public flow verification
   - this prevents manual verification drift by turning the final signoff path into one command
+  - GitHub Actions now runs this same canonical command on pushes to `main` and on pull requests through:
+    - [C:\Users\chris\Peptide-Wiki\.github\workflows\verify-complete.yml](/C:/Users/chris/Peptide-Wiki/.github/workflows/verify-complete.yml)
 
 - `Evidence audit verification`: `Done`
   - repo-native reduced-audit verification now runs through `npm run verify:audit`
@@ -296,6 +299,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 6. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
 7. use `npm run verify:complete` for final signoff after any non-trivial site change
 8. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+9. keep the GitHub Actions verification workflow aligned with the local canonical verification stack whenever the stack changes
 
 ## Working Rule
 
