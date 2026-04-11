@@ -36,6 +36,10 @@ export const VERIFY_COMPLETE_STEPS = [
     script: "verify:workflow",
   },
   {
+    name: "Preview verification contract verification",
+    script: "verify:preview-contract",
+  },
+  {
     name: "Internal link verification",
     script: "verify:links",
   },

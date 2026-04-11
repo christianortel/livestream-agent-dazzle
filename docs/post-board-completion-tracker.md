@@ -238,6 +238,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - completion tracker verification
     - package script contract verification
     - CI workflow verification
+    - preview verification contract verification
     - internal link verification
     - detail action verification
     - tracked vendor page verification
@@ -300,6 +301,15 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - Playwright Chromium install remains split correctly between Linux and non-Linux runners
     - the workflow still executes `npm run verify:complete` as the single canonical signoff command
   - this closes the remaining workflow-drift gap between local verification logic and the repository CI contract
+
+- `Preview verification contract verification`: `Done`
+  - repo-native preview-contract verification now runs through `npm run verify:preview-contract`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - [C:\Users\chris\Peptide-Wiki\scripts\preview-runtime.mjs](/C:/Users/chris/Peptide-Wiki/scripts/preview-runtime.mjs) still exports the shared preview timeout, shared verifier timeout, hydrated app-readiness helper, and strict-port preview startup
+    - all preview-bound verifier scripts still import from the shared preview runtime instead of drifting into private timeout and startup behavior
+    - preview-bound verifier scripts still derive their step timeout from the shared runtime contract
+  - this closes the remaining drift gap between the shared preview-runtime contract and the individual preview-based verifier scripts
 
 - `Detail action verification`: `Done`
   - repo-native detail-action verification now runs through `npm run verify:detail-actions`
@@ -373,12 +383,13 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 4. rerun `npm run verify:tracker` after any tracker edit or any source change that affects the documented completion snapshot
 5. rerun `npm run verify:package-contract` after any `package.json` verification-script change
 6. rerun `npm run verify:workflow` after any change to the canonical GitHub Actions workflow or completion command contract
-7. rerun `npm run verify:links` after any navigation, route, or major page-content change
-8. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
-9. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
-10. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-11. use `npm run verify:complete` for final signoff after any non-trivial site change
-12. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+7. rerun `npm run verify:preview-contract` after any change to [C:\Users\chris\Peptide-Wiki\scripts\preview-runtime.mjs](/C:/Users/chris/Peptide-Wiki/scripts/preview-runtime.mjs) or any preview-bound verifier script
+8. rerun `npm run verify:links` after any navigation, route, or major page-content change
+9. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
+10. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
+11. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+12. use `npm run verify:complete` for final signoff after any non-trivial site change
+13. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
 
 ## Working Rule
 
