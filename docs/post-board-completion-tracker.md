@@ -70,6 +70,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run verify:inventory` passes on the final tree
 - `npm run verify:audit` passes on the final tree
 - `npm run verify:links` passes on the final tree
+- `npm run verify:detail-actions` passes on the final tree
 - browser QA passes on the main public journeys
 - broken-link and dead-action sweeps do not expose material public defects
 - `npm run verify:complete` passes as the canonical completion command
@@ -226,6 +227,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - production build verification
     - evidence audit verification
     - internal link verification
+    - detail action verification
     - public flow verification
   - this prevents manual verification drift by turning the final signoff path into one command
 
@@ -249,6 +251,21 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - discovered internal routes render without not-found states
     - discovered internal routes do not throw page-level runtime errors during load
   - this closes the remaining manual gap between browser-flow checks and internal navigation drift
+
+- `Detail action verification`: `Done`
+  - repo-native detail-action verification now runs through `npm run verify:detail-actions`
+  - verified on `2026-04-11 -04:00`
+  - checks representative public detail pages for valid outbound actions on:
+    - article detail
+    - transcript detail
+    - research guide workspace
+  - enforces usable targets for:
+    - `Open original`
+    - `Open listing`
+    - `Open full entry`
+    - `Ask assistant`
+    - `Open assistant in new tab`
+  - this closes the remaining dead-action drift risk on the content surfaces users actually read
 
 - `Browser verification`: `Done`
   - repo-native browser verification now runs through `npm run verify:public`
@@ -275,9 +292,10 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 2. rerun `npm run verify:inventory` after any vendor-ingestion or tracking change
 3. rerun `npm run verify:audit` after any compound, topic, creator, or evidence-lane change
 4. rerun `npm run verify:links` after any navigation, route, or major page-content change
-5. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-6. use `npm run verify:complete` for final signoff after any non-trivial site change
-7. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+5. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
+6. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+7. use `npm run verify:complete` for final signoff after any non-trivial site change
+8. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
 
 ## Working Rule
 
