@@ -1,12 +1,16 @@
 import fs from "node:fs";
 import {
   CI_CANCEL_IN_PROGRESS,
+  CI_CHECKOUT_ACTION,
   CI_CONCURRENCY_GROUP,
+  CI_FAIL_FAST,
   CI_JOB_TIMEOUT_MINUTES,
   CI_MATRIX_OS,
   CI_NODE_VERSION,
   CI_PULL_REQUEST_ENABLED,
   CI_PUSH_BRANCHES,
+  CI_SETUP_NODE_ACTION,
+  CI_SETUP_NODE_CACHE,
   WORKFLOW_PATH,
 } from "./verification-contract.mjs";
 
@@ -47,6 +51,11 @@ function main() {
     ),
     "workflow concurrency guard",
   );
+  expectMatch(
+    workflow,
+    new RegExp(`fail-fast:\\s+${String(CI_FAIL_FAST)}`, "m"),
+    "matrix fail-fast policy",
+  );
   expectMatch(workflow, /runs-on:\s+\$\{\{\s*matrix\.os\s*\}\}/m, "matrix-based runner");
   expectMatch(
     workflow,
@@ -64,10 +73,15 @@ function main() {
   expectMatch(
     workflow,
     new RegExp(
-      `uses:\\s+actions/setup-node@v4[\\s\\S]*?node-version:\\s*${CI_NODE_VERSION}`,
+      `uses:\\s+${CI_SETUP_NODE_ACTION.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\s\\S]*?node-version:\\s*${CI_NODE_VERSION}[\\s\\S]*?cache:\\s*${CI_SETUP_NODE_CACHE}`,
       "m",
     ),
-    "Node 22 setup",
+    "Node 22 setup with npm cache",
+  );
+  expectMatch(
+    workflow,
+    new RegExp(`uses:\\s+${CI_CHECKOUT_ACTION.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "m"),
+    "checkout action",
   );
   expectMatch(workflow, /run:\s+npm ci/m, "npm ci install step");
   expectMatch(
@@ -92,8 +106,12 @@ function main() {
         workflowPath: WORKFLOW_PATH,
         concurrencyGroup: CI_CONCURRENCY_GROUP,
         cancelInProgress: CI_CANCEL_IN_PROGRESS,
+        failFast: CI_FAIL_FAST,
         pushBranches: CI_PUSH_BRANCHES,
         pullRequestEnabled: CI_PULL_REQUEST_ENABLED,
+        checkoutAction: CI_CHECKOUT_ACTION,
+        setupNodeAction: CI_SETUP_NODE_ACTION,
+        setupNodeCache: CI_SETUP_NODE_CACHE,
         matrixOs: CI_MATRIX_OS,
         nodeVersion: CI_NODE_VERSION,
         canonicalCommand: "npm run verify:complete",

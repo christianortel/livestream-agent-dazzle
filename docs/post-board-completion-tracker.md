@@ -343,12 +343,15 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - verified on `2026-04-11 -04:00`
   - checks:
     - the workflow still enforces a concurrency guard so redundant push/PR runs cancel older in-flight duplicates
+    - the workflow still keeps matrix fail-fast disabled so one OS failure does not hide the other
     - the canonical GitHub Actions workflow file exists
     - the workflow still runs on:
       - pushes to `main`
       - pull requests
+    - the workflow still checks out the repository through `actions/checkout@v4`
     - CI still runs on both `ubuntu-latest` and `windows-latest`
-    - Node `22` is still the enforced runtime
+    - Node `22` is still the enforced runtime through `actions/setup-node@v4`
+    - setup-node still uses `cache: npm`
     - dependency installation still uses `npm ci`
     - Playwright Chromium install remains split correctly between Linux and non-Linux runners
     - the workflow still executes `npm run verify:complete` as the single canonical signoff command
