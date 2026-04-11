@@ -224,11 +224,13 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - repo-native toolchain verification now runs through `npm run verify:toolchain`
   - verified on `2026-04-11 -04:00`
   - checks:
+    - the live local Node runtime still matches the locked CI/runtime contract: `22.x`
+    - [C:\Users\chris\Peptide-Wiki\package.json](/C:/Users/chris/Peptide-Wiki/package.json) still declares `engines.node = 22.x`
     - `package.json` and `package-lock.json` exist at the repo root
     - `node_modules` and `node_modules/.bin` are present
     - local `tsc` and `vite` binaries still resolve from the install tree
     - the local Playwright package still resolves from the repo install
-  - this closes the failure-mode gap where a damaged local install surfaced only later as an opaque build error instead of failing fast at the actual cause
+  - this closes the failure-mode gap where a damaged local install or wrong local Node major surfaced only later as an opaque build error instead of failing fast at the actual cause
 
 - `Vendor inventory verification`: `Done`
   - repo-native inventory verification now runs through `npm run verify:inventory`
@@ -301,6 +303,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - checks:
     - every required verification script still exists in [C:\Users\chris\Peptide-Wiki\package.json](/C:/Users/chris/Peptide-Wiki/package.json)
     - each verification script still points at the expected local verifier file
+    - `package.json` still declares the locked local runtime contract through `engines.node = 22.x`
     - the package-level verification surface still matches the centralized completion contract
   - this closes the remaining drift gap between the centralized verification contract and `package.json`
 

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import process from "node:process";
+import { CI_NODE_VERSION, PACKAGE_ENGINES_NODE } from "./verification-contract.mjs";
 
 const require = createRequire(import.meta.url);
 const REPO_ROOT = process.cwd();
@@ -42,6 +43,20 @@ function main() {
   assertExists(NODE_MODULES_PATH, "node_modules");
   assertExists(NODE_MODULES_BIN_PATH, "node_modules/.bin");
 
+  const nodeMajor = Number.parseInt(process.versions.node.split(".")[0] ?? "", 10);
+  if (!Number.isInteger(nodeMajor) || nodeMajor !== CI_NODE_VERSION) {
+    fail(
+      `Local Node major version drifted. Expected ${CI_NODE_VERSION}.x but found ${process.versions.node}.`,
+    );
+  }
+
+  const pkg = JSON.parse(fs.readFileSync(PACKAGE_JSON_PATH, "utf8"));
+  if (pkg.engines?.node !== PACKAGE_ENGINES_NODE) {
+    fail(
+      `package.json engines.node drifted. Expected "${PACKAGE_ENGINES_NODE}" but found "${pkg.engines?.node ?? "<missing>"}".`,
+    );
+  }
+
   const tscPath = resolveBin("tsc");
   const vitePath = resolveBin("vite");
 
@@ -55,6 +70,9 @@ function main() {
         repoRoot: REPO_ROOT,
         packageJson: PACKAGE_JSON_PATH,
         packageLock: PACKAGE_LOCK_PATH,
+        nodeVersion: process.versions.node,
+        expectedNodeMajor: CI_NODE_VERSION,
+        packageEnginesNode: PACKAGE_ENGINES_NODE,
         nodeModules: NODE_MODULES_PATH,
         nodeModulesBin: NODE_MODULES_BIN_PATH,
         binaries: {
