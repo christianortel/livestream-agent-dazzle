@@ -6,10 +6,12 @@ import {
   getBaseUrl,
   startPreview,
   stopPreview,
+  VERIFY_STEP_TIMEOUT_MS,
+  waitForAppReady,
   waitForServer,
 } from "./preview-runtime.mjs";
 
-const STEP_TIMEOUT_MS = 15_000;
+const STEP_TIMEOUT_MS = VERIFY_STEP_TIMEOUT_MS;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
 const REPRESENTATIVE_PAGES = [
   "/",
@@ -59,7 +61,7 @@ function routeLooksBroken(bodyText) {
 
 async function collectInternalLinks(page, route, baseUrl) {
   await page.goto(`${baseUrl}${route}`, { waitUntil: "domcontentloaded" });
-  await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
+  await waitForAppReady(page, STEP_TIMEOUT_MS);
   const hrefs = await page.locator("a[href]").evaluateAll((anchors) =>
     anchors.map((anchor) => anchor.getAttribute("href") ?? ""),
   );
@@ -140,7 +142,7 @@ async function main() {
         page.on("pageerror", onPageError);
 
         await page.goto(`${baseUrl}${route}`, { waitUntil: "domcontentloaded" });
-        await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
+        await waitForAppReady(page, STEP_TIMEOUT_MS);
         const bodyText = await page.locator("body").innerText();
         page.off("pageerror", onPageError);
 

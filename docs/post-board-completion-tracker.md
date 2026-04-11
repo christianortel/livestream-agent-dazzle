@@ -354,6 +354,9 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - Windows CI public-flow verification was re-hardened after a real hosted-run failure:
     - step timeouts are now `30s` instead of `15s`
     - route checks now wait for actual pathname/search/hash state plus rendered headings instead of relying on brittle exact-URL timing alone
+  - preview-based verifiers now share one stricter preview contract:
+    - preview readiness is tied to hydrated app content instead of generic `body` visibility
+    - preview startup now uses `--strictPort`, so verifier scripts cannot silently probe the wrong port if another preview process races for the same default port
   - no material public-flow or dead-action defect was exposed in the verified journeys
 
 ## Live Queue

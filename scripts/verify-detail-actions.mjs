@@ -6,10 +6,12 @@ import {
   getBaseUrl,
   startPreview,
   stopPreview,
+  VERIFY_STEP_TIMEOUT_MS,
+  waitForAppReady,
   waitForServer,
 } from "./preview-runtime.mjs";
 
-const STEP_TIMEOUT_MS = 15_000;
+const STEP_TIMEOUT_MS = VERIFY_STEP_TIMEOUT_MS;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
 
 function assert(condition, message) {
@@ -72,7 +74,7 @@ async function main() {
 
     await record("article detail actions are usable", async () => {
       await page.goto(`${baseUrl}/articles/bacwater-errors`, { waitUntil: "domcontentloaded" });
-      await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
+      await waitForAppReady(page, STEP_TIMEOUT_MS);
 
       const originalHref = await getVisibleLinkHref(page, "Open original");
       const listingHref = await getVisibleLinkHref(page, "Open listing");
@@ -85,8 +87,9 @@ async function main() {
 
     await record("research guide workspace actions are usable", async () => {
       await page.goto(`${baseUrl}/research?view=guides#guides-reading`, { waitUntil: "domcontentloaded" });
-      await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
+      await waitForAppReady(page, STEP_TIMEOUT_MS);
       const guidesSection = page.locator("#guides-reading");
+      await guidesSection.waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
 
       const fullEntryHref = await getVisibleLinkHref(guidesSection, "Open full entry");
       const listingHref = await getVisibleLinkHref(guidesSection, "Open listing");
@@ -99,7 +102,7 @@ async function main() {
 
     await record("transcript detail actions are usable", async () => {
       await page.goto(`${baseUrl}/transcripts/bacwater-boundaries`, { waitUntil: "domcontentloaded" });
-      await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
+      await waitForAppReady(page, STEP_TIMEOUT_MS);
 
       const originalHref = await getVisibleLinkHref(page, "Open original");
       const listingHref = await getVisibleLinkHref(page, "Open listing");

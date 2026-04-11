@@ -6,10 +6,11 @@ import {
   getBaseUrl,
   startPreview,
   stopPreview,
+  VERIFY_STEP_TIMEOUT_MS,
   waitForServer,
 } from "./preview-runtime.mjs";
 
-const STEP_TIMEOUT_MS = 15_000;
+const STEP_TIMEOUT_MS = VERIFY_STEP_TIMEOUT_MS;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
 
 function assert(condition, message) {
@@ -79,7 +80,7 @@ async function main() {
       await page.goto(`${baseUrl}/internal/evidence`, { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", {
         name: "Compound, topic, and creator evidence audit",
-      }).waitFor({ state: "visible" });
+      }).waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
     });
 
     await record("reduced evidence audit queues are closed", async () => {

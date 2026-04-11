@@ -5,6 +5,7 @@ import { setTimeout as delay } from "node:timers/promises";
 
 export const HOST = "127.0.0.1";
 export const PREVIEW_TIMEOUT_MS = 30_000;
+export const VERIFY_STEP_TIMEOUT_MS = 30_000;
 
 function npmCommand() {
   return process.platform === "win32" ? "npm.cmd" : "npm";
@@ -51,11 +52,24 @@ export async function waitForServer(url) {
   throw new Error(`Preview server did not become ready within ${PREVIEW_TIMEOUT_MS}ms.`);
 }
 
+export async function waitForAppReady(page, timeout = VERIFY_STEP_TIMEOUT_MS) {
+  await page.waitForFunction(
+    () => {
+      const root = document.querySelector("#root");
+      if (!root) return false;
+      const text = root.textContent?.replace(/\s+/g, " ").trim() ?? "";
+      return text.length > 0;
+    },
+    undefined,
+    { timeout },
+  );
+}
+
 export function startPreview(port) {
   if (process.platform === "win32") {
     return spawn(
       "cmd.exe",
-      ["/c", npmCommand(), "run", "preview", "--", "--host", HOST, "--port", port],
+      ["/c", npmCommand(), "run", "preview", "--", "--host", HOST, "--port", port, "--strictPort"],
       {
         cwd: process.cwd(),
         env: process.env,
@@ -64,7 +78,7 @@ export function startPreview(port) {
     );
   }
 
-  return spawn(npmCommand(), ["run", "preview", "--", "--host", HOST, "--port", port], {
+  return spawn(npmCommand(), ["run", "preview", "--", "--host", HOST, "--port", port, "--strictPort"], {
     cwd: process.cwd(),
     env: process.env,
     stdio: ["ignore", "pipe", "pipe"],

@@ -6,10 +6,12 @@ import {
   getBaseUrl,
   startPreview,
   stopPreview,
+  VERIFY_STEP_TIMEOUT_MS,
+  waitForAppReady,
   waitForServer,
 } from "./preview-runtime.mjs";
 
-const STEP_TIMEOUT_MS = 15_000;
+const STEP_TIMEOUT_MS = VERIFY_STEP_TIMEOUT_MS;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
 
 const VENDOR_EXPECTATIONS = [
@@ -109,9 +111,10 @@ async function main() {
 
       try {
         await page.goto(`${baseUrl}/vendors/${vendor.slug}`, { waitUntil: "domcontentloaded" });
-        await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
+        await waitForAppReady(page, STEP_TIMEOUT_MS);
         await page.getByRole("heading", { name: vendor.name, exact: true }).waitFor({
           state: "visible",
+          timeout: STEP_TIMEOUT_MS,
         });
 
         const body = (await page.locator("body").innerText())
