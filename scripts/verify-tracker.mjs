@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { REQUIRED_COMPLETION_COMMANDS } from "./verification-contract.mjs";
 
 const TRACKER_PATH = path.resolve(
   process.cwd(),
@@ -19,18 +20,6 @@ const TRACKED_GENERATED_VENDORS = [
   { slug: "injectify", label: "Injectify" },
   { slug: "omegamino", label: "OmegAmino" },
   { slug: "ruo-bio", label: "RUO.bio" },
-];
-
-const REQUIRED_COMPLETION_COMMANDS = [
-  "npm run build",
-  "npm run verify:inventory",
-  "npm run verify:audit",
-  "npm run verify:tracker",
-  "npm run verify:workflow",
-  "npm run verify:links",
-  "npm run verify:detail-actions",
-  "npm run verify:public",
-  "npm run verify:complete",
 ];
 
 const KITS4LESS_CURRENT_PRODUCT_URL_PATTERN =

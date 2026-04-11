@@ -72,6 +72,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run verify:audit` passes on the final tree
 - `npm run verify:links` passes on the final tree
 - `npm run verify:detail-actions` passes on the final tree
+- `npm run verify:vendors` passes on the final tree
 - `npm run verify:workflow` passes on the final tree
 - browser QA passes on the main public journeys
 - broken-link and dead-action sweeps do not expose material public defects

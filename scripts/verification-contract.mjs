@@ -1,0 +1,62 @@
+import path from "node:path";
+import process from "node:process";
+
+export const WORKFLOW_PATH = path.resolve(
+  process.cwd(),
+  ".github/workflows/verify-complete.yml",
+);
+
+export const CI_MATRIX_OS = ["ubuntu-latest", "windows-latest"];
+export const CI_NODE_VERSION = 22;
+export const CI_JOB_TIMEOUT_MINUTES = 30;
+
+export const VERIFY_COMPLETE_STEPS = [
+  {
+    name: "Vendor inventory verification",
+    script: "verify:inventory",
+  },
+  {
+    name: "Production build verification",
+    script: "build",
+  },
+  {
+    name: "Evidence audit verification",
+    script: "verify:audit",
+  },
+  {
+    name: "Completion tracker verification",
+    script: "verify:tracker",
+  },
+  {
+    name: "CI workflow verification",
+    script: "verify:workflow",
+  },
+  {
+    name: "Internal link verification",
+    script: "verify:links",
+  },
+  {
+    name: "Detail action verification",
+    script: "verify:detail-actions",
+  },
+  {
+    name: "Tracked vendor page verification",
+    script: "verify:vendors",
+  },
+  {
+    name: "Public flow verification",
+    script: "verify:public",
+  },
+];
+
+export const REQUIRED_COMPLETION_COMMANDS = [
+  "npm run build",
+  ...VERIFY_COMPLETE_STEPS.filter((step) => step.script !== "build").map(
+    (step) => `npm run ${step.script}`,
+  ),
+  "npm run verify:complete",
+];
+
+export function getNpmCommand() {
+  return process.platform === "win32" ? "npm.cmd" : "npm";
+}

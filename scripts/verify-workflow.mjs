@@ -1,11 +1,10 @@
 import fs from "node:fs";
-import path from "node:path";
-import process from "node:process";
-
-const WORKFLOW_PATH = path.resolve(
-  process.cwd(),
-  ".github/workflows/verify-complete.yml",
-);
+import {
+  CI_JOB_TIMEOUT_MINUTES,
+  CI_MATRIX_OS,
+  CI_NODE_VERSION,
+  WORKFLOW_PATH,
+} from "./verification-contract.mjs";
 
 function fail(message) {
   throw new Error(message);
@@ -28,13 +27,23 @@ function main() {
   expectMatch(workflow, /runs-on:\s+\$\{\{\s*matrix\.os\s*\}\}/m, "matrix-based runner");
   expectMatch(
     workflow,
-    /matrix:\s*[\s\S]*?os:\s*[\s\S]*?-\s+ubuntu-latest[\s\S]*?-\s+windows-latest/m,
+    new RegExp(
+      `matrix:\\s*[\\s\\S]*?os:\\s*[\\s\\S]*?-\\s+${CI_MATRIX_OS[0]}[\\s\\S]*?-\\s+${CI_MATRIX_OS[1]}`,
+      "m",
+    ),
     "Ubuntu and Windows CI matrix",
   );
-  expectMatch(workflow, /timeout-minutes:\s+30/m, "job timeout");
   expectMatch(
     workflow,
-    /uses:\s+actions\/setup-node@v4[\s\S]*?node-version:\s*22/m,
+    new RegExp(`timeout-minutes:\\s+${CI_JOB_TIMEOUT_MINUTES}`, "m"),
+    "job timeout",
+  );
+  expectMatch(
+    workflow,
+    new RegExp(
+      `uses:\\s+actions/setup-node@v4[\\s\\S]*?node-version:\\s*${CI_NODE_VERSION}`,
+      "m",
+    ),
     "Node 22 setup",
   );
   expectMatch(workflow, /run:\s+npm ci/m, "npm ci install step");
@@ -58,8 +67,8 @@ function main() {
     JSON.stringify(
       {
         workflowPath: WORKFLOW_PATH,
-        matrixOs: ["ubuntu-latest", "windows-latest"],
-        nodeVersion: 22,
+        matrixOs: CI_MATRIX_OS,
+        nodeVersion: CI_NODE_VERSION,
         canonicalCommand: "npm run verify:complete",
       },
       null,
