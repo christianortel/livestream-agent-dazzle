@@ -351,6 +351,9 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - research hub lane switching
     - AlgoRX vendor truthfulness
     - representative vendor state labels
+  - Windows CI public-flow verification was re-hardened after a real hosted-run failure:
+    - step timeouts are now `30s` instead of `15s`
+    - route checks now wait for actual pathname/search/hash state plus rendered headings instead of relying on brittle exact-URL timing alone
   - no material public-flow or dead-action defect was exposed in the verified journeys
 
 ## Live Queue

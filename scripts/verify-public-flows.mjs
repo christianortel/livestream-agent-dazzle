@@ -9,7 +9,7 @@ import {
   waitForServer,
 } from "./preview-runtime.mjs";
 
-const STEP_TIMEOUT_MS = 15_000;
+const STEP_TIMEOUT_MS = 30_000;
 const SKIP_PREVIEW_START = process.env.SKIP_PREVIEW_START === "1";
 
 function assert(condition, message) {
@@ -24,7 +24,21 @@ function escapeRegex(value) {
 
 async function loadRoute(page, url) {
   await page.goto(url, { waitUntil: "domcontentloaded" });
-  await page.locator("body").waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
+}
+
+async function waitForRouteState(page, { pathname, search = "", hash = "" }) {
+  await page.waitForFunction(
+    ({ expectedPathname, expectedSearch, expectedHash }) =>
+      window.location.pathname === expectedPathname &&
+      window.location.search === expectedSearch &&
+      window.location.hash === expectedHash,
+    {
+      expectedPathname: pathname,
+      expectedSearch: search,
+      expectedHash: hash,
+    },
+    { timeout: STEP_TIMEOUT_MS },
+  );
 }
 
 async function loadVendorRoute(page, baseUrl, slug, name) {
@@ -107,16 +121,27 @@ async function main() {
 
     await record("homepage -> compounds search flow", async () => {
       await loadRoute(page, `${baseUrl}/`);
+      await page.getByRole("button", { name: "Search", exact: true }).waitFor({
+        state: "visible",
+        timeout: STEP_TIMEOUT_MS,
+      });
       await page.getByRole("button", { name: "Search", exact: true }).click();
-      await page.waitForURL(`${baseUrl}/peptides`, { timeout: STEP_TIMEOUT_MS });
-      assert(page.url() === `${baseUrl}/peptides`, "Search CTA did not navigate to the compound explorer.");
+      await waitForRouteState(page, { pathname: "/peptides" });
+      await page.getByRole("heading", { name: "Peptides & compounds", exact: true }).waitFor({
+        state: "visible",
+        timeout: STEP_TIMEOUT_MS,
+      });
     });
 
     await record("compound explorer -> compound detail", async () => {
+      await page.locator("input").first().waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
       await page.locator("input").first().fill("bpc-157");
       await page.locator('a[href="/peptides/bpc-157"]').first().click();
-      await page.waitForURL(`${baseUrl}/peptides/bpc-157`, { timeout: STEP_TIMEOUT_MS });
-      assert(page.url() === `${baseUrl}/peptides/bpc-157`, "Compound search did not open the BPC-157 page.");
+      await waitForRouteState(page, { pathname: "/peptides/bpc-157" });
+      await page.getByRole("heading", { name: "BPC-157", exact: true }).waitFor({
+        state: "visible",
+        timeout: STEP_TIMEOUT_MS,
+      });
     });
 
     await record("compound page section switching", async () => {
@@ -132,28 +157,42 @@ async function main() {
 
     await record("compound -> vendor flow", async () => {
       await page.getByRole("link", { name: "View vendor" }).first().click();
-      await page.waitForURL(/\/vendors\/.+$/, { timeout: STEP_TIMEOUT_MS });
-      assert(/\/vendors\/.+$/.test(page.url()), "Compound vendor jump did not open a vendor page.");
+      await page.waitForFunction(
+        () => /^\/vendors\/.+$/.test(window.location.pathname),
+        undefined,
+        { timeout: STEP_TIMEOUT_MS },
+      );
+      await page.getByRole("heading").first().waitFor({ state: "visible", timeout: STEP_TIMEOUT_MS });
     });
 
     await record("research hub lane switching", async () => {
       await loadRoute(page, `${baseUrl}/research`);
+      await page.getByRole("heading", { name: "Research", exact: true }).waitFor({
+        state: "visible",
+        timeout: STEP_TIMEOUT_MS,
+      });
 
       await page.getByRole("button", { name: "Creator insights", exact: true }).click();
-      await page.waitForURL(`${baseUrl}/research?view=creator-insights#creator-reading`, {
-        timeout: STEP_TIMEOUT_MS,
+      await waitForRouteState(page, {
+        pathname: "/research",
+        search: "?view=creator-insights",
+        hash: "#creator-reading",
       });
       await ensureSectionVisible(page, "#creator-reading", "Creator insights section");
 
       await page.getByRole("button", { name: "Guides", exact: true }).click();
-      await page.waitForURL(`${baseUrl}/research?view=guides#guides-reading`, {
-        timeout: STEP_TIMEOUT_MS,
+      await waitForRouteState(page, {
+        pathname: "/research",
+        search: "?view=guides",
+        hash: "#guides-reading",
       });
       await ensureSectionVisible(page, "#guides-reading", "Guides section");
 
       await page.getByRole("button", { name: "Overview", exact: true }).click();
-      await page.waitForURL(`${baseUrl}/research?view=overview#overview-reading`, {
-        timeout: STEP_TIMEOUT_MS,
+      await waitForRouteState(page, {
+        pathname: "/research",
+        search: "?view=overview",
+        hash: "#overview-reading",
       });
       await ensureSectionVisible(page, "#overview-reading", "Overview section");
     });
