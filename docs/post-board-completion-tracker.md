@@ -235,6 +235,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - completion tracker verification
     - internal link verification
     - detail action verification
+    - tracked vendor page verification
     - public flow verification
   - this prevents manual verification drift by turning the final signoff path into one command
   - GitHub Actions now runs this same canonical command on pushes to `main` and on pull requests through:
@@ -287,6 +288,30 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - `Open assistant in new tab`
   - this closes the remaining dead-action drift risk on the content surfaces users actually read
 
+- `Tracked vendor page verification`: `Done`
+  - repo-native tracked-vendor verification now runs through `npm run verify:vendors`
+  - verified on `2026-04-11 -04:00`
+  - checks every tracked public vendor lane directly:
+    - `ActivePharm`
+    - `AlgoRX`
+    - `Alpha Bio Med Labs`
+    - `Injectify`
+    - `Kits4Less`
+    - `OmegAmino`
+    - `RUO.bio`
+  - enforces the rendered access model and representative vendor-truth snippets for each lane, including:
+    - provider-only
+    - register-gated
+    - public detail
+    - public treatment listing
+    - archived legacy
+    - formula-coded
+    - supply
+    - private-label
+    - opaque
+    - shelf-only / adjacent / stack inventory summaries
+  - this closes the remaining gap between representative vendor-flow checks and full tracked-vendor page verification
+
 - `Browser verification`: `Done`
   - repo-native browser verification now runs through `npm run verify:public`
   - verified on `2026-04-11 -04:00`
@@ -314,10 +339,11 @@ No tracked vendor-recovery lane is currently missing from the tracker.
 4. rerun `npm run verify:tracker` after any tracker edit or any source change that affects the documented completion snapshot
 5. rerun `npm run verify:links` after any navigation, route, or major page-content change
 6. rerun `npm run verify:detail-actions` after any article, document, transcript, or outbound-action change
-7. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
-8. use `npm run verify:complete` for final signoff after any non-trivial site change
-9. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
-10. keep the GitHub Actions verification workflow aligned with the local canonical verification stack whenever the stack changes
+7. rerun `npm run verify:vendors` after any tracked vendor-page, vendor classification, or vendor summary change
+8. rerun `npm run verify:public` after any public-flow, vendor-page, or navigation change
+9. use `npm run verify:complete` for final signoff after any non-trivial site change
+10. rerun vendor recovery when live vendor sites materially change shelf structure or exposed products
+11. keep the GitHub Actions verification workflow aligned with the local canonical verification stack whenever the stack changes
 
 ## Working Rule
 

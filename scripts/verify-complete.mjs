@@ -33,6 +33,11 @@ const STEPS = [
     args: ["run", "verify:detail-actions"],
   },
   {
+    name: "Tracked vendor page verification",
+    command: process.platform === "win32" ? "npm.cmd" : "npm",
+    args: ["run", "verify:vendors"],
+  },
+  {
     name: "Public flow verification",
     command: process.platform === "win32" ? "npm.cmd" : "npm",
     args: ["run", "verify:public"],

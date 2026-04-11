@@ -15,6 +15,7 @@
     "verify:links": "node scripts/verify-link-health.mjs",
     "verify:public": "node scripts/verify-public-flows.mjs",
     "verify:tracker": "node scripts/verify-tracker.mjs",
+    "verify:vendors": "node scripts/verify-vendor-pages.mjs",
     "import:provided-corpus": "node scripts/build-provided-corpus.mjs",
     "import:pepti": "node scripts/scrape-pepti-wiki.mjs",
     "import:pipeline": "node scripts/run-import-pipeline.mjs",
