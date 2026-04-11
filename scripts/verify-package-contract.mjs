@@ -15,6 +15,7 @@ const REQUIRED_SCRIPT_COMMANDS = {
   "verify:detail-actions": "node scripts/verify-detail-actions.mjs",
   "verify:inventory": "node scripts/verify-vendor-inventory.mjs",
   "verify:links": "node scripts/verify-link-health.mjs",
+  "verify:lockfile-contract": "node scripts/verify-lockfile-contract.mjs",
   "verify:package-contract": "node scripts/verify-package-contract.mjs",
   "verify:preview-contract": "node scripts/verify-preview-contract.mjs",
   "verify:public": "node scripts/verify-public-flows.mjs",

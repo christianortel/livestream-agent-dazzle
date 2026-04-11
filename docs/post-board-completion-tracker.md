@@ -72,6 +72,7 @@ The product is only `100% complete` when all of the following are true:
 - `npm run verify:inventory` passes on the final tree
 - `npm run verify:audit` passes on the final tree
 - `npm run verify:package-contract` passes on the final tree
+- `npm run verify:lockfile-contract` passes on the final tree
 - `npm run verify:links` passes on the final tree
 - `npm run verify:detail-actions` passes on the final tree
 - `npm run verify:vendors` passes on the final tree
@@ -255,6 +256,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - evidence audit verification
     - completion tracker verification
     - package script contract verification
+    - package lockfile contract verification
     - CI workflow verification
     - preview verification contract verification
     - internal link verification
@@ -307,10 +309,23 @@ No tracked vendor-recovery lane is currently missing from the tracker.
     - every required verification script still exists in [C:\Users\chris\Peptide-Wiki\package.json](/C:/Users/chris/Peptide-Wiki/package.json)
     - each verification script still points at the expected local verifier file
     - `package.json` still declares the locked local runtime contract through:
+    - `engines.node = 22.x`
+    - `engines.npm = 10.x`
+  - the package-level verification surface still matches the centralized completion contract
+  - this closes the remaining drift gap between the centralized verification contract and `package.json`
+
+- `Package lockfile contract verification`: `Done`
+  - repo-native lockfile-contract verification now runs through `npm run verify:lockfile-contract`
+  - verified on `2026-04-11 -04:00`
+  - checks:
+    - [C:\Users\chris\Peptide-Wiki\package-lock.json](/C:/Users/chris/Peptide-Wiki/package-lock.json) still exists
+    - the repo still uses `lockfileVersion = 3`
+    - lockfile top-level and root package metadata still match [C:\Users\chris\Peptide-Wiki\package.json](/C:/Users/chris/Peptide-Wiki/package.json) for:
+      - package name
+      - package version
       - `engines.node = 22.x`
       - `engines.npm = 10.x`
-    - the package-level verification surface still matches the centralized completion contract
-  - this closes the remaining drift gap between the centralized verification contract and `package.json`
+  - this closes the remaining drift gap where package metadata and lockfile metadata could diverge silently even though the runtime contract was already declared in `package.json`
 
 - `CI workflow verification`: `Done`
   - repo-native CI-workflow verification now runs through `npm run verify:workflow`
