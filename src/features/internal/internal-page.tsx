@@ -3,6 +3,12 @@ import { Card } from "@/components/ui/card";
 
 const internalSections = [
   {
+    title: "Stream bot",
+    href: "/internal/stream-bot",
+    eyebrow: "Live ops",
+    description: "Control the Kick migration, operator commands, runtime snapshots, command queue, and completion status for the live AI host.",
+  },
+  {
     title: "Ingestion plans",
     href: "/internal/ingestion",
     eyebrow: "Roadmap",

@@ -1,18 +1,6 @@
 {
   "version": 1,
-  "messageCount": 1,
+  "messageCount": 0,
   "lastBitMessageAt": 0,
-  "viewers": {
-    "usualmixtureha0vlm1pnsdl": {
-      "displayName": "usualmixtureha0vlm1pnsdl",
-      "visits": 1,
-      "lastSeenAt": 1774976114404,
-      "lastMessages": [
-        "@christosterone hi bro"
-      ],
-      "replyCount": 1,
-      "lastReply": "usualmixtureha0vlm1pnsdl, that has real menace to it. I approve.",
-      "lastReplyAt": 1774976116045
-    }
-  }
+  "viewers": {}
 }

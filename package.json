@@ -48,6 +48,7 @@
     "fuse.js": "^7.0.0",
     "gsap": "^3.14.2",
     "kick-live-connector": "^1.0.0",
+    "localtunnel": "^2.0.2",
     "lucide-react": "^0.468.0",
     "mammoth": "^1.12.0",
     "ogl": "^1.0.11",

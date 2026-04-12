@@ -172,6 +172,11 @@ const InternalActivityPage = lazy(() =>
     default: module.InternalActivityPage,
   })),
 );
+const StreamBotPage = lazy(() =>
+  import("@/features/internal/stream-bot-page").then((module) => ({
+    default: module.StreamBotPage,
+  })),
+);
 const FavoritesPage = lazy(() =>
   import("@/features/favorites/favorites-page").then((module) => ({ default: module.FavoritesPage })),
 );
@@ -282,6 +287,7 @@ export function RouterProvider() {
         { path: "internal/freshness", element: withSuspense(<InternalFreshnessPage />) },
         { path: "internal/evidence", element: withSuspense(<InternalEvidencePage />) },
         { path: "internal/activity", element: withSuspense(<InternalActivityPage />) },
+        { path: "internal/stream-bot", element: withSuspense(<StreamBotPage />) },
         { path: "saved", element: <LegacyInternalRedirect from="saved" to="/internal/saved" /> },
         { path: "internal/saved", element: withSuspense(<SavedPage />) },
         { path: "favorites", element: <LegacyInternalRedirect from="favorites" to="/internal/favorites" /> },

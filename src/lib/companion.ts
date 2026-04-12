@@ -32,6 +32,43 @@ interface PipelineRunResponse {
   manifestEntry?: GeneratedImportBundle;
 }
 
+export interface StreamBotEventRecord {
+  id: number;
+  type: string;
+  source: string;
+  createdAt: string;
+  payload: Record<string, unknown>;
+}
+
+export interface StreamBotCommandRecord {
+  id: number;
+  type: string;
+  status: string;
+  createdAt: string;
+  claimedAt?: string | null;
+  completedAt?: string | null;
+  payload: Record<string, unknown>;
+  result?: Record<string, unknown> | null;
+}
+
+export interface StreamBotDashboardState {
+  runtime: Record<string, unknown>;
+  supervisor: Record<string, unknown>;
+  observability: Record<string, unknown>;
+  show: Record<string, unknown>;
+  providers: Record<string, unknown>;
+  kick: Record<string, unknown>;
+  stage: Record<string, unknown>;
+  voice: Record<string, unknown>;
+  memory: Record<string, unknown>;
+  moderation: Record<string, unknown>;
+  game: Record<string, unknown>;
+  audience: Record<string, unknown>;
+  commandStats: Record<string, unknown>;
+  recentEvents: StreamBotEventRecord[];
+  recentCommands: StreamBotCommandRecord[];
+}
+
 interface ReadJsonOptions {
   timeoutMs?: number;
   timeoutLabel?: string;
@@ -102,5 +139,64 @@ export async function synthesizeAssistantAnswer(payload: AssistantRequest) {
   }, {
     timeoutMs: 20000,
     timeoutLabel: "Assistant response",
+  });
+}
+
+export async function getStreamBotHealth() {
+  return readJson<Record<string, unknown>>("/api/stream-bot/health", undefined, {
+    timeoutMs: 5000,
+    timeoutLabel: "Stream bot health",
+  });
+}
+
+export async function getStreamBotState() {
+  return readJson<{ ok: boolean; state: StreamBotDashboardState; kick: Record<string, unknown> }>(
+    "/api/stream-bot/state",
+    undefined,
+    {
+      timeoutMs: 6000,
+      timeoutLabel: "Stream bot state",
+    },
+  );
+}
+
+export async function getStreamBotEvents(limit = 80) {
+  return readJson<{ ok: boolean; events: StreamBotEventRecord[] }>(`/api/stream-bot/events?limit=${limit}`);
+}
+
+export async function queueStreamBotCommand(type: string, payload: Record<string, unknown> = {}) {
+  return readJson<{ ok: boolean; command: StreamBotCommandRecord }>("/api/stream-bot/commands", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ type, payload }),
+  });
+}
+
+export async function createKickOAuthUrl() {
+  return readJson<{ ok: boolean; url: string; state: string }>("/api/stream-bot/kick/oauth/start");
+}
+
+export async function syncKickSubscriptions(payload: {
+  broadcasterUserId: number;
+  webhookUrl: string;
+}) {
+  return readJson<{ ok: boolean; result: unknown }>("/api/stream-bot/kick/subscriptions/sync", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function injectMockStreamBotMessage(payload: { user: string; message: string }) {
+  return readJson<{ ok: boolean; command: StreamBotCommandRecord }>("/api/stream-bot/ingest/mock", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(payload),
   });
 }

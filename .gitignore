@@ -28,7 +28,20 @@ Thumbs.db
 
 # Local dev logs
 dev-server-live.log
+app-server.log
+app-server.err.log
+server/*.log
+livestream agent/*.log
+livestream agent/*.err.log
+livestream agent/logs/
+test-results/
 
 # TypeScript build info
 *.tsbuildinfo
 .vercel
+
+# Local stream-bot runtime state
+data/stream-bot.sqlite
+data/stream-bot.sqlite-shm
+data/stream-bot.sqlite-wal
+livestream agent/tmp-*.json
