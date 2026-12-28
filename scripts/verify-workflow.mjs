@@ -30,7 +30,7 @@ function main() {
   }
 
   const workflow = fs.readFileSync(WORKFLOW_PATH, "utf8");
-  const matrixLabels = CI_MATRIX_OS.map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\  const workflow = fs.readFileSync(WORKFLOW_PATH, "utf8");"));
+  const matrixLabels = CI_MATRIX_OS.map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 
   expectMatch(workflow, /^name:\s+Verify Complete/m, "workflow name");
   expectMatch(
