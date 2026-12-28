@@ -299,7 +299,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
   - this prevents manual verification drift by turning the final signoff path into one command
   - GitHub Actions now runs this same canonical command on pushes to `main` and on pull requests through:
     - [C:\Users\chris\Peptide-Wiki\.github\workflows\verify-complete.yml](/C:/Users/chris/Peptide-Wiki/.github/workflows/verify-complete.yml)
-  - CI now executes the canonical stack on both `ubuntu-latest` and `windows-latest`, so the Windows-specific preview and process-management path is covered at the repository boundary instead of only on the local machine
+  - CI now executes the canonical stack on both `ubuntu-24.04` and `windows-latest`, so the Windows-specific preview and process-management path is covered at the repository boundary instead of only on the local machine
   - preview-bound verification scripts now reserve their own free local preview ports, which prevents false failures when another preview server is already running on the default port
 
 - `Evidence audit verification`: `Done`
@@ -379,7 +379,7 @@ No tracked vendor-recovery lane is currently missing from the tracker.
       - pushes to `main`
       - pull requests
     - the workflow still checks out the repository through `actions/checkout@v4`
-    - CI still runs on both `ubuntu-latest` and `windows-latest`
+    - CI still runs on both `ubuntu-24.04` and `windows-latest`
     - Node `22` is still the enforced runtime through `actions/setup-node@v4`
     - setup-node still uses `cache: npm`
     - dependency installation still uses `npm ci`

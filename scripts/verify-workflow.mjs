@@ -30,6 +30,7 @@ function main() {
   }
 
   const workflow = fs.readFileSync(WORKFLOW_PATH, "utf8");
+  const matrixLabels = CI_MATRIX_OS.map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, "\\  const workflow = fs.readFileSync(WORKFLOW_PATH, "utf8");"));
 
   expectMatch(workflow, /^name:\s+Verify Complete/m, "workflow name");
   expectMatch(
@@ -60,7 +61,7 @@ function main() {
   expectMatch(
     workflow,
     new RegExp(
-      `matrix:\\s*[\\s\\S]*?os:\\s*[\\s\\S]*?-\\s+${CI_MATRIX_OS[0]}[\\s\\S]*?-\\s+${CI_MATRIX_OS[1]}`,
+      `matrix:\\s*[\\s\\S]*?os:\\s*[\\s\\S]*?-\\s+${matrixLabels[0]}[\\s\\S]*?-\\s+${matrixLabels[1]}`,
       "m",
     ),
     "Ubuntu and Windows CI matrix",
