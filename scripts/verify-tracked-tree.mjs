@@ -71,10 +71,10 @@ async function main() {
     throw new Error("node_modules is missing in the primary worktree. Run npm ci before verify:tracked-tree.");
   }
 
-  const tempRoot = path.join(
-    os.tmpdir(),
-    `peptidewiki-tracked-tree-${process.pid}-${Date.now()}`,
-  );
+  // Windows TEMP can contain an 8.3 alias (RUNNER~1). Vite resolves index.html
+  // to the long path, so start the worktree from the same canonical directory.
+  const tempDir = await fs.realpath(process.env.RUNNER_TEMP || os.tmpdir());
+  const tempRoot = await fs.mkdtemp(path.join(tempDir, "peptidewiki-tracked-tree-"));
   const tempNodeModules = path.join(tempRoot, "node_modules");
 
   try {
