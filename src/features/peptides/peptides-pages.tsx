@@ -891,7 +891,7 @@ export function PeptideDetailPage() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 [&_[id]]:scroll-mt-24">
       <Breadcrumbs items={[{ label: "Peptides", href: "/peptides" }, { label: item.name }]} />
 
       <section className="panel space-y-5 p-6">

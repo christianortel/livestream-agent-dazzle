@@ -6,7 +6,7 @@ export const WORKFLOW_PATH = path.resolve(
   ".github/workflows/verify-complete.yml",
 );
 
-export const CI_MATRIX_OS = ["ubuntu-latest", "windows-latest"];
+export const CI_MATRIX_OS = ["ubuntu-24.04", "windows-latest"];
 export const CI_FAIL_FAST = false;
 export const CI_NODE_VERSION = 22;
 export const CI_PUSH_BRANCHES = ["main"];

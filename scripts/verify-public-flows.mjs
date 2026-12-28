@@ -57,17 +57,25 @@ async function getNormalizedBodyText(page) {
     .trim();
 }
 
-async function ensureSectionVisible(page, selector, description) {
+async function ensureSectionVisible(page, selector, description, checkAnchor = false) {
   await page.waitForFunction(
-    (target) => {
+    ({ target, checkAnchor }) => {
       const element = document.querySelector(target);
       if (!element) return false;
       const rect = element.getBoundingClientRect();
+      if (checkAnchor) {
+        // Wait for the jump to settle before clicking a link back at the top.
+        const margin = Number.parseFloat(getComputedStyle(element).scrollMarginTop);
+        if (window.location.hash !== target || Math.abs(rect.top - margin) > 1) return false;
+      }
       return rect.top >= 0 && rect.top < window.innerHeight;
     },
-    selector,
+    { target: selector, checkAnchor },
     { timeout: STEP_TIMEOUT_MS },
-  );
+  ).catch(async (error) => {
+    const top = await page.evaluate((target) => document.querySelector(target)?.getBoundingClientRect().top, selector);
+    throw new Error(`${description} (${selector}) failed at ${page.url()}, top=${top}. ${error.message}`);
+  });
 
   const visible = await page.locator(selector).isVisible();
   assert(visible, `${description} did not become visible.`);
@@ -147,13 +155,13 @@ async function main() {
 
     await record("compound page section switching", async () => {
       await getCompoundResearchFlowButton(page, "Studies", "\\d+ linked").click();
-      await ensureSectionVisible(page, "#literature-links", "Studies section");
+      await ensureSectionVisible(page, "#literature-links", "Studies section", true);
 
       await getCompoundResearchFlowButton(page, "Guides", "Protocols and docs").click();
-      await ensureSectionVisible(page, "#protocols", "Guides section");
+      await ensureSectionVisible(page, "#protocols", "Guides section", true);
 
       await getCompoundResearchFlowButton(page, "Vendor options", "\\d+ options").click();
-      await ensureSectionVisible(page, "#product", "Vendor options section");
+      await ensureSectionVisible(page, "#product", "Vendor options section", true);
     });
 
     await record("compound -> vendor flow", async () => {

@@ -1,7 +1,9 @@
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import net from "node:net";
 import process from "node:process";
 import { setTimeout as delay } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
 
 export const HOST = "127.0.0.1";
 export const PREVIEW_TIMEOUT_MS = 30_000;
@@ -78,7 +80,10 @@ export function startPreview(port) {
     );
   }
 
-  return spawn(npmCommand(), ["run", "preview", "--", "--host", HOST, "--port", port, "--strictPort"], {
+  // Own the Vite process directly. Stopping an npm wrapper can leave the
+  // server running and its stdout/stderr pipes open after a successful check.
+  const vite = fileURLToPath(new URL("../node_modules/vite/bin/vite.js", import.meta.url));
+  return spawn(process.execPath, [vite, "preview", "--host", HOST, "--port", port, "--strictPort"], {
     cwd: process.cwd(),
     env: process.env,
     stdio: ["ignore", "pipe", "pipe"],
@@ -99,12 +104,15 @@ export async function stopPreview(preview) {
     return;
   }
 
-  if (!preview.killed) {
-    preview.kill("SIGTERM");
-  }
-  await delay(500);
-
-  if (preview.exitCode === null && !preview.killed) {
-    preview.kill("SIGKILL");
+  if (preview.exitCode !== null || preview.signalCode !== null) return;
+  const closed = once(preview, "close");
+  preview.kill("SIGTERM");
+  const forceExit = setTimeout(() => {
+    if (preview.exitCode === null && preview.signalCode === null) preview.kill("SIGKILL");
+  }, 2_000);
+  try {
+    await closed;
+  } finally {
+    clearTimeout(forceExit);
   }
 }
